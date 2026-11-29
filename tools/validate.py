@@ -102,9 +102,16 @@ def check_eval_floor(skill_dir: Path, rep: Report, originals: set[str], baseline
         return
     path = ROOT / "evals" / sid / "evals.json"
     try:
-        evals = json.loads(path.read_text(encoding="utf-8")).get("evals", []) if path.exists() else []
+        data = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
     except (ValueError, OSError):
         rep.err(sid, f"{path.relative_to(ROOT)} is not valid JSON")
+        return
+    if not isinstance(data, dict):
+        rep.err(sid, f"{path.relative_to(ROOT)} must be a JSON object")
+        return
+    evals = data.get("evals", [])
+    if not isinstance(evals, list):
+        rep.err(sid, f"{path.relative_to(ROOT)} 'evals' must be a list")
         return
     near = sum(1 for e in evals if isinstance(e, dict) and e.get("should_trigger") is False)
     if len(evals) >= MIN_EVALS and near >= MIN_NEAR_MISSES:
