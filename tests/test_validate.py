@@ -123,6 +123,12 @@ def test_malformed_eval_file_reports_error_instead_of_crashing(tmp_path, monkeyp
     validate.check_eval_floor(skill, rep, {"demo"}, set())
     assert any("'evals' must be a list" in e for e in rep.errors)
 
+    evals = [{"should_trigger": False}] * validate.MIN_NEAR_MISSES + [{}] * validate.MIN_EVALS + [None]
+    evals_path.write_text(json.dumps({"evals": evals}), encoding="utf-8")
+    rep = validate.Report()
+    validate.check_eval_floor(skill, rep, {"demo"}, set())
+    assert any("entries must be JSON objects" in e for e in rep.errors)
+
     evals_path.write_text("{corrupt", encoding="utf-8")
     rep = validate.Report()
     validate.check_eval_floor(skill, rep, {"demo"}, set())

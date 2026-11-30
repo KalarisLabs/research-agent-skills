@@ -113,7 +113,10 @@ def check_eval_floor(skill_dir: Path, rep: Report, originals: set[str], baseline
     if not isinstance(evals, list):
         rep.err(sid, f"{path.relative_to(ROOT)} 'evals' must be a list")
         return
-    near = sum(1 for e in evals if isinstance(e, dict) and e.get("should_trigger") is False)
+    if any(not isinstance(e, dict) for e in evals):
+        rep.err(sid, f"{path.relative_to(ROOT)} 'evals' entries must be JSON objects")
+        return
+    near = sum(1 for e in evals if e.get("should_trigger") is False)
     if len(evals) >= MIN_EVALS and near >= MIN_NEAR_MISSES:
         return
     msg = (f"has {len(evals)} evals / {near} near-misses; "
