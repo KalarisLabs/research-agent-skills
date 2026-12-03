@@ -38,7 +38,7 @@ jobs:
         run: uv run tools/lint_injection.py --sarif reports/injection-lint.sarif
       - name: Upload SARIF
         if: always() && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)
-        uses: github/codeql-action/upload-sarif@1bd86f2fdb4b86187fa4059f16f31a3202acc9ea # v4.39.4
+        uses: github/codeql-action/upload-sarif@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
         with:
           sarif_file: reports/injection-lint.sarif
           category: injection-lint
@@ -70,7 +70,7 @@ jobs:
         run: uv run tools/skill_scanner_gate.py reports/skill-scanner.json
       - name: Upload SARIF
         if: always() && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)
-        uses: github/codeql-action/upload-sarif@1bd86f2fdb4b86187fa4059f16f31a3202acc9ea # v4.39.4
+        uses: github/codeql-action/upload-sarif@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
         with:
           sarif_file: reports/skill-scanner.sarif
           category: skill-scanner
