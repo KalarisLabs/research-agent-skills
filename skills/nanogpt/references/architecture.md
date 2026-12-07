@@ -379,4 +379,4 @@ text = enc.decode(tokens)  # "Hello world"
 - **Video**: "Let's build GPT" by Andrej Karpathy
 - **Paper**: "Attention is All You Need" (Vaswani et al.)
 - **Paper**: "Language Models are Unsupervised Multitask Learners" (GPT-2)
-- **Code walkthrough**: https://github.com/karpathy/nanoGPT/blob/master/ARCHITECTURE.md
+- **Code walkthrough**: https://github.com/karpathy/nanoGPT/blob/master/model.py

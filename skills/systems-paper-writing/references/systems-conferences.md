@@ -254,7 +254,7 @@ A typical systems paper follows this structure (differs from ML papers):
 
 - **OSDI 2026**: <https://www.usenix.org/conference/osdi26/call-for-papers>
 - **NSDI 2027**: <https://www.usenix.org/conference/nsdi27/call-for-papers>
-- **ASPLOS 2027**: <https://www.asplos-conference.org/asplos2026/call-for-papers-asplos27/>
+- **ASPLOS 2027**: <https://www.asplos-conference.org/asplos2027/cfp/>
 - **SOSP 2026**: <https://sigops.org/s/conferences/sosp/2026/cfp.html>
 - **USENIX LaTeX Template**: <https://www.usenix.org/conferences/author-resources/paper-templates>
 - **ACM SIGPLAN Template**: <https://www.acm.org/publications/proceedings-template>

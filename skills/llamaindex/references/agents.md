@@ -80,4 +80,4 @@ response = agent.chat("How do I create numpy arrays?")
 
 ## Resources
 
-- **Agents Docs**: https://developers.llamaindex.ai/python/framework/modules/agents/
+- **Agents Docs**: https://developers.llamaindex.ai/python/framework/module_guides/deploying/agents/

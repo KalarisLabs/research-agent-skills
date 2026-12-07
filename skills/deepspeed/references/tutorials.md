@@ -1114,7 +1114,7 @@ with get_accelerator().device(0):
 
 ## 1-bit Adam: Up to 5x less communication volume and up to 3.4x faster training
 
-**URL:** https://www.deepspeed.ai/tutorials/onebit-adam/
+**URL:** https://arxiv.org/abs/2102.02888 (original page removed upstream; kept as an archived copy)
 
 **Contents:**
 - 1-bit Adam: Up to 5x less communication volume and up to 3.4x faster training
@@ -1668,7 +1668,7 @@ generate_samples_gpt.py \
 
 ## Curriculum Learning: A Regularization Method for Efficient and Stable Billion-Scale GPT Model Pre-Training
 
-**URL:** https://www.deepspeed.ai/tutorials/curriculum-learning/
+**URL:** https://www.deepspeed.ai/tutorials/data-efficiency/ (original page removed upstream; kept as an archived copy)
 
 **Contents:**
 - Curriculum Learning: A Regularization Method for Efficient and Stable Billion-Scale GPT Model Pre-Training
@@ -2228,7 +2228,7 @@ def setup_model_and_optimizer(args):
 
 ## 1-bit LAMB: Communication Efficient Large-Scale Large-Batch Training with LAMB’s Convergence Speed
 
-**URL:** https://www.deepspeed.ai/tutorials/onebit-lamb/
+**URL:** https://arxiv.org/abs/2104.06069 (original page removed upstream; kept as an archived copy)
 
 **Contents:**
 - 1-bit LAMB: Communication Efficient Large-Scale Large-Batch Training with LAMB’s Convergence Speed
@@ -2600,7 +2600,7 @@ deepspeed pretrain_zeropp_gpt.py \
 
 ## 1-bit Adam: Up to 5x less communication volume and up to 3.4x faster training
 
-**URL:** https://www.deepspeed.ai/tutorials/onebit-adam
+**URL:** https://arxiv.org/abs/2102.02888 (original page removed upstream; kept as an archived copy)
 
 **Contents:**
 - 1-bit Adam: Up to 5x less communication volume and up to 3.4x faster training
@@ -3190,7 +3190,7 @@ def prepare_model_optimizer(args):
 
 ## DeepSpeed Mixture-of-Quantization (MoQ)
 
-**URL:** https://www.deepspeed.ai/tutorials/MoQ-tutorial/
+**URL:** https://www.deepspeed.ai/tutorials/ (original page removed upstream; kept as an archived copy)
 
 **Contents:**
 - DeepSpeed Mixture-of-Quantization (MoQ)
@@ -3426,7 +3426,7 @@ for epoch in range(2):
 
 ## DeepSpeed Sparse Attention
 
-**URL:** https://www.deepspeed.ai/tutorials/sparse-attention/
+**URL:** https://www.deepspeed.ai/tutorials/ (original page removed upstream; kept as an archived copy)
 
 **Contents:**
 - DeepSpeed Sparse Attention
@@ -3601,7 +3601,7 @@ Example 3 (unknown):
 
 ## Accelerating Training of Transformer-Based Language Models with Progressive Layer Dropping
 
-**URL:** https://www.deepspeed.ai/tutorials/progressive_layer_dropping/
+**URL:** https://arxiv.org/abs/2010.13369 (original page removed upstream; kept as an archived copy)
 
 **Contents:**
 - Accelerating Training of Transformer-Based Language Models with Progressive Layer Dropping
@@ -3983,7 +3983,7 @@ Example 4 (unknown):
 
 ## Maximizing Communication Efficiency for Large-scale Training via 0/1 Adam
 
-**URL:** https://www.deepspeed.ai/tutorials/zero-one-adam
+**URL:** https://arxiv.org/abs/2202.06009 (original page removed upstream; kept as an archived copy)
 
 **Contents:**
 - Maximizing Communication Efficiency for Large-scale Training via 0/1 Adam
@@ -4397,7 +4397,7 @@ Example 4 (unknown):
 
 ## Maximizing Communication Efficiency for Large-scale Training via 0/1 Adam
 
-**URL:** https://www.deepspeed.ai/tutorials/zero-one-adam/
+**URL:** https://arxiv.org/abs/2202.06009 (original page removed upstream; kept as an archived copy)
 
 **Contents:**
 - Maximizing Communication Efficiency for Large-scale Training via 0/1 Adam
@@ -5116,7 +5116,7 @@ Megatron-DeepSpeed/examples_deepspeed/sequence_parallel$ bash ds_pretrain_gpt_30
 
 ## DeepSpeed Model Compression Library
 
-**URL:** https://www.deepspeed.ai/tutorials/model-compression/
+**URL:** https://arxiv.org/abs/2206.01859 (original page removed upstream; kept as an archived copy)
 
 **Contents:**
 - DeepSpeed Model Compression Library

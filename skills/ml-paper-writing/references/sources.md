@@ -71,7 +71,7 @@ This document lists all authoritative sources used to build this skill, organize
 
 | Document | URL | Purpose |
 |----------|-----|---------|
-| Author Kit 2026 | [AAAI](https://aaai.org/authorkit26/) | Templates and guidelines |
+| Author Kit 2026 | [AAAI](https://aaai.org/conference/aaai/aaai-26/) | Templates and guidelines |
 
 ### COLM
 

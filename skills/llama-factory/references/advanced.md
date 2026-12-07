@@ -23,7 +23,7 @@ Fine-tune the Model via Web UI:
 
 ## NPU 推理¶
 
-**URL:** https://llamafactory.readthedocs.io/en/latest/advanced/npu_inference.html
+**URL:** https://llamafactory.readthedocs.io/en/latest/multibackend/npu/index.html
 
 **Contents:**
 - NPU 推理¶
@@ -239,7 +239,7 @@ EETQ(Easy and Efficient Quantization for Transformers)是一种只对模型权�
 
 ## NPU 训练¶
 
-**URL:** https://llamafactory.readthedocs.io/en/latest/advanced/npu_training.html
+**URL:** https://llamafactory.readthedocs.io/en/latest/multibackend/npu/npu_training.html
 
 **Contents:**
 - NPU 训练¶
@@ -285,7 +285,7 @@ USE_MODELSCOPE_HUB=1使用modelscope
 
 ## NPU¶
 
-**URL:** https://llamafactory.readthedocs.io/en/latest/advanced/npu.html
+**URL:** https://llamafactory.readthedocs.io/en/latest/multibackend/npu/index.html
 
 **Contents:**
 - NPU¶
@@ -339,15 +339,15 @@ Q：使用昇腾 NPU 推理报错 RuntimeError: ACL stream synchronize failed, e
 
 A: 设置 do_sample: false，取消随机抽样策略。
 
-https://github.com/hiyouga/LLaMA-Factory/issues/3840
+https://github.com/hiyouga/LlamaFactory/issues/3840
 
 Q：使用 ChatGLM 系列模型微调/训练模型时，报错 NotImplementedError: Unknown device for graph fuser
 
 A: 在 modelscope 或 huggingface 下载的 repo 里修改 modeling_chatglm.py 代码，取消 torch.jit 装饰器注释
 
-https://github.com/hiyouga/LLaMA-Factory/issues/3788
+https://github.com/hiyouga/LlamaFactory/issues/3788
 
-https://github.com/hiyouga/LLaMA-Factory/issues/4228
+https://github.com/hiyouga/LlamaFactory/issues/4228
 
 Q：微调/训练启动后，HCCL 报错，包含如下关键信息：
 
@@ -897,7 +897,7 @@ Torchrun部署中主节点用于通信的端口号
 
 ## Adapters¶
 
-**URL:** https://llamafactory.readthedocs.io/en/latest/advanced/adapters.html
+**URL:** https://llamafactory.readthedocs.io/en/latest/advanced/tuning_algorithms.html
 
 **Contents:**
 - Adapters¶

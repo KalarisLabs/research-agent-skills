@@ -464,8 +464,8 @@ Apply LoRA to fewer layers:
 ## Resources
 
 - GitHub: https://github.com/Lightning-AI/litgpt
-- Docs: https://lightning.ai/docs/litgpt
-- Tutorials: https://lightning.ai/docs/litgpt/tutorials
+- Docs: https://github.com/Lightning-AI/litgpt
+- Tutorials: https://github.com/Lightning-AI/litgpt/tree/main/tutorials
 - Model zoo: 20+ pretrained architectures (Llama, Gemma, Phi, Qwen, Mistral, Mixtral, Falcon, etc.)
 
 ## Agent operating procedure

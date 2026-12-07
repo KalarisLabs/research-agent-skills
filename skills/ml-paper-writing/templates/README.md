@@ -111,7 +111,7 @@ tlmgr install <package-name>
 | ICLR | `iclr2027/` | 2027 | [Official GitHub](https://github.com/ICLR/Master-Template) |
 | NeurIPS | `neurips2026/` | 2026 | [Official NeurIPS 2026 template](https://media.neurips.cc/Conferences/NeurIPS2026/Formatting_Instructions_For_NeurIPS_2026.zip) |
 | ACL | `acl/` | 2025+ | [Official ACL](https://github.com/acl-org/acl-style-files) |
-| AAAI | `aaai2026/` | 2026 | [AAAI Author Kit](https://aaai.org/authorkit26/) |
+| AAAI | `aaai2026/` | 2026 | [AAAI Author Kit](https://aaai.org/conference/aaai/aaai-26/) |
 | COLM | `colm2025/` | 2025 | [Official COLM](https://github.com/COLM-org/Template) |
 
 ### Systems Conferences

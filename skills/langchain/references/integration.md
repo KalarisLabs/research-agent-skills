@@ -559,4 +559,4 @@ with get_openai_callback() as cb:
 - **Vector Stores**: https://python.langchain.com/docs/integrations/vectorstores
 - **Model Providers**: https://python.langchain.com/docs/integrations/llms
 - **Tools**: https://python.langchain.com/docs/integrations/tools
-- **Deployment Guide**: https://docs.langchain.com/deploy
+- **Deployment Guide**: https://docs.langchain.com/langsmith/deploy-overview

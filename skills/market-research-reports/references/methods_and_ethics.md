@@ -120,7 +120,7 @@ tier, and as-of date.
 
 Competitive analysis is descriptive unless qualified counsel performs a legal
 assessment. The
-[2023 U.S. Merger Guidelines](https://www.ftc.gov/system/files/ftc_gov/pdf/2023_merger_guidelines_final_12.18.2023.pdf)
+[2023 U.S. Merger Guidelines](https://www.justice.gov/d9/2023-12/2023%20Merger%20Guidelines.pdf)
 and the
 [2024 European Commission Market Definition Notice](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=OJ:C_202401645)
 show why product/geographic market definition, shares, concentration, entry,

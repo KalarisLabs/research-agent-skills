@@ -635,4 +635,4 @@ writer = get_tensorboard_writer(log_dir='logs/auto')
 - **TensorFlow**: https://www.tensorflow.org/tensorboard
 - **Lightning**: https://pytorch-lightning.readthedocs.io/en/stable/extensions/logging.html
 - **Transformers**: https://huggingface.co/docs/transformers/main_classes/trainer
-- **Fast.ai**: https://docs.fast.ai/callback.tensorboard.html
+- **Fast.ai**: https://github.com/fastai/fastai/blob/master/fastai/callback/tensorboard.py

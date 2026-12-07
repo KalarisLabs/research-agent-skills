@@ -13,9 +13,9 @@ Research used `parallel-cli search` and `parallel-cli extract`, constrained to o
 - **AI-Enabled Device Software Functions: Lifecycle Management and Marketing Submission Recommendations** — FDA draft guidance, January 2025; explicitly draft/not for implementation on the cutoff date. Used only as clearly labeled draft lifecycle context.
   https://www.fda.gov/regulatory-information/search-fda-guidance-documents/artificial-intelligence-enabled-device-software-functions-lifecycle-management-and-marketing
 - **Good Machine Learning Practice for Medical Device Development: Guiding Principles** — FDA page current December 19, 2025, linking the January 2025 IMDRF final principles. Used for lifecycle, representative data, human-AI team, and independent testing themes.
-  https://www.fda.gov/medical-devices/software-medical-device-samd/good-machine-learning-practice-medical-device-development-guiding-principles
+  https://www.fda.gov/medical-devices/artificial-intelligence-enabled-medical-devices/good-machine-learning-practice-medical-device-development-guiding-principles
 - **Transparency for Machine Learning-Enabled Medical Devices: Guiding Principles** — FDA/Health Canada/MHRA, June 13, 2024. Used for intended users, limitations, data characterization, uncertainty, human factors, monitoring, and update communication.
-  https://www.fda.gov/medical-devices/software-medical-device-samd/transparency-machine-learning-enabled-medical-devices-guiding-principles
+  https://www.fda.gov/medical-devices/artificial-intelligence-enabled-medical-devices/transparency-machine-learning-enabled-medical-devices-guiding-principles
 - **Artificial Intelligence in Software as a Medical Device** — FDA topic page, content current March 25, 2025 in search results. Used to cross-check the guidance sequence.
   https://www.fda.gov/medical-devices/software-medical-device-samd/artificial-intelligence-software-medical-device
 
@@ -79,7 +79,7 @@ Research used `parallel-cli search` and `parallel-cli extract`, constrained to o
 ## ICH
 
 - **ICH E6(R3) consolidated Step 4 guideline** — final version adopted June 16, 2026, consolidating principles, Annex 1, and Annex 2. Used for quality by design, fit-for-purpose data, oversight, privacy, auditability, and modern trial settings.
-  https://database.ich.org/sites/default/files/ICH%20E6(R3)_Step4_FinalConsolidatedGuideline_2026_0616_.pdf
+  https://database.ich.org/sites/default/files/ICH%20E6(R3)_Step4_FinalConsolidatedGuideline_2026_0616_.pdf_Step4_FinalConsolidatedGuideline_2026_0616_.pdf_Step4_FinalConsolidatedGuideline_2026_0616_.pdf
 - **ICH E9(R1) Addendum on Estimands and Sensitivity Analysis** — final, adopted November 20, 2019. Used for estimand-led planning and sensitivity analysis.
   https://database.ich.org/sites/default/files/E9-R1_Step4_Guideline_2019_1203.pdf
 - **ICH efficacy-guideline index** — official status/version cross-check.

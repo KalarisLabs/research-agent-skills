@@ -432,10 +432,10 @@ For detailed API documentation, tutorials, and advanced usage, see the `referenc
 ## External Resources
 
 ### Tutorials
-- [pyvene 101](https://stanfordnlp.github.io/pyvene/tutorials/pyvene_101.html)
-- [Causal Tracing Tutorial](https://stanfordnlp.github.io/pyvene/tutorials/advanced_tutorials/Causal_Tracing.html)
-- [IOI Circuit Replication](https://stanfordnlp.github.io/pyvene/tutorials/advanced_tutorials/IOI_Replication.html)
-- [DAS Introduction](https://stanfordnlp.github.io/pyvene/tutorials/advanced_tutorials/DAS_Main_Introduction.html)
+- [pyvene 101](https://github.com/stanfordnlp/pyvene/blob/main/pyvene_101.ipynb)
+- [Causal Tracing Tutorial](https://github.com/stanfordnlp/pyvene/blob/main/tutorials/advanced_tutorials/Causal_Tracing.ipynb)
+- [IOI Circuit Replication](https://github.com/stanfordnlp/pyvene/blob/main/tutorials/advanced_tutorials/IOI_Replication.ipynb)
+- [DAS Introduction](https://github.com/stanfordnlp/pyvene/blob/main/tutorials/advanced_tutorials/DAS_Main_Introduction.ipynb)
 
 ### Papers
 - [Locating and Editing Factual Associations in GPT](https://arxiv.org/abs/2202.05262) - Meng et al. (2022)
@@ -444,7 +444,7 @@ For detailed API documentation, tutorials, and advanced usage, see the `referenc
 
 ### Official Documentation
 - [Official Docs](https://stanfordnlp.github.io/pyvene/)
-- [API Reference](https://stanfordnlp.github.io/pyvene/api/)
+- [API Reference](https://stanfordnlp.github.io/pyvene/docs/api/core.html)
 
 ## Comparison with Other Tools
 

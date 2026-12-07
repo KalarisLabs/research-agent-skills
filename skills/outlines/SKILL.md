@@ -430,7 +430,7 @@ class Article(BaseModel):
 
 ## Resources
 
-- **Documentation**: https://outlines-dev.github.io/outlines
+- **Documentation**: https://dottxt-ai.github.io/outlines/latest/
 - **GitHub**: https://github.com/outlines-dev/outlines
 - **Discord**: https://discord.gg/R9DSu34mGd
 - **Blog**: https://blog.dottxt.co
