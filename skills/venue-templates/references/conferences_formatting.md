@@ -56,11 +56,11 @@ Use the exact NeurIPS 2026 package. The bundled `assets/journals/neurips_article
 - The camera-ready version permits one extra main-body page.
 - Material essential to evaluation belongs in the main body; reviewers may decline to read appendices or separate supplements.
 
-### ICLR 2026
+### ICLR 2027
 
 **Official source**
 
-- Author Guide: https://iclr.cc/Conferences/2026/AuthorGuide
+- Author Guide: https://iclr.cc/Conferences/2027/AuthorGuidelines
 
 **Initial submission**
 
@@ -68,7 +68,7 @@ Use the exact NeurIPS 2026 package. The bundled `assets/journals/neurips_article
 - References do not count toward the limit.
 - Appendices may use additional pages, but reviewers are not required to read them.
 - Submissions are double blind; identifying information in the paper or supplement can cause desk rejection.
-- Use the `iclr2026` package linked by the Author Guide.
+- Use the `iclr2027` package linked by the Author Guide.
 
 **Later stages**
 
