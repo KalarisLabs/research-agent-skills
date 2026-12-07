@@ -60,7 +60,7 @@ pip install langchain-chroma     # Vector store
 from langchain_anthropic import ChatAnthropic
 
 # Initialize model
-llm = ChatAnthropic(model="claude-sonnet-4-5-20250929")
+llm = ChatAnthropic(model="claude-sonnet-5-5")
 
 # Simple completion
 response = llm.invoke("Explain quantum computing in 2 sentences")
@@ -84,7 +84,7 @@ def search_web(query: str) -> str:
 
 # Create agent (<10 lines!)
 agent = create_agent(
-    model=ChatAnthropic(model="claude-sonnet-4-5-20250929"),
+    model=ChatAnthropic(model="claude-sonnet-5-5"),
     tools=[get_weather, search_web],
     system_prompt="You are a helpful assistant. Use tools when needed."
 )
@@ -104,8 +104,8 @@ from langchain_anthropic import ChatAnthropic
 from langchain_google_genai import ChatGoogleGenerativeAI
 
 # Swap providers easily
-llm = ChatOpenAI(model="gpt-4o")
-llm = ChatAnthropic(model="claude-sonnet-4-5-20250929")
+llm = ChatOpenAI(model="gpt-6.2-sol")
+llm = ChatAnthropic(model="claude-sonnet-5-5")
 llm = ChatGoogleGenerativeAI(model="gemini-2.0-flash-exp")
 
 # Streaming

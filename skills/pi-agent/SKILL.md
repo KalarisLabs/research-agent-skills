@@ -72,7 +72,7 @@ pi
 pi -p "Summarize this codebase"
 pi --mode json "List files"
 pi --mode rpc --no-session
-pi --provider anthropic --model claude-sonnet-4-5
+pi --provider anthropic --model claude-sonnet-5-5
 pi --model sonnet:high "Solve this complex problem"
 pi --tools read,grep,find,ls -p "Review this repository"
 pi --tui-mode fullscreen

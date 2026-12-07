@@ -108,7 +108,7 @@ def make_backend(config):
         api_key = os.environ.get("ANTHROPIC_API_KEY")
         if not api_key:
             raise RuntimeError("ANTHROPIC_API_KEY environment variable not set")
-        model = config.get("claude", {}).get("model", "claude-opus-4-7")
+        model = config.get("claude", {}).get("model", "claude-opus-5-5")
         return ClaudeBackend(api_key=api_key, model=model)
 
     if kind == "foundry":
@@ -119,7 +119,7 @@ def make_backend(config):
         f = config.get("foundry", {})
         endpoint = check_remote_endpoint(f["endpoint"], "foundry")
         client = httpx.Client(base_url=endpoint, timeout=60.0)
-        return ClaudeBackend(api_key=api_key, model=f.get("model", "claude-opus-4-7"), client=client)
+        return ClaudeBackend(api_key=api_key, model=f.get("model", "claude-opus-5-5"), client=client)
 
     if kind == "local":
         l = config.get("local", {})

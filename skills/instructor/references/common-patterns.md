@@ -17,7 +17,7 @@ in Austin, Texas.
 """
 
 company = client.messages.create(
-    model="claude-sonnet-4-5-20250929",
+    model="claude-sonnet-5-5",
     max_tokens=1024,
     messages=[{
         "role": "user",
@@ -43,7 +43,7 @@ class ArticleClassification(BaseModel):
     keywords: list[str]
 
 classification = client.messages.create(
-    model="claude-sonnet-4-5-20250929",
+    model="claude-sonnet-5-5",
     max_tokens=1024,
     messages=[{
         "role": "user",
@@ -72,7 +72,7 @@ class Entities(BaseModel):
 text = "Tim Cook, CEO of Apple, announced at the event in Cupertino..."
 
 entities = client.messages.create(
-    model="claude-sonnet-4-5-20250929",
+    model="claude-sonnet-5-5",
     max_tokens=1024,
     messages=[{
         "role": "user",
@@ -98,7 +98,7 @@ class SentimentAnalysis(BaseModel):
 review = "The product works well but setup was confusing..."
 
 analysis = client.messages.create(
-    model="claude-sonnet-4-5-20250929",
+    model="claude-sonnet-5-5",
     max_tokens=1024,
     messages=[{
         "role": "user",
@@ -113,7 +113,7 @@ analysis = client.messages.create(
 ```python
 def extract_person(text: str) -> Person:
     return client.messages.create(
-        model="claude-sonnet-4-5-20250929",
+        model="claude-sonnet-5-5",
         max_tokens=1024,
         messages=[{
             "role": "user",

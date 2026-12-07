@@ -501,7 +501,7 @@ class MyAgent(ae.BaseAgent):
 3. **Evolver model is too large**: Try a smaller model:
 ```python
 config = ae.EvolveConfig(
-    evolver_model="us.anthropic.claude-sonnet-4-6-v1",  # Faster evolver
+    evolver_model="anthropic.claude-sonnet-5-5",  # Faster evolver
 )
 ```
 

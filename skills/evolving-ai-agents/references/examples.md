@@ -25,7 +25,7 @@ config = ae.EvolveConfig(
     evolve_prompts=True,
     evolve_skills=True,
     evolve_memory=True,
-    evolver_model="us.anthropic.claude-opus-4-6-v1",
+    evolver_model="anthropic.claude-opus-5-5",
     egl_threshold=0.03,    # Tighter convergence
     egl_window=5,          # Longer patience
 )
@@ -150,7 +150,7 @@ class CodeReviewAgent(ae.BaseAgent):
         system = f"{self.system_prompt}\n\n# Available Skills\n{skill_text}"
 
         response = self.client.messages.create(
-            model="claude-sonnet-4-20250514",
+            model="claude-sonnet-5-5",
             max_tokens=4096,
             system=system,
             messages=messages,

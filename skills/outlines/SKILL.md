@@ -221,7 +221,7 @@ generator = outlines.generate.json(model, YourModel)
 ```python
 # Basic OpenAI support
 model = outlines.models.openai(
-    "gpt-4o-mini",
+    "gpt-6-luna",
     api_key="your-api-key"
 )
 

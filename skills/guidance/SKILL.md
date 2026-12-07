@@ -56,7 +56,7 @@ print(result["capital"])  # "Paris"
 from guidance import models, gen, system, user, assistant
 
 # Configure Claude
-lm = models.Anthropic("claude-sonnet-4-5-20250929")
+lm = models.Anthropic("claude-sonnet-5-5")
 
 # Use context managers for chat format
 with system():
@@ -78,7 +78,7 @@ Guidance uses Pythonic context managers for chat-style interactions.
 ```python
 from guidance import system, user, assistant, gen
 
-lm = models.Anthropic("claude-sonnet-4-5-20250929")
+lm = models.Anthropic("claude-sonnet-5-5")
 
 # System message
 with system():
@@ -109,7 +109,7 @@ Guidance ensures outputs match specified patterns using regex or grammars.
 ```python
 from guidance import models, gen
 
-lm = models.Anthropic("claude-sonnet-4-5-20250929")
+lm = models.Anthropic("claude-sonnet-5-5")
 
 # Constrain to valid email format
 lm += "Email: " + gen("email", regex=r"[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}")
@@ -134,7 +134,7 @@ print(lm["date"])   # Guaranteed YYYY-MM-DD format
 ```python
 from guidance import models, gen, select
 
-lm = models.Anthropic("claude-sonnet-4-5-20250929")
+lm = models.Anthropic("claude-sonnet-5-5")
 
 # Constrain to specific choices
 lm += "Sentiment: " + select(["positive", "negative", "neutral"], name="sentiment")
@@ -168,7 +168,7 @@ prompt = "The capital of France is "
 ```python
 from guidance import models, gen
 
-lm = models.Anthropic("claude-sonnet-4-5-20250929")
+lm = models.Anthropic("claude-sonnet-5-5")
 
 # Token healing enabled by default
 lm += "The capital of France is " + gen("capital", max_tokens=5)
@@ -187,7 +187,7 @@ Define complex structures using context-free grammars.
 ```python
 from guidance import models, gen
 
-lm = models.Anthropic("claude-sonnet-4-5-20250929")
+lm = models.Anthropic("claude-sonnet-5-5")
 
 # JSON grammar (simplified)
 json_grammar = """
@@ -225,7 +225,7 @@ def generate_person(lm):
     return lm
 
 # Use the function
-lm = models.Anthropic("claude-sonnet-4-5-20250929")
+lm = models.Anthropic("claude-sonnet-5-5")
 lm = generate_person(lm)
 
 print(lm["name"])
@@ -269,7 +269,7 @@ def react_agent(lm, question, tools, max_rounds=5):
 from guidance import models
 
 lm = models.Anthropic(
-    model="claude-sonnet-4-5-20250929",
+    model="claude-sonnet-5-5",
     api_key="your-api-key"  # Or set ANTHROPIC_API_KEY env var
 )
 ```
@@ -278,7 +278,7 @@ lm = models.Anthropic(
 
 ```python
 lm = models.OpenAI(
-    model="gpt-4o-mini",
+    model="gpt-6-luna",
     api_key="your-api-key"  # Or set OPENAI_API_KEY env var
 )
 ```

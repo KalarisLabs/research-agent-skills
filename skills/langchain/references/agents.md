@@ -31,7 +31,7 @@ def search(query: str) -> str:
 
 # Create agent
 agent = create_agent(
-    model=ChatAnthropic(model="claude-sonnet-4-5-20250929"),
+    model=ChatAnthropic(model="claude-sonnet-5-5"),
     tools=[calculator, search],
     system_prompt="You are a helpful assistant. Use tools when needed."
 )
@@ -52,17 +52,17 @@ from langchain_openai import ChatOpenAI
 from langchain_anthropic import ChatAnthropic
 
 # OpenAI
-model = ChatOpenAI(model="gpt-4o", temperature=0)
+model = ChatOpenAI(model="gpt-6.2-sol", temperature=0)
 
 # Anthropic (better for complex reasoning)
-model = ChatAnthropic(model="claude-sonnet-4-5-20250929", temperature=0)
+model = ChatAnthropic(model="claude-sonnet-5-5", temperature=0)
 
 # Dynamic model selection
 def select_model(task_complexity: str):
     if task_complexity == "high":
-        return ChatAnthropic(model="claude-sonnet-4-5-20250929")
+        return ChatAnthropic(model="claude-sonnet-5-5")
     else:
-        return ChatOpenAI(model="gpt-4o-mini")
+        return ChatOpenAI(model="gpt-6-luna")
 ```
 
 ### 2. Tools - Actions the agent can take

@@ -35,7 +35,7 @@ DynamicUser = create_model(
 )
 
 user = client.messages.create(
-    model="claude-sonnet-4-5-20250929",
+    model="claude-sonnet-5-5",
     max_tokens=1024,
     messages=[...],
     response_model=DynamicUser
@@ -63,7 +63,7 @@ client = instructor.from_anthropic(
 # Single-use client
 with instructor.from_anthropic(Anthropic()) as client:
     result = client.messages.create(
-        model="claude-sonnet-4-5-20250929",
+        model="claude-sonnet-5-5",
         max_tokens=1024,
         messages=[...],
         response_model=YourModel

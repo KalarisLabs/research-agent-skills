@@ -196,7 +196,7 @@ crew = Crew(
 from crewai import LLM
 
 # Use cloud API instead of local
-llm = LLM(model="gpt-4o")
+llm = LLM(model="gpt-6.2-sol")
 
 # Or smaller local model
 llm = LLM(model="ollama/llama3.1:7b")
@@ -363,7 +363,7 @@ class SafeTool(BaseTool):
 
 1. **Use faster model**:
 ```python
-llm = LLM(model="gpt-4o-mini")  # Faster than gpt-4o
+llm = LLM(model="gpt-6-luna")  # Faster than gpt-6.2-sol
 ```
 
 2. **Reduce iterations**:
@@ -407,7 +407,7 @@ crew = Crew(agents=[...], verbose=False)
 
 3. **Use cheaper models**:
 ```python
-llm = LLM(model="gpt-4o-mini")  # Cheaper than gpt-4o
+llm = LLM(model="gpt-6-luna")  # Cheaper than gpt-6.2-sol
 ```
 
 ## Debugging Tips

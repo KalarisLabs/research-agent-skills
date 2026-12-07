@@ -7,7 +7,7 @@
 ```python
 from phoenix.evals import OpenAIModel, llm_classify
 
-eval_model = OpenAIModel(model="gpt-4o")
+eval_model = OpenAIModel(model="gpt-6.2-sol")
 
 # Custom template for specific evaluation
 CUSTOM_EVAL_TEMPLATE = """
@@ -105,7 +105,7 @@ from phoenix import Client
 import asyncio
 
 client = Client()
-eval_model = OpenAIModel(model="gpt-4o")
+eval_model = OpenAIModel(model="gpt-6.2-sol")
 
 # Get spans to evaluate
 spans_df = client.get_spans_dataframe(
@@ -159,7 +159,7 @@ def create_model_with_prompt(prompt_template):
         client = OpenAI()
 
         response = client.chat.completions.create(
-            model="gpt-4o",
+            model="gpt-6.2-sol",
             messages=[{
                 "role": "user",
                 "content": prompt_template.format(**input_data)
@@ -193,7 +193,7 @@ print(f"Variant B accuracy: {results_b.aggregate_metrics['accuracy']}")
 ```python
 from phoenix.experiments import run_experiment
 
-MODELS = ["gpt-4o", "gpt-4o-mini", "claude-3-sonnet"]
+MODELS = ["gpt-6.2-sol", "gpt-6-luna", "claude-sonnet-5-5"]
 
 def create_model_fn(model_name):
     def model_fn(input_data):

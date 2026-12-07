@@ -141,7 +141,7 @@ from langchain.agents import create_agent
 from langchain_anthropic import ChatAnthropic
 
 agent = create_agent(
-    model=ChatAnthropic(model="claude-sonnet-4-5-20250929"),
+    model=ChatAnthropic(model="claude-sonnet-5-5"),
     tools=[calculator, search]
 )
 
@@ -308,7 +308,7 @@ spec:
 from langchain_openai import ChatOpenAI
 
 llm = ChatOpenAI(
-    model="gpt-4o",
+    model="gpt-6.2-sol",
     temperature=0,
     max_tokens=1000,
     timeout=30,
@@ -322,7 +322,7 @@ llm = ChatOpenAI(
 from langchain_anthropic import ChatAnthropic
 
 llm = ChatAnthropic(
-    model="claude-sonnet-4-5-20250929",
+    model="claude-sonnet-5-5",
     temperature=0,
     max_tokens=4096,
     timeout=60

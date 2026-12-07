@@ -69,11 +69,11 @@ Default: `google/gemini-3.1-flash-image`.
 | --- | --- |
 | General quality, prompt adherence | `google/gemini-3.1-flash-image` |
 | Highest Gemini tier | `google/gemini-3-pro-image` |
-| Cheap iteration | `google/gemini-3.1-flash-lite-image` (1K only), `openai/gpt-image-1-mini` |
+| Cheap iteration | `google/gemini-3.1-flash-lite-image` (1K only), `openai/gpt-image-2.6-flare` |
 | Photoreal control, reproducible seeds | `bytedance-seed/seedream-4.5` |
 | Several images per request | `bytedance-seed/seedream-4.5`, `openai/gpt-image-2` (up to 10) |
 | Vector / SVG output | `recraft/recraft-v4.1-vector` |
-| Transparent background | `openai/gpt-image-1` with `--background transparent` |
+| Transparent background | `openai/gpt-image-2.6-sunburst` with `--background transparent` |
 | Legible text inside the image | `recraft/recraft-v4.1`, `sourceful/riverflow-v2.5-pro` — see the caveat below |
 
 `references/models.md` carries the full catalogue with per-model parameters, allowed values, and
@@ -82,7 +82,7 @@ prices. The live listing is authoritative and free:
 ```bash
 python scripts/generate_image.py --list-models            # every model and its allowed values
 python scripts/generate_image.py --list-models gemini     # filtered by substring
-python scripts/generate_image.py --model-info openai/gpt-image-1   # one model, plus pricing
+python scripts/generate_image.py --model-info openai/gpt-image-2.6-sunburst   # one model, plus pricing
 ```
 
 ## Parameter support varies by model
@@ -108,10 +108,9 @@ Rough guide — but let the check be the authority, since the catalogue moves:
   alone). Gemini, OpenAI, Seedream, and Recraft all choose their own container.
 - `--quality`, `--background`, `--output-compression` — the OpenAI family, plus `--background` on
   Riverflow 2.5. **`--background transparent` is not available on `gpt-image-2` or
-  `gpt-5.4-image-2`** — use `gpt-image-1`, `gpt-image-1-mini`, `gpt-5-image`, or `gpt-5-image-mini`.
+  `gpt-5.4-image-2`** — use `gpt-image-2.6-sunburst`, `gpt-image-2.6-flare`, `gpt-5-image`, or `gpt-5-image-mini`.
 - `--seed` — Seedream and Krea. Not Gemini, not OpenAI.
-- `--aspect-ratio` — nearly all models, but the enum differs sharply: `gpt-image-1` accepts only
-  `1:1`, `3:2`, `2:3`, `auto`, and `gpt-5-image*` does not accept it at all.
+- `--aspect-ratio` — nearly all models, but the enum differs sharply: `gpt-image-2.6-*` accepts 15 ratios including 16:9, and `gpt-5-image*` does not accept it at all.
 - `--n` — capped per model: 1 for Gemini, Riverflow, MAI and Grok, 6 for Recraft, 10 for Seedream
   and OpenAI. The Krea models reject it outright.
 
@@ -180,7 +179,7 @@ python scripts/generate_image.py \
 # Slide background with a transparent alpha channel
 python scripts/generate_image.py \
   "Abstract molecular pattern, subtle, blue and white, no text" \
-  -m openai/gpt-image-1 --background transparent -o slides/bg.png
+  -m openai/gpt-image-2.6-sunburst --background transparent -o slides/bg.png
 
 # Four variations in one request
 python scripts/generate_image.py \
