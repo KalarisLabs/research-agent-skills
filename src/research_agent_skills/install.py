@@ -97,12 +97,17 @@ def extract_skill_from_tar(tar_path: Path, skill_name: str, dest_dir: Path) -> N
             raise RuntimeError(f"skill '{skill_name}' not found in archive {tar_path}")
 
         dest_dir.mkdir(parents=True, exist_ok=True)
+        dest_root = dest_dir.resolve()
         for member in tar.getmembers():
-            if member.name.startswith(prefix):
+            # Match the skill folder exactly: "skills/foo" must not also match "skills/foo-bar".
+            if member.name == prefix or member.name.startswith(prefix + "/"):
                 rel_path = member.name[len(prefix) :].lstrip("/\\")
                 if not rel_path:
                     continue
-                target_path = dest_dir / rel_path
+                target_path = (dest_dir / rel_path).resolve()
+                # Refuse members that would land outside dest_dir (e.g. "../../escape").
+                if not target_path.is_relative_to(dest_root):
+                    raise RuntimeError(f"unsafe path in archive {tar_path}: {member.name}")
                 if member.isdir():
                     target_path.mkdir(parents=True, exist_ok=True)
                 elif member.isreg():
