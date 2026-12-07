@@ -61,6 +61,15 @@ function writeIfMissing(filePath: string, content: string): "created" | "unchang
   return "created";
 }
 
+/**
+ * Create or update the tagged research-skills section in a Markdown instructions file.
+ *
+ * @param filePath - Instructions file to write (parent directories are created).
+ * @param header - Heading for the section.
+ * @param targetDir - Directory the skills are installed in.
+ * @param skills - Installed skills; up to 15 are listed in the section.
+ * @returns Whether the file was created, updated or left unchanged.
+ */
 function updateMarkdownAnchor(
   filePath: string,
   header: string,
@@ -220,6 +229,14 @@ export function configureHarness(harness: Harness, cwd: string = process.cwd(), 
   return results;
 }
 
+/**
+ * Configure every given harness, skipping files another harness already wrote.
+ *
+ * @param harnesses - Harnesses to configure.
+ * @param cwd - Project directory (defaults to the current working directory).
+ * @param skills - Installed skills to list in the instructions files.
+ * @returns One result per harness and file that was handled.
+ */
 export function autoConfigureAll(
   harnesses: Harness[],
   cwd: string = process.cwd(),

@@ -129,6 +129,11 @@ export const TOOLS = [
   },
 ];
 
+/**
+ * Run the research-agent-skills MCP server over stdio (JSON-RPC, one message per line).
+ *
+ * @param sourceOpts - Optional catalog source and version; defaults to this package's version.
+ */
 export async function runMcpServer(sourceOpts: { source?: string; version?: string } = {}): Promise<void> {
   const logErr = (m: string) => process.stderr.write(`[research-agent-skills-mcp] ${m}\n`);
   const src: Source = await resolveSource({
@@ -144,6 +149,10 @@ export async function runMcpServer(sourceOpts: { source?: string; version?: stri
     process.stdout.write(`${JSON.stringify(res)}\n`);
   };
 
+  /**
+   * Dispatch an MCP tool call (search_skills, get_skill, list_bundles, list_skills,
+   * install_skills, run_skill_script) and return its text result.
+   */
   const handleToolCall = (name: string, args: Record<string, unknown> = {}): { text: string } => {
     switch (name) {
       case "search_skills": {

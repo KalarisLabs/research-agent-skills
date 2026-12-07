@@ -81,6 +81,11 @@
   }
 
   // Clipboard Copy Helper
+  /**
+   * Copy text to the clipboard, show a toast, and briefly mark the button as copied.
+   * @param {string} text - Text to copy.
+   * @param {HTMLElement} [btnElement] - Button whose label changes to "Copied!" for a moment.
+   */
   async function copyToClipboard(text, btnElement) {
     try {
       await navigator.clipboard.writeText(text);
@@ -100,6 +105,10 @@
   }
 
   // Fetch Catalog
+  /**
+   * Load the skills catalog from skills.json (falling back to ../catalog/skills.json)
+   * and initialise the UI, or show an error message if both fail.
+   */
   async function loadCatalog() {
     try {
       const response = await fetch("skills.json");
@@ -130,6 +139,9 @@
     handleHashNavigation();
   }
 
+  /**
+   * Render the category filter chips, with a skill count per category.
+   */
   function renderCategories() {
     const cats = catalogData.categories || [];
     let html = `
@@ -173,6 +185,10 @@
   }
 
   // Filter Logic
+  /**
+   * Return the skills matching the current bundle, category and search filters.
+   * @returns {Array<Object>} Filtered catalog entries.
+   */
   function getFilteredSkills() {
     let list = catalogData.skills || [];
 
@@ -207,6 +223,9 @@
     return list;
   }
 
+  /**
+   * Render the skill cards for the current filters and update the results count and label.
+   */
   function renderSkills() {
     const list = getFilteredSkills();
     resultsCount.textContent = `Showing ${list.length} skill${list.length === 1 ? '' : 's'}`;
@@ -287,6 +306,10 @@
     if (openBtn) openSkillModal(openBtn.getAttribute("data-open-skill"));
   });
 
+  /**
+   * Open the detail modal for a skill.
+   * @param {string} skillName - Name of the skill to show; does nothing if it is not in the catalog.
+   */
   function openSkillModal(skillName) {
     const skill = catalogData.skills.find(s => s.name === skillName);
     if (!skill) return;
