@@ -22,8 +22,11 @@ jobs:
         uses: lycheeverse/lychee-action@e7477775783ea5526144ba13e8db5eec57747ce8 # v2.9.0
         with:
           args: >-
-            --no-progress --max-concurrency 8 --accept 200,206,429 --timeout 20
+            --no-progress --max-concurrency 8 --accept 200,206,403,429 --timeout 20
+            --max-retries 3 --retry-wait-time 5
             --exclude-path skills/unsloth/references --exclude '\.local/' --exclude 'localhost'
+            --exclude '(doi\.org/(10\.)?(x{2,}|XXX)|10\.x+/|zenodo\.XXX|10\.1101/2024\.01\.001|10\.1038/nrd\.2023\.001)' --exclude '%7B[a-z]+%7D'
+            --exclude 'github\.com/KalarisLabs/research-agent-skills/(security|stargazers)'
             './README.md' './docs/**/*.md' './skills/**/*.md'
           output: lychee/report.md
           fail: false

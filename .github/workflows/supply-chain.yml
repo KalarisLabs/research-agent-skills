@@ -48,6 +48,9 @@ jobs:
         with:
           fail-on-severity: moderate
           deny-licenses: GPL-3.0-only, AGPL-3.0-only
+          # trufflehog is AGPL-3.0 but only runs as a CI secret scanner; it is not
+          # shipped or linked into this repository's code.
+          allow-dependencies-licenses: pkg:githubactions/trufflesecurity/trufflehog
           comment-summary-in-pr: on-failure
 
   audit:
