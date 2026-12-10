@@ -365,10 +365,10 @@ print(tokenizer.decode(output[0]))
 ## External Resources
 
 ### Official Tutorials
-- [pyvene 101](https://stanfordnlp.github.io/pyvene/tutorials/pyvene_101.html)
-- [Causal Tracing](https://stanfordnlp.github.io/pyvene/tutorials/advanced_tutorials/Causal_Tracing.html)
-- [DAS Introduction](https://stanfordnlp.github.io/pyvene/tutorials/advanced_tutorials/DAS_Main_Introduction.html)
-- [IOI Replication](https://stanfordnlp.github.io/pyvene/tutorials/advanced_tutorials/IOI_Replication.html)
+- [pyvene 101](https://github.com/stanfordnlp/pyvene/blob/main/pyvene_101.ipynb)
+- [Causal Tracing](https://github.com/stanfordnlp/pyvene/blob/main/tutorials/advanced_tutorials/Causal_Tracing.ipynb)
+- [DAS Introduction](https://github.com/stanfordnlp/pyvene/blob/main/tutorials/advanced_tutorials/DAS_Main_Introduction.ipynb)
+- [IOI Replication](https://github.com/stanfordnlp/pyvene/blob/main/tutorials/advanced_tutorials/IOI_Replication.ipynb)
 
 ### Papers
 - [pyvene Paper](https://arxiv.org/abs/2403.07809) - NAACL 2024

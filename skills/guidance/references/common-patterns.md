@@ -5,7 +5,7 @@
 ```python
 from guidance import models, gen, system, user, assistant
 
-lm = models.Anthropic("claude-sonnet-4-5-20250929")
+lm = models.Anthropic("claude-sonnet-5-5")
 
 with system():
     lm += "You generate valid JSON."
@@ -28,7 +28,7 @@ print(lm)  # Valid JSON guaranteed
 ```python
 from guidance import models, gen, select
 
-lm = models.Anthropic("claude-sonnet-4-5-20250929")
+lm = models.Anthropic("claude-sonnet-5-5")
 
 text = "This product is amazing! I love it."
 
@@ -59,7 +59,7 @@ def chain_of_thought(lm, question):
 
     return lm
 
-lm = models.Anthropic("claude-sonnet-4-5-20250929")
+lm = models.Anthropic("claude-sonnet-5-5")
 lm = chain_of_thought(lm, "What is 15% of 200?")
 
 print(lm["answer"])
@@ -102,7 +102,7 @@ def react_agent(lm, question):
 
     return lm
 
-lm = models.Anthropic("claude-sonnet-4-5-20250929")
+lm = models.Anthropic("claude-sonnet-5-5")
 lm = react_agent(lm, "What is 25 * 4 + 10?")
 print(lm["answer"])
 ```
@@ -133,7 +133,7 @@ def extract_entities(lm, text):
 
 text = "Tim Cook announced at Apple Park on 2024-09-15 in Cupertino."
 
-lm = models.Anthropic("claude-sonnet-4-5-20250929")
+lm = models.Anthropic("claude-sonnet-5-5")
 lm = extract_entities(lm, text)
 
 print(f"Person: {lm['person']}")

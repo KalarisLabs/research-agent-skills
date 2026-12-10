@@ -45,4 +45,4 @@ https://ontology.jax.org/api/hp/hpo/gene/6323
 JSON. Terms: `id`, `name`, `definition`, `synonyms`. Gene associations: `genes[]` with `geneId`, `geneSymbol`. Diseases: `diseases[]` with `diseaseId`, `diseaseName`.
 
 ## Rate Limits
-No published limits. Bulk annotation files at https://hpo.jax.org/data/annotations
+No published limits. Bulk annotation files at https://github.com/obophenotype/human-phenotype-ontology/releases/latest

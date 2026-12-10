@@ -14,7 +14,7 @@ metadata:
 
 Adaptyv Bio is a cloud lab that turns protein sequences into experimental data. Users submit amino acid sequences via API or UI; Adaptyv's automated lab runs assays (binding, thermostability, expression, fluorescence) and delivers results in ~21 days.
 
-**Official docs:** [docs.adaptyvbio.com/api-reference](https://docs.adaptyvbio.com/api-reference) · [llms.txt index](https://docs.adaptyvbio.com/llms.txt) · [OpenAPI spec](https://foundry-api-public.adaptyvbio.com/api/v1/openapi.json)
+**Official docs:** [docs.adaptyvbio.com/api-reference](https://docs.adaptyvbio.com/api-reference/api-introduction/api-introduction) · [llms.txt index](https://docs.adaptyvbio.com/sitemap.xml) · [OpenAPI spec](https://foundry-api-public.adaptyvbio.com/api/v1/openapi.json)
 
 ## Quick Start
 
@@ -24,7 +24,7 @@ Adaptyv Bio is a cloud lab that turns protein sequences into experimental data. 
 
 When writing code, always read the API key from the environment variable `ADAPTYV_API_KEY` or from a `.env` file — never hardcode tokens. Check for a `.env` file in the project root first; if one exists, use a library like `python-dotenv` to load it.
 
-The [official API docs](https://docs.adaptyvbio.com/api-reference/api-introduction) use `FOUNDRY_API_TOKEN` in curl examples; that is the same bearer token — prefer `ADAPTYV_API_KEY` in Python and new shell scripts for consistency with the SDK.
+The [official API docs](https://docs.adaptyvbio.com/api-reference/api-introduction/api-introduction/api-introduction) use `FOUNDRY_API_TOKEN` in curl examples; that is the same bearer token — prefer `ADAPTYV_API_KEY` in Python and new shell scripts for consistency with the SDK.
 
 ```bash
 export ADAPTYV_API_KEY="abs0_..."

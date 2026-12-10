@@ -105,4 +105,4 @@ documents = reader.load_data("data.txt")
 ## Resources
 
 - **LlamaHub**: https://llamahub.ai
-- **Data Connectors Docs**: https://developers.llamaindex.ai/python/framework/modules/data_connectors/
+- **Data Connectors Docs**: https://developers.llamaindex.ai/python/framework/module_guides/loading/connector/

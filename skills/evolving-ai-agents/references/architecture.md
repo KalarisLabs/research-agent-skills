@@ -254,7 +254,7 @@ The evolver model is configured separately from the agent's model:
 
 ```python
 config = ae.EvolveConfig(
-    evolver_model="us.anthropic.claude-opus-4-6-v1",  # Evolution engine model
+    evolver_model="anthropic.claude-opus-5-5",  # Evolution engine model
     evolver_max_tokens=16384,
 )
 ```

@@ -20,7 +20,7 @@ Template Setup Checklist:
 
 ```bash
 # Create your paper directory with the complete template
-cp -r templates/neurips2025/ ~/papers/my-new-paper/
+cp -r templates/neurips2026/ ~/papers/my-new-paper/
 cd ~/papers/my-new-paper/
 
 # Verify structure is complete
@@ -145,9 +145,9 @@ Only remove template artifacts when paper is nearly complete:
 
 | Conference | Main File | Key Style File | Notes |
 |------------|-----------|----------------|-------|
-| NeurIPS 2025 | `main.tex` | `neurips.sty` | Has Makefile |
+| NeurIPS 2026 | `neurips_2026.tex` | `neurips_2026.sty` | Includes `checklist.tex` |
 | ICML 2026 | `example_paper.tex` | `icml2026.sty` | Includes algorithm packages |
-| ICLR 2026 | `iclr2026_conference.tex` | `iclr2026_conference.sty` | Has math_commands.tex |
+| ICLR 2027 | `iclr2027_conference.tex` | `iclr2027_conference.sty` | Has math_commands.tex |
 | ACL | `acl_latex.tex` | `acl.sty` | Strict formatting |
 | AAAI 2026 | `aaai2026-unified-template.tex` | `aaai2026.sty` | Very strict compliance |
 | COLM 2025 | `colm2025_conference.tex` | `colm2025_conference.sty` | Similar to ICLR |

@@ -143,7 +143,7 @@ config = ae.EvolveConfig(
     evolve_prompts=True,     # Mutate system prompt
     evolve_skills=True,      # Discover and refine skills
     evolve_memory=True,      # Build episodic memory
-    evolver_model="us.anthropic.claude-opus-4-6-v1",
+    evolver_model="anthropic.claude-opus-5-5",
 )
 
 # Point to your agent workspace and benchmark
@@ -294,7 +294,7 @@ ae.EvolveConfig(
     evolve_memory=True,         # Build episodic memory
     evolve_tools=False,         # Mutate tool implementations
     trajectory_only=False,      # Hide scores from evolver
-    evolver_model="us.anthropic.claude-opus-4-6-v1",
+    evolver_model="anthropic.claude-opus-5-5",
     evolver_max_tokens=16384,
     egl_threshold=0.05,         # Convergence epsilon
     egl_window=3,               # Cycles for plateau detection

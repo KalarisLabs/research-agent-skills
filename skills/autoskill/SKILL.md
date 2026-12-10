@@ -214,7 +214,7 @@ To opt into a cloud backend:
 ```yaml
 backend: claude                         # or foundry
 claude:
-  model: claude-opus-4-7
+  model: claude-opus-5-5
 ```
 
 ## Composition recipes vs new skills

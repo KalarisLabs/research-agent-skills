@@ -99,7 +99,7 @@ Each resume can return a new retained run id, so loops must continue from the la
 /prompt-workflow <template> [args]      # run a subagent prompt template
 ```
 
-Per-run overrides use bracket syntax on the agent name: `/run reviewer[model=anthropic/claude-sonnet-4:high] "Review this diff"`.
+Per-run overrides use bracket syntax on the agent name: `/run reviewer[model=anthropic/claude-sonnet-5-5:high] "Review this diff"`.
 
 Packaged prompt shortcuts: `/parallel-review`, `/review-loop`, `/parallel-research`, `/gather-context-and-clarify`, `/parallel-cleanup` (add `autofix` to `/parallel-review` or `/parallel-cleanup` to apply only the synthesized fixes worth doing now).
 
@@ -147,8 +147,8 @@ aliases: explorer, code-scout
 tools: read, grep, find, ls, bash, mcp:chrome-devtools
 extensions:                   # omitted = all; empty = none; list = allowlist
 subagentOnlyExtensions: ./tools/child-only-search.ts
-model: claude-haiku-4-5
-fallbackModels: openai/gpt-5-mini, anthropic/claude-sonnet-4
+model: claude-haiku-5-5
+fallbackModels: openai/gpt-5-mini, anthropic/claude-sonnet-5-5
 thinking: high
 systemPromptMode: replace     # or append (keeps Pi's base prompt)
 inheritProjectContext: false
@@ -200,9 +200,9 @@ Per-agent memory (`memory: { scope: "project" | "user", path }`) injects the fir
     "disableBuiltins": false,
     "projectRootResolution": "git-root",
     "agentOverrides": {
-      "reviewer": { "model": "anthropic/claude-sonnet-4", "thinking": "high", "fallbackModels": ["openai/gpt-5-mini"] }
+      "reviewer": { "model": "anthropic/claude-sonnet-5-5", "thinking": "high", "fallbackModels": ["openai/gpt-5-mini"] }
     },
-    "watchdog": { "enabled": true, "main": { "model": "anthropic/claude-opus-4-8", "thinking": "high" } },
+    "watchdog": { "enabled": true, "main": { "model": "anthropic/claude-opus-5-5", "thinking": "high" } },
     "modelScope": { "enforce": true, "strict": true, "allow": ["anthropic/*", "openai/gpt-5-*"] }
   }
 }

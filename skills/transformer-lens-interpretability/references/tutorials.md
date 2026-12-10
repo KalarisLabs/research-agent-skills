@@ -331,9 +331,9 @@ print(f"Steered: {model.to_string(steered_output[0])}")
 - [Activation Patching Demo](https://colab.research.google.com/github/TransformerLensOrg/TransformerLens/blob/main/demos/Activation_Patching_in_TL_Demo.ipynb)
 
 ### ARENA Course
-Comprehensive 200+ hour curriculum: https://arena-foundation.github.io/ARENA/
+Comprehensive 200+ hour curriculum: https://www.arena.education/
 
 ### Neel Nanda's Resources
 - [Getting Started in Mech Interp](https://www.neelnanda.io/mechanistic-interpretability/getting-started)
 - [Mech Interp Glossary](https://www.neelnanda.io/mechanistic-interpretability/glossary)
-- [YouTube Channel](https://www.youtube.com/@neelnanda)
+- [YouTube Channel](https://www.youtube.com/channel/UCBMJ0D-omcRay8dh4QT0doQ)

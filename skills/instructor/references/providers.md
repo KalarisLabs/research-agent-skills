@@ -24,7 +24,7 @@ client = instructor.from_anthropic(
 
 # Usage
 result = client.messages.create(
-    model="claude-sonnet-4-5-20250929",
+    model="claude-sonnet-5-5",
     max_tokens=1024,
     messages=[{"role": "user", "content": "..."}],
     response_model=YourModel
@@ -39,7 +39,7 @@ from openai import OpenAI
 client = instructor.from_openai(OpenAI())
 
 result = client.chat.completions.create(
-    model="gpt-4o-mini",
+    model="gpt-6-luna",
     response_model=YourModel,
     messages=[{"role": "user", "content": "..."}]
 )

@@ -378,7 +378,7 @@ results = [generator(p) for p in prompts]
 import outlines
 
 # Basic OpenAI support
-model = outlines.models.openai("gpt-4o-mini", api_key="your-api-key")
+model = outlines.models.openai("gpt-6-luna", api_key="your-api-key")
 
 # Use with generator
 generator = outlines.generate.json(model, YourModel)
@@ -389,7 +389,7 @@ result = generator("Your prompt")
 
 ```python
 model = outlines.models.openai(
-    "gpt-4o-mini",
+    "gpt-6-luna",
     api_key="your-api-key",  # Or set OPENAI_API_KEY env var
     max_tokens=2048,
     temperature=0.7
@@ -400,13 +400,13 @@ model = outlines.models.openai(
 
 ```python
 # GPT-4o (latest)
-model = outlines.models.openai("gpt-4o")
+model = outlines.models.openai("gpt-6.2-sol")
 
 # GPT-4o Mini (cost-effective)
-model = outlines.models.openai("gpt-4o-mini")
+model = outlines.models.openai("gpt-6-luna")
 
 # GPT-4 Turbo
-model = outlines.models.openai("gpt-4-turbo")
+model = outlines.models.openai("gpt-6.2-sol")
 
 # GPT-3.5 Turbo
 model = outlines.models.openai("gpt-3.5-turbo")

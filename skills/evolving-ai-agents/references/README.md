@@ -136,7 +136,7 @@ config = ae.EvolveConfig(
     evolve_skills=True,         # Discover and refine skills
     evolve_memory=True,         # Build episodic memory
     holdout_ratio=0.2,          # 20% held out for validation
-    evolver_model="us.anthropic.claude-opus-4-6-v1",
+    evolver_model="anthropic.claude-opus-5-5",
     egl_threshold=0.02,         # Stop if < 2% improvement
     egl_window=5,               # Over 5 consecutive cycles
 )
@@ -454,7 +454,7 @@ The `AgentWorkspace` class provides typed read/write access:
 | `evolve_memory` | `bool` | `True` | Allow memory writes |
 | `evolve_tools` | `bool` | `False` | Allow tool implementation changes |
 | `trajectory_only` | `bool` | `False` | Hide scores from evolver |
-| `evolver_model` | `str` | `"us.anthropic.claude-opus-4-6-v1"` | LLM for evolution engine |
+| `evolver_model` | `str` | `"anthropic.claude-opus-5-5"` | LLM for evolution engine |
 | `evolver_max_tokens` | `int` | `16384` | Max tokens for evolver calls |
 | `egl_threshold` | `float` | `0.05` | Convergence epsilon |
 | `egl_window` | `int` | `3` | Cycles for plateau detection |
@@ -469,7 +469,7 @@ max_cycles: 30
 evolve_prompts: true
 evolve_skills: true
 evolve_memory: false
-evolver_model: us.anthropic.claude-opus-4-6-v1
+evolver_model: anthropic.claude-opus-5-5
 egl_threshold: 0.03
 egl_window: 5
 extra:

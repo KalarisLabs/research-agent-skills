@@ -213,7 +213,7 @@ from phoenix.evals import OpenAIModel, llm_classify
 
 # Ensure model is properly configured
 eval_model = OpenAIModel(
-    model="gpt-4o",
+    model="gpt-6.2-sol",
     api_key=os.environ.get("OPENAI_API_KEY")  # Explicit key
 )
 

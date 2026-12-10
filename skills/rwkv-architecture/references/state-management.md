@@ -365,5 +365,5 @@ time_decay = torch.clamp(time_decay, min=-8.0, max=-0.1)
 ## Resources
 
 - State management examples: https://github.com/BlinkDL/ChatRWKV
-- Wiki: https://wiki.rwkv.com/state-management
+- Wiki: https://wiki.rwkv.com/
 - Discord: https://discord.gg/bDSBUMeFpc (RWKV community)

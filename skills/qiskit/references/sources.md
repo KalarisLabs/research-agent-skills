@@ -78,8 +78,8 @@ Qiskit 2.0 removed `qiskit.pulse`, legacy instruction conditions, V1 reference p
 - [Qiskit IBM Runtime repository](https://github.com/Qiskit/qiskit-ibm-runtime)
 - [Runtime client release notes](https://quantum.cloud.ibm.com/docs/api/qiskit-ibm-runtime/release-notes)
 - [QiskitRuntimeService API](https://quantum.cloud.ibm.com/docs/api/qiskit-ibm-runtime/qiskit-runtime-service)
-- [Runtime SamplerV2 API](https://quantum.cloud.ibm.com/docs/api/qiskit-ibm-runtime/sampler-v2)
-- [Runtime EstimatorV2 API](https://quantum.cloud.ibm.com/docs/api/qiskit-ibm-runtime/estimator-v2)
+- [Runtime SamplerV2 API](https://quantum.cloud.ibm.com/docs/en/api/qiskit-ibm-runtime/sampler)
+- [Runtime EstimatorV2 API](https://quantum.cloud.ibm.com/docs/en/api/qiskit-ibm-runtime/estimator)
 - [Set up IBM Quantum Platform](https://quantum.cloud.ibm.com/docs/guides/cloud-setup)
 - [Runtime execution modes](https://quantum.cloud.ibm.com/docs/guides/execution-modes)
 - [Run jobs in a batch](https://quantum.cloud.ibm.com/docs/guides/run-jobs-batch)
@@ -113,11 +113,11 @@ Application packages release independently. Check their requirements before chan
 
 ## Addon Documentation
 
-- [Qiskit addon: circuit cutting](https://qiskit.github.io/qiskit-addon-cutting/)
+- [Qiskit addon: circuit cutting](https://qiskit.github.io/qiskit-cutting/)
 - [Qiskit addon: sample-based quantum diagonalization](https://qiskit.github.io/qiskit-addon-sqd/)
-- [Qiskit addon: operator backpropagation](https://qiskit.github.io/qiskit-addon-obp/)
-- [Qiskit addon: multi-product formulas](https://qiskit.github.io/qiskit-addon-mpf/)
-- [Qiskit addon: AQC-Tensor](https://qiskit.github.io/qiskit-addon-aqc-tensor/)
+- [Qiskit addon: operator backpropagation](https://qiskit.github.io/qiskit-obp/)
+- [Qiskit addon: multi-product formulas](https://qiskit.github.io/qiskit-mpf/)
+- [Qiskit addon: AQC-Tensor](https://qiskit.github.io/qiskit-aqc-tensor/)
 - [IBM guide to Qiskit addons](https://quantum.cloud.ibm.com/docs/guides/addons)
 
 Addon versions observed on PyPI:

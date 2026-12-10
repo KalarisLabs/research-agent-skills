@@ -330,7 +330,7 @@ For detailed API documentation, tutorials, and advanced usage, see the `referenc
 ### Tutorials
 - [Main Demo Notebook](https://transformerlensorg.github.io/TransformerLens/generated/demos/Main_Demo.html)
 - [Activation Patching Demo](https://colab.research.google.com/github/TransformerLensOrg/TransformerLens/blob/main/demos/Activation_Patching_in_TL_Demo.ipynb)
-- [ARENA Mech Interp Course](https://arena-foundation.github.io/ARENA/) - 200+ hours of tutorials
+- [ARENA Mech Interp Course](https://www.arena.education/) - 200+ hours of tutorials
 
 ### Papers
 - [A Mathematical Framework for Transformer Circuits](https://transformer-circuits.pub/2021/framework/index.html)
@@ -339,7 +339,7 @@ For detailed API documentation, tutorials, and advanced usage, see the `referenc
 
 ### Official Documentation
 - [Official Docs](https://transformerlensorg.github.io/TransformerLens/)
-- [Model Properties Table](https://transformerlensorg.github.io/TransformerLens/generated/model_properties_table.html)
+- [Model Properties Table](https://transformerlensorg.github.io/TransformerLens/content/model_tables.html)
 - [Neel Nanda's Glossary](https://www.neelnanda.io/mechanistic-interpretability/glossary)
 
 ## Version Notes

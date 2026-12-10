@@ -377,7 +377,7 @@ cluster.close()
 ## Resources
 
 - **GitHub**: https://github.com/NVIDIA/NeMo-Curator ⭐ 500+
-- **Docs**: https://docs.nvidia.com/nemo-framework/user-guide/latest/datacuration/
+- **Docs**: https://docs.nvidia.com/nemo/curator/home/welcome
 - **Version**: 0.4.0+
 - **License**: Apache 2.0
 

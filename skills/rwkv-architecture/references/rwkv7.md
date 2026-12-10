@@ -383,4 +383,4 @@ def convert_state_v6_to_v7(state_v6, n_heads):
 - **Models**: https://huggingface.co/BlinkDL/rwkv-7-world
 - **Multimodal Demo**: https://huggingface.co/spaces/BlinkDL/RWKV-7-Multimodal
 - **Discord**: https://discord.gg/bDSBUMeFpc
-- **Wiki**: https://wiki.rwkv.com/rwkv7
+- **Wiki**: https://wiki.rwkv.com/

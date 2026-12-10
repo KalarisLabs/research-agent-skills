@@ -12,7 +12,7 @@ client = instructor.from_anthropic(
 
 # Use with Claude models
 response = client.messages.create(
-    model="claude-sonnet-4-5-20250929",
+    model="claude-sonnet-5-5",
     max_tokens=1024,
     messages=[...],
     response_model=YourModel
@@ -29,7 +29,7 @@ client = instructor.from_openai(
 )
 
 response = client.chat.completions.create(
-    model="gpt-4o-mini",
+    model="gpt-6-luna",
     response_model=YourModel,
     messages=[...]
 )

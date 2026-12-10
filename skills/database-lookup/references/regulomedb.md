@@ -6,7 +6,7 @@ QTLs. Rank `1a` (strongest) through `7` (nothing overlapping). Neighbour of
 use Ensembl VEP (`ensembl.md` §6, `CADD=1`).
 
 Search: `https://regulomedb.org/regulome-search/`
-Help: https://regulomedb.org/regulome-help/
+Help: https://regulomedb.org/help
 All figures verified 2026-09-10.
 
 ## Request

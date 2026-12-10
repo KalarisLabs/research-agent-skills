@@ -46,7 +46,7 @@ pip install dspy[all]           # All providers
 import dspy
 
 # Configure your language model
-lm = dspy.Claude(model="claude-sonnet-4-5-20250929")
+lm = dspy.Claude(model="claude-sonnet-5-5")
 dspy.settings.configure(lm=lm)
 
 # Define a signature (input → output)
@@ -68,7 +68,7 @@ print(response.answer)  # "Paris"
 ```python
 import dspy
 
-lm = dspy.Claude(model="claude-sonnet-4-5-20250929")
+lm = dspy.Claude(model="claude-sonnet-5-5")
 dspy.settings.configure(lm=lm)
 
 # Use ChainOfThought for better reasoning

@@ -18,12 +18,12 @@ local:
   model: Gemma-4-31B-it
 
 claude:
-  model: claude-opus-4-7
+  model: claude-opus-5-5
   # api_key read from ANTHROPIC_API_KEY env var
 
 foundry:
   endpoint: https://foundry.example.com/anthropic
-  model: claude-opus-4-7
+  model: claude-opus-5-5
   # api_key read from FOUNDRY_API_KEY env var
 
 # Screenpipe HTTP endpoint. For TLS, point this at your local Caddy proxy

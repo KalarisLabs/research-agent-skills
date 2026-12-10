@@ -275,9 +275,9 @@ Sentence-level clarity, word choice, time allocation and what reviewers actually
 
 | Conference | Page Limit | Extra for Camera-Ready | Key Requirement |
 |------------|------------|------------------------|------------------|
-| **NeurIPS 2025** | 9 pages | +0 | Mandatory checklist, lay summary for accepted |
+| **NeurIPS 2026** | 9 pages | +1 | Mandatory checklist, lay summary for accepted |
 | **ICML 2026** | 8 pages | +1 | Broader Impact Statement required |
-| **ICLR 2026** | 9 pages | +1 | LLM disclosure required, reciprocal reviewing |
+| **ICLR 2027** | 9 pages | +1 | LLM disclosure required, reciprocal reviewing |
 | **ACL 2025** | 8 pages (long) | varies | Limitations section mandatory |
 | **AAAI 2026** | 7 pages | +1 | Strict style file adherence |
 | **COLM 2025** | 9 pages | +1 | Focus on language models |
@@ -430,7 +430,7 @@ Troubleshooting common writing problems, the criteria reviewers score on, and ta
 ### LaTeX Templates
 
 Templates in `templates/` directory:
-- **ML/AI**: ICML 2026, ICLR 2026, NeurIPS 2025, ACL/EMNLP, AAAI 2026, COLM 2025
+- **ML/AI**: ICML 2026, ICLR 2027, NeurIPS 2026, ACL/EMNLP, AAAI 2026, COLM 2025
 - **Systems** (OSDI, NSDI, ASPLOS, SOSP): See [systems-paper-writing](../systems-paper-writing/) skill
 
 **Compiling to PDF:**
@@ -451,7 +451,7 @@ See [templates/README.md](templates/README.md) for detailed setup instructions.
 
 **APIs:** [Semantic Scholar](https://api.semanticscholar.org/api-docs/) | [CrossRef](https://www.crossref.org/documentation/retrieve-metadata/rest-api/) | [arXiv](https://info.arxiv.org/help/api/basics.html)
 
-**ML/AI Venues:** [NeurIPS](https://neurips.cc/Conferences/2025/PaperInformation/StyleFiles) | [ICML](https://icml.cc/Conferences/2025/AuthorInstructions) | [ICLR](https://iclr.cc/Conferences/2026/AuthorGuide) | [ACL](https://github.com/acl-org/acl-style-files)
+**ML/AI Venues:** [NeurIPS](https://neurips.cc/Conferences/2026/CallForPapers) | [ICML](https://icml.cc/Conferences/2026/AuthorInstructions) | [ICLR](https://iclr.cc/Conferences/2027/AuthorGuidelines) | [ACL](https://github.com/acl-org/acl-style-files)
 
 **Systems Venues:** See the [systems-paper-writing](../systems-paper-writing/) skill for OSDI, NSDI, ASPLOS, SOSP links and guides
 
