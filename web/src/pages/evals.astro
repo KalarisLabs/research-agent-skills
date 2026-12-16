@@ -1,0 +1,51 @@
+---
+import Base from "@/layouts/Base.astro";
+import EvalsBrowser from "@/components/EvalsBrowser";
+import evals from "../../public/evals.json";
+import catalog from "../../public/skills.json";
+
+const fmt = (n: number) => n.toLocaleString("en-US");
+const nNear = evals.evals.filter((e: { n: boolean }) => e.n).length;
+
+const ld = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Dataset",
+      "name": "Research Agent Skills Evaluation Corpus",
+      "description": `A benchmark corpus of ${fmt(evals.count)} prompts across ${catalog.skills.length} scientific agent skills, including realistic requests and near-miss counter-examples for routing verification.`,
+      "url": "https://skills.kalarislabs.com/evals",
+      "license": "https://opensource.org/licenses/MIT",
+      "creator": {
+        "@type": "Organization",
+        "name": "Kalaris Labs",
+        "url": "https://kalarislabs.com"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://skills.kalarislabs.com/" },
+        { "@type": "ListItem", "position": 2, "name": "Evals Corpus", "item": "https://skills.kalarislabs.com/evals" }
+      ]
+    }
+  ]
+};
+---
+<Base
+  title="Evals corpus · Research Agent Skills"
+  description={`Browse the ${fmt(evals.count)}-prompt eval corpus behind Research Agent Skills: realistic requests and near misses for each of the ${catalog.skills.length} skills.`}
+  path="evals"
+>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(ld)} />
+
+  <section class="mx-auto max-w-[1200px] px-4 pt-16 pb-10 sm:px-8 sm:pt-28">
+    <h1 class="max-w-[18ch] font-mono text-[clamp(2rem,5.4vw,3.75rem)] leading-[1.06] font-semibold tracking-[-0.04em]">The prompts every skill is tested on.</h1>
+    <p class="mt-6 max-w-[62ch] text-[16px] leading-relaxed text-muted-foreground sm:text-[17px]">
+      {fmt(evals.count)} prompts across {catalog.skills.length} skills. Each skill gets realistic requests it should handle, plus near misses ({fmt(nNear)} in total) that belong to another skill. The routing benchmark checks that the right skill is picked and the wrong one stays out. Suites for adapted skills were generated from SKILL.md and are marked pending review in the repository.
+    </p>
+  </section>
+  <div class="mx-auto max-w-[1200px] px-4 sm:px-8">
+    <EvalsBrowser client:load initialRows={evals.evals} />
+  </div>
+</Base>

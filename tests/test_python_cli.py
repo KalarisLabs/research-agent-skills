@@ -101,5 +101,5 @@ def test_web_catalog_and_packaged_catalog_are_in_sync() -> None:
 
     root = Path(__file__).resolve().parents[1]
     source = (root / "catalog" / "skills.json").read_bytes()
-    assert (root / "web" / "skills.json").read_bytes() == source
+    assert (root / "web" / "public" / "skills.json").read_bytes() == source
     assert (root / "src" / "research_agent_skills" / "data" / "skills.json").read_bytes() == source

@@ -1,0 +1,325 @@
+---
+import fs from "node:fs";
+import path from "node:path";
+import { marked } from "marked";
+import Base from "@/layouts/Base.astro";
+import CopyButton, { CommandLine } from "@/components/CopyButton";
+import { Badge } from "@/components/ui/badge";
+import { buttonVariants } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
+import { label, skillInstall, uvxInstall, REPO, DOCS, type Skill, type EvalRow } from "@/lib/site";
+import catalog from "../../../public/skills.json";
+import evalsData from "../../../public/evals.json";
+
+export function getStaticPaths() {
+  return catalog.skills.map((skill) => ({
+    params: { skill: skill.name },
+    props: { skill },
+  }));
+}
+
+interface Props {
+  skill: Skill & { has_scripts?: boolean };
+}
+
+const { skill } = Astro.props;
+
+// Read and parse the SKILL.md documentation
+const skillMdRelative = path.resolve("..", skill.path, "SKILL.md");
+let skillHtml = "";
+if (fs.existsSync(skillMdRelative)) {
+  const raw = fs.readFileSync(skillMdRelative, "utf-8");
+  const body = raw.replace(/^---[\s\S]*?---\s*/, "");
+  skillHtml = marked.parse(body) as string;
+}
+
+// Find evals for this skill
+const evals = (evalsData.evals as EvalRow[]).filter((e) => e.s === skill.name);
+const shouldTriggerEvals = evals.filter((e) => !e.n);
+const nearMissEvals = evals.filter((e) => e.n);
+
+// Find related skills in same category
+const related = catalog.skills
+  .filter((s) => s.category === skill.category && s.name !== skill.name)
+  .slice(0, 6);
+
+const installCmd = skillInstall(skill.name);
+const uvxCmd = uvxInstall(skill.name);
+const canonicalUrl = `https://skills.kalarislabs.com/skills/${skill.name}`;
+const categoryLabel = label(skill.category);
+
+const ld = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "name": skill.name,
+      "headline": `${skill.name} Agent Skill`,
+      "description": skill.description,
+      "url": canonicalUrl,
+      "applicationCategory": "DeveloperApplication",
+      "operatingSystem": "All",
+      "softwareRequirements": skill.compatibility ?? "Any agent supporting the Agent Skills open standard (Claude Code, Codex, Cursor, Gemini CLI, Copilot, OpenCode).",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "codeRepository": REPO,
+      "license": "https://opensource.org/licenses/MIT",
+      "author": {
+        "@type": "Organization",
+        "name": "Kalaris Labs",
+        "url": "https://kalarislabs.com",
+        "sameAs": ["https://x.com/sayan_ai", "https://www.linkedin.com/company/kalarislabs", REPO]
+      },
+      "keywords": [
+        skill.name,
+        skill.category,
+        categoryLabel,
+        ...(skill.tags ?? []),
+        "Agent Skill",
+        "Scientific Agent",
+        "Research Agent",
+        "Claude Code",
+        "Cursor",
+        "Codex",
+        "Gemini CLI"
+      ]
+    },
+    {
+      "@type": "HowTo",
+      "name": `How to install ${skill.name} Agent Skill`,
+      "description": `Install the open-source ${skill.name} skill into Claude Code, Cursor, Codex, Gemini CLI, or any supported agent harness.`,
+      "step": [
+        {
+          "@type": "HowToStep",
+          "name": "Install via skills.sh CLI",
+          "text": `Run ${installCmd} in your terminal to install for your agent.`
+        },
+        {
+          "@type": "HowToStep",
+          "name": "Alternative Python environment install",
+          "text": `Or run ${uvxCmd} to install with uvx.`
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://skills.kalarislabs.com/" },
+        { "@type": "ListItem", "position": 2, "name": "Skills Catalog", "item": "https://skills.kalarislabs.com/#catalog" },
+        { "@type": "ListItem", "position": 3, "name": categoryLabel, "item": `https://skills.kalarislabs.com/#cat-${skill.category}` },
+        { "@type": "ListItem", "position": 4, "name": skill.name, "item": canonicalUrl }
+      ]
+    }
+  ]
+};
+---
+
+<Base
+  title={`${skill.name} · Research Agent Skill for ${categoryLabel}`}
+  description={`Install and use the ${skill.name} Agent Skill: ${skill.description}`}
+  path={`skills/${skill.name}`}
+>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(ld)} />
+
+  <article class="mx-auto max-w-[1200px] px-4 pt-12 pb-24 sm:px-8 sm:pt-20">
+    <!-- Breadcrumb -->
+    <nav aria-label="Breadcrumb" class="mb-8 flex flex-wrap items-center gap-2 font-mono text-[12.5px] text-muted-foreground">
+      <a href="/" class="transition-colors hover:text-foreground">Home</a>
+      <span aria-hidden="true" class="text-faint">/</span>
+      <a href="/#catalog" class="transition-colors hover:text-foreground">Catalog</a>
+      <span aria-hidden="true" class="text-faint">/</span>
+      <span class="text-foreground/80">{categoryLabel}</span>
+      <span aria-hidden="true" class="text-faint">/</span>
+      <span class="text-foreground">{skill.name}</span>
+    </nav>
+
+    <!-- Header & Hero -->
+    <div class="rounded-[28px] bg-frame p-6 ring-1 ring-border sm:rounded-[36px] sm:p-10">
+      <div class="flex flex-wrap items-center gap-2">
+        <Badge variant="outline" className="h-6 rounded-full px-3 font-mono text-[11px] font-normal">{categoryLabel}</Badge>
+        <Badge variant="secondary" className="h-6 rounded-full px-2.5 font-mono text-[11px] font-normal">v{skill.version ?? "1.0"}</Badge>
+        <Badge variant="secondary" className="h-6 rounded-full px-2.5 font-mono text-[11px] font-normal">{skill.origin === "original" ? "Original" : "Adapted"}</Badge>
+        <Badge variant="secondary" className="h-6 rounded-full px-2.5 font-mono text-[11px] font-normal">{skill.license ?? "MIT"}</Badge>
+      </div>
+
+      <h1 class="mt-5 font-mono text-[clamp(2rem,5vw,3.5rem)] leading-[1.08] font-semibold tracking-[-0.03em] [overflow-wrap:anywhere]">
+        {skill.name}
+      </h1>
+
+      <p class="mt-6 max-w-[72ch] text-[16px] leading-relaxed text-foreground/85 sm:text-[17px]">
+        {skill.description}
+      </p>
+
+      <!-- Install box -->
+      <div class="mt-10 rounded-2xl bg-background p-5 ring-1 ring-border sm:p-7">
+        <h2 class="font-mono text-[13px] font-medium text-foreground">Install this skill</h2>
+        <p class="mt-1 text-[13.5px] text-muted-foreground">
+          Works with Claude Code, Codex, Cursor, Gemini CLI, GitHub Copilot, OpenCode, and 70+ other harnesses.
+        </p>
+
+        <div class="mt-5 grid gap-3 max-w-[680px]">
+          <div>
+            <span class="mb-1.5 block font-mono text-[11px] text-muted-foreground">skills.sh CLI (Recommended)</span>
+            <CommandLine client:load tone="soft" text={installCmd} />
+          </div>
+          <div>
+            <span class="mb-1.5 block font-mono text-[11px] text-muted-foreground">uvx (Python tool runner)</span>
+            <CommandLine client:load tone="soft" text={uvxCmd} />
+          </div>
+        </div>
+
+        <div class="mt-6 flex flex-wrap gap-3">
+          <a
+            href={`${REPO}/blob/main/${skill.path}/SKILL.md`}
+            target="_blank"
+            rel="noopener noreferrer"
+            class={cn(buttonVariants({ size: "sm" }), "h-9 rounded-full px-4 font-mono text-[12.5px]")}
+          >
+            Source on GitHub ↗
+          </a>
+          <a
+            href={`/evals#${encodeURIComponent(skill.name)}`}
+            class={cn(buttonVariants({ variant: "secondary", size: "sm" }), "h-9 rounded-full px-4 font-mono text-[12.5px]")}
+          >
+            View Evals ({evals.length})
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Metadata Grid -->
+    <div class="mt-12 grid grid-cols-1 gap-8 md:grid-cols-[1fr_320px] md:gap-12">
+      <!-- Main Content Column: Instructions & Evals -->
+      <div class="min-w-0 space-y-14">
+        <!-- Documentation Section -->
+        {skillHtml && (
+          <section aria-labelledby="documentation-heading">
+            <h2 id="documentation-heading" class="font-mono text-[22px] font-semibold tracking-[-0.02em]">
+              Documentation & Instructions
+            </h2>
+            <div class="markdown-body mt-6 rounded-2xl bg-frame/50 p-6 ring-1 ring-border sm:p-8">
+              <div set:html={skillHtml} />
+            </div>
+          </section>
+        )}
+
+        <!-- Evals Section -->
+        {evals.length > 0 && (
+          <section aria-labelledby="evals-heading" class="border-t pt-10">
+            <h2 id="evals-heading" class="font-mono text-[22px] font-semibold tracking-[-0.02em]">
+              Trigger Prompts & Evaluation Corpus
+            </h2>
+            <p class="mt-2 text-[14px] text-muted-foreground">
+              These evaluation prompts test that the agent correctly selects <code class="font-mono text-foreground">{skill.name}</code> for relevant tasks and leaves it out for near misses.
+            </p>
+
+            <div class="mt-6 space-y-4">
+              {shouldTriggerEvals.length > 0 && (
+                <div>
+                  <h3 class="font-mono text-[13px] font-medium text-foreground">Should trigger ({shouldTriggerEvals.length})</h3>
+                  <ul class="mt-3 divide-y rounded-xl border bg-background">
+                    {shouldTriggerEvals.map((e) => (
+                      <li class="p-4 sm:p-5">
+                        <div class="flex items-center gap-2">
+                          <span class="rounded-full bg-foreground px-2 py-0.5 font-mono text-[11px] text-background">should trigger</span>
+                        </div>
+                        <p class="mt-2 font-sans text-[15px] leading-relaxed text-foreground">“{e.p}”</p>
+                        {e.e && (
+                          <p class="mt-1.5 font-sans text-[13px] text-muted-foreground">
+                            <span class="font-mono text-foreground/70">expects</span> {e.e}
+                          </p>
+                        )}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+
+              {nearMissEvals.length > 0 && (
+                <div class="pt-4">
+                  <h3 class="font-mono text-[13px] font-medium text-foreground">Near misses ({nearMissEvals.length})</h3>
+                  <ul class="mt-3 divide-y rounded-xl border bg-background">
+                    {nearMissEvals.map((e) => (
+                      <li class="p-4 sm:p-5">
+                        <div class="flex items-center gap-2">
+                          <span class="rounded-full px-2 py-0.5 font-mono text-[11px] text-muted-foreground ring-1 ring-input">near miss</span>
+                        </div>
+                        <p class="mt-2 font-sans text-[15px] leading-relaxed text-foreground">“{e.p}”</p>
+                        {e.e && (
+                          <p class="mt-1.5 font-sans text-[13px] text-muted-foreground">
+                            <span class="font-mono text-foreground/70">expects</span> {e.e}
+                          </p>
+                        )}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+            </div>
+          </section>
+        )}
+      </div>
+
+      <!-- Sidebar Column: Specifications & Related -->
+      <aside class="space-y-8">
+        <!-- Specs Panel -->
+        <div class="rounded-2xl border bg-background p-6">
+          <h2 class="font-mono text-[13px] font-medium text-foreground uppercase tracking-wider">Specifications</h2>
+          <dl class="mt-5 space-y-4 text-[13.5px]">
+            <div>
+              <dt class="font-mono text-[11px] text-muted-foreground uppercase">Field / Category</dt>
+              <dd class="mt-1 font-medium">{categoryLabel}</dd>
+            </div>
+            <div>
+              <dt class="font-mono text-[11px] text-muted-foreground uppercase">Compatibility</dt>
+              <dd class="mt-1 text-foreground/80 leading-snug">{skill.compatibility ?? "Any agent supporting the Agent Skills format."}</dd>
+            </div>
+            <div>
+              <dt class="font-mono text-[11px] text-muted-foreground uppercase">License</dt>
+              <dd class="mt-1">{skill.license ?? "MIT"}</dd>
+            </div>
+            <div>
+              <dt class="font-mono text-[11px] text-muted-foreground uppercase">Path in Repository</dt>
+              <dd class="mt-1 font-mono text-[12px] text-muted-foreground truncate">{skill.path}</dd>
+            </div>
+            {skill.tags && skill.tags.length > 0 && (
+              <div>
+                <dt class="font-mono text-[11px] text-muted-foreground uppercase mb-2">Keywords & Tags</dt>
+                <dd class="flex flex-wrap gap-1.5">
+                  {skill.tags.map((t) => (
+                    <span class="rounded-full bg-muted px-2.5 py-1 font-mono text-[11px] text-foreground/80">{t}</span>
+                  ))}
+                </dd>
+              </div>
+            )}
+          </dl>
+        </div>
+
+        <!-- Related Skills in Field -->
+        {related.length > 0 && (
+          <div class="rounded-2xl border bg-background p-6">
+            <h2 class="font-mono text-[13px] font-medium text-foreground uppercase tracking-wider">More in {categoryLabel}</h2>
+            <ul class="mt-4 divide-y">
+              {related.map((r) => (
+                <li class="py-3 first:pt-0 last:pb-0">
+                  <a href={`/skills/${r.name}`} class="font-mono text-[13.5px] font-medium hover:underline block truncate">
+                    {r.name}
+                  </a>
+                  <p class="mt-1 text-[12px] text-muted-foreground line-clamp-2 leading-relaxed">{r.description}</p>
+                </li>
+              ))}
+            </ul>
+            <div class="mt-5 pt-4 border-t">
+              <a href="/#catalog" class="font-mono text-[12px] text-foreground hover:underline">
+                ← Browse all 283 skills
+              </a>
+            </div>
+          </div>
+        )}
+      </aside>
+    </div>
+  </article>
+</Base>

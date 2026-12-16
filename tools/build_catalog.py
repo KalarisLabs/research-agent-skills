@@ -616,7 +616,7 @@ def main(argv: list[str] | None = None) -> int:
         ROOT / "plugin.json": _json(build_plugin_manifest(index)),
         ROOT / ".codex-plugin" / "plugin.json": _json(build_codex_manifest(index)),
         ROOT / "catalog" / SKILLS_JSON: _json(index),
-        ROOT / "web" / SKILLS_JSON: _json(index),
+        ROOT / "web" / "public" / SKILLS_JSON: _json(index),
         ROOT / "src" / "research_agent_skills" / "data" / SKILLS_JSON: _json(index),
         ROOT / "catalog" / "graph.json": _json(graph),
         ROOT / "catalog" / "graph.graphml": graph_to_graphml(graph),

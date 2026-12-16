@@ -1,0 +1,117 @@
+---
+import { REPO } from "@/lib/site";
+import { cn } from "@/lib/utils";
+
+interface Props {
+  size?: "sm" | "md" | "lg";
+  variant?: "outline" | "ghost" | "muted";
+  label?: string;
+  showCount?: boolean;
+  class?: string;
+}
+
+const {
+  size = "md",
+  variant = "muted",
+  label = size === "lg" ? "Star on GitHub" : "Star",
+  showCount = true,
+  class: className,
+} = Astro.props;
+
+// Initial star count rendered at build time (0 layout shift, updated live on client)
+const INITIAL_STARS = 157;
+---
+
+<a
+  href={REPO}
+  target="_blank"
+  rel="noopener noreferrer"
+  aria-label={`Star KalarisLabs/research-agent-skills on GitHub`}
+  data-github-star-button
+  class={cn(
+    "group inline-flex shrink-0 items-center justify-center font-mono font-medium transition-[background-color,border-color,color,transform,box-shadow] duration-150 select-none active:scale-[0.96]",
+    size === "sm" && "h-8 gap-1.5 rounded-full px-2.5 text-[12px]",
+    size === "md" && "h-9 gap-2 rounded-full px-3 text-[13px]",
+    size === "lg" && "h-11 gap-2.5 rounded-full px-5 text-[14px]",
+    variant === "muted" &&
+      "border border-border/80 bg-muted/60 text-foreground [@media(hover:hover)]:hover:border-foreground/30 [@media(hover:hover)]:hover:bg-muted",
+    variant === "outline" &&
+      "border border-border/90 bg-background text-foreground shadow-xs [@media(hover:hover)]:hover:border-foreground/40 [@media(hover:hover)]:hover:bg-muted/70",
+    variant === "ghost" &&
+      "text-foreground [@media(hover:hover)]:hover:bg-muted",
+    className
+  )}
+>
+  <img
+    src="/logos/github.svg"
+    alt=""
+    width="15"
+    height="15"
+    class={cn(
+      "logo-mono shrink-0",
+      size === "sm" ? "size-3.5" : size === "lg" ? "size-4" : "size-3.5"
+    )}
+  />
+  <span class="tracking-tight">{label}</span>
+  <svg
+    viewBox="0 0 24 24"
+    fill="currentColor"
+    class={cn(
+      "shrink-0 text-amber-500 fill-amber-400 transition-transform duration-200 group-hover:scale-115 group-hover:rotate-6",
+      size === "sm" ? "size-3.5" : size === "lg" ? "size-4" : "size-3.5"
+    )}
+    aria-hidden="true"
+  >
+    <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+  </svg>
+  {showCount && (
+    <span
+      data-github-star-count
+      class={cn(
+        "tabular border-l border-border/80 pl-2 text-muted-foreground transition-colors group-hover:text-foreground",
+        size === "sm" ? "text-[11px]" : size === "lg" ? "text-[12.5px]" : "text-[12px]"
+      )}
+    >
+      {INITIAL_STARS}
+    </span>
+  )}
+</a>
+
+<script>
+  (() => {
+    const CACHE_KEY = "kalaris_gh_stars";
+    const CACHE_TIME = "kalaris_gh_stars_ts";
+    const TTL = 15 * 60 * 1000; // 15 mins
+
+    function updateCounters(val: number | string) {
+      document.querySelectorAll("[data-github-star-count]").forEach((el) => {
+        el.textContent = String(val);
+      });
+    }
+
+    try {
+      const cached = localStorage.getItem(CACHE_KEY);
+      const cachedTs = localStorage.getItem(CACHE_TIME);
+      const now = Date.now();
+
+      if (cached && cachedTs && now - Number(cachedTs) < TTL) {
+        updateCounters(cached);
+        return;
+      }
+
+      fetch("https://api.github.com/repos/KalarisLabs/research-agent-skills")
+        .then((res) => (res.ok ? res.json() : null))
+        .then((data) => {
+          if (data && typeof data.stargazers_count === "number") {
+            const count = data.stargazers_count;
+            localStorage.setItem(CACHE_KEY, String(count));
+            localStorage.setItem(CACHE_TIME, String(now));
+            updateCounters(count);
+          }
+        })
+        .catch(() => {});
+    } catch {
+      // LocalStorage access may fail in strict private mode or cross-origin sandbox
+    }
+  })();
+</script>

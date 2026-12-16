@@ -1,0 +1,138 @@
+---
+import Base from "@/layouts/Base.astro";
+import CopyButton, { CommandLine } from "@/components/CopyButton";
+import { Badge } from "@/components/ui/badge";
+import { buttonVariants } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
+import { label, skillInstall, REPO, type Skill } from "@/lib/site";
+import catalog from "../../../public/skills.json";
+
+const total = catalog.skills.length;
+const categories = catalog.categories;
+
+const ld = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "CollectionPage",
+      "name": "Complete Directory of Research Agent Skills",
+      "description": `Browse all ${total} open-source Agent Skills for academic and scientific research across ${categories.length} scientific fields.`,
+      "url": "https://skills.kalarislabs.com/skills",
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "Research Agent Skills",
+        "url": "https://skills.kalarislabs.com/"
+      }
+    },
+    {
+      "@type": "ItemList",
+      "name": "Research Agent Skills",
+      "numberOfItems": total,
+      "itemListElement": catalog.skills.map((skill, index) => ({
+        "@type": "ListItem",
+        "position": index + 1,
+        "name": skill.name,
+        "url": `https://skills.kalarislabs.com/skills/${skill.name}`,
+        "description": skill.description
+      }))
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://skills.kalarislabs.com/" },
+        { "@type": "ListItem", "position": 2, "name": "Skills Directory", "item": "https://skills.kalarislabs.com/skills" }
+      ]
+    }
+  ]
+};
+---
+
+<Base
+  title={`All ${total} Scientific Agent Skills · Kalaris Labs Directory`}
+  description={`Browse the complete directory of ${total} open-source Agent Skills for scientific research, data analysis, literature review, and academic writing.`}
+  path="skills"
+>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(ld)} />
+
+  <section class="mx-auto max-w-[1200px] px-4 pt-16 pb-12 sm:px-8 sm:pt-24">
+    <div class="flex flex-wrap items-center justify-between gap-4">
+      <div>
+        <nav aria-label="Breadcrumb" class="mb-4 flex items-center gap-2 font-mono text-[12.5px] text-muted-foreground">
+          <a href="/" class="hover:text-foreground">Home</a>
+          <span aria-hidden="true" class="text-faint">/</span>
+          <span class="text-foreground">Skills Directory</span>
+        </nav>
+        <h1 class="font-mono text-[clamp(2rem,5vw,3.5rem)] leading-[1.08] font-semibold tracking-[-0.03em]">
+          All {total} Scientific Skills
+        </h1>
+        <p class="mt-4 max-w-[60ch] text-[16px] leading-relaxed text-muted-foreground sm:text-[17px]">
+          Every open-source Agent Skill in the Kalaris Labs research collection, organized by domain. Ready to install into Claude Code, Codex, Cursor, Gemini CLI, or Copilot with one command.
+        </p>
+      </div>
+      <a href="/#catalog" class={cn(buttonVariants({ size: "lg" }), "h-11 rounded-full px-5 font-mono text-[14px]")}>
+        Interactive Catalog
+      </a>
+    </div>
+
+    <!-- Category jump links -->
+    <div class="mt-10 flex flex-wrap gap-2 border-y py-4">
+      <span class="mr-2 self-center font-mono text-[11px] text-muted-foreground uppercase">Fields:</span>
+      {categories.map((c) => (
+        <a
+          href={`#cat-${c.id}`}
+          class="rounded-full bg-muted px-3 py-1 font-mono text-[12px] text-foreground/80 hover:bg-foreground hover:text-background transition-colors"
+        >
+          {label(c.id)} <span class="text-faint">({c.count})</span>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <!-- Skills Grouped by Category -->
+  <div class="mx-auto max-w-[1200px] px-4 sm:px-8 pb-28 space-y-16">
+    {categories.map((c) => {
+      const skillsInCat = catalog.skills.filter((s) => s.category === c.id);
+      return (
+        <section id={`cat-${c.id}`} class="scroll-mt-24">
+          <div class="flex items-baseline justify-between border-b pb-3">
+            <div>
+              <h2 class="font-mono text-[24px] font-semibold tracking-[-0.02em]">
+                {label(c.id)}
+              </h2>
+              {c.description && <p class="mt-1 text-[14px] text-muted-foreground">{c.description}</p>}
+            </div>
+            <span class="font-mono text-[13px] text-muted-foreground">{skillsInCat.length} skills</span>
+          </div>
+
+          <div class="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {skillsInCat.map((s) => (
+              <div class="group relative flex flex-col justify-between rounded-2xl border bg-background p-5 hover:bg-frame transition-colors">
+                <div>
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="font-mono text-[11px] text-muted-foreground">{s.origin === "original" ? "Original" : "Adapted"}</span>
+                    <span class="font-mono text-[11px] text-faint">v{s.version ?? "1.0"}</span>
+                  </div>
+                  <h3 class="mt-2 font-mono text-[16px] font-medium tracking-tight">
+                    <a href={`/skills/${encodeURIComponent(s.name)}`} class="hover:underline after:absolute after:inset-0 after:content-['']">
+                      {s.name}
+                    </a>
+                  </h3>
+                  <p class="mt-2 text-[13.5px] leading-relaxed text-muted-foreground line-clamp-3">
+                    {s.description}
+                  </p>
+                </div>
+
+                <div class="relative z-10 mt-5 pt-3 border-t">
+                  <div class="flex items-center justify-between gap-2 rounded-full bg-muted pr-1 pl-3 font-mono text-[11px] text-foreground/80">
+                    <code class="min-w-0 flex-1 truncate">{skillInstall(s.name)}</code>
+                    <CopyButton client:load text={skillInstall(s.name)} label={`Copy command for ${s.name}`} className="size-6" />
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+      );
+    })}
+  </div>
+</Base>

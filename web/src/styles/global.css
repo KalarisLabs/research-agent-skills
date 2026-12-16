@@ -1,0 +1,255 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import "@fontsource-variable/geist";
+@import "@fontsource-variable/geist-mono";
+@import "lenis/dist/lenis.css";
+
+/* Dark follows the visitor's OS. */
+@custom-variant dark (@media (prefers-color-scheme: dark));
+
+@theme inline {
+  /* Geist Mono is the voice (headlines, UI, labels, code); Geist Sans carries running text. */
+  --font-mono: "Geist Mono Variable", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --font-sans: "Geist Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-heading: var(--font-mono);
+
+  /* Motion tokens (Emil Kowalski): strong ease-out for UI, ease-in-out for on-screen moves. Never ease-in. */
+  --ease-out-strong: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out-strong: cubic-bezier(0.77, 0, 0.175, 1);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-frame: var(--frame);
+  --color-faint: var(--faint);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+/* Paper and ink, same family as kuchi.kalarislabs.com. Neutral, no hue. */
+:root {
+  --background: #ffffff;
+  --foreground: #0a0a0a;
+  --card: #ffffff;
+  --card-foreground: #0a0a0a;
+  --popover: #ffffff;
+  --popover-foreground: #0a0a0a;
+  --primary: #0a0a0a;
+  --primary-foreground: #ffffff;
+  --secondary: #f3f3f3;
+  --secondary-foreground: #0a0a0a;
+  --muted: #f3f3f3;
+  --muted-foreground: #6b6b6b;
+  --accent: #ececec;
+  --accent-foreground: #0a0a0a;
+  --destructive: #c21f1f;
+  --border: #e8e8e8;
+  --input: #e2e2e2;
+  --ring: #0a0a0a;
+  --frame: #f5f5f5;
+  --faint: #9a9a9a;
+  --radius: 0.75rem;
+  --logo-invert: none;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0b0b0b;
+    --foreground: #f2f2f2;
+    --card: #111111;
+    --card-foreground: #f2f2f2;
+    --popover: #121212;
+    --popover-foreground: #f2f2f2;
+    --primary: #f2f2f2;
+    --primary-foreground: #0b0b0b;
+    --secondary: #1a1a1a;
+    --secondary-foreground: #f2f2f2;
+    --muted: #1a1a1a;
+    --muted-foreground: #a3a3a3;
+    --accent: #222222;
+    --accent-foreground: #f2f2f2;
+    --border: #232323;
+    --input: #2c2c2c;
+    --ring: #f2f2f2;
+    --frame: #121212;
+    --faint: #737373;
+    --logo-invert: invert(1);
+  }
+}
+
+@layer base {
+  * { @apply border-border; }
+  html {
+    @apply font-sans;
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scrollbar-color: var(--input) transparent;
+  }
+  body { @apply bg-background text-foreground; }
+  h1, h2, h3, h4 { font-family: var(--font-heading); text-wrap: balance; }
+  p { text-wrap: pretty; }
+  code, kbd, pre { font-family: var(--font-mono); }
+  ::selection { background: var(--foreground); color: var(--background); }
+  :focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+  input::placeholder { color: var(--faint); }
+  .tabular { font-variant-numeric: tabular-nums; }
+}
+
+/* Hero entrance: the page's one authored moment. Once per load, compositor-only. */
+@keyframes rise { from { opacity: 0; transform: translateY(10px); filter: blur(4px); } to { opacity: 1; transform: none; filter: none; } }
+.rise { animation: rise 640ms var(--ease-out-strong) both; animation-delay: var(--d, 0ms); }
+
+/* Agent tile in the hero headline: logos stacked, data-state picks the visible one. */
+.logo-cycle { position: absolute; inset: 0; display: block; }
+.logo-cycle__item { position: absolute; inset: 0; display: grid; place-items: center; opacity: 0; transform: translateY(58%) scale(.86); filter: blur(4px); }
+.logo-cycle__item[data-state="active"] { opacity: 1; transform: none; filter: blur(0); transition: transform 550ms var(--ease-out-strong), opacity 300ms ease, filter 300ms ease; }
+.logo-cycle__item[data-state="leaving"] { opacity: 0; transform: translateY(-58%) scale(.86); filter: blur(4px); transition: transform 400ms var(--ease-in-out-strong), opacity 240ms ease, filter 240ms ease; }
+.logo-cycle__item img { width: 58%; height: 58%; object-fit: contain; }
+.logo-cycle__item img[data-mono] { filter: var(--logo-invert); }
+.logo-mono { filter: var(--logo-invert); }
+
+/* Wordmark swaps with the scheme. */
+.wordmark-dark { display: none; }
+@media (prefers-color-scheme: dark) { .wordmark-light { display: none; } .wordmark-dark { display: block; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .rise { animation: fade 300ms ease both; }
+  @keyframes fade { from { opacity: 0; } }
+  .logo-cycle__item { transform: none !important; filter: none !important; }
+}
+
+/* Markdown prose rendering for SKILL.md */
+.markdown-body {
+  font-size: 15px;
+  line-height: 1.7;
+}
+.markdown-body h1,
+.markdown-body h2,
+.markdown-body h3,
+.markdown-body h4 {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  margin-top: 1.75em;
+  margin-bottom: 0.6em;
+  color: var(--foreground);
+}
+.markdown-body h1 {
+  font-size: 1.6rem;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 0.35em;
+}
+.markdown-body h2 {
+  font-size: 1.35rem;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 0.3em;
+}
+.markdown-body h3 {
+  font-size: 1.15rem;
+}
+.markdown-body h4 {
+  font-size: 1rem;
+}
+.markdown-body p {
+  margin-bottom: 1em;
+  color: var(--foreground);
+  opacity: 0.88;
+}
+.markdown-body ul,
+.markdown-body ol {
+  margin-bottom: 1.1em;
+  padding-left: 1.5em;
+  list-style-type: disc;
+}
+.markdown-body ol {
+  list-style-type: decimal;
+}
+.markdown-body li {
+  margin-bottom: 0.35em;
+  color: var(--foreground);
+  opacity: 0.88;
+}
+.markdown-body code {
+  font-family: var(--font-mono);
+  font-size: 0.88em;
+  background-color: var(--muted);
+  padding: 0.15em 0.35em;
+  border-radius: 4px;
+  border: 1px solid var(--border);
+}
+.markdown-body pre {
+  background-color: #0b0b0b;
+  color: #ededed;
+  padding: 1rem 1.25rem;
+  border-radius: 0.75rem;
+  overflow-x: auto;
+  margin: 1.25em 0;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+.markdown-body pre code {
+  background: transparent;
+  color: inherit;
+  padding: 0;
+  border: none;
+  font-size: 0.85rem;
+}
+.markdown-body table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.5em 0;
+  font-size: 0.9em;
+  display: block;
+  overflow-x: auto;
+}
+.markdown-body th,
+.markdown-body td {
+  padding: 0.6em 0.85em;
+  border: 1px solid var(--border);
+}
+.markdown-body th {
+  background-color: var(--muted);
+  font-family: var(--font-mono);
+  font-weight: 500;
+  text-align: left;
+}
+.markdown-body blockquote {
+  border-left: 3px solid var(--foreground);
+  padding-left: 1em;
+  margin: 1.25em 0;
+  color: var(--muted-foreground);
+  font-style: italic;
+}
+.markdown-body hr {
+  margin: 2em 0;
+  border: 0;
+  border-top: 1px solid var(--border);
+}
+.markdown-body a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  color: var(--foreground);
+}
+

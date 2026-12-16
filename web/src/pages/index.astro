@@ -1,0 +1,198 @@
+---
+import Base from "@/layouts/Base.astro";
+import LogoCycle from "@/components/LogoCycle";
+import Catalog from "@/components/Catalog";
+import InstallTabs from "@/components/InstallTabs";
+import EvalPreview from "@/components/EvalPreview";
+import Faq, { type QA } from "@/components/Faq";
+import CopyButton, { CommandLine } from "@/components/CopyButton";
+import GitHubStarButton from "@/components/GitHubStarButton.astro";
+import { buttonVariants } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
+import { AGENTS, INSTALL, REPO, skillInstall, type Catalog as CatalogData } from "@/lib/site";
+import catalog from "../../public/skills.json";
+import evals from "../../public/evals.json";
+
+const nSkills = catalog.skills.length;
+const nFields = catalog.categories.length;
+const nEvals = evals.count;
+const nNear = evals.evals.filter((e: { n: boolean }) => e.n).length;
+const fmt = (n: number) => n.toLocaleString("en-US");
+
+const recipes: [string, string][] = [
+  ["Every skill, every agent", `${INSTALL} --all`],
+  ["Specific skills", `${INSTALL} --skill citation-verification apa7`],
+  ["See every skill before choosing", `${INSTALL} --list`],
+  ["Install for one agent only", `${INSTALL} --agent claude-code`],
+  ["Update installed skills", "npx skills update"],
+];
+
+// Benchmarks as a ledger, from benchmarks/README.md. Model-based rows are pilots and say so.
+const ledger = [
+  { check: "Static quality rubric", result: "95.2 mean", scope: "281 skills", status: "PR gate", note: "Runs on every pull request; original skills must score at least 80." },
+  { check: "Trigger routing", result: "0.96 hit@3", scope: "100-prompt sample", status: "Pilot", note: "Claude Haiku 4.5 router, no false triggers. Reviewed evals gate every PR." },
+  { check: "Task outcomes, blind judge", result: "21 of 23 wins", scope: "22 original skills", status: "Pilot", note: "Mean judge score 7.4 with the skill, 4.3 without." },
+  { check: "Citation verification", result: "18 of 18", scope: "18 labeled references", status: "Weekly", note: "Precision 1.00, recall 1.00." },
+  { check: "No-slop writing", result: "83% lower", scope: "19 abstracts", status: "Pilot", note: "Mean slop index with the skill vs without." },
+];
+
+const faq: QA[] = [
+  { q: "What are agent skills?", a: 'Folders of instructions (<code>SKILL.md</code>), references and scripts that an AI agent loads when a task needs them. They follow the open <a href="https://agentskills.io" rel="noopener">Agent Skills specification</a> and work in Claude Code, Codex, Cursor, Gemini CLI, GitHub Copilot, OpenCode, Windsurf and Claude.ai.' },
+  { q: "How do I stop AI from inventing citations?", a: "Never accept references written from memory. Export them from publishers or Crossref, then run <code>citation-verification</code>, which checks each entry against Crossref, OpenAlex and arXiv and flags fabricated or mismatched references." },
+  { q: "How do I make AI-assisted writing not sound like AI?", a: "Use <code>unslop-academic-writing</code>. It finds stock phrasing, empty emphasis, stacked hedges and monotone rhythm, and rewrites toward specific, evidence-backed prose in your own voice. It improves writing and is not a way to hide AI use." },
+  { q: "Does anything leave my computer?", a: "Skills are local files. Some scripts query public scholarly APIs (Crossref, OpenAlex, arXiv, PubMed) or services you configure with your own key. Allowed domains are reviewed. The installer has no telemetry. Your agent's own data handling is governed by its provider." },
+  { q: "Which skills should I install?", a: "Start with <code>npx skills add KalarisLabs/research-agent-skills</code> and choose the skills for your research task. Installing everything works, but it places every skill description in your agent's context." },
+  { q: "Is there an npm package?", a: "No. <code>npx skills</code> is the open skills.sh CLI, which installs straight from the GitHub repository. There is no <code>research-agent-skills</code> package on the npm registry, and any package using that name is not ours." },
+  { q: "How do you know the skills are any good?", a: "Every skill is scored by a static rubric, a trigger-routing benchmark and with-vs-without-skill task evaluations, and the citation and slop tools have their own benchmarks. Model-based results are pilots and are labelled as such." },
+];
+
+const plain = (s: string) => s.replace(/<[^>]+>/g, "");
+const ld = {
+  "@context": "https://schema.org",
+  "@graph": [
+    { "@type": "WebSite", name: "Research Agent Skills", url: "https://skills.kalarislabs.com/", publisher: { "@type": "Organization", name: "Kalaris Labs", url: "https://kalarislabs.com", logo: "https://skills.kalarislabs.com/brand/kalaris-mark-256.png", sameAs: ["https://x.com/sayan_ai", "https://www.linkedin.com/company/kalarislabs", REPO] } },
+    { "@type": "SoftwareSourceCode", name: "Research Agent Skills", description: `${nSkills} open-source Agent Skills for academic research, with a ${fmt(nEvals)}-prompt eval corpus.`, codeRepository: REPO, license: "https://opensource.org/licenses/MIT", author: { "@type": "Organization", name: "Kalaris Labs", url: "https://kalarislabs.com", sameAs: ["https://x.com/sayan_ai", "https://www.linkedin.com/company/kalarislabs"] } },
+    { "@type": "FAQPage", mainEntity: faq.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: plain(f.a) } })) },
+  ],
+};
+---
+<Base
+  title={`Research Agent Skills · ${nSkills} open-source skills for academic research`}
+  description={`Search ${nSkills} open-source Agent Skills for academic research and a ${fmt(nEvals)}-prompt eval corpus. One command installs them into Claude Code, Codex, Cursor, Gemini CLI and more.`}
+>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(ld)} />
+
+  <!-- Hero -->
+  <section class="mx-auto max-w-[1200px] px-4 pt-20 pb-16 text-center sm:px-8 sm:pt-32 sm:pb-24 lg:pt-40">
+    <h1 class="rise mx-auto max-w-[17ch] font-mono text-[clamp(1.9rem,7.2vw,4.5rem)] leading-[1.06] font-semibold tracking-[-0.04em]">
+      Where researchers<br />
+      and agents
+      <span aria-hidden="true" class="relative mx-[0.16em] inline-block size-[0.92em] translate-y-[0.12em] overflow-hidden rounded-[0.24em] bg-muted shadow-[0_1px_1px_rgba(0,0,0,.05),0_8px_20px_-10px_rgba(0,0,0,.25)] ring-1 ring-border">
+        <LogoCycle client:visible />
+      </span>
+      <br class="sm:hidden" />
+      find <br class="hidden sm:block" />skills <br class="sm:hidden" />that work.
+      <span class="sr-only"> Works with {AGENTS.map((a) => a.name).join(", ")}.</span>
+    </h1>
+    <p class="rise mx-auto mt-7 max-w-[46ch] text-[16px] leading-relaxed text-muted-foreground sm:text-[17px]" style="--d: 70ms">
+      The skill library for academic research: <span class="text-foreground">{nSkills} skills</span> across {nFields} fields, each with its own eval suite of real requests and near misses.
+    </p>
+    <div class="rise mt-9 flex flex-wrap justify-center gap-2.5" style="--d: 120ms">
+      <a href="#install" class={cn(buttonVariants({ size: "lg" }), "h-11 rounded-full px-5 font-mono text-[14px]")}>Install skills</a>
+      <a href="#catalog" class={cn(buttonVariants({ variant: "secondary", size: "lg" }), "h-11 rounded-full px-5 font-mono text-[14px]")}>
+        Browse the catalog
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+      </a>
+      <GitHubStarButton size="lg" variant="outline" />
+    </div>
+    <div class="rise mx-auto mt-5 w-fit max-w-full" style="--d: 160ms">
+      <CommandLine client:visible text={INSTALL} className="bg-transparent ring-1 ring-border" />
+    </div>
+  </section>
+
+  <!-- Catalog: the reference's framed product panel, live -->
+  <section id="catalog" aria-label="Skills catalog" class="mx-auto max-w-[1200px] scroll-mt-20 px-2 sm:px-8">
+    <div class="rounded-[28px] bg-frame p-2 ring-1 ring-border sm:rounded-[36px] sm:p-6">
+      <Catalog client:load initialData={catalog as CatalogData} />
+    </div>
+
+    <!-- Complete semantic crawl index for search engines & accessibility -->
+    <div class="sr-only">
+      <h2>Complete Index of Scientific Agent Skills</h2>
+      <p>All open-source scientific agent skills with descriptions and install commands:</p>
+      <ul>
+        {catalog.skills.map((s) => (
+          <li>
+            <a href={`/skills/${s.name}`}>{s.name}</a>
+            <span> - {s.description}</span>
+            <span>Category: {s.category}</span>
+            <span>Command: {skillInstall(s.name)}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- Install -->
+  <section id="install" class="mx-auto max-w-[1200px] scroll-mt-20 px-4 pt-28 sm:px-8 sm:pt-40">
+    <div class="grid grid-cols-1 gap-10 lg:grid-cols-[5fr_7fr] lg:gap-20 [&>*]:min-w-0">
+      <div>
+        <h2 class="font-mono text-[clamp(1.75rem,4vw,2.75rem)] leading-[1.08] font-semibold tracking-[-0.04em]">One command.<br />Any agent.</h2>
+        <p class="mt-5 max-w-[42ch] text-[16px] leading-relaxed text-muted-foreground">No account and no API key. The open skills.sh CLI installs into the agents you already use, plus about 70 more.</p>
+        <ul class="mt-8 flex flex-wrap gap-2" aria-label="Supported agents">
+          {AGENTS.map((a) => (
+            <li class="flex h-9 items-center gap-2 rounded-full bg-muted pr-3.5 pl-2.5 font-mono text-[12.5px]">
+              <img src={a.src} alt="" width="16" height="16" class={cn("size-4", a.mono && "logo-mono")} />{a.name}
+            </li>
+          ))}
+        </ul>
+      </div>
+      <InstallTabs client:visible />
+    </div>
+    <ul class="mt-14 border-t" aria-label="Install recipes">
+      {recipes.map(([what, cmd]) => (
+        <li class="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-6 gap-y-1 border-b py-4 md:grid-cols-[280px_minmax(0,1fr)_auto]">
+          <span class="col-span-2 text-[14px] text-muted-foreground md:col-span-1">{what}</span>
+          <code class="min-w-0 truncate font-mono text-[12.5px]">{cmd}</code>
+          <CopyButton client:visible text={cmd} />
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <!-- Evals -->
+  <section id="evals" class="mx-auto max-w-[1200px] scroll-mt-20 px-4 pt-28 sm:px-8 sm:pt-40">
+    <div class="grid grid-cols-1 gap-10 lg:grid-cols-[5fr_7fr] lg:gap-20 [&>*]:min-w-0">
+      <div>
+        <h2 class="font-mono text-[clamp(1.75rem,4vw,2.75rem)] leading-[1.08] font-semibold tracking-[-0.04em]">{fmt(nEvals)} prompts decide which skill fires.</h2>
+        <p class="mt-5 max-w-[44ch] text-[16px] leading-relaxed text-muted-foreground">
+          Every skill ships with an eval suite: realistic requests, plus near misses that should go to a different skill. {fmt(nNear)} of the prompts check that a skill stays out. Suites for adapted skills were generated from each SKILL.md and are marked pending review.
+        </p>
+        <div class="mt-8 flex flex-wrap gap-2">
+          <a href="/evals" class={cn(buttonVariants({ size: "lg" }), "h-11 rounded-full px-5 font-mono text-[14px]")}>Browse the corpus</a>
+          <a href="/evals.json" class={cn(buttonVariants({ variant: "secondary", size: "lg" }), "h-11 rounded-full px-5 font-mono text-[14px]")}>evals.json</a>
+        </div>
+      </div>
+      <EvalPreview client:visible />
+    </div>
+  </section>
+
+  <!-- Benchmarks -->
+  <section id="benchmarks" class="mx-auto max-w-[1200px] scroll-mt-20 px-4 pt-28 sm:px-8 sm:pt-40">
+    <h2 class="max-w-[20ch] font-mono text-[clamp(1.75rem,4vw,2.75rem)] leading-[1.08] font-semibold tracking-[-0.04em]">Measured, not claimed.</h2>
+    <p class="mt-5 max-w-[60ch] text-[16px] leading-relaxed text-muted-foreground">Quality and routing checks run on every pull request; task outcomes and the writing benchmark are run by hand. Model-based results come from small samples and one small model, so they are marked as pilots.</p>
+    <div class="mt-10 overflow-x-auto" data-lenis-prevent>
+      <table class="w-full min-w-[720px] border-collapse text-left">
+        <thead>
+          <tr class="border-b font-mono text-[12px] text-muted-foreground">
+            <th class="py-3 pr-6 font-normal">Check</th>
+            <th class="py-3 pr-6 font-normal">Result</th>
+            <th class="py-3 pr-6 font-normal">Sample</th>
+            <th class="py-3 pr-6 font-normal">Status</th>
+            <th class="py-3 font-normal">Detail</th>
+          </tr>
+        </thead>
+        <tbody>
+          {ledger.map((r) => (
+            <tr class="border-b align-baseline">
+              <td class="py-5 pr-6 font-mono text-[14px] font-medium">{r.check}</td>
+              <td class="tabular py-5 pr-6 font-mono text-[20px] font-semibold tracking-[-0.03em] whitespace-nowrap">{r.result}</td>
+              <td class="py-5 pr-6 text-[13.5px] whitespace-nowrap text-muted-foreground">{r.scope}</td>
+              <td class="py-5 pr-6"><span class={cn("rounded-full px-2 py-0.5 font-mono text-[11px] whitespace-nowrap", r.status === "Pilot" ? "text-muted-foreground ring-1 ring-input" : "bg-foreground text-background")}>{r.status}</span></td>
+              <td class="py-5 text-[13.5px] text-muted-foreground">{r.note}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    <p class="mt-5 text-[13.5px] text-muted-foreground">Methodology and caveats: <a href={`${REPO}/blob/main/benchmarks/README.md`} rel="noopener" class="text-foreground underline underline-offset-4">benchmarks/README.md</a>.</p>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="mx-auto max-w-[1200px] scroll-mt-20 px-4 pt-28 sm:px-8 sm:pt-40">
+    <div class="grid grid-cols-1 gap-10 lg:grid-cols-[5fr_7fr] lg:gap-20 [&>*]:min-w-0">
+      <h2 class="font-mono text-[clamp(1.75rem,4vw,2.75rem)] leading-[1.08] font-semibold tracking-[-0.04em]">Questions, answered.</h2>
+      <Faq client:visible items={faq} />
+    </div>
+  </section>
+</Base>

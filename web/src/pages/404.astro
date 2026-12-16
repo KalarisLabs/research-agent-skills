@@ -1,0 +1,33 @@
+---
+import Base from "@/layouts/Base.astro";
+import { buttonVariants } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
+---
+
+<Base
+  title="Page not found · Research Agent Skills"
+  description="The requested page could not be found. Explore our directory of 283 open-source Agent Skills for academic research."
+  path="404"
+>
+  <div class="mx-auto max-w-[1200px] px-4 pt-24 pb-32 text-center sm:px-8 sm:pt-36">
+    <span class="rounded-full bg-muted px-3 py-1 font-mono text-[12px] text-muted-foreground ring-1 ring-border">404</span>
+    <h1 class="mt-6 font-mono text-[clamp(2rem,5vw,3.5rem)] font-semibold tracking-[-0.03em]">
+      Page not found
+    </h1>
+    <p class="mx-auto mt-4 max-w-[44ch] text-[16px] leading-relaxed text-muted-foreground">
+      The skill, evaluation, or page you were looking for doesn't exist or has moved. Browse our complete directory or search the catalog.
+    </p>
+
+    <div class="mt-8 flex flex-wrap justify-center gap-3">
+      <a href="/" class={cn(buttonVariants(), "h-10 rounded-full px-5 font-mono text-[13px]")}>
+        Return Home
+      </a>
+      <a href="/skills" class={cn(buttonVariants({ variant: "secondary" }), "h-10 rounded-full px-5 font-mono text-[13px]")}>
+        Browse All Skills
+      </a>
+      <a href="/#catalog" class={cn(buttonVariants({ variant: "outline" }), "h-10 rounded-full px-5 font-mono text-[13px]")}>
+        Search Catalog
+      </a>
+    </div>
+  </div>
+</Base>
