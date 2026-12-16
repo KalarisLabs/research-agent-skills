@@ -254,6 +254,19 @@ def test_convert_adds_page_markers_logs_repairs_and_grades(pc, tmp_path):
     assert side["grade"] == "tables-poor" and side["pages"] == 3
 
 
+def test_convert_logs_ligature_repairs(pc, tmp_path):
+    # Regression for the Snyk finding: ligatures were replaced silently while the
+    # docs promised every repair was logged. One entry per distinct ligature.
+    src = tmp_path / "lig.txt"
+    src.write_text("The \ufb01rst e\ufb00ort was su\ufb03cient.\f", encoding="utf-8")
+    report = pc.convert(src, tmp_path / "out", "auto", None)
+    ligatures = [r for r in report["repairs"] if r["why"] == "ligature normalized"]
+    assert {r["before"] for r in ligatures} == {"\ufb01", "\ufb00", "\ufb03"}
+    assert len(ligatures) == 3
+    md = (tmp_path / "out" / "lig.md").read_text(encoding="utf-8")
+    assert "first effort was sufficient" in md
+
+
 def test_convert_grades_scans_and_symbol_damage(pc):
     scan, _, _ = pc.grade_pages(["", "", "short"])
     assert scan == "scan-poor"

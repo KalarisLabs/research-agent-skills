@@ -10,6 +10,15 @@ https://github.com/KalarisLabs/research-agent-skills/security/advisories.
 
 ## [Unreleased]
 
+### Security
+- Hardened the eight skills that failed their skills.sh partner audits: `autoresearch`, `literature-review`,
+  `paperclip`, `nextflow`, `open-notebook`, `nemo-evaluator-sdk`, `paper-corpus-rag` and
+  `torchforge-rl-training`. Removed pipe-to-shell and agent-executed installers, removed `sudo` and default
+  database credentials, made unattended scheduling opt-in and bounded, added untrusted-content boundaries, and
+  fixed unlogged ligature repairs in `paper-corpus-rag`. Imported-skill fixes are captured in
+  `third_party/patches/post-0101-security-audit-hardening.patch`; the review is in
+  `security/skills-sh-audit-review-2026-12-17.md`.
+
 ## [1.2.0] - 2026-11-16
 
 This release makes the skills do what their descriptions say. Every claim a `SKILL.md` makes about a script is
