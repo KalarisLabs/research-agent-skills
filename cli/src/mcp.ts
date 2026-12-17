@@ -256,6 +256,10 @@ export async function runMcpServer(sourceOpts: { source?: string; version?: stri
         if (cat) {
           skills = skills.filter((s) => s.category === cat);
         }
+        if (b && !catalog.bundles?.[b]) {
+          const known = Object.keys(catalog.bundles ?? {}).join(", ");
+          return { text: `Unknown bundle '${b}'. Available bundles: ${known || "none"}` };
+        }
         if (b && catalog.bundles?.[b]) {
           const bundle = catalog.bundles[b];
           const cats = new Set(bundle.categories);
@@ -399,6 +403,11 @@ export async function runMcpServer(sourceOpts: { source?: string; version?: stri
       return;
     }
 
+    if (req === null || typeof req !== "object" || Array.isArray(req)) {
+      send({ jsonrpc: "2.0", id: null, error: { code: -32600, message: "Invalid Request" } });
+      return;
+    }
+
     if (!req.method) {
       if (req.id !== undefined) {
         send({ jsonrpc: "2.0", id: req.id, error: { code: -32600, message: "Invalid Request" } });
@@ -406,9 +415,9 @@ export async function runMcpServer(sourceOpts: { source?: string; version?: stri
       return;
     }
 
-    // Notifications require no response
-    if (req.method === "notifications/initialized") {
-      logErr("Client initialized session");
+    // Notifications (no id) never get a response, per JSON-RPC 2.0.
+    if (req.id === undefined) {
+      if (req.method === "notifications/initialized") logErr("Client initialized session");
       return;
     }
 

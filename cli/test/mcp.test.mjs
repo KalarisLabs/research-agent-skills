@@ -176,3 +176,25 @@ test("run_skill_script runs a bundled script and passes args without a shell", {
   // The metacharacter reaches the script verbatim instead of being interpreted by a shell.
   assert.match(out.stdout, /ARGS=x,a&echo INJECTED/);
 });
+
+test("malformed and notification messages never crash or get replies without an id", async () => {
+  const { responses } = await session([
+    "null",
+    "[]",
+    { jsonrpc: "2.0", method: "notifications/cancelled", params: { requestId: 1 } },
+    { jsonrpc: "2.0", id: 7, method: "ping" },
+  ]);
+  // Two Invalid Request errors (null, []), no reply to the notification, then the ping still works.
+  assert.equal(responses.filter((r) => r.error?.code === -32600).length, 2);
+  assert.ok(!responses.some((r) => r.error && r.id === undefined));
+  assert.deepEqual(responses.at(-1), { jsonrpc: "2.0", id: 7, result: {} });
+});
+
+test("list_skills rejects an unknown bundle instead of returning everything", async () => {
+  const { responses } = await session([
+    { jsonrpc: "2.0", id: 1, method: "tools/call", params: { name: "list_skills", arguments: { bundle: "nope" } } },
+  ]);
+  const text = responses[0].result.content[0].text;
+  assert.match(text, /Unknown bundle 'nope'/);
+  assert.match(text, /research-essentials/);
+});
