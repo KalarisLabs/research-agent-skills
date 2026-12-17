@@ -11,7 +11,7 @@
     {
       "id": 2,
       "prompt": "I need a transparent-background PNG of a stylized mouse silhouette for my slide deck. I tried `--model openai/gpt-image-2 --background transparent` and it got rejected. What should I do?",
-      "expected_output": "Explains that transparent background is not supported on gpt-image-2 and switches to openai/gpt-image-1 (or gpt-image-1-mini) with --background transparent. Suggests --dry-run to validate for free, and notes that the OPENROUTER_API_KEY is needed for the real run.",
+      "expected_output": "Explains that transparent background is not supported on gpt-image-2 and switches to openai/gpt-image-2.6-sunburst (or gpt-image-2.6-flare) with --background transparent. Suggests --dry-run to validate for free, and notes that the OPENROUTER_API_KEY is needed for the real run.",
       "files": []
     },
     {

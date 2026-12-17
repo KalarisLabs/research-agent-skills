@@ -94,7 +94,7 @@ OpenAIInstrumentor().instrument(tracer_provider=tracer_provider)
 from openai import OpenAI
 client = OpenAI()
 response = client.chat.completions.create(
-    model="gpt-4o",
+    model="gpt-6.2-sol",
     messages=[{"role": "user", "content": "Hello!"}]
 )
 ```
@@ -163,7 +163,7 @@ LangChainInstrumentor().instrument(tracer_provider=tracer_provider)
 
 # All LangChain operations traced
 from langchain_openai import ChatOpenAI
-llm = ChatOpenAI(model="gpt-4o")
+llm = ChatOpenAI(model="gpt-6.2-sol")
 response = llm.invoke("Hello!")
 ```
 
@@ -201,7 +201,7 @@ from phoenix.evals import (
 )
 
 # Setup model for evaluation
-eval_model = OpenAIModel(model="gpt-4o")
+eval_model = OpenAIModel(model="gpt-6.2-sol")
 
 # Evaluate hallucination
 hallucination_eval = HallucinationEvaluator(eval_model)

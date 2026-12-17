@@ -1,7 +1,7 @@
 # Reference: TorchTitan notes on FSDP/FSDP2 (production-oriented)
 
 **Source (official-ish, PyTorch org):** TorchTitan — FSDP docs  
-https://github.com/pytorch/torchtitan/blob/main/docs/fsdp.md
+https://github.com/pytorch/torchtitan/blob/main/torchtitan/distributed/FSDP.md
 
 ## Why include this
 TorchTitan is a PyTorch reference stack for large-scale LLM training. Its FSDP documentation often contains pragmatic guidance around:

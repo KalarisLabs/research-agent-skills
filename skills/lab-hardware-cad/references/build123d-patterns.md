@@ -359,5 +359,5 @@ some documentation. Access it without parentheses.
 
 - build123d documentation — <https://build123d.readthedocs.io/en/latest/>
 - Introductory examples (builder vs algebra, selectors, fillets) —
-  <https://build123d.readthedocs.io/en/latest/introductory_examples.html>
-- Import/export reference — <https://build123d.readthedocs.io/en/latest/import_export.html>
+  <https://build123d.readthedocs.io/en/latest/examples/index.html>
+- Import/export reference — <https://build123d.readthedocs.io/en/latest/how_to/import_export.html>

@@ -401,6 +401,6 @@ responses = await asyncio.gather(
 
 ## Resources
 
-- **Query Engines Docs**: https://developers.llamaindex.ai/python/framework/modules/querying/
-- **Response Modes**: https://developers.llamaindex.ai/python/framework/modules/querying/response_modes/
-- **Chat Engines**: https://developers.llamaindex.ai/python/framework/modules/chat/
+- **Query Engines Docs**: https://developers.llamaindex.ai/python/framework/module_guides/deploying/query_engine/
+- **Response Modes**: https://developers.llamaindex.ai/python/framework/module_guides/deploying/query_engine/response_modes/
+- **Chat Engines**: https://developers.llamaindex.ai/python/framework/module_guides/deploying/chat_engines/

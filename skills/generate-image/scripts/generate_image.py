@@ -663,7 +663,7 @@ Examples:
 
   # Inspect the catalogue, or one model's allowed values and pricing
   python generate_image.py --list-models gemini
-  python generate_image.py --model-info openai/gpt-image-1
+  python generate_image.py --model-info openai/gpt-image-2.6-sunburst
 """,
     )
 

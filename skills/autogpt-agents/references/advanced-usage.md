@@ -75,7 +75,7 @@ class APIIntegrationBlock(Block):
         client = OpenAI(api_key=credentials.api_key)
 
         response = await client.chat.completions.create(
-            model="gpt-4o",
+            model="gpt-6.2-sol",
             messages=[{"role": "user", "content": input_data.prompt}]
         )
 

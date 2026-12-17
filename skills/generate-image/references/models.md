@@ -1,6 +1,6 @@
 # OpenRouter image model reference
 
-Snapshot of `GET https://openrouter.ai/api/v1/images/models`, verified 2026-07-31. The catalogue
+Snapshot of `GET https://openrouter.ai/api/v1/images/models`; the OpenAI rows were re-verified 2026-12-07, the rest 2026-07-31. The catalogue
 moves and this table will drift, so treat the live listing as authoritative:
 
 ```bash
@@ -29,8 +29,8 @@ costs roughly sixteen times a 1K one.
 | `google/gemini-2.5-flash-image` | 1 | 3 | no | aspect_ratio, input_references, n | $0.00003/token |
 | `bytedance-seed/seedream-4.5` | 10 | 14 | no | aspect_ratio, input_references, n, resolution, seed | $0.04/image |
 | `openai/gpt-image-2` | 10 | 16 | yes | aspect_ratio, background, input_references, n, output_compression, quality | $0.00003/token |
-| `openai/gpt-image-1` | 10 | 16 | yes | aspect_ratio, background, input_references, n, output_compression, quality | $0.00004/token |
-| `openai/gpt-image-1-mini` | 10 | 16 | yes | aspect_ratio, background, input_references, n, output_compression, quality | $0.000008/token |
+| `openai/gpt-image-2.6-sunburst` | 10 | 16 | yes | aspect_ratio, background, input_references, n, output_compression, output_format, quality | see live listing |
+| `openai/gpt-image-2.6-flare` | 10 | 16 | yes | aspect_ratio, background, input_references, n, output_compression, output_format, quality | see live listing |
 | `openai/gpt-5.4-image-2` | 10 | 16 | yes | background, input_references, n, output_compression, quality | $0.00003/token |
 | `openai/gpt-5-image` | 10 | 16 | yes | background, input_references, n, output_compression, quality | $0.00004/token |
 | `openai/gpt-5-image-mini` | 10 | 16 | yes | background, input_references, n, output_compression, quality | $0.000008/token |
@@ -76,8 +76,8 @@ parameter at all.
 | `google/gemini-2.5-flash-image` | — | — | — | — | — |
 | `bytedance-seed/seedream-4.5` | 1K, 2K, 4K | — | — | — | yes |
 | `openai/gpt-image-2` | — | — | **auto, opaque** | auto, low, medium, high | — |
-| `openai/gpt-image-1` | — | — | auto, transparent, opaque | auto, low, medium, high | — |
-| `openai/gpt-image-1-mini` | — | — | auto, transparent, opaque | auto, low, medium, high | — |
+| `openai/gpt-image-2.6-sunburst` | — | png, jpeg, webp, gif | auto, transparent, opaque | auto, low, medium, high, xhigh, max | — |
+| `openai/gpt-image-2.6-flare` | — | png, jpeg, webp, gif | auto, transparent, opaque | auto, low, medium, high, xhigh, max | — |
 | `openai/gpt-5.4-image-2` | — | — | **auto, opaque** | auto, low, medium, high | — |
 | `openai/gpt-5-image` | — | — | auto, transparent, opaque | auto, low, medium, high | — |
 | `openai/gpt-5-image-mini` | — | — | auto, transparent, opaque | auto, low, medium, high | — |
@@ -92,10 +92,10 @@ parameter at all.
 Traps worth knowing, because each one is a wasted round trip:
 
 - `transparent` is **not** available on `gpt-image-2` or `gpt-5.4-image-2`, the newest OpenAI
-  models. Use `gpt-image-1`, `gpt-image-1-mini`, `gpt-5-image`, `gpt-5-image-mini`, or Riverflow 2.5.
+  models. Use `gpt-image-2.6-sunburst`, `gpt-image-2.6-flare`, `gpt-5-image`, `gpt-5-image-mini`, or Riverflow 2.5.
 - `512` exists only on Gemini 3.1 Flash. `flash-lite` and the Krea models take `1K` and nothing else.
-- `output_compression` is offered only by the OpenAI models, and none of them accept
-  `output_format` — the container is theirs to choose.
+- `output_compression` is offered only by the OpenAI models. Of those, only the `gpt-image-2.6-*`
+  models accept `output_format`; the other OpenAI models choose their own container.
 - **No model accepts `size`.** Shape the output with `aspect_ratio` and `resolution`.
 - **No model accepts `output_format: svg`.** SVG comes from the Recraft vector models, which return
   `media_type: image/svg+xml` regardless of that parameter.
@@ -110,7 +110,7 @@ Traps worth knowing, because each one is a wasted round trip:
 | `gemini-3-pro-image`, `-preview`, `gemini-2.5-flash-image` | 1:1, 2:3, 3:2, 3:4, 4:3, 4:5, 5:4, 9:16, 16:9, 21:9 |
 | `seedream-4.5` | 1:1, 1:2, 2:1, 2:3, 3:2, 3:4, 4:3, 4:5, 5:4, 9:16, 16:9, 9:19.5, 19.5:9, 9:20, 20:9, 9:21, 21:9, auto |
 | `gpt-image-2` | 1:1, 3:2, 2:3, 4:3, 3:4, 16:9, 9:16, 21:9, auto |
-| `gpt-image-1`, `gpt-image-1-mini` | **1:1, 3:2, 2:3, auto only — no 16:9** |
+| `gpt-image-2.6-sunburst`, `-flare` | 1:1, 3:2, 2:3, 4:3, 3:4, 16:9, 9:16, 21:9, 4:5, 5:4, 2:1, 1:2, 3:1, 1:3, auto |
 | `gpt-5-image`, `gpt-5-image-mini`, `gpt-5.4-image-2` | **not accepted at all** |
 | `recraft/*` | 1:1, 4:3, 3:4, 16:9, 9:16, auto |
 | `riverflow-*` | 1:1, 4:3, 3:4, 3:2, 2:3, 16:9, 9:16, 21:9, auto |
@@ -123,7 +123,7 @@ Traps worth knowing, because each one is a wasted round trip:
 - **General quality and prompt adherence** — `google/gemini-3.1-flash-image` (skill default), or
   `google/gemini-3-pro-image` for the higher tier at double the token rate.
 - **Cheap iteration** — `google/gemini-3.1-flash-lite-image` (half the flash rate, but 1K only) or
-  `openai/gpt-image-1-mini`. Measured: one 1K `flash-lite` image is 1120 output tokens, $0.034.
+  `openai/gpt-image-2.6-flare`. Measured: one 1K `flash-lite` image is 1120 output tokens, $0.034.
 - **Photoreal and artistic control** — `bytedance-seed/seedream-4.5` (flat $0.04/image, seeded) or
   `microsoft/mai-image-2.5-pro`.
 - **Reproducible output from a seed** — `bytedance-seed/seedream-4.5` and the Krea models. The
@@ -135,7 +135,7 @@ Traps worth knowing, because each one is a wasted round trip:
 - **Text rendered legibly inside the image** — Recraft (which takes `text_layout` as a passthrough
   parameter) and Riverflow are the strongest, but no model is dependable. Prefer overlaying text in
   LaTeX, PowerPoint, or HTML.
-- **Transparent backgrounds** — `gpt-image-1`, `gpt-image-1-mini`, `gpt-5-image`,
+- **Transparent backgrounds** — `gpt-image-2.6-sunburst`, `gpt-image-2.6-flare`, `gpt-5-image`,
   `gpt-5-image-mini`, or `riverflow-v2.5-*`.
 - **Heavy multi-reference compositing** — OpenAI (16 references), Gemini and Seedream (14),
   `riverflow-v2*-pro` (10). Recraft, MAI, and Krea accept exactly 1.

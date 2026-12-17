@@ -277,7 +277,7 @@ from llama_index.llms.anthropic import Anthropic
 from llama_index.core import Settings
 
 # Set global LLM
-Settings.llm = Anthropic(model="claude-sonnet-4-5-20250929")
+Settings.llm = Anthropic(model="claude-sonnet-5-5")
 
 # Now all queries use Anthropic
 query_engine = index.as_query_engine()
@@ -330,7 +330,7 @@ documents = SimpleDirectoryReader(
 index = VectorStoreIndex.from_documents(documents)
 
 # Query with multi-modal LLM
-multi_modal_llm = OpenAIMultiModal(model="gpt-4o")
+multi_modal_llm = OpenAIMultiModal(model="gpt-6.2-sol")
 query_engine = index.as_query_engine(llm=multi_modal_llm)
 
 response = query_engine.query("What is in the diagram on page 3?")

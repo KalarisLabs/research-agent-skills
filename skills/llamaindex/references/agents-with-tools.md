@@ -16,7 +16,7 @@ def add(a: int, b: int) -> int:
     return a + b
 
 # Create agent
-llm = OpenAI(model="gpt-4o")
+llm = OpenAI(model="gpt-6.2-sol")
 agent = FunctionAgent.from_tools(
     tools=[multiply, add],
     llm=llm,

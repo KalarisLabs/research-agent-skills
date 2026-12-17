@@ -54,11 +54,11 @@ lm_eval --model openai-completions \
 
 ### Chat Models
 
-**Available models**: `gpt-4`, `gpt-4-turbo`, `gpt-3.5-turbo`
+**Available models**: `gpt-6.2-sol`, `gpt-6-luna` (see https://developers.openai.com/api/docs/models for the current list)
 
 ```bash
 lm_eval --model openai-chat-completions \
-  --model_args model=gpt-4-turbo \
+  --model_args model=gpt-6.2-sol \
   --tasks mmlu,gsm8k,humaneval \
   --num_fewshot 5 \
   --batch_size auto
@@ -76,7 +76,7 @@ lm_eval --model openai-chat-completions \
 ```bash
 lm_eval --model openai-chat-completions \
   --model_args \
-    model=gpt-4-turbo,\
+    model=gpt-6.2-sol,\
     base_url=https://api.openai.com/v1,\
     num_concurrent=5,\
     max_retries=3,\
@@ -125,18 +125,18 @@ export ANTHROPIC_API_KEY=sk-ant-...
 
 ```bash
 lm_eval --model anthropic-completions \
-  --model_args model=claude-2.1 \
+  --model_args model=claude-sonnet-5-5 \
   --tasks lambada_openai,hellaswag \
   --batch_size auto
 ```
 
 ### Chat Models (Recommended)
 
-**Available models**: `claude-3-5-sonnet-20241022`, `claude-3-opus-20240229`, `claude-3-sonnet-20240229`, `claude-3-haiku-20240307`
+**Available models**: `claude-opus-5-5`, `claude-sonnet-5-5`, `claude-haiku-5-5`
 
 ```bash
 lm_eval --model anthropic-chat \
-  --model_args model=claude-3-5-sonnet-20241022 \
+  --model_args model=claude-sonnet-5-5 \
   --tasks mmlu,gsm8k,humaneval \
   --num_fewshot 5 \
   --batch_size auto
@@ -149,7 +149,7 @@ lm_eval --model anthropic-chat \
 ```bash
 lm_eval --model anthropic-chat \
   --model_args \
-    model=claude-3-5-sonnet-20241022,\
+    model=claude-sonnet-5-5,\
     base_url=https://api.anthropic.com,\
     num_concurrent=5,\
     max_retries=3,\
@@ -167,13 +167,13 @@ Anthropic pricing (as of 2024):
 ```bash
 # Test on small sample first
 lm_eval --model anthropic-chat \
-  --model_args model=claude-3-haiku-20240307 \
+  --model_args model=claude-haiku-5-5 \
   --tasks mmlu \
   --limit 100
 
 # Then run full eval on best model
 lm_eval --model anthropic-chat \
-  --model_args model=claude-3-5-sonnet-20241022 \
+  --model_args model=claude-sonnet-5-5 \
   --tasks mmlu \
   --num_fewshot 5
 ```
@@ -317,7 +317,7 @@ results = evaluator.simple_evaluate(
 ```bash
 # Evaluate OpenAI GPT-4
 lm_eval --model openai-chat-completions \
-  --model_args model=gpt-4-turbo \
+  --model_args model=gpt-6.2-sol \
   --tasks mmlu,gsm8k,hellaswag \
   --num_fewshot 5 \
   --output_path results/gpt4.json
@@ -353,7 +353,7 @@ Respect API rate limits:
 ```bash
 lm_eval --model openai-chat-completions \
   --model_args \
-    model=gpt-4-turbo,\
+    model=gpt-6.2-sol,\
     num_concurrent=3,\  # Lower concurrency
     timeout=120 \  # Longer timeout
   --tasks mmlu
@@ -364,7 +364,7 @@ lm_eval --model openai-chat-completions \
 Set temperature to 0 for deterministic results:
 ```bash
 lm_eval --model openai-chat-completions \
-  --model_args model=gpt-4-turbo \
+  --model_args model=gpt-6.2-sol \
   --tasks mmlu \
   --gen_kwargs temperature=0.0
 ```
@@ -372,7 +372,7 @@ lm_eval --model openai-chat-completions \
 Or use `seed` for sampling:
 ```bash
 lm_eval --model anthropic-chat \
-  --model_args model=claude-3-5-sonnet-20241022 \
+  --model_args model=claude-sonnet-5-5 \
   --tasks gsm8k \
   --gen_kwargs temperature=0.7,seed=42
 ```
@@ -383,13 +383,13 @@ API models automatically cache responses to avoid redundant calls:
 ```bash
 # First run: makes API calls
 lm_eval --model openai-chat-completions \
-  --model_args model=gpt-4-turbo \
+  --model_args model=gpt-6.2-sol \
   --tasks mmlu \
   --limit 100
 
 # Second run: uses cache (instant, free)
 lm_eval --model openai-chat-completions \
-  --model_args model=gpt-4-turbo \
+  --model_args model=gpt-6.2-sol \
   --tasks mmlu \
   --limit 100
 ```
@@ -402,7 +402,7 @@ APIs can fail. Use retries:
 ```bash
 lm_eval --model openai-chat-completions \
   --model_args \
-    model=gpt-4-turbo,\
+    model=gpt-6.2-sol,\
     max_retries=5,\
     timeout=120 \
   --tasks mmlu
@@ -446,7 +446,7 @@ curl http://localhost:8000/v1/models
 Use `--limit` for testing:
 ```bash
 lm_eval --model openai-chat-completions \
-  --model_args model=gpt-4-turbo \
+  --model_args model=gpt-6.2-sol \
   --tasks mmlu \
   --limit 50  # Only 50 samples
 ```
@@ -476,7 +476,7 @@ lm_eval --model local-completions \
 ```bash
 lm_eval --model openai-chat-completions \
   --model_args \
-    model=gpt-4-turbo,\
+    model=gpt-6.2-sol,\
     tokenizer=gpt2,\
     tokenizer_backend=huggingface
 ```

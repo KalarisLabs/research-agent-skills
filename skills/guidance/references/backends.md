@@ -19,12 +19,12 @@ Complete guide to configuring Guidance with different LLM backends.
 from guidance import models
 
 # Using environment variable
-lm = models.Anthropic("claude-sonnet-4-5-20250929")
+lm = models.Anthropic("claude-sonnet-5-5")
 # Reads ANTHROPIC_API_KEY from environment
 
 # Explicit API key
 lm = models.Anthropic(
-    model="claude-sonnet-4-5-20250929",
+    model="claude-sonnet-5-5",
     api_key="your-api-key-here"
 )
 ```
@@ -33,23 +33,23 @@ lm = models.Anthropic(
 
 ```python
 # Claude 3.5 Sonnet (Latest, recommended)
-lm = models.Anthropic("claude-sonnet-4-5-20250929")
+lm = models.Anthropic("claude-sonnet-5-5")
 
 # Claude 3.7 Sonnet (Fast, cost-effective)
-lm = models.Anthropic("claude-sonnet-3.7-20250219")
+lm = models.Anthropic("claude-sonnet-5-5")
 
 # Claude 3 Opus (Most capable)
-lm = models.Anthropic("claude-3-opus-20240229")
+lm = models.Anthropic("claude-opus-5-5")
 
 # Claude 3.5 Haiku (Fastest, cheapest)
-lm = models.Anthropic("claude-3-5-haiku-20241022")
+lm = models.Anthropic("claude-haiku-5-5")
 ```
 
 #### Configuration Options
 
 ```python
 lm = models.Anthropic(
-    model="claude-sonnet-4-5-20250929",
+    model="claude-sonnet-5-5",
     api_key="your-api-key",
     max_tokens=4096,           # Max tokens to generate
     temperature=0.7,            # Sampling temperature (0-1)
@@ -64,7 +64,7 @@ lm = models.Anthropic(
 ```python
 from guidance import models, system, user, assistant, gen
 
-lm = models.Anthropic("claude-sonnet-4-5-20250929")
+lm = models.Anthropic("claude-sonnet-5-5")
 
 with system():
     lm += "You are a helpful assistant."
@@ -86,12 +86,12 @@ print(lm)
 from guidance import models
 
 # Using environment variable
-lm = models.OpenAI("gpt-4o")
+lm = models.OpenAI("gpt-6.2-sol")
 # Reads OPENAI_API_KEY from environment
 
 # Explicit API key
 lm = models.OpenAI(
-    model="gpt-4o",
+    model="gpt-6.2-sol",
     api_key="your-api-key-here"
 )
 ```
@@ -100,13 +100,13 @@ lm = models.OpenAI(
 
 ```python
 # GPT-4o (Latest, multimodal)
-lm = models.OpenAI("gpt-4o")
+lm = models.OpenAI("gpt-6.2-sol")
 
 # GPT-4o Mini (Fast, cost-effective)
-lm = models.OpenAI("gpt-4o-mini")
+lm = models.OpenAI("gpt-6-luna")
 
 # GPT-4 Turbo
-lm = models.OpenAI("gpt-4-turbo")
+lm = models.OpenAI("gpt-6.2-sol")
 
 # GPT-3.5 Turbo (Cheapest)
 lm = models.OpenAI("gpt-3.5-turbo")
@@ -116,7 +116,7 @@ lm = models.OpenAI("gpt-3.5-turbo")
 
 ```python
 lm = models.OpenAI(
-    model="gpt-4o-mini",
+    model="gpt-6-luna",
     api_key="your-api-key",
     max_tokens=2048,
     temperature=0.7,
@@ -132,7 +132,7 @@ lm = models.OpenAI(
 ```python
 from guidance import models, gen
 
-lm = models.OpenAI("gpt-4o-mini")
+lm = models.OpenAI("gpt-6-luna")
 
 # OpenAI uses chat format
 lm += [
@@ -150,7 +150,7 @@ lm += gen(max_tokens=50)
 from guidance import models
 
 lm = models.AzureOpenAI(
-    model="gpt-4o",
+    model="gpt-6.2-sol",
     azure_endpoint="https://your-resource.openai.azure.com/",
     api_key="your-azure-api-key",
     api_version="2024-02-15-preview",
@@ -353,7 +353,7 @@ lm = LlamaCpp("phi-4-mini-instruct.Q4_K_M.gguf")
 - **Latency**: 200-400ms (API call)
 - **Throughput**: Limited by API rate limits
 - **Cost**: $0.15-30 per 1M input tokens
-- **Best for**: Cost-sensitive production, gpt-4o-mini
+- **Best for**: Cost-sensitive production, gpt-6-luna
 
 **Transformers:**
 - **Latency**: 50-200ms (local inference)
@@ -393,7 +393,7 @@ lm = LlamaCpp("phi-4-mini-instruct.Q4_K_M.gguf")
 ```python
 from guidance import models, gen
 
-lm = models.Anthropic("claude-sonnet-4-5-20250929")
+lm = models.Anthropic("claude-sonnet-5-5")
 
 # Use lower max_tokens (faster response)
 lm += gen(max_tokens=100)  # Instead of 1000
@@ -407,8 +407,8 @@ for chunk in lm.stream(gen(max_tokens=500)):
 
 ```python
 # Use cheaper models
-lm = models.Anthropic("claude-3-5-haiku-20241022")  # vs Sonnet
-lm = models.OpenAI("gpt-4o-mini")  # vs gpt-4o
+lm = models.Anthropic("claude-haiku-5-5")  # vs Sonnet
+lm = models.OpenAI("gpt-6-luna")  # vs gpt-6.2-sol
 
 # Reduce context size
 # - Keep prompts concise
@@ -535,7 +535,7 @@ import logging
 logging.basicConfig(level=logging.DEBUG)
 
 # Check backend info
-lm = models.Anthropic("claude-sonnet-4-5-20250929")
+lm = models.Anthropic("claude-sonnet-5-5")
 print(f"Model: {lm.model_name}")
 print(f"Backend: {lm.backend}")
 

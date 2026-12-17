@@ -90,12 +90,12 @@ Arrays support glob patterns, `!pattern` to exclude, `+path` to force-include an
 ```json
 {
   "defaultProvider": "anthropic",
-  "defaultModel": "claude-sonnet-4-20250514",
+  "defaultModel": "claude-sonnet-5-5",
   "defaultThinkingLevel": "medium",
   "theme": "dark",
   "compaction": { "enabled": true, "reserveTokens": 16384, "keepRecentTokens": 20000 },
   "retry": { "enabled": true, "maxRetries": 3 },
-  "enabledModels": ["claude-*", "gpt-4o"],
+  "enabledModels": ["claude-*", "gpt-6.2-sol"],
   "warnings": { "anthropicExtraUsage": true },
   "packages": ["pi-skills"]
 }

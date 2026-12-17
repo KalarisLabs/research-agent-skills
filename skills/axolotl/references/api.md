@@ -304,7 +304,7 @@ utils.freeze.freeze_layers_except(model, regex_patterns)
 
 ## monkeypatch.unsloth_
 
-**URL:** https://docs.axolotl.ai/docs/api/monkeypatch.unsloth_.html
+**URL:** https://docs.axolotl.ai/docs/api/ (original page removed upstream; kept as an archived copy)
 
 **Contents:**
 - monkeypatch.unsloth_
@@ -1220,7 +1220,7 @@ monkeypatch.llama_attn_hijack_flash.flashattn_forward_with_s2attn(
 
 ## monkeypatch.llama_patch_multipack
 
-**URL:** https://docs.axolotl.ai/docs/api/monkeypatch.llama_patch_multipack.html
+**URL:** https://docs.axolotl.ai/docs/api/monkeypatch.multipack.html
 
 **Contents:**
 - monkeypatch.llama_patch_multipack
@@ -2874,7 +2874,7 @@ prompt_strategies.alpaca_chat.CamelAIPromptTokenizingStrategy(
 
 ## utils.collators.mamba
 
-**URL:** https://docs.axolotl.ai/docs/api/utils.collators.mamba.html
+**URL:** https://docs.axolotl.ai/docs/api/ (original page removed upstream; kept as an archived copy)
 
 **Contents:**
 - utils.collators.mamba
@@ -3484,7 +3484,7 @@ Adapted from https://github.com/OptimalScale/LMFlow/pull/701 for HF transformers
 
 ## models.mamba.modeling_mamba
 
-**URL:** https://docs.axolotl.ai/docs/api/models.mamba.modeling_mamba.html
+**URL:** https://docs.axolotl.ai/docs/api/monkeypatch.models.mamba.modeling.html
 
 **Contents:**
 - models.mamba.modeling_mamba
@@ -3532,7 +3532,7 @@ prompt_strategies.metharme.MetharmePrompter(*args, **kwargs)
 
 ## core.trainers.mamba
 
-**URL:** https://docs.axolotl.ai/docs/api/core.trainers.mamba.html
+**URL:** https://docs.axolotl.ai/docs/api/ (original page removed upstream; kept as an archived copy)
 
 **Contents:**
 - core.trainers.mamba
@@ -3560,7 +3560,7 @@ core.trainers.mamba.AxolotlMambaTrainer(
 
 ## utils.ctx_managers.sequence_parallel
 
-**URL:** https://docs.axolotl.ai/docs/api/utils.ctx_managers.sequence_parallel.html
+**URL:** https://docs.axolotl.ai/docs/sequence_parallelism.html
 
 **Contents:**
 - utils.ctx_managers.sequence_parallel
@@ -4245,7 +4245,7 @@ utils.schemas.trl.TRLConfig()
 
 monkeypatch.llama_attn_hijack_xformers
 
-Directly copied the code from https://raw.githubusercontent.com/oobabooga/text-generation-webui/main/modules/llama_attn_hijack.py and made some adjustments
+Directly copied the code from https://github.com/oobabooga/text-generation-webui/tree/main/modules and made some adjustments
 
 ---
 
@@ -4419,7 +4419,7 @@ kernels.lora.LoRA_O()
 
 ## monkeypatch.trainer_fsdp_optim
 
-**URL:** https://docs.axolotl.ai/docs/api/monkeypatch.trainer_fsdp_optim.html
+**URL:** https://docs.axolotl.ai/docs/api/ (original page removed upstream; kept as an archived copy)
 
 **Contents:**
 - monkeypatch.trainer_fsdp_optim
@@ -4539,7 +4539,7 @@ shared functions for format transforms
 
 ## monkeypatch.llama_expand_mask
 
-**URL:** https://docs.axolotl.ai/docs/api/monkeypatch.llama_expand_mask.html
+**URL:** https://docs.axolotl.ai/docs/api/ (original page removed upstream; kept as an archived copy)
 
 **Contents:**
 - monkeypatch.llama_expand_mask

@@ -122,7 +122,7 @@ agent = Agent(
     role="Data Scientist",                    # Job title/role
     goal="Analyze data to find insights",     # What they aim to achieve
     backstory="PhD in statistics...",         # Background context
-    llm="gpt-4o",                             # LLM to use
+    llm="gpt-6.2-sol",                             # LLM to use
     tools=[],                                 # Tools available
     memory=True,                              # Enable memory
     verbose=True,                             # Show reasoning
@@ -196,7 +196,7 @@ crew = Crew(
     agents=[researcher, writer, analyst],
     tasks=[research_task, write_task, analyze_task],
     process=Process.hierarchical,  # Manager delegates tasks
-    manager_llm="gpt-4o"           # LLM for manager
+    manager_llm="gpt-6.2-sol"           # LLM for manager
 )
 ```
 
@@ -316,10 +316,10 @@ crew = Crew(
 ```python
 from crewai import LLM
 
-llm = LLM(model="gpt-4o")                              # OpenAI (default)
-llm = LLM(model="claude-sonnet-4-5-20250929")                       # Anthropic
+llm = LLM(model="gpt-6.2-sol")                              # OpenAI (default)
+llm = LLM(model="claude-sonnet-5-5")                       # Anthropic
 llm = LLM(model="ollama/llama3.1", base_url="http://localhost:11434")  # Local
-llm = LLM(model="azure/gpt-4o", base_url="https://...")              # Azure
+llm = LLM(model="azure/gpt-6.2-sol", base_url="https://...")              # Azure
 
 agent = Agent(role="Analyst", goal="Analyze data", llm=llm)
 ```

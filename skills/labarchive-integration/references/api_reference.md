@@ -113,7 +113,7 @@ Most user-data methods require a UID:
 
 The official user-login page defines the signed redirect flow and temporary
 token alternative:
-https://mynotebook.labarchives.com/share/LabArchives%20API/ODEuOXwyNy82My9UcmVlTm9kZS8yMjYyMTU0MTg3fDIwNy44OTk5OTk5OTk5OTk5OA==
+https://mynotebook.labarchives.com/share/LabArchives%20API/NS4yfDI3LzQvVHJlZU5vZGUvMTF8MTMuMg (user-login page: find "user login" in the notebook tree)
 
 ### XML handling
 

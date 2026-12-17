@@ -553,4 +553,4 @@ def train_fn(config):
 - Ray Tune + Lightning: https://docs.ray.io/en/latest/tune/examples/tune-pytorch-lightning.html
 - Optuna: https://optuna.readthedocs.io/
 - WandB Sweeps: https://docs.wandb.ai/guides/sweeps
-- Lightning Tuner: https://lightning.ai/docs/pytorch/stable/tuning.html
+- Lightning Tuner: https://lightning.ai/docs/pytorch/stable/reference/tuning

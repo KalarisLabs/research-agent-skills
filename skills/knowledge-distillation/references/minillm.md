@@ -331,4 +331,4 @@ lr_minillm = 5e-5      # MiniLLM (can handle higher LR)
 
 - **Paper**: https://arxiv.org/abs/2306.08543
 - **GitHub**: https://github.com/microsoft/LMOps/tree/main/minillm
-- **Blog**: https://www.microsoft.com/en-us/research/blog/minillm-small-language-models-via-large-language-model-distillation/
+- **Blog**: https://arxiv.org/abs/2306.08543

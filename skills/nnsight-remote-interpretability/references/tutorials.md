@@ -282,14 +282,14 @@ for i, resid in enumerate(residuals):
 ## External Resources
 
 ### Official Resources
-- [Getting Started](https://nnsight.net/start/)
+- [Getting Started](https://nnsight.net/getting-started/quickstart/)
 - [Features Overview](https://nnsight.net/features/)
 - [Documentation](https://nnsight.net/documentation/)
 - [Tutorials](https://nnsight.net/tutorials/)
 
 ### NDIF Resources
 - [NDIF Homepage](https://ndif.us/)
-- [Available Models](https://ndif.us/models)
+- [Available Models](https://ndif.us/status/)
 - [API Key Signup](https://login.ndif.us/)
 
 ### Paper

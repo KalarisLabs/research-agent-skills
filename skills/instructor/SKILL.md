@@ -55,7 +55,7 @@ client = instructor.from_anthropic(Anthropic())
 
 # Extract structured data
 user = client.messages.create(
-    model="claude-sonnet-4-5-20250929",
+    model="claude-sonnet-5-5",
     max_tokens=1024,
     messages=[{
         "role": "user",
@@ -77,7 +77,7 @@ from openai import OpenAI
 client = instructor.from_openai(OpenAI())
 
 user = client.chat.completions.create(
-    model="gpt-4o-mini",
+    model="gpt-6-luna",
     response_model=User,
     messages=[{"role": "user", "content": "Extract: Alice, 25, alice@email.com"}]
 )
@@ -101,7 +101,7 @@ class Article(BaseModel):
     tags: list[str] = Field(description="List of relevant tags")
 
 article = client.messages.create(
-    model="claude-sonnet-4-5-20250929",
+    model="claude-sonnet-5-5",
     max_tokens=1024,
     messages=[{
         "role": "user",
@@ -131,7 +131,7 @@ class Person(BaseModel):
     address: Address  # Nested model
 
 person = client.messages.create(
-    model="claude-sonnet-4-5-20250929",
+    model="claude-sonnet-5-5",
     max_tokens=1024,
     messages=[{
         "role": "user",
@@ -172,7 +172,7 @@ class Review(BaseModel):
     sentiment: Sentiment  # Only these 3 values allowed
 
 review = client.messages.create(
-    model="claude-sonnet-4-5-20250929",
+    model="claude-sonnet-5-5",
     max_tokens=1024,
     messages=[{
         "role": "user",
@@ -256,7 +256,7 @@ Instructor retries automatically when validation fails, providing error feedback
 ```python
 # Retries up to 3 times if validation fails
 user = client.messages.create(
-    model="claude-sonnet-4-5-20250929",
+    model="claude-sonnet-5-5",
     max_tokens=1024,
     messages=[{
         "role": "user",
@@ -294,7 +294,7 @@ class Story(BaseModel):
 
 # Stream partial updates as LLM generates
 for partial_story in client.messages.create_partial(
-    model="claude-sonnet-4-5-20250929",
+    model="claude-sonnet-5-5",
     max_tokens=1024,
     messages=[{
         "role": "user",
@@ -316,7 +316,7 @@ class Task(BaseModel):
 
 # Stream list items as they're generated
 tasks = client.messages.create_iterable(
-    model="claude-sonnet-4-5-20250929",
+    model="claude-sonnet-5-5",
     max_tokens=1024,
     messages=[{
         "role": "user",

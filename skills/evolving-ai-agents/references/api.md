@@ -238,7 +238,7 @@ class EvolveConfig:
     trajectory_only: bool = False    # If True, hide score/feedback from evolver
 
     # Evolver LLM
-    evolver_model: str = "us.anthropic.claude-opus-4-6-v1"
+    evolver_model: str = "anthropic.claude-opus-5-5"
     evolver_max_tokens: int = 16384
 
     # Convergence
@@ -260,7 +260,7 @@ max_cycles: 30
 evolve_prompts: true
 evolve_skills: true
 evolve_memory: false
-evolver_model: us.anthropic.claude-opus-4-6-v1
+evolver_model: anthropic.claude-opus-5-5
 egl_threshold: 0.03
 egl_window: 5
 extra:

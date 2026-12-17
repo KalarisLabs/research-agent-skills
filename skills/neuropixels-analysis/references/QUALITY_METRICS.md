@@ -353,7 +353,7 @@ qm['custom_score'] = qm['snr'] * qm['presence_ratio'] / (qm['isi_violations_rati
 
 ## References
 
-- [SpikeInterface Quality Metrics](https://spikeinterface.readthedocs.io/en/latest/modules/qualitymetrics.html)
+- [SpikeInterface Quality Metrics](https://spikeinterface.readthedocs.io/en/latest/modules/metrics/quality_metrics.html)
 - [Allen Institute ecephys_quality_metrics](https://allensdk.readthedocs.io/en/latest/_static/examples/nb/ecephys_quality_metrics.html)
 - Hill et al. (2011) "Quality metrics to accompany spike sorting of extracellular signals"
 - Siegle et al. (2021) "Survey of spiking in the mouse visual system reveals functional hierarchy"

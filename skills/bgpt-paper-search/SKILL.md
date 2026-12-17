@@ -8,7 +8,7 @@ metadata:
   category: literature-review
   maintainer: Kalaris Labs
   website: https://bgpt.pro/mcp
-  github: https://github.com/connerlambden/bgpt-mcp
+  github: https://bgpt.pro/mcp/
   contributor: BGPT
   tags: paper search, literature review, evidence synthesis, structured data extraction, MCP
 ---

@@ -1006,7 +1006,7 @@ To get started with DeepSpeed-Inference, please checkout our tutorial.
 
 ## Mixture-of-Quantization: A novel quantization approach for reducing model size with minimal accuracy impact
 
-**URL:** https://www.deepspeed.ai/2021/05/04/MoQ.html
+**URL:** https://www.deepspeed.ai/tutorials/ (original page removed upstream; kept as an archived copy)
 
 **Contents:**
 - Mixture-of-Quantization: A novel quantization approach for reducing model size with minimal accuracy impact

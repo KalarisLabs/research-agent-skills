@@ -414,10 +414,10 @@ For detailed API documentation, tutorials, and advanced usage, see the `referenc
 ## External Resources
 
 ### Tutorials
-- [Getting Started](https://nnsight.net/start/)
+- [Getting Started](https://nnsight.net/getting-started/quickstart/)
 - [Features Overview](https://nnsight.net/features/)
-- [Remote Execution](https://nnsight.net/notebooks/features/remote_execution/)
-- [Applied Tutorials](https://nnsight.net/applied_tutorials/)
+- [Remote Execution](https://nnsight.net/features/15_remote_execution/)
+- [Applied Tutorials](https://nnsight.net/tutorials/)
 
 ### Official Documentation
 - [Official Docs](https://nnsight.net/documentation/)

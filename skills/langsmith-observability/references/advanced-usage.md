@@ -54,7 +54,7 @@ Rate on a scale of 1-5:
 Respond with just the number."""
 
     response = client.chat.completions.create(
-        model="gpt-4o",
+        model="gpt-6.2-sol",
         messages=[{"role": "user", "content": prompt}],
         max_tokens=10
     )

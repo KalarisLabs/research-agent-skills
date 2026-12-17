@@ -45,9 +45,9 @@ guessing.
 
 | ID | Authority | Source and date | Use |
 |---|---|---|---|
-| SRC-US-MERGER | U.S. DOJ and FTC | [2023 Merger Guidelines](https://www.ftc.gov/system/files/ftc_gov/pdf/2023_merger_guidelines_final_12.18.2023.pdf), 2023-12-18 | Relevant markets, shares, HHI, evidence, dynamic and potential competition |
+| SRC-US-MERGER | U.S. DOJ and FTC | [2023 Merger Guidelines](https://www.justice.gov/d9/2023-12/2023%20Merger%20Guidelines.pdf), 2023-12-18 | Relevant markets, shares, HHI, evidence, dynamic and potential competition |
 | SRC-EU-MARKET | European Commission | [Market Definition Notice](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=OJ:C_202401645), 2024-02-22 | Product/geographic scope, non-price competition, digital/dynamic markets, alternate share metrics, evidence |
-| SRC-OMB-A4 | U.S. Office of Management and Budget | [Circular A-4](https://www.whitehouse.gov/wp-content/uploads/2023/11/CircularA-4.pdf), 2023-11-09 | Evidence quality, uncertainty, sensitivity, assumptions, transparent presentation |
+| SRC-OMB-A4 | U.S. Office of Management and Budget | [Circular A-4](https://bidenwhitehouse.archives.gov/wp-content/uploads/2023/11/CircularA-4.pdf), 2023-11-09 | Evidence quality, uncertainty, sensitivity, assumptions, transparent presentation |
 | SRC-GREENBOOK | UK HM Treasury | [The Green Book 2026](https://www.gov.uk/government/publications/the-green-book-appraisal-and-evaluation-in-central-government/the-green-book-2026), 2026-03-10 | Appraisal, options, uncertainty, evidence, and transparent assumptions |
 | SRC-AAPOR-CODE | American Association for Public Opinion Research | [Code of Professional Ethics and Practices](https://aapor.org/standards-and-ethics/), revised 2026-06 | Current participant, privacy, sponsor, public, integrity, and disclosure duties |
 | SRC-AAPOR-DISC | American Association for Public Opinion Research | [Disclosure Standards](https://aapor.org/standards-and-ethics/disclosure-standards/), code approved 2021-04; page published 2022-12-02 | Sponsor, instrument, population, sample, mode, dates, weighting, precision, limitations, privacy |

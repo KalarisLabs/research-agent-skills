@@ -33,7 +33,7 @@ Useful record fields: `prefix` (canonical, usually lowercase), `preferred_prefix
 ```
 GET /registry/HPO          -> 200, prefix=hp, preferred_prefix=HP, synonyms=["hpo"]
 GET /reference/HPO:0001250 -> 200, same providers as HP:0001250
-GET https://resolver.api.identifiers.org/HPO:0001250
+GET https://docs.identifiers.org/pages/apiHPO:0001250
                            -> 400, "NOT A NAMESPACE"
 ```
 
@@ -59,7 +59,7 @@ run the regex against the whole CURIE.
 
 ## Identifiers.org
 
-Resolver: `https://resolver.api.identifiers.org/{CURIE}`. Registry docs at
+Resolver: `https://docs.identifiers.org/pages/api{CURIE}`. Registry docs at
 https://docs.identifiers.org/. No API key.
 
 A successful body is `{apiVersion, errorMessage: null, payload: {resolvedResources: […]}}`.
@@ -88,8 +88,8 @@ Leave the column empty when that mapping is missing. Do not template
 
 ### Trap — do not encode the colon
 
-`https://resolver.api.identifiers.org/HP:0001250` works.
-`https://resolver.api.identifiers.org/HP%3A0001250` is HTTP 400
+`https://docs.identifiers.org/pages/apiHP:0001250` works.
+`https://docs.identifiers.org/pages/apiHP%3A0001250` is HTTP 400
 ("NOT A NAMESPACE"). Leave `:` unencoded in the path.
 
 A 400 body still parses as JSON — `errorMessage` is set and

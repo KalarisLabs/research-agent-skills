@@ -108,10 +108,10 @@ tlmgr install <package-name>
 | Conference | Directory | Year | Source |
 |------------|-----------|------|--------|
 | ICML | `icml2026/` | 2026 | [Official ICML](https://icml.cc/Conferences/2026/AuthorInstructions) |
-| ICLR | `iclr2026/` | 2026 | [Official GitHub](https://github.com/ICLR/Master-Template) |
-| NeurIPS | `neurips2025/` | 2025 | Community template |
+| ICLR | `iclr2027/` | 2027 | [Official GitHub](https://github.com/ICLR/Master-Template) |
+| NeurIPS | `neurips2026/` | 2026 | [Official NeurIPS 2026 template](https://media.neurips.cc/Conferences/NeurIPS2026/Formatting_Instructions_For_NeurIPS_2026.zip) |
 | ACL | `acl/` | 2025+ | [Official ACL](https://github.com/acl-org/acl-style-files) |
-| AAAI | `aaai2026/` | 2026 | [AAAI Author Kit](https://aaai.org/authorkit26/) |
+| AAAI | `aaai2026/` | 2026 | [AAAI Author Kit](https://aaai.org/conference/aaai/aaai-26/) |
 | COLM | `colm2025/` | 2025 | [Official COLM](https://github.com/COLM-org/Template) |
 
 ### Systems Conferences
@@ -137,12 +137,12 @@ Key files:
 - `icml2026.bst` - Bibliography style
 - `example_paper.tex` - Example document
 
-### ICLR 2026
+### ICLR 2027
 
 ```latex
 \documentclass{article}
-\usepackage[submission]{iclr2026_conference}  % For submission
-% \usepackage[final]{iclr2026_conference}  % For camera-ready
+\usepackage[submission]{iclr2027_conference}  % For submission
+% \usepackage[final]{iclr2027_conference}  % For camera-ready
 
 \begin{document}
 % Your paper content
@@ -150,9 +150,9 @@ Key files:
 ```
 
 Key files:
-- `iclr2026_conference.sty` - Style file
-- `iclr2026_conference.bst` - Bibliography style
-- `iclr2026_conference.tex` - Example document
+- `iclr2027_conference.sty` - Style file
+- `iclr2027_conference.bst` - Bibliography style
+- `iclr2027_conference.tex` - Example document
 
 ### ACL Venues (ACL, EMNLP, NAACL)
 
@@ -208,8 +208,8 @@ Key files:
 | Conference | Submission | Camera-Ready | Notes |
 |------------|-----------|--------------|-------|
 | ICML 2026 | 8 pages | 9 pages | +unlimited refs/appendix |
-| ICLR 2026 | 9 pages | 10 pages | +unlimited refs/appendix |
-| NeurIPS 2025 | 9 pages | 9 pages | +checklist outside limit |
+| ICLR 2027 | 9 pages | 10 pages | +unlimited refs/appendix |
+| NeurIPS 2026 | 9 pages | 10 pages | +checklist outside limit |
 | ACL 2025 | 8 pages (long) | varies | +unlimited refs/appendix |
 | AAAI 2026 | 7 pages | 8 pages | +unlimited refs/appendix |
 | COLM 2025 | 9 pages | 10 pages | +unlimited refs/appendix |
@@ -254,6 +254,6 @@ Templates are updated annually. Check official sources before each submission:
 - NeurIPS: https://neurips.cc/
 - ACL: https://github.com/acl-org/acl-style-files
 - AAAI: https://aaai.org/
-- COLM: https://colmweb.org/
+- COLM: https://colm.cc/
 
 **Systems:** See the [systems-paper-writing](../../systems-paper-writing/) skill for OSDI, NSDI, ASPLOS, SOSP template sources

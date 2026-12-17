@@ -43,7 +43,7 @@ This document lists all authoritative sources used to build this skill, organize
 |----------|-----|---------|
 | Paper Checklist Guidelines | [NeurIPS](https://neurips.cc/public/guides/PaperChecklist) | 16-item mandatory checklist |
 | Reviewer Guidelines 2025 | [NeurIPS](https://neurips.cc/Conferences/2025/ReviewerGuidelines) | Evaluation criteria, scoring |
-| Style Files | [NeurIPS](https://neurips.cc/Conferences/2025/PaperInformation/StyleFiles) | LaTeX templates |
+| Style Files | [NeurIPS](https://neurips.cc/Conferences/2026/CallForPapers) | LaTeX templates |
 
 ### ICML
 
@@ -71,7 +71,7 @@ This document lists all authoritative sources used to build this skill, organize
 
 | Document | URL | Purpose |
 |----------|-----|---------|
-| Author Kit 2026 | [AAAI](https://aaai.org/authorkit26/) | Templates and guidelines |
+| Author Kit 2026 | [AAAI](https://aaai.org/conference/aaai/aaai-26/) | Templates and guidelines |
 
 ### COLM
 

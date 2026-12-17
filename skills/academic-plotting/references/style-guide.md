@@ -21,7 +21,7 @@ Standards for figure styling across major ML/AI conferences.
 | Half width | 2.65 in | Side-by-side within column |
 | Max height | 9 in | Full page |
 
-Template: `\usepackage[final]{neurips_2025}`
+Template: `\usepackage[final]{neurips_2026}`
 
 ### ICML
 
@@ -40,7 +40,7 @@ Template: `\usepackage{icml2026}`
 | Single column | 5.5 in | ICLR is single-column |
 | Max height | 9 in | Full page |
 
-Template: `\usepackage{iclr2026_conference}`
+Template: `\usepackage{iclr2027_conference}`
 
 ### ACL / EMNLP
 

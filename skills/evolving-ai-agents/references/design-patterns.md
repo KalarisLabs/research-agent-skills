@@ -340,9 +340,9 @@ def evaluate(self, task, trajectory):
 class MultiModelAgent(ae.BaseAgent):
     def __init__(self, workspace_dir):
         super().__init__(workspace_dir)
-        self.planning_model = "claude-opus-4-6-20250514"      # Strong reasoning
-        self.execution_model = "claude-sonnet-4-20250514"      # Fast execution
-        self.review_model = "claude-haiku-4-5-20251001"        # Quick validation
+        self.planning_model = "claude-opus-5-5"      # Strong reasoning
+        self.execution_model = "claude-sonnet-5-5"      # Fast execution
+        self.review_model = "claude-haiku-5-5"        # Quick validation
 
     def solve(self, task: ae.Task) -> ae.Trajectory:
         steps = []

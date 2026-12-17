@@ -56,11 +56,11 @@ Use the exact NeurIPS 2026 package. The bundled `assets/journals/neurips_article
 - The camera-ready version permits one extra main-body page.
 - Material essential to evaluation belongs in the main body; reviewers may decline to read appendices or separate supplements.
 
-### ICLR 2026
+### ICLR 2027
 
 **Official source**
 
-- Author Guide: https://iclr.cc/Conferences/2026/AuthorGuide
+- Author Guide: https://iclr.cc/Conferences/2027/AuthorGuidelines
 
 **Initial submission**
 
@@ -68,7 +68,7 @@ Use the exact NeurIPS 2026 package. The bundled `assets/journals/neurips_article
 - References do not count toward the limit.
 - Appendices may use additional pages, but reviewers are not required to read them.
 - Submissions are double blind; identifying information in the paper or supplement can cause desk rejection.
-- Use the `iclr2026` package linked by the Author Guide.
+- Use the `iclr2027` package linked by the Author Guide.
 
 **Later stages**
 
@@ -107,8 +107,8 @@ The following links are discovery starting points, not cached requirements.
 | ACM CHI | https://chi.acm.org/ | Check the current papers track and ACM workflow |
 | ACM SIGKDD | https://kdd.org/ | Check the exact track; limits differ |
 | ACM SIGIR | https://sigir.org/ | Check the target year's call |
-| USENIX Security | https://www.usenix.org/conference/usenixsecurity | Check the current submission cycle and artifact rules |
-| ISMB | https://www.iscb.org/ismb | Check the proceedings track and journal instructions |
+| USENIX Security | https://www.usenix.org/conference/usenixsecurity2626 | Check the current submission cycle and artifact rules |
+| ISMB | https://www.iscb.org/ismb20262026 | Check the proceedings track and journal instructions |
 | RECOMB | https://www.recomb.org/ | Check the target year's Springer/author kit |
 | PSB | https://psb.stanford.edu/ | Check the current author instructions |
 | IEEE conferences | https://conferences.ieeeauthorcenter.ieee.org/ | Use the conference-selected IEEE template |

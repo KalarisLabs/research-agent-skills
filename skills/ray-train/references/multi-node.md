@@ -624,5 +624,5 @@ trainer = TorchTrainer(
 
 - Ray Cluster Launcher: https://docs.ray.io/en/latest/cluster/getting-started.html
 - KubeRay: https://docs.ray.io/en/latest/cluster/kubernetes/index.html
-- SLURM: https://docs.ray.io/en/latest/cluster/vms/user-guides/launching-clusters/slurm.html
+- SLURM: https://docs.ray.io/en/latest/cluster/vms/user-guides/community/slurm.html
 - Autoscaling: https://docs.ray.io/en/latest/cluster/vms/user-guides/configuring-autoscaling.html

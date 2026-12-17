@@ -181,7 +181,7 @@ Config defaults to `~/.pi/web-search.json`, or `web-search.json` under `PI_CODIN
   "image": { "enabled": true },
   "toolNames": { "webSearch": "web_search", "sourceCheck": "source_check", "fetchContent": "fetch_content", "getSearchContent": "get_search_content" },
   "searchModel": "gemini-3.6-flash",
-  "summaryModel": "anthropic/claude-haiku-4-5",
+  "summaryModel": "anthropic/claude-haiku-5-5",
   "summaryGenerationDeadlineMs": 30000,
   "maxInlineContentChars": 30000,
   "workflow": "summary-review",

@@ -83,7 +83,7 @@ interface Response {
     "port": 19847,
     "snapshotDir": "~/.pi/interview-snapshots/",
     "autoSaveOnSubmit": true,
-    "generateModel": "anthropic/claude-haiku-4-5",
+    "generateModel": "anthropic/claude-haiku-5-5",
     "launcher": "browser",
     "browser": "Firefox",
     "glimpseFloating": false,

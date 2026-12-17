@@ -542,4 +542,4 @@ with profiler.profile(
 - **PyTorch Profiler**: https://pytorch.org/tutorials/recipes/recipes/profiler_recipe.html
 - **TensorFlow Profiler**: https://www.tensorflow.org/guide/profiler
 - **NVIDIA Nsight**: https://developer.nvidia.com/nsight-systems
-- **PyTorch Bottleneck**: https://pytorch.org/docs/stable/bottleneck.html
+- **PyTorch Bottleneck**: https://docs.pytorch.org/docs/stable/profiler.html

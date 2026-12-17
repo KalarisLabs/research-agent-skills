@@ -64,7 +64,7 @@ PROMPT = (
     "mua (multi-unit), or noise. Reply with the label and a one-sentence justification."
 )
 
-def analyze_unit_visually(analyzer, unit_id, model="claude-opus-4-5"):
+def analyze_unit_visually(analyzer, unit_id, model="claude-opus-5-5"):
     img_b64 = render_unit_image(analyzer, unit_id)
     msg = client.messages.create(
         model=model,
@@ -91,7 +91,7 @@ from openai import OpenAI
 
 client = OpenAI(api_key=os.environ["OPENAI_API_KEY"])
 
-def analyze_unit_visually_openai(analyzer, unit_id, model="gpt-4o"):
+def analyze_unit_visually_openai(analyzer, unit_id, model="gpt-6.2-sol"):
     img_b64 = render_unit_image(analyzer, unit_id)
     resp = client.responses.create(
         model=model,

@@ -518,4 +518,4 @@ See full working example at `examples/qlora_training.py` in the repository.
 - QLoRA paper: "QLoRA: Efficient Finetuning of Quantized LLMs" (Dettmers et al., 2023)
 - bitsandbytes GitHub: https://github.com/bitsandbytes-foundation/bitsandbytes
 - PEFT documentation: https://huggingface.co/docs/peft
-- FSDP+QLoRA guide: https://huggingface.co/blog/fsdp-qlora
+- FSDP+QLoRA guide: https://www.answer.ai/posts/2024-03-06-fsdp-qlora.html

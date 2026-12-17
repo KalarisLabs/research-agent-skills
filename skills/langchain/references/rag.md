@@ -176,7 +176,7 @@ docs = retriever.get_relevant_documents("What is Python?")
 from langchain.chains import RetrievalQA
 from langchain_anthropic import ChatAnthropic
 
-llm = ChatAnthropic(model="claude-sonnet-4-5-20250929")
+llm = ChatAnthropic(model="claude-sonnet-5-5")
 
 # Basic QA chain
 qa_chain = RetrievalQA.from_chain_type(

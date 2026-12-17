@@ -323,9 +323,9 @@ If applicable:
 
 | Conference | Main Content | References | Appendix |
 |------------|-------------|------------|----------|
-| NeurIPS 2025 | 9 pages | Unlimited | Unlimited (checklist separate) |
+| NeurIPS 2026 | 9 pages | Unlimited | Unlimited (checklist separate) |
 | ICML 2026 | 8 pages (+1 camera) | Unlimited | Unlimited |
-| ICLR 2026 | 9 pages (+1 camera) | Unlimited | Unlimited |
+| ICLR 2027 | 9 pages (+1 camera) | Unlimited | Unlimited |
 | ACL 2025 | 8 pages (long) | Unlimited | Unlimited |
 | AAAI 2026 | 7 pages (+1 camera) | Unlimited | Unlimited |
 | COLM 2025 | 9 pages (+1 camera) | Unlimited | Unlimited |
@@ -337,8 +337,8 @@ All ML/AI conference templates are in the `templates/` directory:
 ```
 templates/
 ├── icml2026/       # ICML 2026 official
-├── iclr2026/       # ICLR 2026 official
-├── neurips2025/    # NeurIPS 2025
+├── iclr2027/       # ICLR 2027 official
+├── neurips2026/    # NeurIPS 2026 official
 ├── acl/            # ACL style files
 ├── aaai2026/       # AAAI 2026
 └── colm2025/       # COLM 2025

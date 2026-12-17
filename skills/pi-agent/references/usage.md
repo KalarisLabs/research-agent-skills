@@ -117,9 +117,9 @@ Environment variables are documented separately in `references/environment-varia
 ```bash
 pi "List all .ts files in src/"
 pi --name "release audit" -p "Audit this repository"
-pi --model openai/gpt-4o "Help me refactor"
+pi --model openai/gpt-6.2-sol "Help me refactor"
 pi --model sonnet:high "Solve this complex problem"
-pi --models "claude-*,gpt-4o"
+pi --models "claude-*,gpt-6.2-sol"
 pi --tools read,grep,find,ls -p "Review the code"
 pi --exclude-tools ask_question
 ```

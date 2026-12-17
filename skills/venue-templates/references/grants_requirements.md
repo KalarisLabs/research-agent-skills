@@ -178,7 +178,7 @@ Use the current forms directory and due-date-specific instructions.
 ### Official starting points
 
 - Office of Science funding opportunities: https://science.osti.gov/grants
-- DOE funding opportunities: https://www.energy.gov/funding-financing
+- DOE funding opportunities: https://www.energy.gov/funding-opportunities
 - SAM.gov: https://sam.gov/content/opportunities
 
 DOE requirements vary substantially by Funding Opportunity Announcement. Extract exact rules for:

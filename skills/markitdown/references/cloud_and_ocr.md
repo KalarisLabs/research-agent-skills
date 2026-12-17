@@ -56,7 +56,7 @@ client = OpenAI()
 
 converter = MarkItDown(
     llm_client=client,
-    llm_model="gpt-4o",
+    llm_model="gpt-6.2-sol",
     llm_prompt=(
         "Describe the scientific figure. Transcribe visible labels, identify "
         "axes and units, and report trends without inventing missing values."
@@ -105,7 +105,7 @@ from openai import OpenAI
 converter = MarkItDown(
     enable_plugins=True,
     llm_client=OpenAI(),
-    llm_model="gpt-4o",
+    llm_model="gpt-6.2-sol",
     llm_prompt=(
         "Extract all visible text exactly. Preserve table rows, columns, "
         "symbols, signs, decimal points, and units. Do not summarize."

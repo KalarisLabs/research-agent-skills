@@ -59,7 +59,7 @@ client = OpenAI()
 @traceable
 def generate_response(prompt: str) -> str:
     response = client.chat.completions.create(
-        model="gpt-4o",
+        model="gpt-6.2-sol",
         messages=[{"role": "user", "content": prompt}]
     )
     return response.choices[0].message.content
@@ -79,7 +79,7 @@ client = wrap_openai(OpenAI())
 
 # All calls automatically traced
 response = client.chat.completions.create(
-    model="gpt-4o",
+    model="gpt-6.2-sol",
     messages=[{"role": "user", "content": "Hello!"}]
 )
 ```
@@ -273,7 +273,7 @@ from langchain_openai import ChatOpenAI
 from langchain_core.prompts import ChatPromptTemplate
 
 # Tracing enabled automatically with LANGSMITH_TRACING=true
-llm = ChatOpenAI(model="gpt-4o")
+llm = ChatOpenAI(model="gpt-6.2-sol")
 prompt = ChatPromptTemplate.from_messages([
     ("system", "You are a helpful assistant."),
     ("user", "{input}")

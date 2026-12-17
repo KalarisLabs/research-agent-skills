@@ -77,7 +77,7 @@ class SummarizerAgent(ae.BaseAgent):
 
         # 3. Call the LLM
         response = self.client.messages.create(
-            model="claude-sonnet-4-20250514",
+            model="claude-sonnet-5-5",
             max_tokens=1024,
             system=system,
             messages=[{"role": "user", "content": f"Summarize this:\n\n{task.input}"}],
@@ -90,7 +90,7 @@ class SummarizerAgent(ae.BaseAgent):
             output=output,
             steps=[{
                 "tool": "llm",
-                "model": "claude-sonnet-4-20250514",
+                "model": "claude-sonnet-5-5",
                 "input_tokens": response.usage.input_tokens,
                 "output_tokens": response.usage.output_tokens,
             }],
@@ -241,7 +241,7 @@ config = ae.EvolveConfig(
     evolve_skills=True,         # Discover summarization skills
     evolve_memory=True,         # Learn from failures
     holdout_ratio=0.2,          # 20% held out for validation
-    evolver_model="us.anthropic.claude-opus-4-6-v1",
+    evolver_model="anthropic.claude-opus-5-5",
     egl_threshold=0.02,         # Stop if < 2% improvement
     egl_window=4,               # Over 4 consecutive cycles
 )

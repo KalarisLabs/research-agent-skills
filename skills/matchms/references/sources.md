@@ -36,7 +36,7 @@ were checked against that environment.
 
 - [Documentation home](https://matchms.readthedocs.io/)
 - [Core package, Pipeline, Spectrum, and Scores](https://matchms.readthedocs.io/en/latest/api/matchms.html)
-- [Spectrum](https://matchms.readthedocs.io/en/latest/api/matchms.Spectrum.html)
+- [Spectrum](https://matchms.readthedocs.io/en/latest/api/matchms.spectrum.html)
 - [Filtering](https://matchms.readthedocs.io/en/latest/api/matchms.filtering.html)
 - [Importing](https://matchms.readthedocs.io/en/latest/api/matchms.importing.html)
 - [Exporting](https://matchms.readthedocs.io/en/latest/api/matchms.exporting.html)

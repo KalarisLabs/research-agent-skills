@@ -768,6 +768,6 @@ def rate_limited_extract(texts: list[str], schema: type[BaseModel]):
 
 ## Resources
 
-- **Outlines Documentation**: https://outlines-dev.github.io/outlines
+- **Outlines Documentation**: https://dottxt-ai.github.io/outlines/latest/
 - **Pydantic Documentation**: https://docs.pydantic.dev
 - **GitHub Examples**: https://github.com/outlines-dev/outlines/tree/main/examples
