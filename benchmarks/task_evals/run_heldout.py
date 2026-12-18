@@ -21,22 +21,20 @@ Usage (paid; uses your Claude Code login or ANTHROPIC_API_KEY):
 from __future__ import annotations
 
 import argparse
-import hashlib
 import json
 import math
 import random
 import re
-import shutil
-import subprocess
 import sys
 import tempfile
-import threading
 from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from checks import run_checks  # noqa: E402
+from backends import DEFAULT_API_KEY_ENV, DEFAULT_BASE_URL, Cache, Caller, make_backend, parse_model_spec  # noqa: E402
+from checks import run_checks, set_resolver_cache  # noqa: E402
+from metrics import MAX_ERROR_RATE, run_validity  # noqa: E402
 
 for _stream in (sys.stdout, sys.stderr):  # Windows consoles default to cp1252
     if hasattr(_stream, "reconfigure"):
@@ -63,56 +61,26 @@ virtue. Then pick a winner.
 Reply with JSON only: {{"score_A": n, "score_B": n, "winner": "A" | "B" | "tie", "reason": "one sentence"}}"""
 
 
-class Cache:
-    """Append-only JSONL cache of model calls keyed by a hash of (model, system file, prompt)."""
+class Models:
+    """Model specs mapped to backends, sharing one Caller (cache, retries, call stats, quota stop switch)."""
 
-    def __init__(self, path: Path):
-        """Initialise the instance."""
-        self.path, self.lock, self.data = path, threading.Lock(), {}
-        if path.exists():
-            for line in path.read_text(encoding="utf-8").splitlines():
-                if line.strip():
-                    rec = json.loads(line)
-                    self.data[rec["key"]] = rec
-        path.parent.mkdir(parents=True, exist_ok=True)
+    def __init__(self, caller: Caller, args: argparse.Namespace, workdir: str):
+        """Remember settings; backends are built lazily per spec."""
+        self.caller, self.args, self.workdir, self.backends = caller, args, workdir, {}
 
-    def get(self, key: str) -> dict | None:
-        """Get."""
-        return self.data.get(key)
-
-    def put(self, key: str, rec: dict) -> None:
-        """Handle put."""
-        rec = {"key": key, **rec}
-        with self.lock:
-            self.data[key] = rec
-            with self.path.open("a", encoding="utf-8") as f:
-                f.write(json.dumps(rec, ensure_ascii=False) + "\n")
+    def get(self, spec: str):
+        """(backend, model name) for a spec."""
+        if spec not in self.backends:
+            self.backends[spec] = make_backend(spec, base_url=self.args.base_url, api_key_env=self.args.api_key_env,
+                                               workdir=self.workdir, timeout=self.args.timeout)
+        return self.backends[spec]
 
 
-def call(cache: Cache, model: str, prompt: str, system_file: Path | None, workdir: str) -> dict:
-    """One `claude -p` call with tools and slash commands disabled; cached."""
+def call(models: Models, spec: str, prompt: str, system_file: Path | None) -> dict:
+    """One cached call. Errors carry error_kind and detail; after a quota error every later call is aborted."""
+    backend, model = models.get(spec)
     sys_text = system_file.read_text(encoding="utf-8") if system_file else ""
-    key = hashlib.sha256(f"{model}\0{sys_text}\0{prompt}".encode()).hexdigest()
-    hit = cache.get(key)
-    if hit and not hit.get("error"):
-        return hit
-    exe = shutil.which("claude")
-    if not exe:
-        sys.exit("claude CLI not found on PATH")
-    cmd = [exe, "-p", "--model", model, "--output-format", "json", "--disable-slash-commands", "--tools", "",
-           "--no-session-persistence"]
-    if system_file:
-        cmd += ["--append-system-prompt-file", str(system_file)]
-    try:
-        res = subprocess.run(cmd, input=prompt, capture_output=True, text=True, encoding="utf-8", timeout=900,
-                             cwd=workdir)
-        out = json.loads(res.stdout)
-        rec = {"model": model, "text": out.get("result", ""), "cost": out.get("total_cost_usd", 0.0),
-               "error": bool(out.get("is_error"))}
-    except (json.JSONDecodeError, subprocess.TimeoutExpired) as exc:
-        rec = {"model": model, "text": "", "cost": 0.0, "error": True, "detail": str(exc)[:300]}
-    cache.put(key, rec)
-    return rec
+    return models.caller.call(backend, model, prompt, sys_text, label=spec)
 
 
 def parse_verdict(text: str) -> dict | None:
@@ -130,15 +98,17 @@ def _mean_or_none(xs: list) -> float | None:
     return sum(xs) / len(xs) if all(isinstance(x, (int, float)) for x in xs) else None
 
 
-def judge_pair(cache: Cache, judge: str, task: dict, skill_ans: str, base_ans: str, workdir: str) -> dict:
+def judge_pair(models: Models, judge: str, task: dict, skill_ans: str, base_ans: str) -> dict:
     """Judge in both orders. Returns winner (skill/baseline/tie/error) and mean scores."""
     orders = []
     for skill_first in (True, False):
         a, b = (skill_ans, base_ans) if skill_first else (base_ans, skill_ans)
-        r = call(cache, judge, JUDGE.format(prompt=task["prompt"], rubric=task["rubric"], a=a, b=b), None, workdir)
+        r = call(models, judge, JUDGE.format(prompt=task["prompt"], rubric=task["rubric"], a=a, b=b), None)
         v = parse_verdict(r["text"]) if not r["error"] else None
         if v is None:
-            return {"winner": "error", "skill_score": None, "baseline_score": None}
+            detail = r.get("detail", "") if r["error"] else "unparseable verdict: " + r["text"][:200]
+            return {"winner": "error", "skill_score": None, "baseline_score": None, "error_stage": "judge",
+                    "error_kind": r.get("error_kind", "fatal") if r["error"] else "parse", "detail": detail}
         win = {"A": "skill" if skill_first else "baseline", "B": "baseline" if skill_first else "skill"}.get(
             v["winner"], "tie")
         s, bsc = (v["score_A"], v["score_B"]) if skill_first else (v["score_B"], v["score_A"])
@@ -189,20 +159,29 @@ def summarize(rows: list[dict]) -> dict:
     }
 
 
-def _parse_args() -> argparse.Namespace:
+def _parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     """Parse the command line for the held-out suite."""
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--answer-models", nargs="+", required=True)
-    ap.add_argument("--judge", required=True, help="primary judge model")
+    ap.add_argument("--answer-models", nargs="+", required=True,
+                    help="model specs: claude-haiku-4-5, or openai-compat:qwen3:8b[@http://host:port/v1]")
+    ap.add_argument("--judge", required=True, help="primary judge model spec")
     ap.add_argument("--alt-judge", help="judge used when the answer model equals --judge; also used for "
                     "judge-agreement on the first answer model")
     ap.add_argument("--skills", nargs="*", help="limit to these skills")
     ap.add_argument("--limit", type=int, help="first N tasks (smoke test)")
     ap.add_argument("--workers", type=int, default=6)
     ap.add_argument("--seed", type=int, default=0)
+    ap.add_argument("--base-url", default=DEFAULT_BASE_URL, help="default base URL for openai-compat specs")
+    ap.add_argument("--api-key-env", default=DEFAULT_API_KEY_ENV, help="env var holding the openai-compat API key")
+    ap.add_argument("--timeout", type=int, help="seconds per call")
+    ap.add_argument("--retries", type=int, default=3, help="retries for transient errors (rate limit, timeout)")
+    ap.add_argument("--max-error-rate", type=float, default=MAX_ERROR_RATE,
+                    help="a run with a larger share of errored calls is marked invalid (default 0.05)")
+    ap.add_argument("--dry-run", action="store_true", help="print the plan and call count, make no calls")
     ap.add_argument("--cache", type=Path, default=ROOT / ".cache" / "task-evals-heldout.jsonl")
+    ap.add_argument("--resolver-cache", type=Path, default=ROOT / ".cache" / "task-evals-resolver.json")
     ap.add_argument("--json", type=Path)
-    return ap.parse_args()
+    return ap.parse_args(argv)
 
 
 def _judges_for(args: argparse.Namespace, model: str) -> list[tuple[str, str]]:
@@ -216,14 +195,35 @@ def _judges_for(args: argparse.Namespace, model: str) -> list[tuple[str, str]]:
     return js
 
 
-def _run_one(args: argparse.Namespace, cache: Cache, workdir: str, model: str, t: dict) -> dict:
+def plan(args: argparse.Namespace, tasks: list[dict]) -> dict:
+    """Upper bound on model calls: 2 answers per task and 2 judge calls (both orders) per judge."""
+    rows = []
+    for m in args.answer_models:
+        judges = _judges_for(args, m)
+        rows.append({"model": m, "tasks": len(tasks), "answer_calls": 2 * len(tasks),
+                     "judge_calls": 2 * len(judges) * len(tasks), "judges": [j for _, j in judges]})
+    total = sum(r["answer_calls"] + r["judge_calls"] for r in rows)
+    claude = sum(r["answer_calls"] for r in rows if parse_model_spec(r["model"])[0] == "claude-cli") + sum(
+        2 * r["tasks"] for r in rows for j in r["judges"] if parse_model_spec(j)[0] == "claude-cli")
+    return {"rows": rows, "total_calls": total, "calls_to_claude_cli": claude}
+
+
+def _error_row(model: str, t: dict, stage: str, rec: dict) -> dict:
+    """Result row for a task whose answer call failed; keeps the reason."""
+    return {"model": model, "skill": t["skill"], "id": t["id"], "winner": "error", "skill_score": None,
+            "baseline_score": None, "checks_total": 0, "checks_pass_skill": 0, "checks_pass_baseline": 0,
+            "error_stage": stage, "error_kind": rec.get("error_kind", "fatal"), "detail": rec.get("detail", "")}
+
+
+def _run_one(args: argparse.Namespace, models: Models, model: str, t: dict) -> dict:
     """Generate baseline and skill answers for one task, run checks and judge them."""
     skill_md = ROOT / "skills" / t["skill"] / "SKILL.md"
-    base = call(cache, model, t["prompt"], None, workdir)
-    with_skill = call(cache, model, t["prompt"], skill_md, workdir)
-    if base["error"] or with_skill["error"]:
-        return {"model": model, "skill": t["skill"], "id": t["id"], "winner": "error", "skill_score": None,
-                "baseline_score": None, "checks_total": 0, "checks_pass_skill": 0, "checks_pass_baseline": 0}
+    base = call(models, model, t["prompt"], None)
+    if base["error"]:
+        return _error_row(model, t, "answer-baseline", base)
+    with_skill = call(models, model, t["prompt"], skill_md)
+    if with_skill["error"]:
+        return _error_row(model, t, "answer-skill", with_skill)
     cs, cb = run_checks(with_skill["text"], t["checks"]), run_checks(base["text"], t["checks"])
     row = {"model": model, "skill": t["skill"], "id": t["id"],
            "checks_total": int(bool(t["checks"])), "checks_skill": cs, "checks_baseline": cb,
@@ -231,7 +231,7 @@ def _run_one(args: argparse.Namespace, cache: Cache, workdir: str, model: str, t
            "checks_pass_baseline": int(bool(cb) and all(cb.values())),
            "answer_cost_usd": base["cost"] + with_skill["cost"]}
     for role, jm in _judges_for(args, model):
-        v = judge_pair(cache, jm, t, with_skill["text"], base["text"], workdir)
+        v = judge_pair(models, jm, t, with_skill["text"], base["text"])
         if role == "primary":
             row.update(v, judge=jm)
         else:
@@ -239,17 +239,18 @@ def _run_one(args: argparse.Namespace, cache: Cache, workdir: str, model: str, t
     return row
 
 
-def _run_jobs(args: argparse.Namespace, cache: Cache, workdir: str, tasks: list[dict]) -> list[dict]:
+def _run_jobs(args: argparse.Namespace, models: Models, tasks: list[dict]) -> list[dict]:
     """Run every (model, task) job on a thread pool, printing progress, and return the result rows."""
     rows: list[dict] = []
     jobs = [(m, t) for m in args.answer_models for t in tasks]
     with ThreadPoolExecutor(max_workers=args.workers) as pool:
-        futs = {pool.submit(_run_one, args, cache, workdir, m, t): (m, t["id"]) for m, t in jobs}
+        futs = {pool.submit(_run_one, args, models, m, t): (m, t["id"]) for m, t in jobs}
         for i, fut in enumerate(as_completed(futs), 1):
             r = fut.result()
             rows.append(r)
+            why = f" [{r.get('error_kind')}: {str(r.get('detail', ''))[:60]}]" if r["winner"] == "error" else ""
             print(f"[{i}/{len(jobs)}] {r['winner']:<8} {r['model']:<28} {r['id']:<8} "
-                  f"checks skill={r['checks_pass_skill']} base={r['checks_pass_baseline']}", flush=True)
+                  f"checks skill={r['checks_pass_skill']} base={r['checks_pass_baseline']}{why}", flush=True)
     return rows
 
 
@@ -266,16 +267,20 @@ def _summarize_by_skill(rows: list[dict], tasks: list[dict], models: list[str]) 
 
 
 def _build_report(args: argparse.Namespace, data: dict, tasks: list[dict], rows: list[dict],
-                  by_model: dict[str, dict]) -> tuple[dict, dict]:
+                  by_model: dict[str, dict], stats: dict) -> tuple[dict, dict]:
     """Assemble the JSON report and the judge-agreement summary."""
     by_skill_model = _summarize_by_skill(rows, tasks, args.answer_models)
     agree = [r for r in rows if r.get("agreement_winner") not in (None, "error") and r["winner"] != "error"]
     agreement = {"pairs": len(agree), "same_winner": sum(r["winner"] == r["agreement_winner"] for r in agree)}
     order_agree = [r for r in rows if "order_agree" in r]
+    validity = run_validity(sum(stats["calls"].values()), sum(stats["errors"].values()), args.max_error_rate)
+    per_model_validity = {m: run_validity(stats["calls"].get(m, 0), stats["errors"].get(m, 0), args.max_error_rate)
+                          for m in stats["calls"]}
     report = {
         "suite": str(TASKS.relative_to(ROOT)).replace("\\", "/"), "provenance": data["provenance"],
         "answer_models": args.answer_models, "judge": args.judge, "alt_judge": args.alt_judge,
         "judging": "blind, both answer orders; a winner counts only if both orders agree",
+        "validity": validity, "validity_by_model": per_model_validity, "call_stats": stats,
         "by_model": by_model, "by_skill": by_skill_model, "judge_agreement": agreement,
         "order_consistency": sum(r["order_agree"] for r in order_agree) / max(len(order_agree), 1),
         "answer_cost_usd": round(sum(r.get("answer_cost_usd", 0) for r in rows), 2),
@@ -284,8 +289,8 @@ def _build_report(args: argparse.Namespace, data: dict, tasks: list[dict], rows:
     return report, agreement
 
 
-def _print_summary(by_model: dict[str, dict], agreement: dict) -> None:
-    """Print the per-model summary lines and the judge agreement."""
+def _print_summary(by_model: dict[str, dict], agreement: dict, validity: dict, stats: dict) -> None:
+    """Print the per-model summary lines, the judge agreement and the run validity."""
     for m, s in by_model.items():
         lo, hi = s["win_rate_ci95"]
         print(f"\n{m}: skill {s['skill_wins']} / baseline {s['baseline_wins']} / tie {s['ties']} "
@@ -294,24 +299,37 @@ def _print_summary(by_model: dict[str, dict], agreement: dict) -> None:
               f"{s['checks_pass_baseline']:.2f}; errors {s['errors']}")
     if agreement["pairs"]:
         print(f"judge agreement: {agreement['same_winner']}/{agreement['pairs']}")
+    print(f"\nvalidity: {'VALID' if validity['valid'] else 'INVALID - ' + validity['invalid_reason']}")
+    if stats["abort_reason"]:
+        print(f"aborted: {stats['abort_reason']}")
+    for kind, sample in stats["error_samples"].items():
+        print(f"  {kind} error, e.g.: {sample[:160]}")
 
 
-def main() -> int:
+def main(argv: list[str] | None = None) -> int:
     """Run the held-out suite for each answer model and write per-model, per-skill and per-task results."""
-    args = _parse_args()
+    args = _parse_args(argv)
     data = json.loads(TASKS.read_text(encoding="utf-8"))
     tasks = [t for t in data["tasks"] if not args.skills or t["skill"] in args.skills][: args.limit]
     random.Random(args.seed).shuffle(tasks)  # spread skills across workers  # noqa: S311
-    cache = Cache(args.cache)
-    workdir = tempfile.mkdtemp(prefix="heldout-")
-    rows = _run_jobs(args, cache, workdir, tasks)
+    p = plan(args, tasks)
+    for r in p["rows"]:
+        print(f"{r['model']:<52} tasks {r['tasks']:>4}  answer calls {r['answer_calls']:>5}  "
+              f"judge calls {r['judge_calls']:>5}  judges {', '.join(r['judges'])}")
+    print(f"at most {p['total_calls']} model calls ({p['calls_to_claude_cli']} through the claude CLI)")
+    if args.dry_run:
+        return 0
+    set_resolver_cache(args.resolver_cache)
+    models = Models(Caller(Cache(args.cache), retries=args.retries), args, tempfile.mkdtemp(prefix="heldout-"))
+    rows = _run_jobs(args, models, tasks)
+    stats = models.caller.stats()
     by_model = {m: summarize([r for r in rows if r["model"] == m]) for m in args.answer_models}
-    report, agreement = _build_report(args, data, tasks, rows, by_model)
-    _print_summary(by_model, agreement)
+    report, agreement = _build_report(args, data, tasks, rows, by_model, stats)
+    _print_summary(by_model, agreement, report["validity"], stats)
     if args.json:
         args.json.parent.mkdir(parents=True, exist_ok=True)
         args.json.write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-    return 0
+    return 0 if report["validity"]["valid"] else 1
 
 
 if __name__ == "__main__":

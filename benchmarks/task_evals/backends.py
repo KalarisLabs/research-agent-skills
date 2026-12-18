@@ -112,8 +112,8 @@ class ClaudeCLIBackend(Backend):
         exe = self.exe or shutil.which("claude")
         if not exe:
             raise FileNotFoundError("claude CLI not found on PATH (install Claude Code and log in)")
-        cmd = [exe, "-p", "--model", model, "--output-format", "json", "--disable-slash-commands", "--tools", "",
-               "--no-session-persistence", "--strict-mcp-config"]
+        cmd = [exe, "-p", *(["--model", model] if model else []), "--output-format", "json",
+               "--disable-slash-commands", "--tools", "", "--no-session-persistence", "--strict-mcp-config"]
         if system:
             cmd += ["--append-system-prompt-file", str(self._system_file(system))]
         if self.budget_usd:
