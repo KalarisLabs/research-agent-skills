@@ -36,7 +36,8 @@ sources:
     layout: nested          # NN-category/<skill>/SKILL.md; folder is renamed to frontmatter `name`
     root: .
     include_glob: "[0-2]*"
-    exclude: {}
+    exclude:
+      autogpt-agents: "Deprecated in wave-0 consolidation: consumer agent platform; no research workflow depends on it"
     # Files dropped after copy (paths relative to skills/). Compiled PDFs are build
     # outputs; one carries a /OpenAction auto-run entry flagged by skill scanners.
     exclude_files:

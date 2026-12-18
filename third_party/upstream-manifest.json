@@ -130,14 +130,6 @@
       "license": "MIT"
     },
     {
-      "name": "autogpt-agents",
-      "source": "upstream-b",
-      "path": "14-agents/autogpt",
-      "category": "llm-applications",
-      "rewrite_status": "imported",
-      "license": "MIT"
-    },
-    {
       "name": "autoresearch",
       "source": "upstream-b",
       "path": "0-autoresearch-skill",

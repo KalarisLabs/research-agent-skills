@@ -8,5 +8,6 @@
 renamed: {}
 
 deprecated:
+  autogpt-agents: consumer agent platform; no research workflow depends on it
   dhdna-profiler: cognitive fingerprinting of authors has no validated research use and is an integrity risk
   market-research-reports: business market sizing is outside the academic research scope
