@@ -50,7 +50,7 @@ assign:
   lab-automation: [benchling-integration, dnanexus-integration, labarchive-integration, latchbio-integration,
     omero-integration, opentrons-integration, protocolsio-integration, pylabrobot, ginkgo-cloud-lab, fictiv,
     lab-hardware-cad]
-  research-automation: [autoskill, pi-agent, arbor, autoresearch, ara-compiler, ara-research-manager, ara-rigor-reviewer]
+  research-automation: [autoskill, arbor, autoresearch, ara-compiler, ara-research-manager, ara-rigor-reviewer]
 
 # Nested-layout fallback: source folder prefix -> category.
 by_prefix:

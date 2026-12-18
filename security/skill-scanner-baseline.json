@@ -55,7 +55,6 @@
     "paper-lookup|PIPELINE_TAINT_FLOW|skill.md",
     "paperclip|CORRELATED_NETWORK_EXECUTION_FLOW|skill.md",
     "paperclip|PIPELINE_TAINT_FLOW|skill.md",
-    "pi-agent|YARA_prompt_injection_generic|references/sdk.md",
     "prompt-guard|MDBLOCK_PYTHON_EVAL_EXEC|skill.md",
     "prompt-guard|PROMPT_INJECTION_IGNORE_INSTRUCTIONS|skill.md",
     "prompt-guard|PROMPT_INJECTION_UNRESTRICTED_MODE|skill.md",

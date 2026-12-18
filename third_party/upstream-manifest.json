@@ -1306,14 +1306,6 @@
       "license": "MIT"
     },
     {
-      "name": "pi-agent",
-      "source": "upstream-a",
-      "path": "skills/pi-agent",
-      "category": "research-automation",
-      "rewrite_status": "imported",
-      "license": "MIT"
-    },
-    {
       "name": "pinecone",
       "source": "upstream-b",
       "path": "15-rag/pinecone",
