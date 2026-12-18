@@ -1,0 +1,10 @@
+# Old skill name -> current skill name, for skills folded into another skill or removed.
+# Consumers (catalog, CLI install, docs redirects) resolve an old install name through this file.
+#   renamed:    old -> new: the old skill's content now lives in the new skill (usually references/<tool>.md).
+#   deprecated: old -> null with a reason: removed without a successor; installs should fail with the reason.
+# Upstream skills listed here are kept out of re-imports by third_party/sources.yaml (`merges:` / `exclude:`).
+# tests/test_aliases.py checks that every target exists and every old name is gone from skills/.
+
+renamed: {}
+
+deprecated: {}

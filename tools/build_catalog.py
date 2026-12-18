@@ -153,6 +153,12 @@ def _first_sentence(text: str, limit: int = 160) -> str:
 def build_index(skills: list[Skill], cats: dict, manifest: dict) -> dict:
     """Build index."""
     origin = {s["name"]: s["rewrite_status"] for s in manifest.get("skills", [])}
+    # Hosts that carry upstream text (folded skills or a protected rewrite) are adapted, not original.
+    for s in manifest.get("skills", []):
+        if s["rewrite_status"] == "merged":
+            origin[s["merged_into"]] = "imported"
+        elif s.get("retains_upstream_content"):
+            origin[s["name"]] = "imported"
     entries = []
     for s in skills:
         md = s.metadata
@@ -344,10 +350,14 @@ def graph_to_graphml(graph: dict) -> str:
 
 def build_notices(manifest: dict) -> str:
     """Build notices."""
-    by_source: dict[str, list[str]] = defaultdict(list)
+    by_source: dict[str, set[str]] = defaultdict(set)
+    folded: dict[str, list[str]] = defaultdict(list)
     for s in manifest.get("skills", []):
-        if s["rewrite_status"] == "imported":
-            by_source[s["source"]].append(s["name"])
+        if s["rewrite_status"] == "imported" or s.get("retains_upstream_content"):
+            by_source[s["source"]].add(s["name"])
+        elif s["rewrite_status"] == "merged":
+            by_source[s["source"]].add(s["merged_into"])
+            folded[s["source"]].append(f"`{s['name']}` -> `{s['merged_into']}`")
     lines = [
         "# Third-Party Notices",
         "",
@@ -370,7 +380,9 @@ def build_notices(manifest: dict) -> str:
         lines += [f"## {src['repo'].removesuffix('.git').split('github.com/')[-1]}", "",
                   f"- Source: {src['repo'].removesuffix('.git')} (revision `{src['ref'][:12]}`)",
                   f"- {src['copyright']}",
-                  f"- Skills ({len(names)}): {', '.join(f'`{n}`' for n in names)}", "",
+                  f"- Skills ({len(names)}): {', '.join(f'`{n}`' for n in names)}",
+                  *([f"- Folded into the skills above: {', '.join(sorted(folded[src['id']]))}"]
+                    if folded.get(src["id"]) else []), "",
                   "```text", lic, "```", ""]
     return "\n".join(lines).rstrip() + "\n"
 

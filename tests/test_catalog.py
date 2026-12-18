@@ -64,8 +64,10 @@ def test_notices_cover_all_imported_skills():
     manifest = json.loads((ROOT / "third_party" / "upstream-manifest.json").read_text(encoding="utf-8"))
     notices = (ROOT / "THIRD_PARTY_NOTICES.md").read_text(encoding="utf-8")
     for s in manifest["skills"]:
-        if s["rewrite_status"] == "imported":
+        if s["rewrite_status"] == "imported" or s.get("retains_upstream_content"):
             assert f"`{s['name']}`" in notices
+        elif s["rewrite_status"] == "merged":  # folded skills are credited under their host
+            assert f"`{s['name']}` -> `{s['merged_into']}`" in notices
     for src in manifest["sources"]:
         assert src["copyright"] in notices
 

@@ -23,6 +23,8 @@ sources:
       phylogenetics: "License unknown - pending review"
       primekg: "License unknown - pending review"
     renames: {}
+    # Folded into another skill (final name -> host); see third_party/aliases.yaml.
+    merges: {}
 
   - id: upstream-b
     repo: https://github.com/orchestra-research/AI-research-SKILLs.git
@@ -43,6 +45,8 @@ sources:
       # Collides with upstream-a `pytorch-lightning`.
       08-distributed-training/pytorch-lightning: pytorch-lightning-distributed
       0-autoresearch-skill: autoresearch
+    # Folded into another skill (final name -> host); see third_party/aliases.yaml.
+    merges: {}
 
 # Skills whose SKILL.md exceeds the 500-line budget are allowed temporarily;
 # see tools/size_baseline.txt. New skills must stay within budget.

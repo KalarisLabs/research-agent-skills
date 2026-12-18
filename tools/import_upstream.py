@@ -5,7 +5,11 @@ Usage:
     uv run tools/import_upstream.py --source-dir D  # use existing checkouts D/<source-id>
 
 Idempotent: re-running with the same pins produces no diff. Skills marked
-`rewrite_status: original` in the manifest are never overwritten.
+`rewrite_status: original` in the manifest are never overwritten (add `retains_upstream_content: true`
+when the rewrite still carries upstream text, so THIRD_PARTY_NOTICES keeps crediting it).
+Upstream skills listed under a source's `merges:` (final name -> host skill) are not copied: their content
+lives in the host's references/, the manifest records them as `rewrite_status: merged` with `merged_into`,
+and third_party/aliases.yaml maps the old name to the host. `exclude:` keys may be upstream paths or final names.
 Outputs: skills/<name>/, third_party/upstream-manifest.json.
 """
 
@@ -165,8 +169,16 @@ def _import_one(source: dict, rel: str, skill_dir: Path, cats: dict, state: dict
     if top in source.get("exclude", {}) or rel in source.get("exclude", {}):
         return None
     name = final_name(source, rel, skill_dir)
+    if name in source.get("exclude", {}):
+        return None
     if not NAME_RE.match(name) or len(name) > 64:
         sys.exit(f"invalid skill name '{name}' from {source['id']}:{rel}; add a rename")
+    host = source.get("merges", {}).get(name)
+    if host:
+        # Folded into another skill: not copied, but kept in the manifest so its licence notice is still
+        # reproduced (credited under the host) and so the old name resolves through third_party/aliases.yaml.
+        return {"name": name, "source": source["id"], "path": f"{source.get('root', '.')}/{rel}".lstrip("./"),
+                "rewrite_status": "merged", "merged_into": host}
     seen = state["seen"]
     if name in seen:
         sys.exit(f"name collision '{name}': {seen[name]} vs {source['id']}:{rel}; add a rename")
@@ -176,6 +188,8 @@ def _import_one(source: dict, rel: str, skill_dir: Path, cats: dict, state: dict
              "category": category, "rewrite_status": "imported"}
     if name in state["protected"]:
         entry["rewrite_status"] = "original"
+        if name in state["retains"]:
+            entry["retains_upstream_content"] = True
         return entry
     dest = SKILLS_DIR / name
     if dest.exists() and state["old"]["skills"] and name not in state["previously_imported"]:
@@ -209,8 +223,10 @@ def main() -> None:
     cats = load_yaml(THIRD_PARTY / "categories.yaml")
     old = json.loads(MANIFEST.read_text(encoding="utf-8")) if MANIFEST.exists() else {"skills": []}
     protected = {s["name"] for s in old["skills"] if s.get("rewrite_status") == "original"}
-    previously_imported = {s["name"] for s in old["skills"]} - protected
-    state = {"old": old, "protected": protected, "previously_imported": previously_imported, "seen": {}}
+    retains = {s["name"] for s in old["skills"] if s.get("retains_upstream_content")}
+    previously_imported = {s["name"] for s in old["skills"] if s.get("rewrite_status") == "imported"}
+    state = {"old": old, "protected": protected, "retains": retains, "previously_imported": previously_imported,
+             "seen": {}}
 
     entries = []
     for source in config["sources"]:

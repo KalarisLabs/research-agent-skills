@@ -30,3 +30,12 @@ def test_changelog_only_checks_the_unreleased_section(tmp_path, monkeypatch):
     monkeypatch.setattr(csc, "ROOT", tmp_path)
     monkeypatch.setattr(csc, "FILES", ["CHANGELOG.md"])
     assert [f[1] for f in csc.scan(283)] == [2]
+
+
+def test_totals_above_the_real_count_are_stale(tmp_path, monkeypatch):
+    doc = tmp_path / "README.md"
+    doc.write_text("Browse all 283 skills.\nA procedure added to 186 skills.\n", encoding="utf-8")
+    monkeypatch.setattr(csc, "ROOT", tmp_path)
+    monkeypatch.setattr(csc, "FILES", ["README.md"])
+    found = csc.scan(221)
+    assert [f[1] for f in found] == [1] and "221 skills" in found[0][3]
