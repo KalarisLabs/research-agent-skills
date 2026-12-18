@@ -39,6 +39,7 @@ sources:
     root: .
     include_glob: "[0-2]*"
     exclude:
+      audiocraft-audio-generation: "Deprecated in wave-0 consolidation: music and sound generation has negligible academic research demand; last upstream release 2024-06"
       autogpt-agents: "Deprecated in wave-0 consolidation: consumer agent platform; no research workflow depends on it"
     # Files dropped after copy (paths relative to skills/). Compiled PDFs are build
     # outputs; one carries a /OpenAction auto-run entry flagged by skill scanners.

@@ -122,14 +122,6 @@
       "license": "BSD-3-Clause license"
     },
     {
-      "name": "audiocraft-audio-generation",
-      "source": "upstream-b",
-      "path": "18-multimodal/audiocraft",
-      "category": "multimodal-and-emerging",
-      "rewrite_status": "imported",
-      "license": "MIT"
-    },
-    {
       "name": "autoresearch",
       "source": "upstream-b",
       "path": "0-autoresearch-skill",
