@@ -1,16 +1,3 @@
-diff --git a/skills/literature-review/SKILL.md b/skills/literature-review/SKILL.md
-index 41b166b..e7408ee 100644
---- a/skills/literature-review/SKILL.md
-+++ b/skills/literature-review/SKILL.md
-@@ -45,7 +45,7 @@ This is not optional. Literature reviews without visual elements are incomplete.
- **How to generate figures:**
- - Use the **scientific-schematics** skill to generate AI-powered publication-quality diagrams
- - Simply describe your desired diagram in natural language
--- Nano Banana Pro will automatically generate, review, and refine the schematic
-+- The schematics skill generates, reviews, and refines the diagram automatically
- 
- **How to generate schematics:**
- ```bash
 diff --git a/skills/unsloth/references/llms-full.md b/skills/unsloth/references/llms-full.md
 index d6b3404..0f48fc9 100644
 --- a/skills/unsloth/references/llms-full.md

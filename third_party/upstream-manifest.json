@@ -870,7 +870,7 @@
       "source": "upstream-a",
       "path": "skills/literature-review",
       "category": "literature-review",
-      "rewrite_status": "imported",
+      "rewrite_status": "original",
       "license": "MIT"
     },
     {
@@ -998,7 +998,7 @@
       "source": "upstream-b",
       "path": "20-ml-paper-writing/ml-paper-writing",
       "category": "research-writing",
-      "rewrite_status": "imported",
+      "rewrite_status": "original",
       "license": "MIT"
     },
     {
@@ -1686,7 +1686,7 @@
       "source": "upstream-a",
       "path": "skills/scientific-writing",
       "category": "research-writing",
-      "rewrite_status": "imported",
+      "rewrite_status": "original",
       "license": "MIT"
     },
     {
@@ -1886,7 +1886,7 @@
       "source": "upstream-b",
       "path": "20-ml-paper-writing/systems-paper-writing",
       "category": "research-writing",
-      "rewrite_status": "imported",
+      "rewrite_status": "original",
       "license": "MIT"
     },
     {
