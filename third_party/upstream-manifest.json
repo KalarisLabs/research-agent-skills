@@ -938,14 +938,6 @@
       "license": "Apache-2.0"
     },
     {
-      "name": "market-research-reports",
-      "source": "upstream-a",
-      "path": "skills/market-research-reports",
-      "category": "research-writing",
-      "rewrite_status": "imported",
-      "license": "MIT"
-    },
-    {
       "name": "markitdown",
       "source": "upstream-a",
       "path": "skills/markitdown",

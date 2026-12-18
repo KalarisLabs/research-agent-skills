@@ -7,4 +7,5 @@
 
 renamed: {}
 
-deprecated: {}
+deprecated:
+  market-research-reports: business market sizing is outside the academic research scope

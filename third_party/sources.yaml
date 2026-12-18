@@ -11,6 +11,7 @@ sources:
     layout: flat            # skills/<name>/SKILL.md
     root: skills
     exclude:
+      market-research-reports: "Deprecated in wave-0 consolidation: business market sizing is outside the academic research scope"
       # Not MIT: redistribution restricted.
       docx: "Proprietary (Anthropic, PBC) - redistribution not permitted"
       pdf: "Proprietary (Anthropic, PBC) - redistribution not permitted"

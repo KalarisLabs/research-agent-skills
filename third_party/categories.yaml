@@ -24,7 +24,7 @@ categories:
 
 assign:
   research-writing: [scientific-writing, research-grants, peer-review, scholar-evaluation, scientific-critical-thinking,
-    markdown-mermaid-writing, market-research-reports, ml-paper-writing, systems-paper-writing, dhdna-profiler]
+    markdown-mermaid-writing, ml-paper-writing, systems-paper-writing, dhdna-profiler]
   journal-formats: [venue-templates]
   literature-review: [literature-review, citation-management, pyzotero, paper-lookup, research-lookup, bgpt-paper-search,
     paperzilla, paperclip, exa-search, parallel-web, open-notebook, liteparse, markitdown]
