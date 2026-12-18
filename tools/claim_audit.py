@@ -11,16 +11,19 @@ the code:
   missing-service  a service named in a "Queries/Searches/Resolves ..." description sentence is never contacted
   missing-status   a value in a "Status" column of a table never appears in the skill's scripts
 
-Scope: original skills (those not imported from upstream), where the maintainers own both text and code.
-Findings that are intentional go in `security/claim-audit-ignore.txt` as `<skill>:<kind>:<token>  # reason`.
+Scope: original skills by default; `--all` adds imported skills. Findings that are intentional go in
+`security/claim-audit-ignore.txt` as `<skill>:<kind>:<token>  # reason`. Known findings in imported skills that
+are reviewed but not fixed yet go in `security/claim-audit-baseline.txt` (same format); CI runs
+`--all --baseline`, so a new finding anywhere fails, and so does a baseline entry whose finding was fixed.
+Fix imported skills through third_party/patches/, never by editing skills/ directly.
 
 Usage:
     uv run tools/claim_audit.py                    # all original skills
-    uv run tools/claim_audit.py --all              # imported skills too (noisy, advisory)
+    uv run tools/claim_audit.py --all --baseline   # every skill, minus reviewed findings (the CI gate)
     uv run tools/claim_audit.py skills/foo ...     # specific skills
     uv run tools/claim_audit.py --json report.json
 
-Exit code 1 if any finding survives the ignore list.
+Exit code 1 if any finding survives the ignore list and baseline, or a baseline entry is stale.
 """
 
 from __future__ import annotations
@@ -36,6 +39,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from common import ROOT, SKILLS_DIR, THIRD_PARTY, split_frontmatter  # noqa: E402
 
 IGNORE_FILE = ROOT / "security" / "claim-audit-ignore.txt"
+BASELINE_FILE = ROOT / "security" / "claim-audit-baseline.txt"
 HOST_RE = re.compile(r"\b((?:[a-z0-9-]+\.)+(?:org|com|gov|io|net|edu|ac\.uk|eu))\b", re.I)
 SCRIPT_REF_RE = re.compile(r"(?<![\w/.-])scripts/([A-Za-z0-9_.-]+\.(?:py|sh|js|R|r))")
 FLAG_RE = re.compile(r"(?<![\w-])(--[a-z][a-z0-9-]*)")
@@ -56,12 +60,13 @@ def original_skills() -> set[str]:
     return {p.name for p in SKILLS_DIR.iterdir() if (p / "SKILL.md").exists()} - imported
 
 
-def load_ignores() -> set[str]:
-    """Return the `skill:kind:token` entries to skip."""
-    if not IGNORE_FILE.exists():
+def load_ignores(path: Path | None = None) -> set[str]:
+    """Return the `skill:kind:token` entries to skip (default: the ignore file)."""
+    path = path or IGNORE_FILE
+    if not path.exists():
         return set()
     out = set()
-    for line in IGNORE_FILE.read_text(encoding="utf-8").splitlines():
+    for line in path.read_text(encoding="utf-8").splitlines():
         line = line.split("#", 1)[0].strip()
         if line:
             out.add(line)
@@ -105,13 +110,15 @@ def audit_skill(skill: Path) -> list[dict]:
         if ref not in sources:
             add("missing-script", ref, f"SKILL.md names scripts/{ref}, which does not exist")
     for line in body.splitlines():
-        for script in SCRIPT_REF_RE.findall(line):
-            src = sources.get(script)
-            if src is None:
+        for m in SCRIPT_REF_RE.finditer(line):
+            script = m.group(1)
+            if script not in sources:
                 continue
-            for flag in FLAG_RE.findall(line):
-                if flag not in {"--help", "--version"} and f'"{flag}"' not in src and f"'{flag}'" not in src:
-                    add("missing-flag", flag, f"`{script}` is run with {flag}, which the script does not define")
+            # Only flags after the script name belong to it (`uv run --with pkg python scripts/x.py --flag`).
+            # A flag defined by a sibling script counts: dispatchers forward argv to their subcommands.
+            for flag in FLAG_RE.findall(line[m.end():]):
+                if flag not in {"--help", "--version"} and f'"{flag}"' not in blob and f"'{flag}'" not in blob:
+                    add("missing-flag", flag, f"`{script}` is run with {flag}, which no bundled script defines")
     if sources:
         hosts = {h.lower() for h in HOST_RE.findall(str(meta.get("compatibility", "")))} - GENERIC_HOSTS
         for host in sorted(hosts):
@@ -133,6 +140,9 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("skills", nargs="*", help="skill folders (default: all original skills)")
     ap.add_argument("--all", action="store_true", help="include imported skills")
     ap.add_argument("--json", metavar="PATH")
+    ap.add_argument("--baseline", metavar="PATH", type=Path, nargs="?", const=BASELINE_FILE,
+                    help=f"skip reviewed findings listed in PATH (default {BASELINE_FILE.relative_to(ROOT)}); "
+                         "entries that no longer match fail the run so the baseline shrinks as fixes land")
     args = ap.parse_args(argv)
     if args.skills:
         paths = [Path(s) for s in args.skills]
@@ -140,17 +150,26 @@ def main(argv: list[str] | None = None) -> int:
         names = {p.name for p in SKILLS_DIR.iterdir() if (p / "SKILL.md").exists()}
         paths = [SKILLS_DIR / n for n in sorted(names if args.all else original_skills())]
     ignores = load_ignores()
-    findings = []
+    baseline = load_ignores(args.baseline) if args.baseline else set()
+    findings, seen = [], set()
     for p in paths:
         for f in audit_skill(p):
-            if f"{f['skill']}:{f['kind']}:{f['token']}" not in ignores:
+            key = f"{f['skill']}:{f['kind']}:{f['token']}"
+            seen.add(key)
+            if key not in ignores and key not in baseline:
                 findings.append(f)
     for f in findings:
         print(f"{f['skill']}: {f['kind']} {f['token']}: {f['detail']}")
+    audited = {p.name for p in paths}
+    stale = sorted(k for k in baseline if k.split(":", 1)[0] in audited and k not in seen)
+    for key in stale:
+        print(f"stale baseline entry (fixed? remove it from {args.baseline}): {key}")
     if args.json:
         Path(args.json).write_text(json.dumps(findings, indent=2) + "\n", encoding="utf-8")
-    print(f"{len(paths)} skills audited, {len(findings)} claim(s) the code does not support")
-    return 1 if findings else 0
+    known = len({k for k in seen if k in baseline})
+    print(f"{len(paths)} skills audited, {len(findings)} claim(s) the code does not support"
+          + (f" ({known} reviewed in the baseline, {len(stale)} stale baseline entries)" if args.baseline else ""))
+    return 1 if findings or stale else 0
 
 
 if __name__ == "__main__":

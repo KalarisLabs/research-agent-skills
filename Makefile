@@ -2,7 +2,7 @@
 # so the same commands work without make (see CONTRIBUTING.md).
 .DEFAULT_GOAL := help
 .PHONY: help setup check validate claims lint security test cli catalog quality bench-triggers bench-citations \
-        bench-slop bench-tasks charts charts-check docs docs-serve import clean
+        bench-slop bench-tasks charts charts-check docs docs-serve import clean freshness staleness
 
 help: ## Show available targets
 	@grep -E '^[a-zA-Z_-]+:.*?## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*?## "} {printf "  \033[36m%-16s\033[0m %s\n", $$1, $$2}'
@@ -19,9 +19,16 @@ validate: ## Agent Skills spec + repository policy
 lint: ## Ruff for tooling, tests and benchmarks
 	uv run ruff check tools tests benchmarks
 
-claims: ## Skills may only promise what their scripts do; docs may only quote the real skill count
-	uv run tools/claim_audit.py
+claims: ## Skills may only promise what their scripts do; docs quote the real skill count; facts are unexpired
+	uv run tools/claim_audit.py --all --baseline
 	uv run tools/check_skill_count.py
+	uv run tools/check_volatile_facts.py
+
+freshness: ## Re-fetch every facts.yaml source and check the quotes still appear (network)
+	uv run tools/check_volatile_facts.py --fetch --markdown stale-facts.md
+
+staleness: ## Report retired model IDs, EOL Python pins and past "upcoming" dates (report only)
+	uv run tools/staleness_scan.py --json benchmarks/results/staleness.json --markdown benchmarks/results/staleness.md
 
 security: ## Prompt-injection lint and provenance guard
 	uv run tools/lint_injection.py

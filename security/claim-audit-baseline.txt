@@ -1,0 +1,23 @@
+# Reviewed claim-audit findings in imported skills (tools/claim_audit.py --all --baseline).
+# Format: <skill>:<kind>:<token>  # reason, review date
+# CI fails on any finding not listed here and on any entry here that no longer matches, so delete an
+# entry in the same change that fixes it (fixes to imported skills go through third_party/patches/).
+#
+# History: 29 findings in 10 skills on 2026-12-18. 18 missing-flag findings were audit false positives
+# (launcher flags such as `uv run --with`, and dispatcher scripts whose subcommands define the flags) and were
+# fixed in the tool. Patch post-0102 fixed bulk-rnaseq, implementing-llms-litgpt and long-context.
+#
+# The entries below name scripts that live in the upstream project repository the skill tells the user to
+# clone, not in the skill. Each was confirmed to exist upstream on 2026-12-18 via the GitHub contents API.
+
+# openpi repository, scripts/ (cloned in the skill's install step)
+fine-tuning-serving-openpi:missing-script:compute_norm_stats.py  # upstream repo script, verified 2026-12-18
+fine-tuning-serving-openpi:missing-script:serve_policy.py  # upstream repo script, verified 2026-12-18
+fine-tuning-serving-openpi:missing-script:train.py  # upstream repo script, verified 2026-12-18
+fine-tuning-serving-openpi:missing-script:train_pytorch.py  # upstream repo script, verified 2026-12-18
+# torchtitan repository, scripts/ (cloned in the skill's install step)
+distributed-llm-pretraining-torchtitan:missing-script:download_hf_assets.py  # upstream repo script, verified 2026-12-18
+# segment-anything repository, scripts/ (clone step added by patch post-0102)
+segment-anything-model:missing-script:export_onnx_model.py  # upstream repo script, verified 2026-12-18
+# SimPO repository, scripts/ (clone step added by patch post-0102)
+simpo-training:missing-script:run_simpo.py  # upstream repo script, verified 2026-12-18
