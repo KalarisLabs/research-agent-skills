@@ -1234,14 +1234,6 @@
       "license": "MIT"
     },
     {
-      "name": "paperzilla",
-      "source": "upstream-a",
-      "path": "skills/paperzilla",
-      "category": "literature-review",
-      "rewrite_status": "imported",
-      "license": "MIT"
-    },
-    {
       "name": "parallel-web",
       "source": "upstream-a",
       "path": "skills/parallel-web",

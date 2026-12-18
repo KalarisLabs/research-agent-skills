@@ -27,7 +27,7 @@ assign:
     markdown-mermaid-writing, ml-paper-writing, systems-paper-writing]
   journal-formats: [venue-templates]
   literature-review: [literature-review, citation-management, pyzotero, paper-lookup, research-lookup, bgpt-paper-search,
-    paperzilla, paperclip, exa-search, parallel-web, open-notebook, liteparse, markitdown]
+    paperclip, exa-search, parallel-web, open-notebook, liteparse, markitdown]
   ideation-and-design: [scientific-brainstorming, hypothesis-generation, hypogenic, experimental-design, statistical-power,
     consciousness-council, analytical-method-validation, uncertainty-and-units, iso-standards-readiness,
     relsa-severity-assessment, brainstorming-research-ideas, creative-thinking-for-research]
