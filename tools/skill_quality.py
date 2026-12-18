@@ -71,6 +71,7 @@ NEW_SKILL_MIN = 80.0
 BASELINE_PATH = ROOT / "tools" / "quality_baseline.json"
 SOFT_LINES, HARD_LINES = 300, 500
 DEFAULT_REVIEW_DAYS = 365
+OVERDUE_POINTS = 1.0  # metadata credit a skill loses when its review goes overdue
 BOILERPLATE_HEADING = "agent operating procedure"
 
 MARKETING = re.compile(r"\b(comprehensive|powerful|advanced|cutting-edge|state-of-the-art|seamless(ly)?|robust|"
@@ -552,7 +553,7 @@ def score_metadata(meta: dict, today: dt.date) -> tuple[float, list[str]]:
     if date and date <= today:
         pts += 2.0
         if (today - date).days <= (days or DEFAULT_REVIEW_DAYS):
-            pts += 1.0
+            pts += OVERDUE_POINTS
         else:
             notes.append(f"review overdue (last-reviewed {reviewed})")
     else:
@@ -661,8 +662,9 @@ def score_skill(s: Skill, tests_blob: str, today: dt.date | None = None) -> dict
 
     penalty, slop_index = _slop_penalty(s, body, notes)
     total = round(sum(parts.values()) - penalty, 1)
+    overdue = any(n.startswith("review overdue") for n in notes)
     return {"name": s.name, "category": s.category, "score": total, "rubric": RUBRIC_VERSION, "parts": parts,
-            "boilerplate": has_boiler, "penalty": penalty, "slop_index": slop_index, "lines": lines,
+            "boilerplate": has_boiler, "overdue": overdue, "penalty": penalty, "slop_index": slop_index, "lines": lines,
             "notes": notes}
 
 
@@ -728,7 +730,10 @@ def check_baseline(results: list[dict], baseline: dict[str, float], new_min: flo
     for r in results:
         if r["name"] in baseline:
             floor = baseline[r["name"]]
-            if r["score"] < floor - 0.05:
+            # The calendar alone must not fail CI: add back the point a review going overdue costs.
+            # validate.py warns about overdue reviews separately.
+            comparable = r["score"] + (OVERDUE_POINTS if r.get("overdue") else 0.0)
+            if comparable < floor - 0.05:
                 failures.append(f"{r['name']}: score {r['score']} dropped below its baseline {floor}")
         elif r["score"] < new_min:
             failures.append(f"{r['name']}: new skill scores {r['score']} < {new_min} "

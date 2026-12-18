@@ -11,6 +11,7 @@ Exit code 1 if any error (or any warning with --strict).
 from __future__ import annotations
 
 import argparse
+import datetime as dt
 import json
 import re
 import sys
@@ -163,9 +164,51 @@ def check_frontmatter(skill_dir: Path, meta: dict, rep: Report, categories: set[
     for required in ("version", "maintainer"):
         if not md.get(required):
             rep.err(sid, f"metadata.{required} is required")
+    check_lifecycle_metadata(sid, md, rep, skill_dir.parent)
     if not str(md.get("tags", "")).strip():
         rep.warn(sid, "metadata.tags is empty (comma-separated search tags; "
                       "adapted skills: third_party/tag-overrides.yaml)")
+
+
+STATUSES = ("active", "deprecated")
+
+
+def check_lifecycle_metadata(sid: str, md: dict, rep: Report, skills_root: Path,
+                             today: dt.date | None = None) -> None:
+    """Check the skill-standard lifecycle keys: last-reviewed, review-interval-days, status, superseded-by."""
+    today = today or dt.date.today()
+    reviewed = md.get("last-reviewed")
+    date = None
+    if reviewed is not None:
+        try:
+            if not isinstance(reviewed, str) or not re.fullmatch(r"\d{4}-\d{2}-\d{2}", reviewed):
+                raise ValueError
+            date = dt.date.fromisoformat(reviewed)
+        except ValueError:
+            rep.err(sid, f"metadata.last-reviewed '{reviewed}' must be a quoted date 'YYYY-MM-DD'")
+        else:
+            if date > today:
+                rep.err(sid, f"metadata.last-reviewed {reviewed} is in the future")
+    interval = md.get("review-interval-days")
+    days = None
+    if interval is not None:
+        if isinstance(interval, str) and interval.isdigit() and int(interval) > 0:
+            days = int(interval)
+        else:
+            rep.err(sid, f"metadata.review-interval-days '{interval}' must be a quoted positive integer, e.g. '180'")
+    if date and days and (today - date).days > days:
+        rep.warn(sid, f"review overdue: last-reviewed {date} + {days} days")
+    status = md.get("status")
+    if status is not None and status not in STATUSES:
+        rep.err(sid, f"metadata.status '{status}' must be one of: {', '.join(STATUSES)}")
+    successor = md.get("superseded-by")
+    if successor is not None:
+        if not isinstance(successor, str) or not (skills_root / successor / "SKILL.md").is_file():
+            rep.err(sid, f"metadata.superseded-by '{successor}' does not name an existing skill")
+        elif successor == sid:
+            rep.err(sid, "metadata.superseded-by cannot name the skill itself")
+        if status != "deprecated":
+            rep.warn(sid, "metadata.superseded-by is set but metadata.status is not 'deprecated'")
 
 
 def check_files(skill_dir: Path, rep: Report) -> None:
