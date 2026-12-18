@@ -262,7 +262,10 @@ for point in points:
 
 ### Export model
 
+Run this from a clone of the segment-anything repository; the export script lives there, not in this skill.
+
 ```bash
+git clone https://github.com/facebookresearch/segment-anything.git && cd segment-anything
 python scripts/export_onnx_model.py \
     --checkpoint sam_vit_h_4b8939.pth \
     --model-type vit_h \

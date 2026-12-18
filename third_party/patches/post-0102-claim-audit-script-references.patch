@@ -1,0 +1,129 @@
+diff --git a/skills/bulk-rnaseq/SKILL.md b/skills/bulk-rnaseq/SKILL.md
+index 013a4c6..ba3bbe4 100644
+--- a/skills/bulk-rnaseq/SKILL.md
++++ b/skills/bulk-rnaseq/SKILL.md
+@@ -179,7 +179,7 @@ These cause most wrong or irreproducible bulk RNA-seq results:
+ - **Upstream execution:** `nextflow` (runs `nf-core/rnaseq`, Path A; HPC/cloud/containers).
+ - **Reference data / gene IDs:** `gget` (`gget ref` for genome+GTF, `gget info`/`gget search` for ID mapping), `database-lookup` (Ensembl/NCBI), `biopython`/`pysam` (FASTA/BAM handling).
+ - **Differential expression:** `pydeseq2` (the DE engine this skill hands counts to).
+-- **Enrichment:** `pathway-enrichment` (ORA + GSEA; its `scripts/run_enrichment.py` reads a DESeq2 results CSV directly).
++- **Enrichment:** `pathway-enrichment` (ORA + GSEA; its bundled `run_enrichment.py` script reads a DESeq2 results CSV directly).
+ - **Figures & reporting:** `scientific-visualization`, `matplotlib`, `seaborn`; `scientific-writing` for the methods/results narrative.
+ - **Related but distinct:** `scanpy` (single-cell), `statistical-analysis` (multiple-testing depth).
+ 
+diff --git a/skills/implementing-llms-litgpt/SKILL.md b/skills/implementing-llms-litgpt/SKILL.md
+index 65d1231..13f33ce 100644
+--- a/skills/implementing-llms-litgpt/SKILL.md
++++ b/skills/implementing-llms-litgpt/SKILL.md
+@@ -221,14 +221,17 @@ Pretraining:
+ 
+ **Step 1: Prepare pretraining dataset**
+ 
+-LitGPT expects tokenized data. Use `prepare_dataset.py`:
++For a small corpus of plain-text files, use the `TextFiles` data module (LitGPT tutorial
++`tutorials/pretrain.md`, checked 2026-12-18). Larger corpora should be preprocessed with LitData and read with
++`--data LitData`. Run `litgpt pretrain --data.help TextFiles` to list the options of your installed version:
+ 
+ ```bash
+-python scripts/prepare_dataset.py \
+-  --source_path data/my_corpus.txt \
+-  --checkpoint_dir checkpoints/tokenizer \
+-  --destination_path data/pretrain \
+-  --split train,val
++litgpt download EleutherAI/pythia-14m --tokenizer_only true
++
++litgpt pretrain pythia-14m \
++  --tokenizer_dir EleutherAI/pythia-14m \
++  --data TextFiles \
++  --data.train_data_path data/my_corpus/
+ ```
+ 
+ **Step 2: Configure model architecture**
+@@ -334,11 +337,15 @@ litgpt convert_lit_checkpoint \
+ 
+ **Step 3: Convert to GGUF** (for llama.cpp)
+ 
++LitGPT has no direct GGUF exporter. Merge LoRA weights, convert to Hugging Face format, then run llama.cpp's
++`convert_hf_to_gguf.py` on the converted folder (both checked 2026-12-18):
++
+ ```bash
+-python scripts/convert_lit_checkpoint.py \
+-  --checkpoint_path out/phi2-lora/final \
+-  --output_path models/phi2.gguf \
+-  --model_name microsoft/phi-2
++litgpt merge_lora out/phi2-lora/final
++litgpt convert_from_litgpt out/phi2-lora/final out/phi2-hf
++# copy config.json and tokenizer files from the original checkpoint dir into out/phi2-hf,
++# then, from a llama.cpp checkout:
++python convert_hf_to_gguf.py /path/to/out/phi2-hf --outfile phi2.gguf
+ ```
+ 
+ **Step 4: Deploy with API**
+diff --git a/skills/long-context/SKILL.md b/skills/long-context/SKILL.md
+index ab4fcc3..7320ab0 100644
+--- a/skills/long-context/SKILL.md
++++ b/skills/long-context/SKILL.md
+@@ -302,16 +302,18 @@ trainer.train()
+ git clone https://github.com/jquesnelle/yarn
+ cd yarn
+ 
+-# Fine-tune LLaMA with YaRN
+-python scripts/train.py \
+-    --model meta-llama/Llama-2-7b-hf \
+-    --scale 16 \
+-    --rope_theta 10000 \
+-    --max_length 32768 \
+-    --batch_size 1 \
+-    --gradient_accumulation 16 \
+-    --steps 400 \
+-    --learning_rate 2e-5
++# Fine-tune LLaMA with YaRN (flags from finetune.py in that repo, checked 2026-12-18;
++# run `accelerate config` first, and see train.sh there for the paper's runs)
++accelerate launch finetune.py \
++    --model NousResearch/Llama-2-7b-hf \
++    --output-dir output/yarn-7b-64k \
++    --scaling-type yarn \
++    --scaling-factor 16 \
++    --rope-theta 10000 \
++    --batch-size 1 \
++    --gradient-accumulate-every 8 \
++    --max-train-steps 400 \
++    --learning-rate 2e-5
+ ```
+ 
+ ## Best Practices
+diff --git a/skills/segment-anything-model/SKILL.md b/skills/segment-anything-model/SKILL.md
+index f313cb3..f9aa12b 100644
+--- a/skills/segment-anything-model/SKILL.md
++++ b/skills/segment-anything-model/SKILL.md
+@@ -262,7 +262,10 @@ for point in points:
+ 
+ ### Export model
+ 
++Run this from a clone of the segment-anything repository; the export script lives there, not in this skill.
++
+ ```bash
++git clone https://github.com/facebookresearch/segment-anything.git && cd segment-anything
+ python scripts/export_onnx_model.py \
+     --checkpoint sam_vit_h_4b8939.pth \
+     --model-type vit_h \
+diff --git a/skills/simpo-training/SKILL.md b/skills/simpo-training/SKILL.md
+index 73c2c17..2a12e9a 100644
+--- a/skills/simpo-training/SKILL.md
++++ b/skills/simpo-training/SKILL.md
+@@ -28,9 +28,15 @@ conda create -n simpo python=3.10 && conda activate simpo
+ git clone https://github.com/huggingface/alignment-handbook.git
+ cd alignment-handbook
+ python -m pip install .
++cd ..
+ 
+ # Install Flash Attention 2
+ python -m pip install flash-attn --no-build-isolation
++
++# Clone SimPO: scripts/run_simpo.py, accelerate_configs/ and training_configs/ live there,
++# not in this skill. Run the training commands below from the SimPO folder.
++git clone https://github.com/princeton-nlp/SimPO.git
++cd SimPO
+ ```
+ 
+ **Training** (Mistral 7B):

@@ -28,9 +28,15 @@ conda create -n simpo python=3.10 && conda activate simpo
 git clone https://github.com/huggingface/alignment-handbook.git
 cd alignment-handbook
 python -m pip install .
+cd ..
 
 # Install Flash Attention 2
 python -m pip install flash-attn --no-build-isolation
+
+# Clone SimPO: scripts/run_simpo.py, accelerate_configs/ and training_configs/ live there,
+# not in this skill. Run the training commands below from the SimPO folder.
+git clone https://github.com/princeton-nlp/SimPO.git
+cd SimPO
 ```
 
 **Training** (Mistral 7B):
