@@ -394,14 +394,6 @@
       "license": "CC-BY-4.0"
     },
     {
-      "name": "dhdna-profiler",
-      "source": "upstream-a",
-      "path": "skills/dhdna-profiler",
-      "category": "research-writing",
-      "rewrite_status": "imported",
-      "license": "MIT"
-    },
-    {
       "name": "diffdock",
       "source": "upstream-a",
       "path": "skills/diffdock",

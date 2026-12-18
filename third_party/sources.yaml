@@ -11,6 +11,7 @@ sources:
     layout: flat            # skills/<name>/SKILL.md
     root: skills
     exclude:
+      dhdna-profiler: "Deprecated in wave-0 consolidation: cognitive fingerprinting of authors has no validated research use and is an integrity risk"
       market-research-reports: "Deprecated in wave-0 consolidation: business market sizing is outside the academic research scope"
       # Not MIT: redistribution restricted.
       docx: "Proprietary (Anthropic, PBC) - redistribution not permitted"
