@@ -20,9 +20,10 @@ def main():
             f"  <url>\n    <loc>{base}/skills/{name}</loc>\n    <changefreq>weekly</changefreq>\n    <priority>0.8</priority>\n  </url>"
         )
 
+    entries = "\n".join(urls)
     content = f"""<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-{"\n".join(urls)}
+{entries}
 </urlset>
 """
     sitemap_path.write_text(content, encoding="utf-8")
