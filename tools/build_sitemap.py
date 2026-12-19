@@ -2,6 +2,7 @@ import json
 import urllib.parse
 from pathlib import Path
 
+
 def main():
     catalog_path = Path("web/public/skills.json")
     sitemap_path = Path("web/public/sitemap.xml")
@@ -9,15 +10,19 @@ def main():
     base = "https://skills.kalarislabs.com"
 
     urls = [
-        f"  <url>\n    <loc>{base}/</loc>\n    <changefreq>daily</changefreq>\n    <priority>1.0</priority>\n  </url>",
-        f"  <url>\n    <loc>{base}/skills</loc>\n    <changefreq>daily</changefreq>\n    <priority>0.9</priority>\n  </url>",
-        f"  <url>\n    <loc>{base}/evals</loc>\n    <changefreq>weekly</changefreq>\n    <priority>0.8</priority>\n  </url>",
+        f"  <url>\n    <loc>{base}/</loc>\n"
+        "    <changefreq>daily</changefreq>\n    <priority>1.0</priority>\n  </url>",
+        f"  <url>\n    <loc>{base}/skills</loc>\n"
+        "    <changefreq>daily</changefreq>\n    <priority>0.9</priority>\n  </url>",
+        f"  <url>\n    <loc>{base}/evals</loc>\n"
+        "    <changefreq>weekly</changefreq>\n    <priority>0.8</priority>\n  </url>",
     ]
 
     for skill in data["skills"]:
         name = urllib.parse.quote(skill["name"])
         urls.append(
-            f"  <url>\n    <loc>{base}/skills/{name}</loc>\n    <changefreq>weekly</changefreq>\n    <priority>0.8</priority>\n  </url>"
+            f"  <url>\n    <loc>{base}/skills/{name}</loc>\n"
+            "    <changefreq>weekly</changefreq>\n    <priority>0.8</priority>\n  </url>"
         )
 
     entries = "\n".join(urls)
