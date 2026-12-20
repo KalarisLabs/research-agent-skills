@@ -46,12 +46,14 @@ jobs:
         with:
           node-version: 22
           package-manager-cache: false   # never restore caches into release builds
-      - name: Tag matches VERSION and cli/package.json
+      - name: Check release version parity
         env:
           TAG: ${{ github.ref_name }}
         run: |
           v="${TAG#v}"
           test "$v" = "$(cat VERSION)"
+          test "$v" = "$(python3 -c 'import tomllib; print(tomllib.load(open("pyproject.toml", "rb"))["project"]["version"])')"
+          test "$v" = "$(node -p "require('./src/research_agent_skills/data/skills.json').version")"
           test "$v" = "$(node -p "require('./cli/package.json').version")"
       - name: Tag commit belongs to protected main
         run: git merge-base --is-ancestor "$GITHUB_SHA" origin/main
@@ -119,6 +121,8 @@ jobs:
   npm:
     name: Publish CLI to npm
     needs: build
+    if: >-
+      !cancelled() && needs.build.result == 'success'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     environment: npm
@@ -148,6 +152,8 @@ jobs:
   pypi:
     name: Publish package to PyPI
     needs: build
+    if: >-
+      !cancelled() && needs.build.result == 'success'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:
