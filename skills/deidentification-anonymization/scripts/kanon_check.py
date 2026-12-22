@@ -53,7 +53,8 @@ def analyse(rows: list[dict[str, str]], qi: list[str], sensitive: list[str]) -> 
               "size_histogram": dict(sorted(Counter(sizes.values()).items()))}
     ldiv = {}
     for s in sensitive:
-        per_class = {k: len({(r.get(s) or "").strip() for r in v}) for k, v in classes.items()}
+        # A blank sensitive value is "unknown", not a distinct value: it must not make a class look diverse.
+        per_class = {k: len({(r.get(s) or "").strip() for r in v} - {""}) for k, v in classes.items()}
         ldiv[s] = {"min_distinct": min(per_class.values()) if per_class else 0, "per_class": per_class}
     return {"summary": result, "classes": classes, "sizes": sizes, "ldiv": ldiv}
 

@@ -26,8 +26,8 @@ from __future__ import annotations
 
 import argparse
 import csv
-import hashlib
 import json
+import os
 import re
 import sys
 from dataclasses import dataclass
@@ -230,6 +230,13 @@ def main(argv: list[str] | None = None) -> int:
         warnings.append("regex engine: unlisted person names, places and employers are NOT detected. "
                         "Supply --names/--terms and read the output line by line.")
     out_dir = Path(args.out_dir)
+    seen_targets: dict[str, Path] = {}
+    for p in files:  # two inputs with one basename would silently overwrite each other's output
+        other = seen_targets.setdefault(p.name.lower(), p)
+        if other is not p:
+            print(f"error: inputs {other} and {p} share the output name {p.name}; rename one or run them separately",
+                  file=sys.stderr)
+            return 2
     out_dir.mkdir(parents=True, exist_ok=True)
     rep = Replacer(args.mode, args.keep_year)
     log_rows, key_rows, residual, per_entity = [], [], [], {}
@@ -253,7 +260,7 @@ def main(argv: list[str] | None = None) -> int:
             ctx_r = new_text[npos + len(new):npos + len(new) + 25].replace("\n", " ")
             log_rows.append({"file": path.name, "line": line_of(text, sp.start), "start": sp.start, "end": sp.end,
                              "entity": sp.entity, "detector": sp.detector, "score": round(sp.score, 3),
-                             "replacement": new, "original_sha256_12": hashlib.sha256(original.encode()).hexdigest()[:12],
+                             "replacement": new,
                              "context": f"{ctx_l}{new}{ctx_r}", "review": ""})
             if args.key:
                 key_rows.append({"file": path.name, "line": line_of(text, sp.start), "replacement": new,
@@ -265,14 +272,20 @@ def main(argv: list[str] | None = None) -> int:
                     continue
                 residual.append({"file": target.name, "line": line_of(new_text, sp.start), "entity": sp.entity})
 
-    fields = ["file", "line", "start", "end", "entity", "detector", "score", "replacement", "original_sha256_12",
+    fields = ["file", "line", "start", "end", "entity", "detector", "score", "replacement",
               "context", "review"]
     with open(args.log, "w", newline="", encoding="utf-8") as fh:
         w = csv.DictWriter(fh, fieldnames=fields)
         w.writeheader()
         w.writerows(log_rows)
     if args.key:
-        with open(args.key, "w", newline="", encoding="utf-8") as fh:
+        # The key maps replacements back to the originals: create it owner-only (0600), never world-readable.
+        fd = os.open(args.key, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
+        try:
+            os.chmod(args.key, 0o600)  # also tightens a pre-existing file
+        except OSError:
+            pass
+        with os.fdopen(fd, "w", newline="", encoding="utf-8") as fh:
             w = csv.DictWriter(fh, fieldnames=["file", "line", "replacement", "original"])
             w.writeheader()
             w.writerows(key_rows)
