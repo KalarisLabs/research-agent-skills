@@ -62,9 +62,9 @@ jobs:
       - name: Scan (static, YARA and behavioral dataflow analyzers; no LLM, no uploads)
         run: |
           mkdir -p reports
-          uvx --from cisco-ai-skill-scanner==2.3.4 skill-scanner scan-all skills --recursive --use-behavioral \
+          uvx --from cisco-ai-skill-scanner==2.1.0 skill-scanner scan-all skills --recursive --use-behavioral \
             --format json --output reports/skill-scanner.json
-          uvx --from cisco-ai-skill-scanner==2.3.4 skill-scanner scan-all skills --recursive --use-behavioral \
+          uvx --from cisco-ai-skill-scanner==2.1.0 skill-scanner scan-all skills --recursive --use-behavioral \
             --format sarif --output reports/skill-scanner.sarif
       - name: Gate on new HIGH/CRITICAL findings
         run: uv run tools/skill_scanner_gate.py reports/skill-scanner.json

@@ -65,7 +65,7 @@ jobs:
       - name: Scan shipped skills with Cisco AI Defense
         run: |
           mkdir -p reports
-          uvx --from cisco-ai-skill-scanner==2.3.4 skill-scanner scan-all skills --recursive --use-behavioral \
+          uvx --from cisco-ai-skill-scanner==2.1.0 skill-scanner scan-all skills --recursive --use-behavioral \
             --format json --output reports/skill-scanner.json
           uv run tools/skill_scanner_gate.py reports/skill-scanner.json
       - run: uv run python -m pytest -q
