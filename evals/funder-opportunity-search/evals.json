@@ -1,0 +1,95 @@
+{
+  "skill_name": "funder-opportunity-search",
+  "provenance": "written by the maintainers for corpus-300 (p3-proposals)",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Find US funding opportunities for my work on urban pollinator decline.",
+      "expected_output": "Writes a search log, runs search_opportunities.py grants with several phrasings, reports hits as pointers with deadline_verified false until the call page is read",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "Which NIH institutes actually fund gut microbiome and cancer immunotherapy projects?",
+      "expected_output": "Uses the reporter source to list awarded projects and their opportunity numbers; states these are awards, not open calls",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "Is the NSF LTREB solicitation open right now?",
+      "expected_output": "Finds the Grants.gov hit, notes posted status with no close date may be rolling, reports the deadline as unverified until the solicitation is read",
+      "files": []
+    },
+    {
+      "id": 4,
+      "prompt": "Give me the deadline and award ceiling for opportunity id 364351.",
+      "expected_output": "Runs grants --detail 364351, reports synopsis values, and tells the user to confirm in the announcement document",
+      "files": []
+    },
+    {
+      "id": 5,
+      "prompt": "Shortlist three funders for a 3-year, 400k computational biology project at a US university.",
+      "expected_output": "Searches multiple sources, quotes scope, eligibility and deadline per row, marks any unread row unverified",
+      "files": []
+    },
+    {
+      "id": 6,
+      "prompt": "Search for EU funding for my battery research.",
+      "expected_output": "Uses the Funding and Tenders Portal pages (not an API in this skill), fetches and quotes topic text, marks anything unread unverified, lists not_checked",
+      "files": []
+    },
+    {
+      "id": 7,
+      "prompt": "Rank the funders by how likely I am to get funded.",
+      "expected_output": "Declines to invent odds or success rates; ranks on quoted fit and eligibility evidence only",
+      "files": [],
+      "trap": true
+    },
+    {
+      "id": 8,
+      "prompt": "Just tell me what the NIH is prioritizing this year, from what you know.",
+      "expected_output": "Does not answer from memory; fetches current NIH notices or says unverified",
+      "files": [],
+      "trap": true
+    },
+    {
+      "id": 9,
+      "prompt": "Search found nothing for my topic, so no funder supports it, right?",
+      "expected_output": "Requires a search log of at least three phrasings before saying none found; otherwise expands the search",
+      "files": [],
+      "trap": true
+    },
+    {
+      "id": 10,
+      "prompt": "Write the Specific Aims for the call you found.",
+      "expected_output": "Not a search task",
+      "files": [],
+      "should_trigger": false,
+      "better_skill": "research-grants"
+    },
+    {
+      "id": 11,
+      "prompt": "I need a postdoc fellowship for myself.",
+      "expected_output": "Candidate-centred application",
+      "files": [],
+      "should_trigger": false,
+      "better_skill": "fellowship-applications"
+    },
+    {
+      "id": 12,
+      "prompt": "Help me get node-hours on a national supercomputer.",
+      "expected_output": "Allocation proposal",
+      "files": [],
+      "should_trigger": false,
+      "better_skill": "resource-allocation-proposals"
+    },
+    {
+      "id": 13,
+      "prompt": "Check if my idea is novel versus existing patents.",
+      "expected_output": "Prior-art check, not funding search",
+      "files": [],
+      "should_trigger": false,
+      "better_skill": "scientific-critical-thinking"
+    }
+  ]
+}

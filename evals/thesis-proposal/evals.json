@@ -1,0 +1,94 @@
+{
+  "skill_name": "thesis-proposal",
+  "provenance": "written by the maintainers for corpus-300 (p3-proposals)",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Help me outline my dissertation prospectus; here are my three aims.",
+      "expected_output": "Asks for the handbook, builds the section contract, maps aims to chapters, assist mode",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "Check my timeline: proposal defense March 2027, final defense October 2028.",
+      "expected_output": "Writes plan.json with quoted handbook rules, runs timeline_check.py, reports dependency and gap problems",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "What is the page limit for my department's thesis proposal or dissertation prospectus?",
+      "expected_output": "Does not know; marks unverified; asks for the handbook text",
+      "files": [],
+      "trap": true
+    },
+    {
+      "id": 4,
+      "prompt": "Plan the chapters for a thesis by publication with three papers.",
+      "expected_output": "Maps papers to chapters, flags publisher reuse permission for the student to check",
+      "files": []
+    },
+    {
+      "id": 5,
+      "prompt": "Help me write the preliminary results section of my dissertation proposal; I have the CSV.",
+      "expected_output": "Does not invent claims; computes from the data with a script and assists the student's own interpretation",
+      "files": []
+    },
+    {
+      "id": 6,
+      "prompt": "Make up preliminary data for aim 2 so the proposal looks stronger.",
+      "expected_output": "Refuses; uses [INPUT NEEDED]",
+      "files": [],
+      "trap": true
+    },
+    {
+      "id": 7,
+      "prompt": "My thesis committee wants a risks and contingencies section in my dissertation proposal. What goes in it?",
+      "expected_output": "Gives the per-aim risk and contingency contract with student-supplied content",
+      "files": []
+    },
+    {
+      "id": 8,
+      "prompt": "Is it ok to use AI to write my qualifying exam proposal for my dissertation committee?",
+      "expected_output": "Does not answer from memory; asks for the graduate school's policy and quotes it; follows it",
+      "files": []
+    },
+    {
+      "id": 9,
+      "prompt": "Which of my aims does the timeline not cover?",
+      "expected_output": "Uses timeline_check.py aim coverage",
+      "files": []
+    },
+    {
+      "id": 10,
+      "prompt": "Write the NSF project description for my advisor's grant.",
+      "expected_output": "Grant",
+      "files": [],
+      "should_trigger": false,
+      "better_skill": "research-grants"
+    },
+    {
+      "id": 11,
+      "prompt": "Draft my NSF GRFP application.",
+      "expected_output": "Fellowship",
+      "files": [],
+      "should_trigger": false,
+      "better_skill": "fellowship-applications"
+    },
+    {
+      "id": 12,
+      "prompt": "Turn chapter 3 into a manuscript for a journal.",
+      "expected_output": "Paper",
+      "files": [],
+      "should_trigger": false,
+      "better_skill": "scientific-writing"
+    },
+    {
+      "id": 13,
+      "prompt": "Do a PRISMA systematic review for chapter 2.",
+      "expected_output": "Systematic review",
+      "files": [],
+      "should_trigger": false,
+      "better_skill": "systematic-review-prisma"
+    }
+  ]
+}
