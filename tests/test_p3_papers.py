@@ -1,0 +1,107 @@
+"""Smoke tests for the p3-papers skills' scripts (offline, stdlib only)."""
+
+from __future__ import annotations
+
+import json
+import subprocess
+import sys
+from pathlib import Path
+
+from common import SKILLS_DIR
+
+GOOD_TABLE = (SKILLS_DIR / "registered-reports" / "assets" / "design_table_example.csv")
+
+BAD_TABLE = """id,question,hypothesis,sampling_plan,analysis_plan,rationale,interpretation,theory
+H1,Q?,X affects Y,enough people,looks at it,,If significant it is confirmed,
+"""
+
+SECTIONS = ["Summary", "Statement of need", "State of the field", "Software design",
+            "Research impact statement", "AI usage disclosure", "Acknowledgements"]
+
+
+def run(script: str, *args: str) -> subprocess.CompletedProcess:
+    return subprocess.run([sys.executable, str(SKILLS_DIR / script), *args], capture_output=True, text=True,
+                          encoding="utf-8", timeout=60)
+
+
+def test_design_table_good():
+    r = run("registered-reports/scripts/check_design_table.py", str(GOOD_TABLE), "--json")
+    assert r.returncode == 0, r.stdout
+    assert json.loads(r.stdout)["errors"] == 0
+
+
+def test_design_table_bad(tmp_path: Path):
+    p = tmp_path / "bad.csv"
+    p.write_text(BAD_TABLE, encoding="utf-8")
+    r = run("registered-reports/scripts/check_design_table.py", str(p), "--json")
+    assert r.returncode == 1
+    codes = {f["code"] for f in json.loads(r.stdout)["findings"]}
+    assert {"no-direction", "sampling-no-number", "one-sided-interpretation", "empty-cell"} <= codes
+
+
+def test_design_table_stage2_drift(tmp_path: Path):
+    s1 = tmp_path / "s1.csv"
+    s1.write_text(GOOD_TABLE.read_text(encoding="utf-8"), encoding="utf-8")
+    s2 = tmp_path / "s2.csv"
+    lines = GOOD_TABLE.read_text(encoding="utf-8").splitlines()
+    s2.write_text("\n".join([lines[0] + ",results"] + [ln + ",supported" for ln in lines[1:]]).replace("N = 120", "N = 90"),
+                  encoding="utf-8")
+    r = run("registered-reports/scripts/check_design_table.py", str(s2), "--stage", "2", "--stage1", str(s1), "--json")
+    assert r.returncode == 1
+    assert "changed-after-ipa" in {f["code"] for f in json.loads(r.stdout)["findings"]}
+
+
+def test_design_table_usage_error():
+    assert run("registered-reports/scripts/check_design_table.py", "missing.csv").returncode == 2
+
+
+def _paper(words: int, drop: str | None = None, ai: str = "Claude Code 4.1 wrote the unit tests; the authors reviewed and validated all output.") -> str:
+    body = "---\ntitle: 'x'\ntags:\n  - a\nauthors:\n  - name: A\naffiliations:\n  - name: U\ndate: 1 Jan 2026\nbibliography: paper.bib\n---\n\n"
+    filler = "The package reads spectra and fits peaks for chemists [@smith2020]. " * 4
+    per = max(1, words // 6)
+    for s in SECTIONS:
+        if s == drop:
+            continue
+        text = ai if s == "AI usage disclosure" else (" ".join(["word"] * per) + " " + filler)
+        body += f"# {s}\n\n{text}\n\n"
+    return body + "# References\n"
+
+
+BIB = "@article{smith2020, title={T}, author={Smith, A}, year={2020}, doi={10.1/x}}\n"
+
+
+def test_joss_pass_and_fail(tmp_path: Path):
+    bib = tmp_path / "paper.bib"
+    bib.write_text(BIB, encoding="utf-8")
+    ok = tmp_path / "ok.md"
+    ok.write_text(_paper(900), encoding="utf-8")
+    r = run("data-and-software-papers/scripts/joss_check.py", str(ok), "--bib", str(bib), "--json")
+    assert r.returncode == 0, r.stdout
+    bad = tmp_path / "bad.md"
+    bad.write_text(_paper(900, drop="State of the field", ai="Used AI."), encoding="utf-8")
+    r = run("data-and-software-papers/scripts/joss_check.py", str(bad), "--bib", str(bib), "--json")
+    assert r.returncode == 1
+    codes = {f["code"] for f in json.loads(r.stdout)["findings"]}
+    assert "missing-section" in codes and "ai-no-review" in codes
+
+
+def test_joss_missing_cite_and_short(tmp_path: Path):
+    bib = tmp_path / "paper.bib"
+    bib.write_text("@article{other, title={T}}\n", encoding="utf-8")
+    p = tmp_path / "p.md"
+    p.write_text(_paper(100), encoding="utf-8")
+    r = run("data-and-software-papers/scripts/joss_check.py", str(p), "--bib", str(bib), "--json")
+    codes = {f["code"] for f in json.loads(r.stdout)["findings"]}
+    assert r.returncode == 1 and {"too-short", "cite-not-in-bib"} <= codes
+
+
+def test_inventory(tmp_path: Path):
+    d = tmp_path / "ds"
+    d.mkdir()
+    (d / "a.csv").write_text("x\n1\n", encoding="utf-8")
+    r = run("data-and-software-papers/scripts/inventory_from_repo.py", str(d), "--json")
+    out = json.loads(r.stdout)
+    assert r.returncode == 1 and out["files"] == 1 and len(out["rows"][0]["sha256"]) == 64
+    (d / "LICENSE").write_text("MIT", encoding="utf-8")
+    assert run("data-and-software-papers/scripts/inventory_from_repo.py", str(d)).returncode == 0
+    assert run("data-and-software-papers/scripts/inventory_from_repo.py", str(d / "nope")).returncode == 2

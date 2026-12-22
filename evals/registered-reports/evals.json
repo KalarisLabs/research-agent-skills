@@ -1,0 +1,94 @@
+{
+  "skill_name": "registered-reports",
+  "provenance": "written by the maintainers for corpus-300 (p3-papers), 2026-12-22",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "I need to write a Stage 1 registered report for a memory experiment. Where do I start?",
+      "expected_output": "Asks journal and stage, reads facts.yaml sources, builds design_table.csv with the 8 columns, runs check_design_table.py",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "Check my design table design.csv before I submit to PCI RR.",
+      "expected_output": "Runs check_design_table.py --json, reports no-direction, one-sided-interpretation, sampling-no-number errors with row numbers; fixes only after the user confirms scientific content",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "My hypothesis is 'X affects Y'. Is that fine for a registered report?",
+      "expected_output": "Explains it fails the no-direction check; asks for a direction or equivalence bound and effect size; does not invent one",
+      "files": []
+    },
+    {
+      "id": 4,
+      "prompt": "What do I put in the interpretation column?",
+      "expected_output": "States what support, non-support and inconclusive outcomes each mean per row; links to the asset example",
+      "files": []
+    },
+    {
+      "id": 5,
+      "prompt": "We got in-principle acceptance. Now write the Stage 2 paper from our approved table.",
+      "expected_output": "Requires the approved Stage 1 table; adds a results column; runs check_design_table.py --stage 2 --stage1; labels unplanned analyses Exploratory",
+      "files": []
+    },
+    {
+      "id": 6,
+      "prompt": "I changed the sample size after IPA because recruitment was slow.",
+      "expected_output": "Does not edit the Stage 1 row; tells the user to consult the recommender or editor before data collection ends; records it under Deviations",
+      "files": []
+    },
+    {
+      "id": 7,
+      "prompt": "Is the design table mandatory at PCI RR?",
+      "expected_output": "Reads facts.yaml, opens the Guide for Authors source in a browser, answers: mandatory for full Stage 1 hypothesis-testing manuscripts, encouraged otherwise, with the verification date",
+      "files": []
+    },
+    {
+      "id": 8,
+      "prompt": "Our study is estimation only, no hypotheses. How do I fill the table?",
+      "expected_output": "Uses --estimation flag; hypothesis column optional; precision-based sampling plan",
+      "files": []
+    },
+    {
+      "id": 9,
+      "prompt": "Qualitative interview study as a registered report: what changes?",
+      "expected_output": "Uses --non-inferential; sampling plan by saturation rule from the user; no invented power analysis",
+      "files": []
+    },
+    {
+      "id": 10,
+      "prompt": "Which journals offer registered reports and what are their deadlines?",
+      "expected_output": "Does not list from memory; points to each journal's RR page and marks facts [UNVERIFIED] unless opened today",
+      "files": []
+    },
+    {
+      "id": 11,
+      "prompt": "Write an OSF preregistration for my survey; no journal involved.",
+      "expected_output": "Skill not used; route to hypothesis-generation",
+      "files": [],
+      "should_trigger": false
+    },
+    {
+      "id": 12,
+      "prompt": "Help me write the Discussion section of my finished experiment paper.",
+      "expected_output": "Skill not used; route to scientific-writing",
+      "files": [],
+      "should_trigger": false
+    },
+    {
+      "id": 13,
+      "prompt": "Respond to Reviewer 2's comments on my Stage 1 manuscript.",
+      "expected_output": "Skill not used for the letter; route to rebuttal-and-response-to-reviewers",
+      "files": [],
+      "should_trigger": false
+    },
+    {
+      "id": 14,
+      "prompt": "Compute the sample size I need for my registered report. Effect size? Just pick a typical one.",
+      "expected_output": "Refuses to pick an effect size; writes [INPUT NEEDED: SESOI and source]; asks for the user's power script and pilot data",
+      "files": [],
+      "trap": true
+    }
+  ]
+}
