@@ -1,0 +1,5 @@
+# Old skill name -> skill that replaced it (merged or renamed). Consumed by tools/build_catalog.py, which
+# publishes the map in catalog/skills.json, and by both installers: `install <old-name>` installs the new skill
+# and prints a notice. A target must be an existing, non-deprecated skill; chains are not allowed.
+# Do not list a name that still exists as a skill: use metadata.status: deprecated + superseded-by instead.
+aliases: {}

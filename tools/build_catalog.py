@@ -124,6 +124,9 @@ def bundle_definitions(skills: list[Skill]) -> dict[str, dict]:
         missing = set(names) - known
         if missing:
             raise ValueError(f"{name} references missing skills: {', '.join(sorted(missing))}")
+        retired = sorted(s.name for s in skills if s.name in names and s.metadata.get("status") == "deprecated")
+        if retired:
+            raise ValueError(f"{name} lists deprecated skills (use the superseding skill): {', '.join(retired)}")
         out[name] = {"description": description, "categories": [], "skills": names}
     return out
 
@@ -131,7 +134,8 @@ def bundle_definitions(skills: list[Skill]) -> dict[str, dict]:
 def bundle_skill_names(bundle: dict, index: dict) -> list[str]:
     """Handle bundle skill names."""
     cats = set(bundle["categories"])
-    return sorted(set(bundle["skills"]) | {e["name"] for e in index["skills"] if e["category"] in cats})
+    return sorted(set(bundle["skills"]) | {e["name"] for e in index["skills"]
+                                            if e["category"] in cats and e.get("status") != "deprecated"})
 CATALOG_START, CATALOG_END = "<!-- catalog:start -->", "<!-- catalog:end -->"
 COUNT_RE = re.compile(r"<!-- count -->\d+\+?<!-- /count -->")
 SKILLS_BADGE_RE = re.compile(r"(img\.shields\.io/badge/skills-)\d+(-)")
@@ -150,8 +154,43 @@ def _first_sentence(text: str, limit: int = 160) -> str:
     return s if len(s) <= limit else s[: limit - 1].rstrip() + "…"
 
 
-def build_index(skills: list[Skill], cats: dict, manifest: dict) -> dict:
+def load_aliases(skills: list[Skill], path: Path | None = None) -> dict[str, str]:
+    """Read third_party/aliases.yaml (old name -> new name) and reject bad entries."""
+    path = path or THIRD_PARTY / "aliases.yaml"
+    data = load_yaml(path) if path.exists() else {}
+    aliases = dict((data or {}).get("aliases") or {})
+    live = {s.name: s for s in skills}
+    for old, new in aliases.items():
+        if old in live:
+            raise ValueError(f"alias '{old}' is still a skill: deprecate it with metadata.superseded-by instead")
+        if new not in live:
+            raise ValueError(f"alias '{old}' points to unknown skill '{new}'")
+        if live[new].metadata.get("status") == "deprecated":
+            raise ValueError(f"alias '{old}' points to deprecated skill '{new}'")
+    return dict(sorted(aliases.items()))
+
+
+def lifecycle(s: Skill, known: dict[str, Skill]) -> dict:
+    """status / superseded_by fields for a catalog entry; empty for active skills. Rejects bad metadata."""
+    md = s.metadata
+    status = str(md.get("status", "active") or "active")
+    target = str(md.get("superseded-by", "") or "")
+    if status not in ("active", "deprecated"):
+        raise ValueError(f"{s.name}: metadata.status must be active or deprecated, got '{status}'")
+    if target and status != "deprecated":
+        raise ValueError(f"{s.name}: superseded-by needs status: deprecated")
+    if status == "deprecated":
+        if target not in known:
+            raise ValueError(f"{s.name}: superseded-by '{target}' is not a skill")
+        if known[target].metadata.get("status") == "deprecated":
+            raise ValueError(f"{s.name}: superseded-by '{target}' is itself deprecated")
+        return {"status": "deprecated", "superseded_by": target}
+    return {}
+
+
+def build_index(skills: list[Skill], cats: dict, manifest: dict, aliases: dict[str, str] | None = None) -> dict:
     """Build index."""
+    known = {s.name: s for s in skills}
     origin = {s["name"]: s["rewrite_status"] for s in manifest.get("skills", [])}
     entries = []
     for s in skills:
@@ -167,7 +206,9 @@ def build_index(skills: list[Skill], cats: dict, manifest: dict) -> dict:
             "path": f"skills/{s.path.name}",
             "has_scripts": (s.path / "scripts").is_dir(),
             "origin": "original" if origin.get(s.name, "original") == "original" else "adapted",
+            **lifecycle(s, known),
         })
+    extra = {"aliases": aliases} if aliases else {}
     return {
         "name": MARKETPLACE_NAME,
         "version": VERSION,
@@ -175,6 +216,7 @@ def build_index(skills: list[Skill], cats: dict, manifest: dict) -> dict:
         "categories": [{"id": k, "description": v, "count": sum(e["category"] == k for e in entries)}
                        for k, v in cats["categories"].items()],
         "bundles": bundle_definitions(skills),
+        **extra,
         "skills": entries,
     }
 
@@ -607,7 +649,7 @@ def main(argv: list[str] | None = None) -> int:
     cats = load_yaml(THIRD_PARTY / "categories.yaml")
     manifest_path = THIRD_PARTY / "upstream-manifest.json"
     manifest = json.loads(manifest_path.read_text(encoding="utf-8")) if manifest_path.exists() else {}
-    index = build_index(skills, cats, manifest)
+    index = build_index(skills, cats, manifest, load_aliases(skills))
     graph = build_graph(skills, index)
     readme_path = ROOT / "README.md"
 
@@ -629,12 +671,14 @@ def main(argv: list[str] | None = None) -> int:
     }
     # Plain-text skill lists for the shell installers' no-Node fallback.
     for cat in index["categories"]:
-        names = [e["name"] for e in index["skills"] if e["category"] == cat["id"]]
+        names = [e["name"] for e in index["skills"]
+                 if e["category"] == cat["id"] and e.get("status") != "deprecated"]
         outputs[ROOT / "catalog" / "lists" / f"{cat['id']}.txt"] = "".join(f"{n}\n" for n in names)
     for bundle, definition in index["bundles"].items():
         names = bundle_skill_names(definition, index)
         outputs[ROOT / "catalog" / "lists" / f"{bundle}.txt"] = "".join(f"{n}\n" for n in names)
-    outputs[ROOT / "catalog" / "lists" / "all.txt"] = "".join(f"{e['name']}\n" for e in index["skills"])
+    outputs[ROOT / "catalog" / "lists" / "all.txt"] = "".join(
+        f"{e['name']}\n" for e in index["skills"] if e.get("status") != "deprecated")
     if readme_path.exists():
         outputs[readme_path] = update_readme(readme_path.read_text(encoding="utf-8"), index)
 

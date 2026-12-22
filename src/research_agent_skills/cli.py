@@ -85,6 +85,9 @@ def cmd_install(args: argparse.Namespace) -> int:
         print(f"Error: {e}", file=sys.stderr)
         return 1
 
+    for notice in catalog.notices:
+        print(f"note: {notice}", file=sys.stderr)
+
     if not selected:
         print("No skills selected to install.")
         return 0
