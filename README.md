@@ -304,7 +304,7 @@ drifts from its data. Methodology and caveats: [benchmarks/README.md](benchmarks
 </tr>
 </table>
 
-<p align="center"><img src="PUBLIC/benchmark_leaderboard_verification.png" alt="Verification and guardrail results: Crossref DOI verification, fabricated and corrupted citation detection all 100 percent, Claude Haiku router hit@3 96 percent, unslop clean rate 89 percent." width="100%" /></p>
+<p align="center"><img src="PUBLIC/benchmark_leaderboard_verification.png" alt="Verification and routing results: citation precision, recall and retraction recall 100 percent, LLM router hit@3 96 percent and hit@1 92 percent on 100 prompts, keyword router hit@3 99 percent on the reviewed suite and 66 percent on all evals, slop index reduction 83 percent." width="100%" /></p>
 
 <details>
 <summary><b>The same numbers as a table</b></summary>

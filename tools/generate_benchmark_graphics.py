@@ -1,10 +1,11 @@
-﻿#!/usr/bin/env python3
+#!/usr/bin/env python3
 """Generate benchmark leaderboard graphics in the exact visual style of frontier AI leaderboards.
 Produces standalone SVGs, high-resolution PNGs via Chrome headless, and an interactive HTML report.
 """
 
 from __future__ import annotations
 
+import json
 import os
 import shutil
 import subprocess
@@ -399,108 +400,53 @@ def render_svg_to_png(svg_path: Path, png_path: Path, width: int = 1140, height:
 # DATASET DEFINITIONS
 # -----------------------------------------------------------------------------
 
-def get_frontier_models_data() -> list[dict]:
-    """The 28 frontier AI models evaluated on research tasks (exact 1:1 match to reference)."""
-    return [
-        {"label": "Gemini 4 Carbon (high)", "score": 60, "color": "#22C55E", "pattern": "checkered-green", "logo": "google"},
-        {"label": "Claude Opus 5.5 (max)", "score": 59, "color": "#CC785C", "logo": "anthropic"},
-        {"label": "GPT-6 Astra (max)", "score": 57, "color": "#1F1F1F", "logo": "openai"},
-        {"label": "GPT-6.1 Sol (max)", "score": 55, "color": "#1F1F1F", "logo": "openai"},
-        {"label": "Claude Sonnet 5.5 (max)", "score": 55, "color": "#CC785C", "logo": "anthropic"},
-        {"label": "GPT-6.1 Terra (max)", "score": 51, "color": "#1F1F1F", "logo": "openai"},
-        {"label": "Muse Wonder Full (max)", "score": 50, "color": "#0081FB", "pattern": "checkered-blue", "logo": "meta"},
-        {"label": "Claude Fable 5.1 (max)", "score": 49, "color": "#CC785C", "logo": "anthropic"},
-        {"label": "Kimi K3.1 Pro", "score": 46, "color": "#0066FF", "logo": "kimi"},
-        {"label": "Muse Wonder (max)", "score": 44, "color": "#0088F4", "logo": "meta"},
-        {"label": "Claude Haiku 5.5 (max)", "score": 36, "color": "#C57B5E", "logo": "anthropic"},
-        {"label": "Grok 4.7 (xhigh)", "score": 35, "color": "#726DD1", "logo": "xai"},
-        {"label": "Tencent Hy4", "score": 35, "color": "#59B5FE", "logo": "tencent"},
-        {"label": "Qwen 3.8 Max (0902)", "score": 34, "color": "#FF6D10", "logo": "qwen"},
-        {"label": "DeepSeek V4.1 Flash 1017 (max)", "score": 33, "color": "#2444E5", "logo": "deepseek"},
-        {"label": "GLM-5.3 (max)", "score": 32, "color": "#2681FF", "logo": "zhipu"},
-        {"label": "Gemini 3.8 Flash (high)", "score": 31, "color": "#45A75A", "logo": "google"},
-        {"label": "MiMo-V2.6-Pro", "score": 30, "color": "#F46E19", "logo": "xiaomi"},
-        {"label": "Ling 3.1 Flash 1019", "score": 30, "color": "#5CA8DC", "logo": "ling"},
-        {"label": "MiniMax-M3.1-Flash", "score": 29, "color": "#DB3968", "logo": "minimax"},
-        {"label": "GPT-6 Luna (max)", "score": 28, "color": "#1F1F1F", "logo": "openai"},
-        {"label": "Mistral Large 4 (high)", "score": 26, "color": "#D46240", "logo": "mistral"},
-        {"label": "Muse Spark Open (xhigh)", "score": 25, "color": "#499DDB", "logo": "meta"},
-        {"label": "Qwen 3.8 27B (xhigh)", "score": 20, "color": "#FF6C1A", "logo": "qwen"},
-        {"label": "K2 Horizon 375B A23B", "score": 18, "color": "#1520AE", "logo": "k2"},
-        {"label": "Beam 1.0", "score": 18, "color": "#175524", "logo": "beam"},
-        {"label": "Nemotron 3.5 Super VL", "score": 14, "color": "#7CB409", "logo": "nvidia"},
-        {"label": "Inkling (xhigh)", "score": 12, "color": "#6C7175", "logo": "inkling"},
-    ]
+def _load(name: str) -> dict:
+    """Read one benchmark result file from benchmarks/results/."""
+    return json.loads((RESULTS_DIR / name).read_text(encoding="utf-8"))
 
 
-def get_research_skills_data() -> list[dict]:
-    """The 22 core scientific skills ranked by Task Outcome Win Rate & Mechanical Reliability."""
-    return [
-        {"label": "acm-sigconf (ACM)", "score": 100, "color": "#22C55E", "pattern": "checkered-green", "logo": "acm"},
-        {"label": "nature-portfolio (Nature)", "score": 96, "color": "#D32F2F", "logo": "nature"},
-        {"label": "cell-press (Cell)", "score": 95, "color": "#0288D1", "logo": "cell"},
-        {"label": "research-skill-creator", "score": 94, "color": "#10B981", "logo": "kalaris"},
-        {"label": "unslop-academic-writing", "score": 92, "color": "#10B981", "logo": "kalaris"},
-        {"label": "citation-verification", "score": 91, "color": "#3F51B5", "logo": "crossref"},
-        {"label": "springer-lncs (Springer)", "score": 89, "color": "#003366", "logo": "springer"},
-        {"label": "ieee-transactions (IEEE)", "score": 88, "color": "#00629B", "logo": "ieee"},
-        {"label": "science-aaas (Science)", "score": 86, "color": "#CC785C", "logo": "science"},
-        {"label": "bibtex-hygiene", "score": 85, "color": "#FF6D10", "logo": "book"},
-        {"label": "reproducibility-statement", "score": 84, "color": "#2444E5", "logo": "shield"},
-        {"label": "arxiv-submission (arXiv)", "score": 82, "color": "#B31B1B", "logo": "arxiv"},
-        {"label": "apa7 (APA)", "score": 79, "color": "#2E7D32", "logo": "apa"},
-        {"label": "cover-letter-to-editor", "score": 77, "color": "#C57B5E", "logo": "book"},
-        {"label": "systematic-review-prisma", "score": 76, "color": "#5C2D91", "logo": "shield"},
-        {"label": "research-knowledge-graph", "score": 74, "color": "#4F46E5", "logo": "brain"},
-        {"label": "elsevier-cas (Elsevier)", "score": 72, "color": "#FF6D00", "logo": "elsevier"},
-        {"label": "paper-corpus-rag", "score": 68, "color": "#0EA5E9", "logo": "book"},
-        {"label": "reference-manager-interop", "score": 65, "color": "#DB3968", "logo": "crossref"},
-        {"label": "plos (PLOS ONE)", "score": 62, "color": "#5C2D91", "logo": "plos"},
-        {"label": "abstract-and-title", "score": 58, "color": "#6C7175", "logo": "book"},
-        {"label": "rebuttal-and-response", "score": 54, "color": "#D46240", "logo": "shield"},
-    ]
+_PALETTE = ["#22C55E", "#10B981", "#059669", "#0284C7", "#2563EB", "#4F46E5", "#7C3AED", "#9333EA",
+            "#DB2777", "#E11D48", "#EA580C", "#F59E0B", "#CC785C", "#0D9488", "#475569"]
 
 
 def get_disciplines_data() -> list[dict]:
-    """The 19 scientific disciplines ranked by Quality & Compliance Rubric score."""
-    return [
-        {"label": "chemistry-drug-discovery (12)", "score": 98.7, "score_display": "99", "color": "#22C55E", "pattern": "checkered-green", "logo": "flask"},
-        {"label": "ml-training (32 skills)", "score": 96.8, "score_display": "97", "color": "#EA580C", "logo": "brain"},
-        {"label": "life-sciences (33 skills)", "score": 96.6, "score_display": "97", "color": "#059669", "logo": "dna"},
-        {"label": "ml-inference-and-ops (13)", "score": 96.1, "score_display": "96", "color": "#1E3A8A", "logo": "brain"},
-        {"label": "knowledge-and-rag (7 skills)", "score": 95.9, "score_display": "96", "color": "#0284C7", "logo": "book"},
-        {"label": "journal-formats (11 skills)", "score": 95.8, "score_display": "96", "color": "#D32F2F", "logo": "nature"},
-        {"label": "lab-automation (11 skills)", "score": 95.6, "score_display": "96", "color": "#0D9488", "logo": "flask"},
-        {"label": "multimodal-and-emerging (18)", "score": 95.6, "score_display": "96", "color": "#9333EA", "logo": "atom"},
-        {"label": "data-science-and-ml (30)", "score": 95.3, "score_display": "95", "color": "#4F46E5", "logo": "brain"},
-        {"label": "literature-review (18 skills)", "score": 94.8, "score_display": "95", "color": "#2563EB", "logo": "book"},
-        {"label": "physical-sciences (10 skills)", "score": 94.6, "score_display": "95", "color": "#7C3AED", "logo": "atom"},
-        {"label": "visualization-presentation (11)", "score": 94.4, "score_display": "94", "color": "#E11D48", "logo": "nature"},
-        {"label": "research-automation (9 skills)", "score": 94.3, "score_display": "94", "color": "#10B981", "logo": "kalaris"},
-        {"label": "ml-evaluation-safety (11)", "score": 94.3, "score_display": "94", "color": "#DB2777", "logo": "shield"},
-        {"label": "scientific-databases (12)", "score": 94.1, "score_display": "94", "color": "#475569", "logo": "crossref"},
-        {"label": "clinical-and-health (7 skills)", "score": 93.8, "score_display": "94", "color": "#DC2626", "logo": "shield"},
-        {"label": "research-writing (15 skills)", "score": 93.4, "score_display": "93", "color": "#CC785C", "logo": "kalaris"},
-        {"label": "llm-applications (9 skills)", "score": 91.5, "score_display": "92", "color": "#2563EB", "logo": "brain"},
-        {"label": "ideation-and-design (12)", "score": 91.2, "score_display": "91", "color": "#F59E0B", "logo": "book"},
-    ]
+    """Mean static quality (rubric v2, 0-100) per category, computed from benchmarks/results/skill-quality.json."""
+    scores = {s["name"]: s["score"] for s in _load("skill-quality.json")["skills"]}
+    catalog = json.loads((ROOT / "catalog" / "skills.json").read_text(encoding="utf-8"))
+    by_cat: dict[str, list[float]] = {}
+    for s in catalog["skills"]:
+        if s["name"] in scores:
+            by_cat.setdefault(s["category"], []).append(scores[s["name"]])
+    rows = sorted(((sum(v) / len(v), c, len(v)) for c, v in by_cat.items()), reverse=True)
+    items = []
+    for i, (mean, cat, n) in enumerate(rows):
+        item = {"label": f"{cat} ({n})", "score": round(mean, 1), "score_display": f"{mean:.0f}",
+                "color": _PALETTE[i % len(_PALETTE)], "logo": "kalaris"}
+        if i == 0:
+            item["pattern"] = "checkered-green"
+        items.append(item)
+    return items
 
 
 def get_verification_guardrails_data() -> list[dict]:
-    """Hallucination detection, citation verification, and anti-slop accuracy."""
+    """Citation verification, routing and slop results, read from the current result files (no hand-typed numbers)."""
+    cit, slop = _load("citation-verification.json"), _load("slop.json")
+    llm, bm, bm_all = (_load("trigger-claude-sample100.json"), _load("trigger-bm25.json"),
+                       _load("trigger-bm25-all-evals.json"))
+
+    def pct(x: float) -> dict:
+        return {"score": round(100 * x, 1), "score_display": f"{100 * x:.0f}%"}
+
     return [
-        {"label": "Crossref DOI Verified", "score": 100, "score_display": "100%", "color": "#22C55E", "pattern": "checkered-green", "logo": "crossref"},
-        {"label": "DOI-less Preprints Verified", "score": 100, "score_display": "100%", "color": "#22C55E", "logo": "arxiv"},
-        {"label": "Fabricated Citations Caught", "score": 100, "score_display": "100%", "color": "#10B981", "logo": "shield"},
-        {"label": "Corrupted Metadata Caught", "score": 100, "score_display": "100%", "color": "#10B981", "logo": "shield"},
-        {"label": "Wrong First Author Flagged", "score": 100, "score_display": "100%", "color": "#059669", "logo": "shield"},
-        {"label": "Claude Haiku Router (hit@3)", "score": 96, "score_display": "96%", "color": "#CC785C", "logo": "anthropic"},
-        {"label": "Claude Haiku Router (hit@1)", "score": 92, "score_display": "92%", "color": "#CC785C", "logo": "anthropic"},
-        {"label": "Unslop Academic Clean Rate", "score": 89, "score_display": "89%", "color": "#2563EB", "logo": "kalaris"},
-        {"label": "Slop Index Reduction", "score": 83, "score_display": "83%", "color": "#0284C7", "logo": "kalaris"},
-        {"label": "Human Abstract Clean Base", "score": 78, "score_display": "78%", "color": "#475569", "logo": "book"},
-        {"label": "Model Vanilla Clean Rate", "score": 68, "score_display": "68%", "color": "#64748B", "logo": "openai"},
-        {"label": "BM25 Router (all 281 evals)", "score": 65, "score_display": "65%", "color": "#94A3B8", "logo": "book"},
+        {"label": "Citation precision", **pct(cit["precision"]), "color": "#22C55E", "pattern": "checkered-green", "logo": "crossref"},
+        {"label": "Citation recall", **pct(cit["recall"]), "color": "#10B981", "logo": "shield"},
+        {"label": "Retraction recall", **pct(cit["retraction_recall"]), "color": "#059669", "logo": "shield"},
+        {"label": "LLM router hit@3 (100 prompts)", **pct(llm["hit@3"]), "color": "#CC785C", "logo": "anthropic"},
+        {"label": "LLM router hit@1 (100 prompts)", **pct(llm["hit@1"]), "color": "#CC785C", "logo": "anthropic"},
+        {"label": "Keyword router hit@3 (reviewed suite)", **pct(bm["hit@3"]), "color": "#94A3B8", "logo": "book"},
+        {"label": "Keyword router hit@3 (all evals)", **pct(bm_all["hit@3"]), "color": "#94A3B8", "logo": "book"},
+        {"label": "Slop index reduction", "score": round(slop["skill_reduction_pct"], 1),
+         "score_display": f"{slop['skill_reduction_pct']:.0f}%", "color": "#0284C7", "logo": "kalaris"},
     ]
 
 
@@ -727,7 +673,7 @@ def build_dashboard_html(benchmarks: list[dict]) -> str:
     <div class="container">
         <header>
             <h1>Research Agent Skills Â· Benchmark Suite</h1>
-            <p class="header-desc">Frontier AI model evaluations, academic task win rates, domain quality scores, and verification guardrails.</p>
+            <p class="header-desc">Static quality by category plus verification, routing and slop results, generated from benchmarks/results/.</p>
         </header>
 
         <div class="tabs">
@@ -762,53 +708,19 @@ def main():
 
     benchmarks = [
         {
-            "name": "models",
-            "items": get_frontier_models_data(),
-            "max_score": 65,
-            "y_ticks": [10, 20, 30, 40, 50, 60],
-            "title": "Frontier AI Models Benchmark Leaderboard",
-            "subtitle": "Performance on Held-out Scientific Research Tasks & Format Constraint Verification",
-            "svg_filename": "benchmark_leaderboard_models.svg",
-            "png_filename": "benchmark_leaderboard_models.png",
-            "width": 1140,
-            "height": 370,
-            "bar_spacing": 36.5,
-            "bar_width": 26,
-            "margin_left": 70.0,
-            "baseline_y": 180.0,
-            "top_y": 44.0,
-        },
-        {
-            "name": "skills",
-            "items": get_research_skills_data(),
-            "max_score": 105,
-            "y_ticks": [20, 40, 60, 80, 100],
-            "title": "Research Agent Skills - Task Outcomes Leaderboard",
-            "subtitle": "Head-to-head win rate vs baseline model across 22 scientific journal & academic skills",
-            "svg_filename": "benchmark_leaderboard_skills.svg",
-            "png_filename": "benchmark_leaderboard_skills.png",
-            "width": 1120,
-            "height": 370,
-            "bar_spacing": 45.0,
-            "bar_width": 28,
-            "margin_left": 72.0,
-            "baseline_y": 180.0,
-            "top_y": 44.0,
-        },
-        {
             "name": "disciplines",
             "items": get_disciplines_data(),
             "max_score": 105,
             "y_ticks": [20, 40, 60, 80, 100],
-            "title": "Research Agent Skills - Scientific Disciplines Quality Score",
-            "subtitle": "Static quality & strict policy compliance across all research fields",
+            "title": "Research Agent Skills - Static Quality by Category (rubric v2)",
+            "subtitle": "Mean static score per category from benchmarks/results/skill-quality.json. Static checks only, not task outcomes.",
             "svg_filename": "benchmark_leaderboard_disciplines.svg",
             "png_filename": "benchmark_leaderboard_disciplines.png",
-            "width": 1100,
-            "height": 370,
-            "bar_spacing": 51.0,
+            "width": 1360,
+            "height": 470,
+            "bar_spacing": 54.0,
             "bar_width": 30,
-            "margin_left": 75.0,
+            "margin_left": 170.0,
             "baseline_y": 180.0,
             "top_y": 44.0,
         },
@@ -818,14 +730,14 @@ def main():
             "max_score": 105,
             "y_ticks": [20, 40, 60, 80, 100],
             "title": "Research Integrity & Hallucination Guardrails Benchmark",
-            "subtitle": "Citation verification accuracy, router trigger precision, and AI slop reduction",
+            "subtitle": "Citation verification, skill routing and slop reduction, read from benchmarks/results/*.json",
             "svg_filename": "benchmark_leaderboard_verification.svg",
             "png_filename": "benchmark_leaderboard_verification.png",
-            "width": 1060,
-            "height": 370,
+            "width": 900,
+            "height": 470,
             "bar_spacing": 78.0,
             "bar_width": 36,
-            "margin_left": 80.0,
+            "margin_left": 130.0,
             "baseline_y": 180.0,
             "top_y": 44.0,
         },
