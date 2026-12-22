@@ -5,7 +5,8 @@
 # Upstream skills listed here are kept out of re-imports by third_party/sources.yaml (`merges:` / `exclude:`).
 # tests/test_aliases.py checks that every target exists and every old name is gone from skills/.
 
-renamed: {}
+renamed:
+  modal-serverless-gpu: modal
 
 deprecated:
   audiocraft-audio-generation: music and sound generation has negligible academic research demand; last upstream release 2024-06

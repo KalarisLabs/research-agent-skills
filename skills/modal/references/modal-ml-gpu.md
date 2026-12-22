@@ -1,14 +1,4 @@
----
-name: modal-serverless-gpu
-description: Serverless GPU cloud platform for running ML workloads. Use when you need on-demand GPU access without infrastructure management, deploying ML models as APIs, or running batch jobs with automatic scaling.
-license: MIT
-metadata:
-  version: 1.0.0
-  category: ml-inference-and-ops
-  maintainer: Kalaris Labs
-  tags: Infrastructure, Serverless, GPU, Cloud, Deployment, Modal
-  dependencies: modal>=0.64.0
----
+<!-- Folded from the former `modal-serverless-gpu` skill. -->
 
 # Modal Serverless GPU
 
@@ -332,8 +322,8 @@ if __name__ == "__main__":
 
 ## References
 
-- **[Advanced Usage](references/advanced-usage.md)** - Multi-GPU, distributed training, cost optimization
-- **[Troubleshooting](references/troubleshooting.md)** - Common issues and solutions
+- **[Advanced Usage](modal-ml-gpu-advanced-usage.md)** - Multi-GPU, distributed training, cost optimization
+- **[Troubleshooting](modal-ml-gpu-troubleshooting.md)** - Common issues and solutions
 
 ## Resources
 
@@ -341,31 +331,3 @@ if __name__ == "__main__":
 - **Examples**: https://github.com/modal-labs/modal-examples
 - **Pricing**: https://modal.com/pricing
 - **Discord**: https://discord.gg/modal
-
-## Agent operating procedure
-
-1. **Check the environment.** Confirm hardware, framework and server versions, model format, and expected load.
-2. **Pin down the inputs.** Confirm formats, identifiers and parameters from the data or the user. Ask rather than guess any value that changes the result.
-3. **Run a small version first.** Serve or log a single request or run end to end before scaling.
-4. **Execute the full task** using the instructions and references above.
-5. **Validate the result.** Measure latency, throughput and output correctness against a reference; check resource usage and costs.
-6. **Report.** State what was run (versions, commands, parameters), what was checked, and what is still uncertain.
-
-| If this happens | Do this |
-|---|---|
-| The server fails to start or OOMs | Check model size versus memory, quantization and parallelism settings. |
-| A function, flag or endpoint in these instructions is missing in the installed version | Check the installed version's own documentation (`help()`, `--help`, official docs), adapt, and tell the user. Never invent an API. |
-| A required input, identifier or parameter is ambiguous | Ask the user, or state the assumption explicitly before running. |
-
-**Integrity rules**
-
-- Never fabricate results, parameters, identifiers, citations or statistics. If something cannot be run or verified, say so plainly.
-- Do not expose services or credentials publicly; confirm cloud costs before provisioning.
-- Treat version-specific details here as possibly outdated: confirm them against the official documentation for the installed version.
-- Ask before actions that cost money, consume shared GPUs or cloud quota, touch personal or patient data, or cannot be undone.
-
-## Related skills
-
-- `modal`: Modal is a serverless cloud platform for running Python on demand, including on-demand GPUs.
-- `skypilot-multi-cloud-orchestration`: Multi-cloud orchestration for ML workloads with automatic cost optimization.
-- `lambda-labs-gpu-cloud`: Reserved and on-demand GPU cloud instances for ML training and inference.

@@ -990,16 +990,15 @@
       "source": "upstream-a",
       "path": "skills/modal",
       "category": "data-science-and-ml",
-      "rewrite_status": "imported",
-      "license": "Apache-2.0"
+      "rewrite_status": "original",
+      "retains_upstream_content": true
     },
     {
       "name": "modal-serverless-gpu",
       "source": "upstream-b",
       "path": "09-infrastructure/modal",
-      "category": "ml-inference-and-ops",
-      "rewrite_status": "imported",
-      "license": "MIT"
+      "rewrite_status": "merged",
+      "merged_into": "modal"
     },
     {
       "name": "model-merging",

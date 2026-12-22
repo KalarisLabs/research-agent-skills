@@ -52,7 +52,8 @@ sources:
       08-distributed-training/pytorch-lightning: pytorch-lightning-distributed
       0-autoresearch-skill: autoresearch
     # Folded into another skill (final name -> host); see third_party/aliases.yaml.
-    merges: {}
+    merges:
+      modal-serverless-gpu: modal
 
 # Skills whose SKILL.md exceeds the 500-line budget are allowed temporarily;
 # see tools/size_baseline.txt. New skills must stay within budget.
