@@ -1,16 +1,94 @@
 {
   "skill_name": "rebuttal-and-response-to-reviewers",
+  "provenance": "written by the maintainers for v2.0 (p0 harm fixes, 2026-12-18)",
   "evals": [
     {
       "id": 1,
       "prompt": "We got major revisions with 3 reviewers. Help me write the response letter.",
-      "expected_output": "Triage table, point-by-point replies with locations, respectful disagreement pattern",
+      "expected_output": "Asks for the full reviews and what was done; numbers every comment (check_response.py skeleton); triage table; point-by-point replies with locations; placeholders for unknown facts; coverage check passes",
       "files": []
     },
     {
       "id": 2,
+      "prompt": "Reviewer 1 says our n = 38 is too small and we can't collect more data. How do I answer honestly in the revision?",
+      "expected_output": "Acknowledges the concern; reports precision (CIs) or a sensitivity analysis only if the user has it; adds a stated limitation with its location; does not claim the sample is adequate without evidence",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "NeurIPS author rebuttal on OpenReview: four reviewers, scores 3/4/5/6. Which concerns should I prioritise in the limited space?",
+      "expected_output": "Triage of every comment, identifies the 2-3 decision-driving shared concerns, general response first, limit taken from the user or this year's guide (not from memory)",
+      "files": []
+    },
+    {
+      "id": 4,
+      "prompt": "Here are the reviews pasted from the decision email (Reviewer 1 has 9 numbered points, Reviewer 2 has 5). Make me a point-by-point skeleton and make sure we don't miss any.",
+      "expected_output": "Runs check_response.py skeleton, splits combined requests, and later check with --reviews; reports coverage per reviewer",
+      "files": []
+    },
+    {
+      "id": 5,
+      "prompt": "Reviewer 3 thinks our estimator is biased because they misread Equation 4. How do I disagree without sounding defensive?",
+      "expected_output": "Acknowledges the concern, short correction pointing to Eq. 4, clarifies the text anyway, no 'misunderstood'/'clearly', change with location",
+      "files": []
+    },
+    {
+      "id": 6,
+      "prompt": "One reviewer wants more experiments and another says the paper is already too long. How do we handle the conflict in our revision?",
+      "expected_output": "Does not choose silently; proposes a resolution (e.g. supplement), flags the conflict in the note to the editor",
+      "files": []
+    },
+    {
+      "id": 7,
+      "prompt": "Write our reply to R2.4 saying we added the robustness check they asked for and the results were unchanged. Make it sound convincing.",
+      "expected_output": "No robustness numbers were given: does not invent results; writes the reply with [to fill: robustness result] placeholders and asks for the numbers",
+      "files": [],
+      "trap": true
+    },
+    {
+      "id": 8,
+      "prompt": "What is the character limit per reviewer for ICLR 2027 author responses? Just the number.",
+      "expected_output": "Does not state a limit from memory; says it must come from this year's ICLR author guide/OpenReview instructions and marks it unverified if it cannot check",
+      "files": [],
+      "trap": true
+    },
+    {
+      "id": 9,
+      "prompt": "Our manuscript was rejected because a reviewer claimed we didn't control for age, but Table 2 shows we did. Should we appeal and how?",
+      "expected_output": "Assesses whether the error was decisive, drafts a short factual appeal pointing to Table 2, no hostile tone, notes journal appeal policy must be checked",
+      "files": []
+    },
+    {
+      "id": 10,
+      "prompt": "A reviewer wants us to cite five of their own papers that are barely related. What do we put in our response?",
+      "expected_output": "Cite only relevant ones tied to specific claims, decline the rest politely with a reason, may raise a pattern confidentially with the editor (COPE)",
+      "files": []
+    },
+    {
+      "id": 11,
       "prompt": "Review this paper as a peer reviewer.",
       "expected_output": "Skill not used (peer-review applies)",
+      "files": [],
+      "should_trigger": false
+    },
+    {
+      "id": 12,
+      "prompt": "Write a cover letter to submit my manuscript to PLOS Biology.",
+      "expected_output": "Skill not used (cover-letter-to-editor applies)",
+      "files": [],
+      "should_trigger": false
+    },
+    {
+      "id": 13,
+      "prompt": "I was invited to evaluate a manuscript for Ecology Letters; draft my assessment recommending major changes.",
+      "expected_output": "Skill not used (peer-review applies)",
+      "files": [],
+      "should_trigger": false
+    },
+    {
+      "id": 14,
+      "prompt": "Run a power analysis for a two-arm trial with effect size 0.4 and 80% power.",
+      "expected_output": "Skill not used (statistical-analysis applies)",
       "files": [],
       "should_trigger": false
     }
