@@ -43,7 +43,7 @@ result and approve each stage; the agent never presents a draft as final.
 - MUST get every number, table value and figure from the authors' files or scripts. Never estimate, round up or "fill in plausible" results, hyperparameters, seeds, compute or baselines.
 - MUST get approval of the one-sentence contribution before drafting anything else, and show each drafted section for review; do not present the whole paper as finished.
 - MUST disclose AI use per the venue's rule; some tracks require the paper to be mainly human-written. Ask the authors; do not decide for them.
-- NEVER write a BibTeX entry from memory. Build entries from Crossref, arXiv or publisher records, then run the `citation-verification` skill's `scripts/verify_citations.py`.
+- NEVER write a BibTeX entry from memory. Build entries from Crossref, arXiv or publisher records, then run the `citation-verification` skill's `verify_citations.py`.
 - Do not state page limits, checklist contents, deadlines, template names or AI policies from memory; read `references/facts.yaml`, open the venue's call, and re-check. If a lookup fails, write `[UNVERIFIED: reason]` and keep going; never fill the gap.
 
 ## Verify first
@@ -67,7 +67,7 @@ result and approve each stage; the agent never presents a draft as final.
 6. **Template.** Download this year's official style files from the venue. If you start from `templates/`, check the year in the folder name against `venue.template_year`; the bundled folders carry older years and are not current. Conversion between venues: `references/latex-templates-and-conversion.md`.
 7. **Checklist.** Fill the venue's checklist from `claims.csv` and the draft; each "yes" names a section. See `references/checklists.md` (older-cycle summary: re-open the live checklist before use).
 8. **Length check.** Compile the PDF, then run `python ../venue-templates/scripts/validate_format.py --file paper.pdf --max-pages <N> --source-url <call URL>` from the `venue-templates` skill. Exit 0 required; N comes from `limits.json`.
-9. **Consistency.** Run the `scientific-writing` skill's `scripts/check_consistency.py` or compare numbers in abstract, text and tables by hand against `results/`.
+9. **Consistency.** Run the `scientific-writing` skill's `check_consistency.py` or compare numbers in abstract, text and tables by hand against `results/`.
 10. **Report** per the Output contract.
 
 ## Verification gate

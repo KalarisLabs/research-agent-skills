@@ -11,7 +11,7 @@ Checks (structure only; it cannot judge whether the software is in scope or good
 
 The word range, required sections and metadata keys are read from references/facts.yaml
 values passed on the command line, with defaults copied from the JOSS documentation
-(verified 2026-12-22, see facts.yaml). Re-check them at https://joss.readthedocs.io/en/latest/paper.html.
+(verified 2026-12-22, see facts.yaml). Re-check them at the JOSS paper-format documentation listed there.
 
 Usage:
     python joss_check.py paper.md --bib paper.bib --json

@@ -62,8 +62,8 @@ evidence. Opinion is allowed; invented evidence and invented consensus are not.
 3. **Build `argument_map.csv`** (see `assets/argument_map_example.csv`): one position row, premise rows with sources, opinion rows, at least one counter row with a source and a reply row. Sources come from the user's materials or verified lookups (`paper-lookup`, `citation-verification`).
 4. **Run the gate.** `python scripts/argument_map_check.py argument_map.csv --json`. Expect exit 0. Fix errors and rerun; do not stop until it passes (max 2 loops, then report).
 5. **Draft** following the structure for the type in `references/structures.md`. Every factual sentence traces to a premise id; write the id in a comment.
-6. **Check length.** Use the `scientific-writing` skill's `scripts/section_budget.py draft.md --limits limits.json --json`. Exit 0 required.
-7. **Citations.** Run the `citation-verification` skill's `scripts/verify_citations.py` on the `.bib`; no `mismatch` or `not-found` remains.
+6. **Check length.** Use the `scientific-writing` skill's `section_budget.py draft.md --limits limits.json --json`. Exit 0 required.
+7. **Citations.** Run the `citation-verification` skill's `verify_citations.py` on the `.bib`; no `mismatch` or `not-found` remains.
 8. **Report** per the Output contract.
 
 ## Verification gate

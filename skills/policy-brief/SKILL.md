@@ -56,7 +56,7 @@ The agent's job is to compress verified evidence, not to add persuasion or inven
 ## Procedure
 
 1. **Set mode and limits.** Write `brief_spec.md`: audience, decision, mode, max words, template. Done when the user confirms.
-2. **Build `sources.csv`** (`id,citation,url_or_doi,pages,status`). Verify each source with the `citation-verification` skill's `scripts/verify_citations.py` when it has a DOI. Status is verified only when opened.
+2. **Build `sources.csv`** (`id,citation,url_or_doi,pages,status`). Verify each source with the `citation-verification` skill's `verify_citations.py` when it has a DOI. Status is verified only when opened.
 3. **Write the claim list**: one line per claim: text, source id, strength (strong / mixed / weak evidence). Drop claims with no source.
 4. **Outline** with these headings: Key messages (top), Context, What the evidence shows, Uncertainties and gaps, then Options (impartial) or Recommendations (advocacy). Optional boxes for definitions and cases.
 5. **Draft** at a plain reading level: short sentences, active voice, define acronyms at first use, one idea per paragraph. Tag every number.

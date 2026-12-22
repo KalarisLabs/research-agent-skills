@@ -65,7 +65,7 @@ need a registered protocol and dual screening; they belong in `systematic-review
 4. **Screen** titles and abstracts against the criteria; record counts at each stage in `screening.csv` (id, decision, reason). For a scoping review keep the full counts; for a narrative review keep at least the number screened and included.
 5. **Read and chart.** For each included paper, fill `extraction.csv` (citation, design, population, key findings with page or table reference). Write `[INPUT NEEDED]` for anything not in the text.
 6. **Synthesise by theme,** not paper by paper: each paragraph makes one claim and cites the papers that support it; state disagreements and evidence strength; name gaps only if the search supports "not found" (say "not found in the searches reported").
-7. **Cite.** Build `references.bib` from retrieved records. Run the `citation-verification` skill's `scripts/verify_citations.py references.bib --json report.json`. Done when no entry is `mismatch`, `not-found` or `retracted`.
+7. **Cite.** Build `references.bib` from retrieved records. Run the `citation-verification` skill's `verify_citations.py references.bib --json report.json`. Done when no entry is `mismatch`, `not-found` or `retracted`.
 8. **Write the Methods paragraph** from the log: `python scripts/search_log.py table search_log.jsonl`. Add the limits from Rules.
 9. **Gate.** See Verification gate. Then report.
 

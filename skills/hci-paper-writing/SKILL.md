@@ -60,7 +60,7 @@ ethics and positionality are reported, not implied.
 
 1. **Check the facts.** Open each `source` in `references/facts.yaml` whose `expires` has passed. Done when you can state the length class, abstract limit and anonymization rule with the current call's URL.
 2. **Fix the contribution type** with the user; read the matching questions from `references/contribution-types.md` and copy them into `outline.md` as the checklist the paper must answer.
-3. **Select the reporting guideline.** Run the `scientific-writing` skill's `scripts/select_reporting_guidelines.py` for the study design (see its `references/reporting_guidelines.md`). For interview or focus-group work the candidates are SRQR and COREQ; confirm the choice with the user.
+3. **Select the reporting guideline.** Run the `scientific-writing` skill's `select_reporting_guidelines.py` for the study design (see its `references/reporting_guidelines.md`). For interview or focus-group work the candidates are SRQR and COREQ; confirm the choice with the user.
 4. **Build the evidence ledger** for numbers and quotes with the `scientific-writing` scripts; every quote has a participant ID and a source file.
 5. **Outline** per contribution type: Introduction with contribution list, Related Work, Method (participants, recruitment, procedure, ethics, analysis), Findings or Results, Discussion with design implications, Limitations. The user approves.
 6. **Draft** from the ledger. Qualitative papers: authors supply the positionality statement.

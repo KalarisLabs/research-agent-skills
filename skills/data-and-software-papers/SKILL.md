@@ -64,14 +64,14 @@ artifact must exist, be archived and be openly available before the paper is wri
 4. **Collect inputs** from the intake table into `inputs.md`; mark gaps `[INPUT NEEDED: ...]`.
 5. **Outline** from the reference file's section contracts. Show the outline; wait for approval if the user is present.
 6. **Draft each section** only from inventory output, user inputs and sources you opened. Tag each claim with its source in a comment (`<!-- src: inventory.csv -->`).
-7. **Citations.** Build `paper.bib` only from records you retrieved. Run the `citation-verification` skill's `scripts/verify_citations.py paper.bib`; do not stop until no entry is `mismatch` or `not-found`.
+7. **Citations.** Build `paper.bib` only from records you retrieved. Run the `citation-verification` skill's `verify_citations.py paper.bib`; do not stop until no entry is `mismatch` or `not-found`.
 8. **Check.** JOSS: `python scripts/joss_check.py paper.md --bib paper.bib --json`. Data descriptor: read the Verification gate.
 9. **Report** using the Output contract.
 
 ## Verification gate
 
 - JOSS: `python scripts/joss_check.py paper.md --bib paper.bib --json` exits 0.
-- Data descriptor: `python scripts/inventory_from_repo.py <dir> --json` exits 0, every file named in Data Records appears in `inventory.csv`, Background & Summary is at or under the limit in `facts.yaml` (count it with the `scientific-writing` skill's `scripts/section_budget.py`), and no section contains results or interpretation.
+- Data descriptor: `python scripts/inventory_from_repo.py <dir> --json` exits 0, every file named in Data Records appears in `inventory.csv`, Background & Summary is at or under the limit in `facts.yaml` (count it with the `scientific-writing` skill's `section_budget.py`), and no section contains results or interpretation.
 - At most 2 fix-and-rerun loops. Then report what still fails.
 
 ## Output contract

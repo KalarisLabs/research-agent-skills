@@ -234,8 +234,8 @@ Include a figure on the first page that captures the core idea. Reviewers form f
 4. **Pick a pattern** from `references/writing-patterns.md` and read `references/section-blueprints.md` for each section before drafting it.
 5. **Draft section by section** using the page allocation; show each for approval. Put a figure on page one.
 6. **Run the checklist** in `references/checklist.md`; tick only what you verified in the draft.
-7. **Citations.** `citation-verification` skill's `scripts/verify_citations.py references.bib` has no `mismatch` or `not-found`.
-8. **Length.** Compile; run the `venue-templates` skill's `scripts/validate_format.py --file paper.pdf --max-pages <N> --source-url <CFP URL>`. Exit 0 required (N from `limits.json`).
+7. **Citations.** `citation-verification` skill's `verify_citations.py references.bib` has no `mismatch` or `not-found`.
+8. **Length.** Compile; run the `venue-templates` skill's `validate_format.py --file paper.pdf --max-pages <N> --source-url <CFP URL>`. Exit 0 required (N from `limits.json`).
 9. **Report** per the Output contract.
 
 ## Verification gate
