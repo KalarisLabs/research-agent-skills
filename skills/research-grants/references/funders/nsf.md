@@ -32,8 +32,7 @@ mark every claim with the evidence ledger, and ask the PI whether to include the
 - Collaborative proposals: lead and non-lead rules are in the PAPPG chapter on collaborative proposals; read it.
 - SBIR/STTR (America's Seed Fund): start with the Project Pitch; verify current status in `nih.sbir.reauthorization`
   (authority) and the NSF program page (process).
-- Postdoctoral Mentoring Plan is required when postdocs are funded; fetch the exact page limit (1 page in the guide
-  at the time of writing is `[UNVERIFIED]`).
+- Postdoctoral Mentoring Plan is required when postdocs are funded; fetch the exact page limit (page limit: read the PAPPG, `[UNVERIFIED]` until you do).
 
 ## Traps
 - A Broader Impacts paragraph inside the summary does not replace the headed section in the Project Description.

@@ -1,6 +1,6 @@
 # Private foundations: letters of inquiry (LOIs) and proposals
 
-Read before step 3 for foundations (for example Sloan, Simons, Moore, Gates, CZI, Packard, Templeton, Sloan, HHMI).
+Read before step 3 for foundations (for example Sloan, Simons, Moore, Gates, CZI, Packard, Templeton, HHMI).
 `facts.yaml` holds no foundation limits; fetch each programme page. Formats vary widely and many are invitation-only.
 
 ## Fetch
