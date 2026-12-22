@@ -1,6 +1,6 @@
 ﻿---
 name: statistical-consistency-check
-description: Audits a manuscript's reported statistics for internal consistency - recomputes p-values from t, F, chi-square, z and r results with statcheck-style rounding rules, applies GRIM and GRIMMER tests to means and SDs of integer data, and traces every reported number to an analysis output file. Use when the user says check my statistics, statcheck, recompute p-values, GRIM test, GRIMMER, are these numbers consistent, trace numbers to outputs, or reviews a paper for numerical errors. Not for fixing or running the analysis (use statistical-analysis), not for pooling effect sizes (use meta-analysis), not for judging misconduct: report inconsistencies only.
+description: Audits a manuscript's reported statistics for internal consistency - recomputes p-values from t, F, chi-square, z and r results with statcheck-style rounding rules, applies GRIM and GRIMMER tests to means and SDs of integer data, and traces every reported number to an analysis output file. Use when the user says check my statistics, statcheck, recompute p-values, GRIM test, GRIMMER, are these numbers consistent, trace numbers to outputs, or reviews a paper for numerical errors. Not for fixing or running the analysis (use statistical-analysis), not for pooling effect sizes (use meta-analysis), not for judging misconduct (report inconsistencies only).
 license: MIT
 compatibility: Python >= 3.10 standard library only (scripts/stats_check.py, grim_check.py, trace_numbers.py, _dist.py). Optional R statcheck/scrutiny as cross-checks. No network or credentials.
 metadata:
@@ -105,7 +105,7 @@ Every finding carries a status: verified (script output attached) | unverified |
 
 ## Worked example
 
-Input text: `t(28) = 2.20, p = .01` and `mean = 5.27 (n = 43, 1-7 scale item)`. Output: p recomputed 0.0362 (range for rounded t: 0.0355-0.0369); reported .01 is inconsistent, same significance decision at alpha .05, so type "inconsistency". GRIM: 5.27 with n = 43 has no integer sum (226/43 = 5.26, 227/43 = 5.28), so GRIM-inconsistent (matches the scrutiny reference case).
+Input text: `t(28) = 2.20, p = .01` and `mean = 5.27 (n = 43, 1-7 scale item)`. Output: p recomputed 0.0362 (range for rounded t: 0.0358-0.0366); reported .01 is inconsistent, same significance decision at alpha .05, so type "inconsistency". GRIM: 5.27 with n = 43 has no integer sum (226/43 = 5.26, 227/43 = 5.28), so GRIM-inconsistent (matches the scrutiny reference case).
 
 "Cannot do" case: a mean of reaction times (ms) reported to two decimals. Correct output: "GRIM not applicable: continuous data. Status: not-applicable."
 
