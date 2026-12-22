@@ -26,11 +26,6 @@ index f5a10bb..40f766b 100644
     - Each hypothesis must be testable with a clear prediction
  
  4. **Define the evaluation**
-@@ -472,4 +472,3 @@ Three questions: Do you have a strongly supported finding? Can you explain WHY i
- 
- ## Related skills
- 
--- `autogpt-agents`: Autonomous AI agent platform for building and deploying continuous agents.
 diff --git a/skills/autoskill/SKILL.md b/skills/autoskill/SKILL.md
 index 20ee565..bb98f7b 100644
 --- a/skills/autoskill/SKILL.md
