@@ -7,10 +7,12 @@ without R. A real-R test runs only when Rscript is installed.
 from __future__ import annotations
 
 import json
+import re
 import shutil
 import subprocess
 import sys
 from pathlib import Path
+from urllib.parse import urlparse
 
 import pytest
 from common import SKILLS_DIR
@@ -70,7 +72,9 @@ def test_run_r_missing_rscript_exit_2(tmp_path: Path):
     r = run(RUN_R, str(script), "--rscript", str(tmp_path / "no-such-Rscript"))
     assert r.returncode == 2
     res = json.loads(r.stdout)
-    assert res["status"] == "rscript_missing" and "cran.r-project.org" in res["message"]
+    assert res["status"] == "rscript_missing"
+    hosts = {urlparse(u).hostname for u in re.findall(r"https?://[^\s)]+", res["message"])}
+    assert "cran.r-project.org" in hosts
 
 
 def test_run_r_missing_script_exit_2(tmp_path: Path):
