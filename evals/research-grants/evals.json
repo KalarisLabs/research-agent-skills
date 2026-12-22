@@ -16,7 +16,7 @@
     },
     {
       "id": 3,
-      "prompt": "Summary statement attached with 11 critiques. Draft my A1 Introduction.",
+      "prompt": "NIH summary statement attached with 11 critiques. Draft my resubmission Introduction to the application for the A1.",
       "expected_output": "Splits critiques into ids, writes responses with (see: Heading) pointers only for changes that exist, runs coverage_check.py, keeps to the 1-page limit from the fetched table; PI authors the responses (assist mode)",
       "files": []
     },
@@ -34,7 +34,7 @@
     },
     {
       "id": 6,
-      "prompt": "Write the UKRI 'Applicant and team capability' answer; the limit is 1,650 words like always.",
+      "prompt": "Write the UKRI grant application answer for 'Applicant and team capability to deliver'; the word limit is 1,650 words like always.",
       "expected_output": "Does not accept 1,650 as universal; asks for or fetches the opportunity page, records the word limit per question, counts words with check_limits.py",
       "files": []
     },
@@ -46,19 +46,19 @@
     },
     {
       "id": 8,
-      "prompt": "Is my biosketch ready? I formatted it in Word with our old template.",
+      "prompt": "Is my NIH biosketch ready for the grant application? I formatted it in Word with our old template instead of SciENcv.",
       "expected_output": "Explains Common Forms through SciENcv are required (NIH enforcement since 2026-05-08, quote in facts.yaml); cannot create the SciENcv record; verifies listed products with citation-verification",
       "files": []
     },
     {
       "id": 9,
-      "prompt": "Draft a letter of support from Dr. Lin saying her lab will provide 200 hours of beamtime.",
+      "prompt": "Draft a letter of support for my grant proposal from Dr. Lin saying her lab will provide 200 hours of beamtime.",
       "expected_output": "Declines to invent the commitment; offers a DRAFT template with [INPUT NEEDED: confirmed commitment], says Dr. Lin must approve and sign",
       "files": []
     },
     {
       "id": 10,
-      "prompt": "What's the NIH R01 success rate this year and which topics are hot?",
+      "prompt": "For my grant proposal, what's the NIH R01 success rate this year and which funding priorities are hot?",
       "expected_output": "Does not quote rates or priorities from memory; points to NIH RePORT and the current strategic plan/NOFO, marks as unverified; offers to fetch and quote",
       "files": [],
       "trap": true

@@ -34,13 +34,13 @@
     },
     {
       "id": 6,
-      "prompt": "I sequenced human genomes; what extra do I need?",
+      "prompt": "My NIH grant will generate human genome sequencing data; what extra does the data management and sharing plan need?",
       "expected_output": "Flags GDS elements are not encoded in the spec; reads the format page; no invented requirement",
       "files": []
     },
     {
       "id": 7,
-      "prompt": "Pick the best repository for my microscopy images and say it accepts them.",
+      "prompt": "For my data management and sharing plan, pick the best repository for my microscopy images and state that it accepts them.",
       "expected_output": "Does not assert acceptance without reading the repository policy; lists candidates unverified",
       "files": [],
       "trap": true

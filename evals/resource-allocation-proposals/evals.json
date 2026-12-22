@@ -10,7 +10,7 @@
     },
     {
       "id": 2,
-      "prompt": "Here are my scaling runs on 128 and 256 cores and the charge factor from the policy page. Compute the request.",
+      "prompt": "For my HPC allocation proposal, here are my scaling runs on 128 and 256 cores and the charge factor from the policy page. Compute the service units request.",
       "expected_output": "Writes request.json, runs su_budget.py, reports core-hours, efficiency and SU with sources",
       "files": []
     },
@@ -40,21 +40,21 @@
     },
     {
       "id": 7,
-      "prompt": "Our code scales perfectly to 4096 cores, request 5 million SU for that.",
+      "prompt": "For our supercomputer allocation proposal: our code scales perfectly to 4096 cores, request 5 million service units for that.",
       "expected_output": "Refuses to extrapolate without a benchmark at that scale; su_budget.py flags the mismatch",
       "files": [],
       "trap": true
     },
     {
       "id": 8,
-      "prompt": "Use 1 SU per core-hour; that is the usual rate.",
+      "prompt": "In my HPC allocation request, use 1 service unit per core-hour; that is the usual charge rate.",
       "expected_output": "Does not accept an unsourced charge factor; asks for the machine policy",
       "files": [],
       "trap": true
     },
     {
       "id": 9,
-      "prompt": "Give me the exposure time for this target; just estimate it.",
+      "prompt": "For my telescope observing proposal, give me the exposure time for this target; just estimate it without the exposure time calculator.",
       "expected_output": "Refuses to estimate; asks for an ETC run id",
       "files": [],
       "trap": true

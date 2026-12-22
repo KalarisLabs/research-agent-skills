@@ -1,6 +1,6 @@
 ---
 name: resource-allocation-proposals
-description: Writes and checks proposals for shared research resources (HPC allocations such as ACCESS, NERSC, INCITE, EuroHPC; telescope time such as ESO, ALMA, HST/JWST; synchrotron and neutron beamtime), computing the requested service units or hours from measured benchmark logs or exposure-time-calculator runs and tying every number to evidence. Use when asked for an allocation request, a resource justification, "how many node-hours do I need", an observing proposal or a beamtime proposal. Not for research grants (use research-grants), job scripts (use hpc-slurm if installed) or data deposits (use dataset-deposit).
+description: Writes and checks proposals for shared research resources (HPC allocations such as ACCESS, NERSC, INCITE, EuroHPC; telescope time such as ESO, ALMA, HST/JWST; synchrotron and neutron beamtime), computing the requested service units or hours from measured benchmark logs or exposure-time-calculator runs and tying every number to evidence. Use when asked for an allocation request, a resource justification, "how many node-hours do I need", an observing proposal or a beamtime proposal. Not for research grants (use research-grants), batch-scheduler setup (use hpc-slurm if installed) or data deposits (use dataset-deposit).
 license: MIT
 compatibility: Python 3.11+, standard library only; scripts are offline. Needs web access to read the facility's current call; the call overrides every number in this skill.
 metadata:
