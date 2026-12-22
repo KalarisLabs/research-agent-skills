@@ -30,6 +30,7 @@ sources:
     renames: {}
     # Folded into another skill (final name -> host); see third_party/aliases.yaml.
     merges:
+      infographics: generate-image
       treatment-plans: clinical-reports
       fictiv: lab-hardware-cad
       geniml: gtars
@@ -62,6 +63,12 @@ sources:
       0-autoresearch-skill: autoresearch
     # Folded into another skill (final name -> host); see third_party/aliases.yaml.
     merges:
+      presenting-conference-talks: scientific-slides
+      stable-diffusion-image-generation: generate-image
+      nemo-evaluator-sdk: evaluating-llms-harness
+      simpo-training: fine-tuning-with-trl
+      grpo-rl-training: fine-tuning-with-trl
+      gguf-quantization: llama-cpp
       sentencepiece: tokenizers
       huggingface-tokenizers: tokenizers
       pytorch-lightning-distributed: pytorch-lightning

@@ -1,14 +1,4 @@
----
-name: stable-diffusion-image-generation
-description: Generates images with Stable Diffusion models (SD 1.5, SDXL, SD 3.0, Flux) through the HuggingFace Diffusers library, covering text-to-image, image-to-image, inpainting, outpainting, ControlNet conditioning, LoRA adapters, scheduler swapping, and GPU memory optimization. Use when generating images from text prompts, transforming or restyling an existing image, filling masked regions of an image, adding spatial control from edges, poses, or depth maps, loading LoRA style adapters, or fixing out-of-memory and black-image errors in a Diffusers pipeline. Not for API-only generation without a GPU, where DALL-E 3 fits better.
-license: MIT
-metadata:
-  version: 1.0.0
-  category: multimodal-and-emerging
-  maintainer: Kalaris Labs
-  tags: Image Generation, Stable Diffusion, Diffusers, Text-to-Image, Multimodal, Computer Vision
-  dependencies: diffusers>=0.30.0, transformers>=4.41.0, accelerate>=0.31.0, torch>=2.0.0
----
+<!-- Folded from the former `stable-diffusion-image-generation` skill. Paths below are relative to the skill root. -->
 
 # Stable Diffusion Image Generation
 
@@ -165,7 +155,7 @@ image = pipe(prompt, num_inference_steps=20).images[0]
 
 ## Generation parameters
 
-Details, code examples and parameter tables: [references/generation-parameters.md](references/generation-parameters.md). Read it when this step applies.
+Details, code examples and parameter tables: [references/stable-diffusion-image-generation/generation-parameters.md](stable-diffusion-image-generation/generation-parameters.md). Read it when this step applies.
 
 ## Image-to-image
 
@@ -216,7 +206,7 @@ result = pipe(
 
 ## ControlNet
 
-Details, code examples and parameter tables: [references/controlnet.md](references/controlnet.md). Read it when this step applies.
+Details, code examples and parameter tables: [references/stable-diffusion-image-generation/controlnet.md](stable-diffusion-image-generation/controlnet.md). Read it when this step applies.
 
 ## LoRA adapters
 
@@ -439,8 +429,8 @@ image = pipe(prompt, num_inference_steps=20).images[0]
 
 ## References
 
-- **[Advanced Usage](references/advanced-usage.md)** - Custom pipelines, fine-tuning, deployment
-- **[Troubleshooting](references/troubleshooting.md)** - Common issues and solutions
+- **[Advanced Usage](stable-diffusion-image-generation/advanced-usage.md)** - Custom pipelines, fine-tuning, deployment
+- **[Troubleshooting](stable-diffusion-image-generation/troubleshooting.md)** - Common issues and solutions
 
 ## Resources
 

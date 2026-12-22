@@ -446,8 +446,8 @@
       "source": "upstream-b",
       "path": "11-evaluation/lm-evaluation-harness",
       "category": "ml-evaluation-and-safety",
-      "rewrite_status": "imported",
-      "license": "MIT"
+      "rewrite_status": "original",
+      "retains_upstream_content": true
     },
     {
       "name": "evolving-ai-agents",
@@ -525,8 +525,8 @@
       "source": "upstream-b",
       "path": "06-post-training/trl-fine-tuning",
       "category": "ml-training",
-      "rewrite_status": "imported",
-      "license": "MIT"
+      "rewrite_status": "original",
+      "retains_upstream_content": true
     },
     {
       "name": "flowio",
@@ -557,8 +557,8 @@
       "source": "upstream-a",
       "path": "skills/generate-image",
       "category": "visualization-and-presentation",
-      "rewrite_status": "imported",
-      "license": "MIT"
+      "rewrite_status": "original",
+      "retains_upstream_content": true
     },
     {
       "name": "geniml",
@@ -618,9 +618,8 @@
       "name": "gguf-quantization",
       "source": "upstream-b",
       "path": "10-optimization/gguf",
-      "category": "ml-training",
-      "rewrite_status": "imported",
-      "license": "MIT"
+      "rewrite_status": "merged",
+      "merged_into": "llama-cpp"
     },
     {
       "name": "ginkgo-cloud-lab",
@@ -642,9 +641,8 @@
       "name": "grpo-rl-training",
       "source": "upstream-b",
       "path": "06-post-training/grpo-rl-training",
-      "category": "ml-training",
-      "rewrite_status": "imported",
-      "license": "MIT"
+      "rewrite_status": "merged",
+      "merged_into": "fine-tuning-with-trl"
     },
     {
       "name": "gtars",
@@ -736,9 +734,8 @@
       "name": "infographics",
       "source": "upstream-a",
       "path": "skills/infographics",
-      "category": "visualization-and-presentation",
-      "rewrite_status": "imported",
-      "license": "MIT"
+      "rewrite_status": "merged",
+      "merged_into": "generate-image"
     },
     {
       "name": "instructor",
@@ -848,8 +845,8 @@
       "source": "upstream-b",
       "path": "12-inference-serving/llama-cpp",
       "category": "ml-inference-and-ops",
-      "rewrite_status": "imported",
-      "license": "MIT"
+      "rewrite_status": "original",
+      "retains_upstream_content": true
     },
     {
       "name": "llama-factory",
@@ -1061,9 +1058,8 @@
       "name": "nemo-evaluator-sdk",
       "source": "upstream-b",
       "path": "11-evaluation/nemo-evaluator",
-      "category": "ml-evaluation-and-safety",
-      "rewrite_status": "imported",
-      "license": "MIT"
+      "rewrite_status": "merged",
+      "merged_into": "evaluating-llms-harness"
     },
     {
       "name": "nemo-guardrails",
@@ -1325,9 +1321,8 @@
       "name": "presenting-conference-talks",
       "source": "upstream-b",
       "path": "20-ml-paper-writing/presenting-conference-talks",
-      "category": "visualization-and-presentation",
-      "rewrite_status": "imported",
-      "license": "MIT"
+      "rewrite_status": "merged",
+      "merged_into": "scientific-slides"
     },
     {
       "name": "prompt-guard",
@@ -1612,8 +1607,8 @@
       "source": "upstream-a",
       "path": "skills/scientific-slides",
       "category": "visualization-and-presentation",
-      "rewrite_status": "imported",
-      "license": "MIT"
+      "rewrite_status": "original",
+      "retains_upstream_content": true
     },
     {
       "name": "scientific-visualization",
@@ -1730,9 +1725,8 @@
       "name": "simpo-training",
       "source": "upstream-b",
       "path": "06-post-training/simpo",
-      "category": "ml-training",
-      "rewrite_status": "imported",
-      "license": "MIT"
+      "rewrite_status": "merged",
+      "merged_into": "fine-tuning-with-trl"
     },
     {
       "name": "simpy",
@@ -1786,9 +1780,8 @@
       "name": "stable-diffusion-image-generation",
       "source": "upstream-b",
       "path": "18-multimodal/stable-diffusion",
-      "category": "multimodal-and-emerging",
-      "rewrite_status": "imported",
-      "license": "MIT"
+      "rewrite_status": "merged",
+      "merged_into": "generate-image"
     },
     {
       "name": "statistical-analysis",

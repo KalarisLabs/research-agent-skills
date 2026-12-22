@@ -1,14 +1,4 @@
----
-name: simpo-training
-description: Simple Preference Optimization for LLM alignment. Reference-free alternative to DPO with better performance (+6.4 points on AlpacaEval 2.0). No reference model needed, more efficient than DPO. Use for preference alignment when want simpler, faster training than DPO/PPO.
-license: MIT
-metadata:
-  version: 1.0.0
-  category: ml-training
-  maintainer: Kalaris Labs
-  tags: Post-Training, SimPO, Preference Optimization, Alignment, DPO Alternative, Reference-Free, LLM Alignment, Efficient Training
-  dependencies: torch, transformers, datasets, trl, accelerate
----
+<!-- Folded from the former `simpo-training` skill. Paths below are relative to the skill root. -->
 
 # SimPO - Simple Preference Optimization
 
@@ -37,7 +27,7 @@ python -m pip install flash-attn --no-build-isolation
 ```bash
 ACCELERATE_LOG_LEVEL=info accelerate launch \
   --config_file accelerate_configs/deepspeed_zero3.yaml \
-  scripts/run_simpo.py \
+  scripts/simpo-training/run_simpo.py \
   training_configs/mistral-7b-base-simpo.yaml
 ```
 
@@ -77,7 +67,7 @@ output_dir: ./outputs/mistral-7b-simpo
 **Launch training**:
 ```bash
 accelerate launch --config_file accelerate_configs/deepspeed_zero3.yaml \
-  scripts/run_simpo.py training_configs/mistral-7b-base-simpo.yaml
+  scripts/simpo-training/run_simpo.py training_configs/mistral-7b-base-simpo.yaml
 ```
 
 ### Workflow 2: Fine-tune instruct model (Llama 3 8B)
@@ -103,7 +93,7 @@ output_dir: ./outputs/llama3-8b-simpo
 **Launch**:
 ```bash
 accelerate launch --config_file accelerate_configs/deepspeed_zero3.yaml \
-  scripts/run_simpo.py training_configs/llama3-8b-instruct-simpo.yaml
+  scripts/simpo-training/run_simpo.py training_configs/llama3-8b-instruct-simpo.yaml
 ```
 
 ### Workflow 3: Reasoning-intensive tasks (lower LR)
@@ -189,11 +179,11 @@ gradient_checkpointing: true
 
 ## Advanced topics
 
-**Loss functions**: See [references/loss-functions.md](references/loss-functions.md) for sigmoid vs hinge loss, mathematical formulations, and when to use each.
+**Loss functions**: See [references/simpo-training/loss-functions.md](simpo-training/loss-functions.md) for sigmoid vs hinge loss, mathematical formulations, and when to use each.
 
-**Hyperparameter tuning**: See [references/hyperparameters.md](references/hyperparameters.md) for beta, gamma, learning rate selection guide, and model-size-specific recommendations.
+**Hyperparameter tuning**: See [references/simpo-training/hyperparameters.md](simpo-training/hyperparameters.md) for beta, gamma, learning rate selection guide, and model-size-specific recommendations.
 
-**Dataset preparation**: See [references/datasets.md](references/datasets.md) for preference data formats, quality filtering, and custom dataset creation.
+**Dataset preparation**: See [references/simpo-training/datasets.md](simpo-training/datasets.md) for preference data formats, quality filtering, and custom dataset creation.
 
 ## Hardware requirements
 

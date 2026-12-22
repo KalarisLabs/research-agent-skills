@@ -1,14 +1,4 @@
----
-name: gguf-quantization
-description: GGUF format and llama.cpp quantization for efficient CPU/GPU inference. Use when deploying models on consumer hardware, Apple Silicon, or when needing flexible quantization from 2-8 bit without GPU requirements.
-license: MIT
-metadata:
-  version: 1.0.0
-  category: ml-training
-  maintainer: Kalaris Labs
-  tags: GGUF, Quantization, llama.cpp, CPU Inference, Apple Silicon, Model Compression, Optimization
-  dependencies: llama-cpp-python>=0.2.0
----
+<!-- Folded from the former `gguf-quantization` skill. Paths below are relative to the skill root. -->
 
 # GGUF - Quantization Format for llama.cpp
 
@@ -417,8 +407,8 @@ python server.py --model model-q4_k_m.gguf --loader llama.cpp --n-gpu-layers 35
 
 ## References
 
-- **[Advanced Usage](references/advanced-usage.md)** - Batching, speculative decoding, custom builds
-- **[Troubleshooting](references/troubleshooting.md)** - Common issues, debugging, benchmarks
+- **[Advanced Usage](gguf-quantization/advanced-usage.md)** - Batching, speculative decoding, custom builds
+- **[Troubleshooting](gguf-quantization/troubleshooting.md)** - Common issues, debugging, benchmarks
 
 ## Resources
 

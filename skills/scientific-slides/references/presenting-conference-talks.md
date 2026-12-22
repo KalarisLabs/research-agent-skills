@@ -1,14 +1,4 @@
----
-name: presenting-conference-talks
-description: Generates conference presentation slides (Beamer LaTeX PDF and editable PPTX) from a compiled paper with speaker notes and talk script. Use when preparing oral talks, spotlight presentations, or invited talks for ML and systems conferences.
-license: MIT
-metadata:
-  version: 1.0.0
-  category: visualization-and-presentation
-  maintainer: Kalaris Labs
-  tags: Presenting Conference Talks, Beamer, PPTX, Slides, Speaker Notes, OSDI, SOSP, ASPLOS, NeurIPS, ICML
-  dependencies: python-pptx>=0.6.21
----
+<!-- Folded from the former `presenting-conference-talks` skill. Paths below are relative to the skill root. -->
 
 # Presenting Conference Talks: From Paper to Slides
 
@@ -296,7 +286,7 @@ prs.save("talk.pptx")
 
 ## References
 
-- [references/slide-templates.md](references/slide-templates.md) — Complete Beamer template code and python-pptx generation script
+- [references/presenting-conference-talks/slide-templates.md](presenting-conference-talks/slide-templates.md) — Complete Beamer template code and python-pptx generation script
 - Mike Dahlin, "Giving a Conference Talk" — https://www.cs.utexas.edu/~dahlin/professional/goodTalk.pdf
 
 ## Related skills

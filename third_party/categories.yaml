@@ -36,7 +36,7 @@ assign:
     pytorch-lightning, torch-geometric, stable-baselines3, pufferlib, timesfm-forecasting, aeon, simpy, pymoo,
     optimize-for-gpu, modal, get-available-resources, datalad, lamindb, hugging-science]
   visualization-and-presentation: [matplotlib, seaborn, scientific-visualization, scientific-schematics, scientific-slides,
-    latex-posters, pptx-posters, infographics, generate-image, academic-plotting, presenting-conference-talks]
+    latex-posters, pptx-posters, generate-image, academic-plotting]
   scientific-databases: [database-lookup, gget, bioservices, cellxgene-census, depmap, ontology-term-resolution,
     imaging-data-commons, usfiscaldata, ncats-arax, onekgpd, genomic-coordinates, pytdc]
   life-sciences: [anndata, scanpy, scvelo, scvi-tools, arboreto, biopython, pysam, deeptools, bulk-rnaseq, pydeseq2,

@@ -18,6 +18,13 @@ renamed:
   geniml: gtars
   fictiv: lab-hardware-cad
   treatment-plans: clinical-reports
+  gguf-quantization: llama-cpp
+  grpo-rl-training: fine-tuning-with-trl
+  simpo-training: fine-tuning-with-trl
+  nemo-evaluator-sdk: evaluating-llms-harness
+  infographics: generate-image
+  stable-diffusion-image-generation: generate-image
+  presenting-conference-talks: scientific-slides
 
 deprecated:
   audiocraft-audio-generation: music and sound generation has negligible academic research demand; last upstream release 2024-06

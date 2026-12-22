@@ -1,20 +1,4 @@
----
-name: infographics
-description: Generates infographics from natural-language prompts using Nano Banana Pro image generation, with optional Perplexity Sonar research for facts and a Gemini 3.6 Flash quality review that regenerates only when the score is below a document-type threshold. Supports 10 types (statistical, timeline, process, comparison, list, geographic, hierarchical, anatomical, resume, social), 8 industry styles, and colorblind-safe palettes (wong, ibm, tol). Use when turning data or statistics into a visual summary. Use when building timelines, process guides, or side-by-side comparisons. Use when making geographic or organizational chart graphics. Use when producing social media or marketing visuals. Not for technical flowcharts, pathway diagrams, or CONSORT/PRISMA diagrams; use scientific-schematics instead.
-license: MIT
-allowed-tools: Read Write Edit Bash
-metadata:
-  version: '1.7'
-  category: visualization-and-presentation
-  maintainer: Kalaris Labs
-  openclaw:
-    primaryEnv: OPENROUTER_API_KEY
-    envVars:
-    - name: OPENROUTER_API_KEY
-      required: false
-      description: OpenRouter API key for the skill's LLM-powered steps.
-  tags: infographics, data visualization, science communication, figures
----
+<!-- Folded from the former `infographics` skill. Paths below are relative to the skill root. -->
 
 # Infographics
 
@@ -172,8 +156,8 @@ When research is enabled, additional files are created:
 Ten types are supported via `--type`: `statistical`, `timeline`, `process`, `comparison`,
 `list`, `geographic`, `hierarchical`, `anatomical`, `resume`, and `social`. What each is
 for, the data shape it expects, and worked prompts are in
-[references/infographic_type_catalog.md](references/infographic_type_catalog.md) and
-[references/infographic_types.md](references/infographic_types.md).
+[references/infographics/infographic_type_catalog.md](infographics/infographic_type_catalog.md) and
+[references/infographics/infographic_types.md](infographics/infographic_types.md).
 
 ## Style Presets
 
@@ -223,7 +207,7 @@ python skills/infographics/scripts/generate_infographic.py \
 ## Smart Iterative Refinement and CLI
 
 The generate-review-refine loop, every command-line option, and configuration are in
-[references/iterative_refinement.md](references/iterative_refinement.md).
+[references/infographics/iterative_refinement.md](infographics/iterative_refinement.md).
 
 ## Prompt Engineering Tips
 
@@ -265,9 +249,9 @@ better sleep, lower blood pressure, emotional balance"
 
 For detailed guidance, load these reference files:
 
-- **`references/infographic_types.md`**: Extended templates for all 10+ types
-- **`references/design_principles.md`**: Visual hierarchy, layout, typography
-- **`references/color_palettes.md`**: Full palette specifications
+- **`references/infographics/infographic_types.md`**: Extended templates for all 10+ types
+- **`references/infographics/design_principles.md`**: Visual hierarchy, layout, typography
+- **`references/infographics/color_palettes.md`**: Full palette specifications
 
 ---
 

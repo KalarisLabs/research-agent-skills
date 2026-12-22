@@ -1,14 +1,4 @@
----
-name: grpo-rl-training
-description: Guides GRPO (Group Relative Policy Optimization) fine-tuning of language models with the TRL library, including GRPOTrainer configuration, composing multiple reward functions (correctness, format, length, style), dataset prep in chat format, Unsloth setup, LoRA merging, and monitoring reward, reward_std and KL. Use when training a model to follow a strict output format such as XML or JSON. Use when teaching verifiable tasks like math or code with objective correctness rewards. Use when improving chain-of-thought reasoning with custom reward functions. Use when debugging flat rewards, mode collapse, or OOM in GRPO runs. Do not use for plain supervised fine-tuning (use SFT) or when high-quality preference pairs exist (use DPO or PPO).
-license: MIT
-metadata:
-  version: 1.0.0
-  category: ml-training
-  maintainer: Kalaris Labs
-  tags: Post-Training, Reinforcement Learning, GRPO, TRL, RLHF, Reward Modeling, Reasoning, DPO, PPO, Structured Output
-  dependencies: transformers>=4.47.0, trl>=0.14.0, datasets>=3.2.0, peft>=0.14.0, torch
----
+<!-- Folded from the former `grpo-rl-training` skill. Paths below are relative to the skill root. -->
 
 # GRPO/RL Training with TRL
 
@@ -347,11 +337,11 @@ trainer.train()
 
 ## Critical Training Insights
 
-Details, code examples and parameter tables: [references/critical-training-insights.md](references/critical-training-insights.md). Read it when this step applies.
+Details, code examples and parameter tables: [references/grpo-rl-training/critical-training-insights.md](grpo-rl-training/critical-training-insights.md). Read it when this step applies.
 
 ## Advanced Patterns
 
-Details, code examples and parameter tables: [references/advanced-patterns.md](references/advanced-patterns.md). Read it when this step applies.
+Details, code examples and parameter tables: [references/grpo-rl-training/advanced-patterns.md](grpo-rl-training/advanced-patterns.md). Read it when this step applies.
 
 ## Deployment and Inference
 
@@ -463,8 +453,8 @@ When this skill is loaded:
 
 1. **Read this entire file** before implementing GRPO training
 2. **Start with the simplest reward function** (e.g., length-based) to validate setup
-3. **Use the templates** in `templates/` directory as starting points
-4. **Reference examples** in `examples/` for task-specific implementations
+3. **Use the templates** in `templates/grpo-rl-training/` directory as starting points
+4. **Reference examples** in `examples/grpo-rl-training/` for task-specific implementations
 5. **Follow the workflow** sequentially (don't skip steps)
 6. **Debug incrementally** - add one reward function at a time
 
