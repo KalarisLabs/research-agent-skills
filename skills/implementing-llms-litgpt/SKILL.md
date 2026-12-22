@@ -221,13 +221,11 @@ Pretraining:
 
 **Step 1: Prepare pretraining dataset**
 
-For a small corpus of plain-text files, use the `TextFiles` data module (LitGPT tutorial
-`tutorials/pretrain.md`, checked 2026-12-18). Larger corpora should be preprocessed with LitData and read with
-`--data LitData`. Run `litgpt pretrain --data.help TextFiles` to list the options of your installed version:
+For plain-text files use the `TextFiles` data module (`tutorials/pretrain.md`, checked 2026-12-18); preprocess
+larger corpora with LitData (`--data LitData`). `litgpt pretrain --data.help TextFiles` lists your version's options:
 
 ```bash
 litgpt download EleutherAI/pythia-14m --tokenizer_only true
-
 litgpt pretrain pythia-14m \
   --tokenizer_dir EleutherAI/pythia-14m \
   --data TextFiles \
@@ -337,14 +335,12 @@ litgpt convert_lit_checkpoint \
 
 **Step 3: Convert to GGUF** (for llama.cpp)
 
-LitGPT has no direct GGUF exporter. Merge LoRA weights, convert to Hugging Face format, then run llama.cpp's
-`convert_hf_to_gguf.py` on the converted folder (both checked 2026-12-18):
+LitGPT has no GGUF exporter (checked 2026-12-18): merge LoRA, convert to Hugging Face format, copy `config.json` and the tokenizer
+files from the original checkpoint into the output folder, then run llama.cpp's `convert_hf_to_gguf.py`:
 
 ```bash
 litgpt merge_lora out/phi2-lora/final
 litgpt convert_from_litgpt out/phi2-lora/final out/phi2-hf
-# copy config.json and tokenizer files from the original checkpoint dir into out/phi2-hf,
-# then, from a llama.cpp checkout:
 python convert_hf_to_gguf.py /path/to/out/phi2-hf --outfile phi2.gguf
 ```
 
