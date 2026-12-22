@@ -1,4 +1,4 @@
-"""Deprecation and alias support in the catalog build and the Python installer."""
+﻿"""Deprecation and alias support in the catalog build and the Python installer."""
 
 from __future__ import annotations
 

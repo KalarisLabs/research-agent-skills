@@ -42,7 +42,7 @@ Each paper becomes `name.md` with `<!-- page: N -->` markers plus `name.quality.
 | `good` | No damage detected (a heuristic, not a guarantee) | Cite normally; still spot-check key numbers |
 | `tables-poor` | Tables flattened to loose numbers | Read table values from the PDF, never from the text |
 | `math-poor` | Symbol-font or encoding damage | Treat every statistic and equation as unverified |
-| `scan-poor` | Little or no text layer | OCR first (`liteparse`, `markitdown` with OCR, or a vision parser), then reconvert |
+| `scan-poor` | Little or no text layer | OCR first (`document-to-text` with OCR, or a vision parser), then reconvert |
 
 Repairs are never silent. Every repair is listed in the sidecar `repairs` list with its page, before,
 after and reason: symbol-font fixes (`P 5 0.04` to `P = 0.04`, `P , 0.05` to `P < 0.05`) and each
@@ -83,8 +83,8 @@ python scripts/paper_index.py query "..." --db corpus.sqlite --mode hybrid      
 ```
 
 Vectors live in the same SQLite file as float32 blobs and are scanned brute-force, which is well under a
-second at a few thousand papers (about 100k chunks); beyond that move to `pgvector`, `qdrant-vector-search`
-or `faiss`. Rankings are fused with Reciprocal Rank Fusion, `score = sum 1/(60 + rank)`. It needs no tuning.
+second at a few thousand papers (about 100k chunks); beyond that move to `pgvector`, or a store from `vector-search`
+(Qdrant, FAISS). Rankings are fused with Reciprocal Rank Fusion, `score = sum 1/(60 + rank)`. It needs no tuning.
 `--mode auto` (default) uses hybrid when vectors exist and says so when it falls back to BM25;
 `--mode hybrid` fails loudly instead. The embed command takes any single-encoder sentence-transformers model.
 Models with separate query and article encoders (such as MedCPT) need a small wrapper around
@@ -158,5 +158,4 @@ retrieval miss or a damaged conversion, not the model inventing things.
 
 `paper-lookup` (open-access full text), `fulltext-acquisition` (track and attach missing PDFs),
 `paper-card` (verified per-paper summaries), `citation-verification`, `literature-review`,
-`systematic-review-prisma`, `markitdown`, `liteparse`, `sentence-transformers`, `chroma`,
-`qdrant-vector-search`, `faiss`, `research-knowledge-graph`, `firecrawl-research-index`.
+`systematic-review-prisma`, `document-to-text`, `sentence-transformers`, `vector-search`, `research-knowledge-graph`, `firecrawl-research-index`.

@@ -252,3 +252,41 @@ def test_main_rejects_invalid_names(monkeypatch, tmp_path):
     _import_env(monkeypatch, tmp_path, extra_source={"renames": {"alpha": "Bad_Name"}})
     with pytest.raises(SystemExit, match="invalid skill name"):
         imp.main()
+
+
+def test_main_records_merged_skills_without_copying_them(monkeypatch, tmp_path, capsys):
+    skills_dir, manifest, enriched = _import_env(
+        monkeypatch, tmp_path, extra_source={"merges": {"beta": "alpha"}},
+        old_skills=[{"name": "alpha", "rewrite_status": "original", "retains_upstream_content": True},
+                    {"name": "beta", "rewrite_status": "imported"}])
+    (skills_dir / "alpha").mkdir()
+    (skills_dir / "alpha" / "SKILL.md").write_text("router\n", encoding="utf-8")
+    imp.main()
+    assert sorted(p.name for p in skills_dir.iterdir()) == ["alpha"]  # beta folded, not copied
+    assert (skills_dir / "alpha" / "SKILL.md").read_text(encoding="utf-8") == "router\n"
+    entries = {s["name"]: s for s in json.loads(manifest.read_text(encoding="utf-8"))["skills"]}
+    assert entries["beta"]["rewrite_status"] == "merged" and entries["beta"]["merged_into"] == "alpha"
+    assert entries["alpha"]["rewrite_status"] == "original" and entries["alpha"]["retains_upstream_content"]
+    assert enriched == []
+
+
+def test_main_excludes_by_final_name(monkeypatch, tmp_path):
+    skills_dir, manifest, _ = _import_env(monkeypatch, tmp_path, extra_source={"exclude": {"skip-me": "x", "beta": "deprecated"}})
+    imp.main()
+    assert sorted(p.name for p in skills_dir.iterdir()) == ["alpha"]
+
+
+def test_notices_credit_merged_hosts_and_retained_rewrites(tmp_path, monkeypatch):
+    import build_catalog as bc
+    lic = tmp_path / "LIC.txt"
+    lic.write_text("MIT text", encoding="utf-8")
+    monkeypatch.setattr(bc, "ROOT", tmp_path)
+    manifest = {"sources": [{"id": "up", "repo": "https://github.com/o/r.git", "ref": "0" * 40, "copyright": "(c) X",
+                             "license_file": "LIC.txt"}],
+                "skills": [{"name": "a", "source": "up", "rewrite_status": "merged", "merged_into": "host"},
+                           {"name": "b", "source": "up", "rewrite_status": "original",
+                            "retains_upstream_content": True},
+                           {"name": "c", "source": "up", "rewrite_status": "original"}]}
+    text = bc.build_notices(manifest)
+    assert "`host`" in text and "`b`" in text and "`c`" not in text.split("Folded")[0].split("Skills")[-1]
+    assert "`a` -> `host`" in text

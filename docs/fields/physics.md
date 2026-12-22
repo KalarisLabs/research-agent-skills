@@ -12,7 +12,7 @@ Choose the skill that fits your data and computational model. Ask the agent to p
 | Analyze astronomical data | [`astropy`](/skills/astropy) | Observation metadata, units and reference frame |
 | Explore quantum circuits | [`qiskit`](/skills/qiskit) | Circuit, backend, shots and noise assumptions |
 | Work with crystal structures | [`pymatgen`](/skills/pymatgen) | Structure file and calculation provenance |
-| Analyze spatial data | [`geopandas`](/skills/geopandas) | Geometry, projection and measurement scale |
+| Analyze spatial data | [`geomaster`](/skills/geomaster) | Geometry, projection and measurement scale |
 
 ```bash
 npx skills add KalarisLabs/research-agent-skills --skill astropy

@@ -1,0 +1,160 @@
+{
+  "skill_name": "research-ideation",
+  "provenance": "merged in wave-0 consolidation from brainstorming-research-ideas: generated (claude-sonnet-5-5), pending review; scientific-brainstorming: generated (claude-sonnet-5-5), pending review; creative-thinking-for-research: generated (claude-sonnet-5-5), pending review; consciousness-council: generated (claude-sonnet-5-5), pending review",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "I'm a second-year PhD student and I have no idea what to work on next. Help me find a good research direction?",
+      "expected_output": "Uses the skill's structured ideation lenses (e.g., problem-first vs solution-first, abstraction ladder, tension hunting) and walks the user through them with guiding questions. Asks about their area and interests rather than just listing generic topics, and steers toward concrete, defensible directions.",
+      "files": [],
+      "origin_skill": "brainstorming-research-ideas"
+    },
+    {
+      "id": 2,
+      "prompt": "My group has spent a year on sparse-autoencoder feature steering for Llama-3 8B and our last three experiments on the steering-eval repo all gave marginal gains. I'm thinking of pivoting, but I'm not sure whether to go more general, narrower, or move to another field entirely. Can you help me work out where to take this?",
+      "expected_output": "Applies the abstraction ladder (move up, down, sideways) to the SAE steering focus, producing concrete candidate ideas at each level with a publishability check. May also add the tension, failure/boundary probing, or simplicity lenses, and ends with a way to compare options for the pivot.",
+      "files": [],
+      "origin_skill": "brainstorming-research-ideas"
+    },
+    {
+      "id": 3,
+      "prompt": "Everyone in my subfield says you must pick between model accuracy and privacy when training on hospital records. I want to figure out whether that trade-off is real and whether there's a paper in it. How should I think about it?",
+      "expected_output": "Uses tension and contradiction hunting: lists the desiderata, asks whether the privacy-utility trade-off is fundamental or an artifact of current methods, and notes that either a reconciliation or a Pareto-frontier characterization could be the contribution. Includes self-check items such as confirming the tension is real and finding papers that optimize each side.",
+      "files": [],
+      "origin_skill": "brainstorming-research-ideas"
+    },
+    {
+      "id": 4,
+      "prompt": "Use combinatorial creativity, conceptual blending and constraint manipulation to generate novel research directions for my work on long-context transformers.",
+      "expected_output": "(Handled inside the merged skill via its references.) Should use creative-thinking-for-research, which covers cognitive-science creativity strategies such as combinatorial creativity and constraint manipulation, not this skill's ten ideation lenses.",
+      "files": [],
+      "should_trigger": true,
+      "better_skill": "creative-thinking-for-research",
+      "origin_skill": "brainstorming-research-ideas"
+    },
+    {
+      "id": 5,
+      "prompt": "I already have my research question and hypothesis on gut microbiome diversity and depression. Help me design the experiment: sample size, controls and statistical tests.",
+      "expected_output": "Should not use the brainstorming skill, since the question is already defined and the need is experimental design and statistics. Should use a domain-specific experimental design or statistics skill, or none.",
+      "files": [],
+      "should_trigger": false,
+      "origin_skill": "brainstorming-research-ideas"
+    },
+    {
+      "id": 6,
+      "prompt": "Our lab needs new ideas for why our organoid batches vary so much. How should we brainstorm this without the PI steering everyone?",
+      "expected_output": "Proposes a structured session: one focal question, private parallel idea generation before discussion, PI contributing last, shared neutral prompt, and idea/assumption labels. Notes that outputs are proposals, not findings, and that literature checks and validation come later.",
+      "files": [],
+      "origin_skill": "scientific-brainstorming"
+    },
+    {
+      "id": 7,
+      "prompt": "I have 14 candidate directions in ideas_v2.xlsx for our soil microbiome carbon-sequestration grant (due to a USDA panel in March). Four of us rated them 1-5 on feasibility and novelty and the averages are all between 3.1 and 3.6. Help me prioritize and document the decision for the PI.",
+      "expected_output": "Defines criteria, direction, scale anchors and explicit weights before scoring, and keeps raw ratings, ranges and dissent visible instead of only averages. Suggests sensitivity analysis, adversarial review by a non-originator, literature checks with search limits, and ethics/feasibility gates. Produces a decision log (rationale, rejected options, owner, revisit trigger) and does not auto-pick a winner.",
+      "files": [],
+      "origin_skill": "scientific-brainstorming"
+    },
+    {
+      "id": 8,
+      "prompt": "We're a small team starting a new project on microplastics and gut health and have no clear direction yet. I want to come out of a two-hour meeting with a handful of promising, defensible research angles and a record of why we chose them. How do we run that?",
+      "expected_output": "Lays out a workflow: scope the focal question and constraints, independent generation, sharing without evaluation, clustering, predefined criteria, adversarial review, a literature check followed by a short second generation round, and a decision log. Flags that human-subjects or clinical aspects need expert and ethics review, and treats the results as proposals.",
+      "files": [],
+      "origin_skill": "scientific-brainstorming"
+    },
+    {
+      "id": 9,
+      "prompt": "I already observed that knockout mice have lower bone density at 12 weeks. Write me a specific testable hypothesis with predictions and falsifiable outcomes explaining this.",
+      "expected_output": "Recognizes this as observation-led hypothesis formulation rather than group brainstorming and hands off to hypothesis-generation. It does not run a multi-round ideation or prioritization workflow.",
+      "files": [],
+      "should_trigger": false,
+      "better_skill": "hypothesis-generation",
+      "origin_skill": "scientific-brainstorming"
+    },
+    {
+      "id": 10,
+      "prompt": "How many mice per group do I need to detect a 15% difference in bone density with 80% power, SD 8%, two-sided alpha 0.05?",
+      "expected_output": "Performs or points to a sample size/power calculation, which belongs to statistical-power. It does not run a brainstorming session.",
+      "files": [],
+      "should_trigger": false,
+      "better_skill": "statistical-power",
+      "origin_skill": "scientific-brainstorming"
+    },
+    {
+      "id": 11,
+      "prompt": "Help me come up with a really new research angle on LLM test-time compute. I keep going in circles on the same ideas.",
+      "expected_output": "Applies one or more of the skill's creative frameworks (e.g., bisociation, reformulation, constraint manipulation) to generate non-incremental directions, and checks that connections are structural rather than merely metaphorical.",
+      "files": [],
+      "origin_skill": "creative-thinking-for-research"
+    },
+    {
+      "id": 12,
+      "prompt": "I'm working on KV-cache eviction for long-context transformers (my notes are in kv_cache_notes.md). Everything I find is a tweak on H2O or SnapKV. Can you help me find a structurally different idea by borrowing from another field, like immunology or database systems, and tell me how to tell whether the analogy is deep or just a surface metaphor?",
+      "expected_output": "Uses structure-mapping: restates the problem in relational language, finds distant domains with real structural fidelity, maps the source mechanism onto KV-cache eviction, and proposes testable predictions. Applies a depth check that separates structural from surface analogy.",
+      "files": [],
+      "origin_skill": "creative-thinking-for-research"
+    },
+    {
+      "id": 13,
+      "prompt": "I'm prepping for a lab retreat. I want to list every hidden assumption in how we train vision-language models, including labeled pairs, fixed resolution and benchmark-driven evaluation. Then I want to work out which ones we could drop to open up a new kind of research.",
+      "expected_output": "Lists constraints and classifies them as hard, soft or hidden. For the soft and hidden ones, explores relaxing, tightening or replacing them, favoring the exposure and dropping of hidden constraints, and proposes concrete research directions.",
+      "files": [],
+      "origin_skill": "creative-thinking-for-research"
+    },
+    {
+      "id": 14,
+      "prompt": "I have a few ideas for my next project. Can you run me through a structured diverge-then-converge brainstorming session and help me filter them by feasibility and impact?",
+      "expected_output": "(Handled inside the merged skill via its references.) Recognizes this as a structured project-level ideation workflow (diverge, converge, filter) and defers to the brainstorming-research-ideas skill instead of applying the cognitive creativity frameworks.",
+      "files": [],
+      "should_trigger": true,
+      "better_skill": "brainstorming-research-ideas",
+      "origin_skill": "creative-thinking-for-research"
+    },
+    {
+      "id": 15,
+      "prompt": "Can you survey the recent literature on state space models for long sequences and summarize the main papers and their results?",
+      "expected_output": "Recognizes this as a literature survey request, not creative ideation, and routes to a literature-review skill.",
+      "files": [],
+      "should_trigger": false,
+      "better_skill": "literature-review",
+      "origin_skill": "creative-thinking-for-research"
+    },
+    {
+      "id": 16,
+      "prompt": "council mode: should our lab keep maintaining our in-house RNA-seq pipeline or switch to nf-core/rnaseq?",
+      "expected_output": "Selects 4-6 clashing archetypes (e.g. Architect, Pragmatist, Minimalist, Empiricist, Contrarian), has each give a perspective that disagrees with at least one other member, and ends with a synthesis that names a Core Tension and a thought-provoking 'One Question to Sit With'.",
+      "files": [],
+      "origin_skill": "consciousness-council"
+    },
+    {
+      "id": 17,
+      "prompt": "I'm a postdoc in structural biology at a mid-size university. I have two offers: a tenure-track job at a teaching-focused college with a small cryo-EM facility, or a 3-year extension in my current PI's lab with a Nature-level project (draft in manuscript_v4.docx) but no guarantee of a faculty job after. My partner's job is in the college's city. I keep going in circles. Can you have a few different expert voices argue this out so I can see the trade-offs?",
+      "expected_output": "Runs the three phases for a personal and career dilemma, choosing tension-producing members (e.g. Empath, Contrarian, Futurist, Pragmatist, Strategist). Members disagree substantively, the synthesis integrates their views and names the core trade-off, and the answer states assumptions, avoids invented statistics, and does not just tell the user what to pick.",
+      "files": [],
+      "origin_skill": "consciousness-council"
+    },
+    {
+      "id": 18,
+      "prompt": "We have a grant budget for only one big instrument purchase this year: a single-cell sequencing platform or a high-resolution mass spec. Our group is split and nobody can agree. I want to hear this argued from every angle, including someone who attacks whichever option looks most obvious, before I bring it to the group.",
+      "expected_output": "Convenes a multi-archetype deliberation including a Contrarian who challenges the most popular option, with distinct voices (e.g. Empiricist, Strategist, Pragmatist, Futurist, Ethicist). Gives explicit criteria and scenarios (optimistic, expected, pessimistic) rather than one guess, and finishes with a synthesis and a closing question.",
+      "files": [],
+      "origin_skill": "consciousness-council"
+    },
+    {
+      "id": 19,
+      "prompt": "What is the boiling point of ethanol at standard atmospheric pressure, and what is the molar mass?",
+      "expected_output": "Gives the direct factual answer (about 78.4 °C and about 46.07 g/mol) without convening a Council, since this is a pure factual question with a clear answer.",
+      "files": [],
+      "should_trigger": false,
+      "origin_skill": "consciousness-council"
+    },
+    {
+      "id": 20,
+      "prompt": "Here is the text of three of my lab meeting emails. Can you analyze my writing and extract my cognitive patterns and thinking style from them?",
+      "expected_output": "Analyzes the supplied text to extract cognitive patterns and a thinking fingerprint, using the profiling skill instead of running a multi-perspective deliberation.",
+      "files": [],
+      "should_trigger": false,
+      "better_skill": "dhdna-profiler",
+      "origin_skill": "consciousness-council"
+    }
+  ]
+}

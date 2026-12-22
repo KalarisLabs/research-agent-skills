@@ -463,6 +463,5 @@ mask_generator = SamAutomaticMaskGenerator(
 
 ## Related skills
 
-- `clip`: OpenAI's model connecting vision and language.
+- `vision-language-models`: Use pretrained vision-language models in research: CLIP (zero-shot image classification, image-text matching, cross-modal retrieval), BLIP-?
 - `generate-image`: Generate or edit images with AI models through the OpenRouter Image API (Gemini, Seedream, Recraft, GPT-Image, Riverflow).
-- `blip-2-vision-language`: Explains how to use Salesforce BLIP-2 (Q-Former bridging a frozen image encoder and an LLM such as OPT or FlanT5) through HuggingFace Trans…

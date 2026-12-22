@@ -301,5 +301,4 @@ Read only the reference needed for the task:
 ## Related skills
 
 - `pyopenms`: Complete mass spectrometry analysis platform.
-- `qdrant-vector-search`: High-performance vector similarity search engine for RAG and semantic search.
-- `faiss`: Facebook's library for efficient similarity search and clustering of dense vectors.
+- `vector-search`: Choose and use a vector store for research retrieval and RAG: FAISS or Chroma locally, Qdrant or Pinecone hosted or at scale. Use when stor?

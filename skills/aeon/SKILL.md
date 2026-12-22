@@ -428,4 +428,4 @@ Detailed information available in `references/`:
 
 - `timesfm-forecasting`: Zero-shot time series forecasting with Google's TimesFM foundation model.
 - `scikit-learn`: Covers classical machine learning in Python with scikit-learn (sklearn): classification and regression estimators, clustering and dimension…
-- `crewai-multi-agent`: Multi-agent orchestration framework for autonomous AI collaboration.
+- `llm-app-frameworks`: Build LLM pipelines, RAG apps and agents when a research tool needs a framework: LangChain, LlamaIndex or CrewAI. Use when wiring document?

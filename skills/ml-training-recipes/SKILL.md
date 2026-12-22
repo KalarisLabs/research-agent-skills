@@ -323,6 +323,6 @@ results is a great outcome. For systematic agent-driven experimentation, see `re
 
 ## Related skills
 
-- `serving-llms-vllm`: Serves LLMs with high throughput using vLLM's PagedAttention and continuous batching.
+- `llm-serving`: Serve LLMs for high-throughput batch or API inference with vLLM (default), SGLang or TensorRT-LLM. Use when deploying a model behind an Ope?
 - `peft-fine-tuning`: Fine-tunes LLMs with Hugging Face PEFT, using LoRA, QLoRA, IA3, AdaLoRA, prefix tuning, and prompt tuning so that under 1% of parameters ar…
-- `llama-factory`: Guides fine-tuning of large language models with LLaMA-Factory, covering the WebUI no-code interface, training across 100+ supported models…
+- `llm-finetuning-frontends`: Config-driven LLM fine-tuning front-ends: Unsloth (fast low-memory LoRA/QLoRA), Axolotl (YAML configs, DPO/KTO/ORPO/GRPO, multi-GPU), LLaMA?

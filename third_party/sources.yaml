@@ -11,6 +11,11 @@ sources:
     layout: flat            # skills/<name>/SKILL.md
     root: skills
     exclude:
+      vaex: "Deprecated in wave-0 consolidation: out-of-core DataFrames are covered by polars and dask"
+      paperzilla: "Deprecated in wave-0 consolidation: single commercial recommender; use paper-lookup for paper search"
+      pi-agent: "Deprecated in wave-0 consolidation: general coding harness, not a research skill"
+      dhdna-profiler: "Deprecated in wave-0 consolidation: cognitive fingerprinting of authors has no validated research use and is an integrity risk"
+      market-research-reports: "Deprecated in wave-0 consolidation: business market sizing is outside the academic research scope"
       # Not MIT: redistribution restricted.
       docx: "Proprietary (Anthropic, PBC) - redistribution not permitted"
       pdf: "Proprietary (Anthropic, PBC) - redistribution not permitted"
@@ -23,6 +28,21 @@ sources:
       phylogenetics: "License unknown - pending review"
       primekg: "License unknown - pending review"
     renames: {}
+    # Folded into another skill (final name -> host); see third_party/aliases.yaml.
+    merges:
+      parallel-web: web-research-apis
+      exa-search: web-research-apis
+      consciousness-council: research-ideation
+      scientific-brainstorming: research-ideation
+      infographics: generate-image
+      treatment-plans: clinical-reports
+      fictiv: lab-hardware-cad
+      geniml: gtars
+      scholar-evaluation: peer-review
+      hypogenic: hypothesis-generation
+      geopandas: geomaster
+      markitdown: document-to-text
+      liteparse: document-to-text
 
   - id: upstream-b
     repo: https://github.com/orchestra-research/AI-research-SKILLs.git
@@ -32,7 +52,9 @@ sources:
     layout: nested          # NN-category/<skill>/SKILL.md; folder is renamed to frontmatter `name`
     root: .
     include_glob: "[0-2]*"
-    exclude: {}
+    exclude:
+      audiocraft-audio-generation: "Deprecated in wave-0 consolidation: music and sound generation has negligible academic research demand; last upstream release 2024-06"
+      autogpt-agents: "Deprecated in wave-0 consolidation: consumer agent platform; no research workflow depends on it"
     # Files dropped after copy (paths relative to skills/). Compiled PDFs are build
     # outputs; one carries a /OpenAction auto-run entry flagged by skill scanners.
     exclude_files:
@@ -43,6 +65,68 @@ sources:
       # Collides with upstream-a `pytorch-lightning`.
       08-distributed-training/pytorch-lightning: pytorch-lightning-distributed
       0-autoresearch-skill: autoresearch
+    # Folded into another skill (final name -> host); see third_party/aliases.yaml.
+    merges:
+      evaluating-cosmos-policy: robot-vla-policies
+      fine-tuning-serving-openpi: robot-vla-policies
+      fine-tuning-openvla-oft: robot-vla-policies
+      llava: vision-language-models
+      blip-2-vision-language: vision-language-models
+      clip: vision-language-models
+      phoenix-observability: llm-observability
+      langsmith-observability: llm-observability
+      nemo-guardrails: llm-guardrails
+      prompt-guard: llm-guardrails
+      llamaguard: llm-guardrails
+      rwkv-architecture: efficient-sequence-architectures
+      mamba-architecture: efficient-sequence-architectures
+      implementing-llms-litgpt: llm-finetuning-frontends
+      unsloth: llm-finetuning-frontends
+      llama-factory: llm-finetuning-frontends
+      axolotl: llm-finetuning-frontends
+      distributed-llm-pretraining-torchtitan: llm-pretraining-at-scale
+      training-llms-megatron: llm-pretraining-at-scale
+      skypilot-multi-cloud-orchestration: cloud-gpu-orchestration
+      lambda-labs-gpu-cloud: cloud-gpu-orchestration
+      instructor: structured-llm-output
+      outlines: structured-llm-output
+      guidance: structured-llm-output
+      crewai-multi-agent: llm-app-frameworks
+      llamaindex: llm-app-frameworks
+      langchain: llm-app-frameworks
+      creative-thinking-for-research: research-ideation
+      brainstorming-research-ideas: research-ideation
+      qdrant-vector-search: vector-search
+      pinecone: vector-search
+      faiss: vector-search
+      chroma: vector-search
+      verl-rl-training: llm-rl-frameworks
+      torchforge-rl-training: llm-rl-frameworks
+      slime-rl-training: llm-rl-frameworks
+      openrlhf-training: llm-rl-frameworks
+      miles-rl-training: llm-rl-frameworks
+      model-pruning: llm-compression
+      quantizing-models-bitsandbytes: llm-compression
+      hqq-quantization: llm-compression
+      gptq: llm-compression
+      awq-quantization: llm-compression
+      experiment-tracking-swanlab: experiment-tracking
+      tensorboard: experiment-tracking
+      mlflow: experiment-tracking
+      weights-and-biases: experiment-tracking
+      tensorrt-llm: llm-serving
+      sglang: llm-serving
+      serving-llms-vllm: llm-serving
+      presenting-conference-talks: scientific-slides
+      stable-diffusion-image-generation: generate-image
+      nemo-evaluator-sdk: evaluating-llms-harness
+      simpo-training: fine-tuning-with-trl
+      grpo-rl-training: fine-tuning-with-trl
+      gguf-quantization: llama-cpp
+      sentencepiece: tokenizers
+      huggingface-tokenizers: tokenizers
+      pytorch-lightning-distributed: pytorch-lightning
+      modal-serverless-gpu: modal
 
 # Skills whose SKILL.md exceeds the 500-line budget are allowed temporarily;
 # see tools/size_baseline.txt. New skills must stay within budget.

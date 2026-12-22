@@ -277,6 +277,4 @@ index = VectorStoreIndex.from_documents(documents)
 
 ## Related skills
 
-- `chroma`: Open-source embedding database for AI applications.
-- `qdrant-vector-search`: High-performance vector similarity search engine for RAG and semantic search.
-- `pinecone`: Guides use of Pinecone, a managed serverless vector database, through its Python client and the LangChain and LlamaIndex integrations.
+- `vector-search`: Choose and use a vector store for research retrieval and RAG: FAISS or Chroma locally, Qdrant or Pinecone hosted or at scale. Use when stor?

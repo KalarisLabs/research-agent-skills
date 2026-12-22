@@ -398,5 +398,5 @@ Load these references when detailed parameter information or advanced method usa
 ## Related skills
 
 - `scanpy`: Standard single-cell RNA-seq analysis pipeline.
-- `tensorboard`: Logs and views ML training data in TensorBoard using PyTorch SummaryWriter and TensorFlow/Keras callbacks: scalars, images, text, histogram…
+- `experiment-tracking`: Log metrics, hyperparameters, artifacts and sweeps for ML training runs with Weights & Biases (wandb), MLflow, TensorBoard or SwanLab. Use?
 - `sentence-transformers`: Generates sentence, text, and image embeddings locally with the Python sentence-transformers (SBERT) library, using pre-trained Hugging Fac…

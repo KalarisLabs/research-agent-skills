@@ -347,6 +347,6 @@ Sources ingested into a notebook (web pages, PDFs, Office documents, audio/video
 
 ## Related skills
 
-- `chroma`: Open-source embedding database for AI applications.
-- `exa-search`: Web toolkit powered by Exa, tuned for scientific and technical content.
-- `langchain`: Framework for building LLM-powered applications with agents, chains, and RAG.
+- `vector-search`: Choose and use a vector store for research retrieval and RAG: FAISS or Chroma locally, Qdrant or Pinecone hosted or at scale. Use when stor?
+- `web-research-apis`: Paid web search and extraction APIs for research: Exa (semantic search, research-paper category, URL content extraction) and Parallel (`par?
+- `llm-app-frameworks`: Build LLM pipelines, RAG apps and agents when a research tool needs a framework: LangChain, LlamaIndex or CrewAI. Use when wiring document?
