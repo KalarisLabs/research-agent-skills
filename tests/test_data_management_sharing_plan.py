@@ -59,3 +59,16 @@ def test_nsf_complete_passes(tmp_path: Path):
 
 def test_bad_input_exit_2(tmp_path: Path):
     assert run(str(tmp_path / "missing.json"), "--funder", "nih").returncode == 2
+
+
+def test_human_data_without_access_controls_statement_fails(tmp_path: Path):
+    plan = json.loads((SK / "assets" / "nih_plan.example.json").read_text(encoding="utf-8"))
+    plan["answers"]["5"] = "Yes"
+    plan["human_data_access_controls"] = ""
+    p = tmp_path / "p.json"
+    p.write_text(json.dumps(plan), encoding="utf-8")
+    r = run(str(p), "--funder", "nih")
+    assert r.returncode == 1 and "access controls" in r.stdout
+    plan["human_data_access_controls"] = "Controlled access via dbGaP."
+    p.write_text(json.dumps(plan), encoding="utf-8")
+    assert run(str(p), "--funder", "nih").returncode == 0

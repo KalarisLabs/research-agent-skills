@@ -56,6 +56,11 @@ def check(text: str, alpha: float, one_tailed: bool):
         if len(dfs) < need:
             continue
         stat = float(stat_s)
+        if stat < 0 and kind in ("F", "chi2"):  # F and chi-square cannot be negative: never "fix" it with abs()
+            out.append({"text": m.group(0), "kind": kind, "stat": stat, "df": dfs, "reported_p": f"{op}{p_s}",
+                        "recomputed_p": None, "p_range": None, "consistent": False, "decision_error": False,
+                        "invalid": f"{kind} cannot be negative", "line": text.count("\n", 0, m.start()) + 1})
+            continue
         half = 0.5 * 10 ** -decimals(stat_s)
         lo_s, hi_s = max(abs(stat) - half, 0.0), abs(stat) + half
         p_hi, p_lo = p_for(kind, lo_s, dfs, one_tailed), p_for(kind, hi_s, dfs, one_tailed)
@@ -105,6 +110,9 @@ def main(argv=None) -> int:
     else:
         for r in rows:
             flag = "OK " if r["consistent"] else ("DECISION" if r["decision_error"] else "INCONS")
+            if r.get("invalid"):
+                print(f"[INVALID] line {r['line']}: {r['text']} -> {r['invalid']}")
+                continue
             print(f"[{flag}] line {r['line']}: {r['text']} -> recomputed p = {r['recomputed_p']:.4g}")
         print(f"{len(rows)} checked, {len(bad)} inconsistent, {res['n_decision_errors']} decision errors")
     if not rows:

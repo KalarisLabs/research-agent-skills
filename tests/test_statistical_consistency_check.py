@@ -126,3 +126,10 @@ def test_trace_numbers_all_traced_and_sign(tmp_path):
     o.write_text("beta = 0.42\n")
     r = json.loads(run("trace_numbers.py", m, "--outputs", o, "--json").stdout)
     assert r["n_untraced"] == 0 and "sign differs" in r["traced"][0]["how"]
+
+
+def test_negative_f_and_chi_square_are_invalid_not_absolute_valued():
+    r = run("stats_check.py", "-", "--json", stdin="F(1, 20) = -4.35, p = .05. chi2(2) = -5.99, p = .05.")
+    rep = json.loads(r.stdout)
+    assert r.returncode == 1 and rep["n_inconsistent"] == 2
+    assert all(x["invalid"].endswith("cannot be negative") for x in rep["results"])

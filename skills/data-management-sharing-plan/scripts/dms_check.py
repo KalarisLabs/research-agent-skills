@@ -63,7 +63,7 @@ def check_nih(plan: dict, spec: dict) -> list[dict]:
         if not str(r.get("repository", "")).strip():
             out.append({"id": "nih.e6", "status": "fail", "msg": f"row {i + 1}: repository empty (write 'none known' if unknown)"})
     if answers.get("5") == "Yes" and not str(plan.get("human_data_access_controls", "")).strip():
-        out.append({"id": "nih.e5", "status": "warn", "msg": "human data sharing: state whether access controls are used"})
+        out.append({"id": "nih.e5", "status": "fail", "msg": "human data sharing: state whether access controls are used"})
     blob = json.dumps(plan)
     if PLACEHOLDER.search(blob):
         out.append({"id": "all", "status": "fail", "msg": "placeholder text remains in the plan"})
