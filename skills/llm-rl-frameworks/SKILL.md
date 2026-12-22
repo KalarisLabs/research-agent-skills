@@ -1,6 +1,6 @@
 ---
 name: llm-rl-frameworks
-description: Pick and run a multi-GPU or multi-node RL post-training framework for LLMs: verl, OpenRLHF, slime, miles or torchforge. Use when single-node TRL is not enough and you need PPO, GRPO, RLOO or agentic RL with Ray, vLLM, SGLang, Megatron or TorchTitan backends, or when comparing these frameworks. Covers the former verl-rl-training, openrlhf-training, slime-rl-training, miles-rl-training and torchforge-rl-training skills. Not for single-node SFT, DPO, GRPO or SimPO (use fine-tuning-with-trl) or for config-driven SFT (use llm-finetuning-frontends).
+description: 'Pick and run a multi-GPU or multi-node RL post-training framework for LLMs: verl, OpenRLHF, slime, miles or torchforge. Use when single-node TRL is not enough and you need PPO, GRPO, RLOO or agentic RL with Ray, vLLM, SGLang, Megatron or TorchTitan backends, or when comparing these frameworks. Covers the former verl-rl-training, openrlhf-training, slime-rl-training, miles-rl-training and torchforge-rl-training skills. Not for single-node SFT, DPO, GRPO or SimPO (use fine-tuning-with-trl) or for config-driven SFT (use llm-finetuning-frontends).'
 license: MIT
 compatibility: Linux, multi-GPU NVIDIA cluster (often Docker, Ray or Slurm); Python 3.10+; each framework pins its own torch/CUDA stack, so use its container or lockfile; heavy compute cost.
 metadata:

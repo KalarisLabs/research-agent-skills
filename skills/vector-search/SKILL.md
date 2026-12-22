@@ -1,6 +1,6 @@
 ---
 name: vector-search
-description: Choose and use a vector store for research retrieval and RAG: FAISS or Chroma locally, Qdrant or Pinecone hosted or at scale. Use when storing embeddings, running nearest-neighbour or hybrid search, filtering by metadata, or deciding between FAISS, Chroma, Qdrant and Pinecone for a corpus of papers or data. Covers the former chroma, faiss, pinecone and qdrant-vector-search skills. Not for building the whole paper-retrieval pipeline with citations (use paper-corpus-rag) or for producing the embeddings (use sentence-transformers).
+description: 'Choose and use a vector store for research retrieval and RAG: FAISS or Chroma locally, Qdrant or Pinecone hosted or at scale. Use when storing embeddings, running nearest-neighbour or hybrid search, filtering by metadata, or deciding between FAISS, Chroma, Qdrant and Pinecone for a corpus of papers or data. Covers the former chroma, faiss, pinecone and qdrant-vector-search skills. Not for building the whole paper-retrieval pipeline with citations (use paper-corpus-rag) or for producing the embeddings (use sentence-transformers).'
 license: MIT
 compatibility: Python 3.10+; faiss-cpu or chromadb run offline; Qdrant can run local or in Docker; Pinecone needs an account, API key and network. Pin packages per references/facts.yaml.
 metadata:
