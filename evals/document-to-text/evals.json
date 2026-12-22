@@ -26,9 +26,9 @@
     {
       "id": 4,
       "prompt": "Convert these 40 PDFs, a few Word docs, and an EPUB of a textbook into clean Markdown so I can feed them to an LLM for summarization.",
-      "expected_output": "Does not use liteparse because it produces no Markdown and does not support EPUB. Recommends the markitdown skill for Markdown conversion.",
+      "expected_output": "(Handled inside the merged skill via its references.) Does not use liteparse because it produces no Markdown and does not support EPUB. Recommends the markitdown skill for Markdown conversion.",
       "files": [],
-      "should_trigger": false,
+      "should_trigger": true,
       "better_skill": "markitdown",
       "origin_skill": "liteparse"
     },
@@ -64,9 +64,9 @@
     {
       "id": 9,
       "prompt": "I need the bounding box coordinates for every text block on page 3 of this PDF so I can highlight them in a viewer.",
-      "expected_output": "Recognizes that this needs spatial/layout output, which MarkItDown does not provide, and directs the user to LiteParse (a layout-aware parser) for bounding boxes.",
+      "expected_output": "(Handled inside the merged skill via its references.) Recognizes that this needs spatial/layout output, which MarkItDown does not provide, and directs the user to LiteParse (a layout-aware parser) for bounding boxes.",
       "files": [],
-      "should_trigger": false,
+      "should_trigger": true,
       "better_skill": "liteparse",
       "origin_skill": "markitdown"
     },

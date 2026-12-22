@@ -26,9 +26,9 @@
     {
       "id": 4,
       "prompt": "I have a Pydantic model for extracting patient-reported outcomes from notes. If validation fails I want the LLM to automatically retry with the error message fed back. What's the best way to set this up with the Anthropic API?",
-      "expected_output": "Recognizes this as a Pydantic response model with validation-error retries, which is Instructor's use case, not Guidance. Recommends Instructor with max_retries and a validator.",
+      "expected_output": "(Handled inside the merged skill via its references.) Recognizes this as a Pydantic response model with validation-error retries, which is Instructor's use case, not Guidance. Recommends Instructor with max_retries and a validator.",
       "files": [],
-      "should_trigger": false,
+      "should_trigger": true,
       "better_skill": "instructor",
       "origin_skill": "guidance"
     },
@@ -65,9 +65,9 @@
     {
       "id": 9,
       "prompt": "I'm calling the Claude API to extract invoice fields into Pydantic models, and sometimes validation fails. I want it to automatically retry with the validation error fed back to the model. What should I use?",
-      "expected_output": "Recommends Instructor, not Outlines, because this is an API model that needs automatic retries with validation-error feedback. Shows a Pydantic response_model with max_retries.",
+      "expected_output": "(Handled inside the merged skill via its references.) Recommends Instructor, not Outlines, because this is an API model that needs automatic retries with validation-error feedback. Shows a Pydantic response_model with max_retries.",
       "files": [],
-      "should_trigger": false,
+      "should_trigger": true,
       "better_skill": "instructor",
       "origin_skill": "outlines"
     },
@@ -113,9 +113,9 @@
     {
       "id": 15,
       "prompt": "I'm running Llama 3 through llama.cpp with a GBNF-style constraint and want to force output to match the regex ^[A-Z]{2}\\d{6}$ at the token level, with no retries. What should I use?",
-      "expected_output": "Recognizes that token-level regex-constrained generation on a local llama.cpp backend belongs to a constrained-decoding library such as Outlines or Guidance, not Instructor's validate-and-retry approach. Explains the difference briefly.",
+      "expected_output": "(Handled inside the merged skill via its references.) Recognizes that token-level regex-constrained generation on a local llama.cpp backend belongs to a constrained-decoding library such as Outlines or Guidance, not Instructor's validate-and-retry approach. Explains the difference briefly.",
       "files": [],
-      "should_trigger": false,
+      "should_trigger": true,
       "better_skill": "outlines",
       "origin_skill": "instructor"
     }

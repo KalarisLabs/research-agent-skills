@@ -26,9 +26,9 @@
     {
       "id": 4,
       "prompt": "I want to self-host an open-source tool to trace my LLM app with OpenTelemetry and run evals locally, with no data sent to a vendor. Can you set up Arize Phoenix?",
-      "expected_output": "Recognizes this as a request for the open-source, self-hosted Phoenix tool, not LangSmith, and uses the phoenix-observability skill to launch Phoenix locally and instrument the app with OpenTelemetry.",
+      "expected_output": "(Handled inside the merged skill via its references.) Recognizes this as a request for the open-source, self-hosted Phoenix tool, not LangSmith, and uses the phoenix-observability skill to launch Phoenix locally and instrument the app with OpenTelemetry.",
       "files": [],
-      "should_trigger": false,
+      "should_trigger": true,
       "better_skill": "phoenix-observability",
       "origin_skill": "langsmith-observability"
     },
@@ -65,9 +65,9 @@
     {
       "id": 9,
       "prompt": "My LangChain app is already integrated with LangSmith. How do I set LANGCHAIN_TRACING_V2 and create a LangSmith dataset to run evaluations against?",
-      "expected_output": "Directs the user to LangSmith setup (API key, LANGCHAIN_TRACING_V2, LangSmith datasets and evaluate), not Phoenix.",
+      "expected_output": "(Handled inside the merged skill via its references.) Directs the user to LangSmith setup (API key, LANGCHAIN_TRACING_V2, LangSmith datasets and evaluate), not Phoenix.",
       "files": [],
-      "should_trigger": false,
+      "should_trigger": true,
       "better_skill": "langsmith-observability",
       "origin_skill": "phoenix-observability"
     },

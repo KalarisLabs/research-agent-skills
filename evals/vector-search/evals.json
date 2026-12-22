@@ -26,9 +26,9 @@
     {
       "id": 4,
       "prompt": "Write me a Pinecone serverless index setup that upserts 1M vectors into namespaces by tenant and queries with a metadata filter.",
-      "expected_output": "Recognizes this is about the managed Pinecone service and uses the pinecone skill (index creation, namespaces, upsert and query with filters) rather than Chroma.",
+      "expected_output": "(Handled inside the merged skill via its references.) Recognizes this is about the managed Pinecone service and uses the pinecone skill (index creation, namespaces, upsert and query with filters) rather than Chroma.",
       "files": [],
-      "should_trigger": false,
+      "should_trigger": true,
       "better_skill": "pinecone",
       "origin_skill": "chroma"
     },
@@ -142,18 +142,18 @@
     {
       "id": 19,
       "prompt": "I want a managed, zero-ops vector database. Show me how to create a Pinecone serverless index, upsert vectors into a namespace and query with a metadata filter.",
-      "expected_output": "Uses the pinecone skill: Pinecone Python client, serverless index creation, namespaced upserts and a filtered query. Does not use Qdrant.",
+      "expected_output": "(Handled inside the merged skill via its references.) Uses the pinecone skill: Pinecone Python client, serverless index creation, namespaced upserts and a filtered query. Does not use Qdrant.",
       "files": [],
-      "should_trigger": false,
+      "should_trigger": true,
       "better_skill": "pinecone",
       "origin_skill": "qdrant-vector-search"
     },
     {
       "id": 20,
       "prompt": "I have 5M 128-d SIFT vectors and want to benchmark an IVF-PQ index against HNSW in FAISS on GPU for pure k-NN recall and throughput. No metadata is involved.",
-      "expected_output": "Uses the faiss skill: builds IVF-PQ and HNSW indexes, runs the GPU benchmark, and compares recall and QPS. Does not use Qdrant.",
+      "expected_output": "(Handled inside the merged skill via its references.) Uses the faiss skill: builds IVF-PQ and HNSW indexes, runs the GPU benchmark, and compares recall and QPS. Does not use Qdrant.",
       "files": [],
-      "should_trigger": false,
+      "should_trigger": true,
       "better_skill": "faiss",
       "origin_skill": "qdrant-vector-search"
     }

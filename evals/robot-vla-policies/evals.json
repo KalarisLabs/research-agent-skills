@@ -26,9 +26,9 @@
     {
       "id": 4,
       "prompt": "I want to convert my pi0.5 JAX checkpoint to PyTorch and serve it for DROID policy inference with OpenPI. How do I do that?",
-      "expected_output": "Directs the user to the OpenPI workflow for checkpoint conversion and policy serving, not to OpenVLA-OFT. It does not suggest OFT flags or LoRA merging.",
+      "expected_output": "(Handled inside the merged skill via its references.) Directs the user to the OpenPI workflow for checkpoint conversion and policy serving, not to OpenVLA-OFT. It does not suggest OFT flags or LoRA merging.",
       "files": [],
-      "should_trigger": false,
+      "should_trigger": true,
       "better_skill": "fine-tuning-serving-openpi",
       "origin_skill": "fine-tuning-openvla-oft"
     },
@@ -64,18 +64,18 @@
     {
       "id": 9,
       "prompt": "I need to fine-tune OpenVLA-OFT with LoRA and an L1 continuous action head on ALOHA. Can you give me the training command and config?",
-      "expected_output": "Should not use the OpenPI skill. OpenVLA-OFT fine-tuning with LoRA and continuous action heads belongs to fine-tuning-openvla-oft.",
+      "expected_output": "(Handled inside the merged skill via its references.) Should not use the OpenPI skill. OpenVLA-OFT fine-tuning with LoRA and continuous action heads belongs to fine-tuning-openvla-oft.",
       "files": [],
-      "should_trigger": false,
+      "should_trigger": true,
       "better_skill": "fine-tuning-openvla-oft",
       "origin_skill": "fine-tuning-serving-openpi"
     },
     {
       "id": 10,
       "prompt": "Set up NVIDIA Cosmos Policy for headless EGL evaluation on LIBERO on our cluster and profile the inference latency.",
-      "expected_output": "Should not use the OpenPI skill. Cosmos Policy evaluation on LIBERO with EGL rendering belongs to evaluating-cosmos-policy.",
+      "expected_output": "(Handled inside the merged skill via its references.) Should not use the OpenPI skill. Cosmos Policy evaluation on LIBERO with EGL rendering belongs to evaluating-cosmos-policy.",
       "files": [],
-      "should_trigger": false,
+      "should_trigger": true,
       "better_skill": "evaluating-cosmos-policy",
       "origin_skill": "fine-tuning-serving-openpi"
     },
@@ -103,18 +103,18 @@
     {
       "id": 14,
       "prompt": "I want to fine-tune pi0.5 on my own LIBERO-format dataset with OpenPI and then serve it for inference. How do I convert the JAX checkpoint to PyTorch?",
-      "expected_output": "Recognizes this as OpenPI fine-tuning, serving and checkpoint conversion, which is not Cosmos Policy evaluation. Directs to the fine-tuning-serving-openpi skill.",
+      "expected_output": "(Handled inside the merged skill via its references.) Recognizes this as OpenPI fine-tuning, serving and checkpoint conversion, which is not Cosmos Policy evaluation. Directs to the fine-tuning-serving-openpi skill.",
       "files": [],
-      "should_trigger": false,
+      "should_trigger": true,
       "better_skill": "fine-tuning-serving-openpi",
       "origin_skill": "evaluating-cosmos-policy"
     },
     {
       "id": 15,
       "prompt": "Can you help me fine-tune OpenVLA-OFT with LoRA on my own robot demonstrations and evaluate the continuous action head on LIBERO?",
-      "expected_output": "Recognizes this as an OpenVLA-OFT workflow, not Cosmos Policy. Directs to the fine-tuning-openvla-oft skill.",
+      "expected_output": "(Handled inside the merged skill via its references.) Recognizes this as an OpenVLA-OFT workflow, not Cosmos Policy. Directs to the fine-tuning-openvla-oft skill.",
       "files": [],
-      "should_trigger": false,
+      "should_trigger": true,
       "better_skill": "fine-tuning-openvla-oft",
       "origin_skill": "evaluating-cosmos-policy"
     }

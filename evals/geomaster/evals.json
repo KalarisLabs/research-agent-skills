@@ -59,9 +59,9 @@
     {
       "id": 9,
       "prompt": "I have a Sentinel-2 GeoTIFF and want to compute NDVI and clip it to a polygon with rasterio. How do I do this?",
-      "expected_output": "Recognizes this as raster work outside this skill's scope. Uses a raster tool such as rasterio or rioxarray for the band math and the mask or clip, without GeoPandas guidance.",
+      "expected_output": "(Handled inside the merged skill via its references.) Recognizes this as raster work outside this skill's scope. Uses a raster tool such as rasterio or rioxarray for the band math and the mask or clip, without GeoPandas guidance.",
       "files": [],
-      "should_trigger": false,
+      "should_trigger": true,
       "origin_skill": "geopandas"
     },
     {

@@ -26,18 +26,18 @@
     {
       "id": 4,
       "prompt": "Can you add a check that detects prompt injection and jailbreak attempts hidden in the retrieved RAG documents before they go into my context window?",
-      "expected_output": "Recognizes this is injection/jailbreak detection on third-party data, which belongs to prompt-guard (BENIGN/INJECTION/JAILBREAK labels), not LlamaGuard's content-safety categories.",
+      "expected_output": "(Handled inside the merged skill via its references.) Recognizes this is injection/jailbreak detection on third-party data, which belongs to prompt-guard (BENIGN/INJECTION/JAILBREAK labels), not LlamaGuard's content-safety categories.",
       "files": [],
-      "should_trigger": false,
+      "should_trigger": true,
       "better_skill": "prompt-guard",
       "origin_skill": "llamaguard"
     },
     {
       "id": 5,
       "prompt": "Write Colang 2.0 flows with self-check input and output rails and PII masking via Presidio for my NeMo Guardrails config.",
-      "expected_output": "Recognizes this as NeMo Guardrails configuration work (Colang flows, self-check rails, Presidio), which belongs to nemo-guardrails rather than a LlamaGuard classifier skill.",
+      "expected_output": "(Handled inside the merged skill via its references.) Recognizes this as NeMo Guardrails configuration work (Colang flows, self-check rails, Presidio), which belongs to nemo-guardrails rather than a LlamaGuard classifier skill.",
       "files": [],
-      "should_trigger": false,
+      "should_trigger": true,
       "better_skill": "nemo-guardrails",
       "origin_skill": "llamaguard"
     },
@@ -74,9 +74,9 @@
     {
       "id": 10,
       "prompt": "I want to define Colang flows that run self-check input rails, a fact-checking step against my knowledge base and PII masking with Presidio for my customer support bot.",
-      "expected_output": "Identifies this as a policy-based runtime guardrails configuration task and uses NeMo Guardrails with Colang flows, not a standalone Prompt Guard classifier.",
+      "expected_output": "(Handled inside the merged skill via its references.) Identifies this as a policy-based runtime guardrails configuration task and uses NeMo Guardrails with Colang flows, not a standalone Prompt Guard classifier.",
       "files": [],
-      "should_trigger": false,
+      "should_trigger": true,
       "better_skill": "nemo-guardrails",
       "origin_skill": "prompt-guard"
     },
@@ -104,18 +104,18 @@
     {
       "id": 14,
       "prompt": "I just want to classify a batch of 5,000 scraped web documents as BENIGN, INJECTION or JAILBREAK before they go into my RAG index. Which 86M model should I load from HuggingFace and how do I batch it?",
-      "expected_output": "Points to Meta's Prompt Guard classifier for labeling documents with BENIGN/INJECTION/JAILBREAK, with batch inference and threshold guidance, rather than building a NeMo Guardrails runtime pipeline.",
+      "expected_output": "(Handled inside the merged skill via its references.) Points to Meta's Prompt Guard classifier for labeling documents with BENIGN/INJECTION/JAILBREAK, with batch inference and threshold guidance, rather than building a NeMo Guardrails runtime pipeline.",
       "files": [],
-      "should_trigger": false,
+      "should_trigger": true,
       "better_skill": "prompt-guard",
       "origin_skill": "nemo-guardrails"
     },
     {
       "id": 15,
       "prompt": "Run Llama Guard 3 8B with vLLM over my dataset of 2,000 prompt/response pairs and give me safe/unsafe labels with the violated category for each.",
-      "expected_output": "Uses the standalone LlamaGuard skill for vLLM inference and category-level safe/unsafe classification, not NeMo Guardrails flows.",
+      "expected_output": "(Handled inside the merged skill via its references.) Uses the standalone LlamaGuard skill for vLLM inference and category-level safe/unsafe classification, not NeMo Guardrails flows.",
       "files": [],
-      "should_trigger": false,
+      "should_trigger": true,
       "better_skill": "llamaguard",
       "origin_skill": "nemo-guardrails"
     }

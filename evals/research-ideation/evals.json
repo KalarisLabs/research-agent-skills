@@ -26,9 +26,9 @@
     {
       "id": 4,
       "prompt": "Use combinatorial creativity, conceptual blending and constraint manipulation to generate novel research directions for my work on long-context transformers.",
-      "expected_output": "Should use creative-thinking-for-research, which covers cognitive-science creativity strategies such as combinatorial creativity and constraint manipulation, not this skill's ten ideation lenses.",
+      "expected_output": "(Handled inside the merged skill via its references.) Should use creative-thinking-for-research, which covers cognitive-science creativity strategies such as combinatorial creativity and constraint manipulation, not this skill's ten ideation lenses.",
       "files": [],
-      "should_trigger": false,
+      "should_trigger": true,
       "better_skill": "creative-thinking-for-research",
       "origin_skill": "brainstorming-research-ideas"
     },
@@ -103,9 +103,9 @@
     {
       "id": 14,
       "prompt": "I have a few ideas for my next project. Can you run me through a structured diverge-then-converge brainstorming session and help me filter them by feasibility and impact?",
-      "expected_output": "Recognizes this as a structured project-level ideation workflow (diverge, converge, filter) and defers to the brainstorming-research-ideas skill instead of applying the cognitive creativity frameworks.",
+      "expected_output": "(Handled inside the merged skill via its references.) Recognizes this as a structured project-level ideation workflow (diverge, converge, filter) and defers to the brainstorming-research-ideas skill instead of applying the cognitive creativity frameworks.",
       "files": [],
-      "should_trigger": false,
+      "should_trigger": true,
       "better_skill": "brainstorming-research-ideas",
       "origin_skill": "creative-thinking-for-research"
     },

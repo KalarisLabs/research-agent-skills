@@ -69,9 +69,9 @@
     {
       "id": 10,
       "prompt": "Generate a photorealistic image of a petri dish with bioluminescent bacteria on a dark lab bench for the cover of my journal issue.",
-      "expected_output": "Does not use infographics. This is a photo-style image, so it should use generate-image.",
+      "expected_output": "(Handled inside the merged skill via its references.) Does not use infographics. This is a photo-style image, so it should use generate-image.",
       "files": [],
-      "should_trigger": false,
+      "should_trigger": true,
       "better_skill": "generate-image",
       "origin_skill": "infographics"
     },
@@ -108,9 +108,9 @@
     {
       "id": 15,
       "prompt": "I don't have a GPU and just want to quickly generate a few illustrations for my slides from text prompts using a hosted API. What do you recommend?",
-      "expected_output": "Recommends an API-based service such as DALL-E 3 (or similar hosted tool) instead of running local Diffusers, since no GPU is available. No Stable Diffusion pipeline setup is needed. Mentions cost and usage terms.",
+      "expected_output": "(Handled inside the merged skill via its references.) Recommends an API-based service such as DALL-E 3 (or similar hosted tool) instead of running local Diffusers, since no GPU is available. No Stable Diffusion pipeline setup is needed. Mentions cost and usage terms.",
       "files": [],
-      "should_trigger": false,
+      "should_trigger": true,
       "origin_skill": "stable-diffusion-image-generation"
     }
   ]

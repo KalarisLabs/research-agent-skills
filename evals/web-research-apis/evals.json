@@ -35,9 +35,9 @@
     {
       "id": 5,
       "prompt": "Set up a recurring monitor that watches the web for new CRISPR base-editing announcements and enriches this CSV of 200 companies with funding data.",
-      "expected_output": "Does not use exa-search. Recurring web monitors and structured enrichment of supplied rows are parallel-web capabilities, so the agent should route there.",
+      "expected_output": "(Handled inside the merged skill via its references.) Does not use exa-search. Recurring web monitors and structured enrichment of supplied rows are parallel-web capabilities, so the agent should route there.",
       "files": [],
-      "should_trigger": false,
+      "should_trigger": true,
       "better_skill": "parallel-web",
       "origin_skill": "exa-search"
     },
@@ -74,9 +74,9 @@
     {
       "id": 10,
       "prompt": "Search the web with Exa for recent papers on protein language models, restricted to arxiv.org and nature.com, research-paper category.",
-      "expected_output": "The user explicitly asks for Exa with a research-paper category and domain filtering, so the exa-search skill applies. It does not use parallel-cli.",
+      "expected_output": "(Handled inside the merged skill via its references.) The user explicitly asks for Exa with a research-paper category and domain filtering, so the exa-search skill applies. It does not use parallel-cli.",
       "files": [],
-      "should_trigger": false,
+      "should_trigger": true,
       "better_skill": "exa-search",
       "origin_skill": "parallel-web"
     }

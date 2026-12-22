@@ -26,9 +26,9 @@
     {
       "id": 4,
       "prompt": "I have a large folder of mixed documents and want to build a document Q&A system using LlamaIndex with its 300+ data connectors and a VectorStoreIndex query engine. How do I ingest and query them?",
-      "expected_output": "Should use the llamaindex skill, since the user explicitly asks for LlamaIndex ingestion and query engines, not LangChain.",
+      "expected_output": "(Handled inside the merged skill via its references.) Should use the llamaindex skill, since the user explicitly asks for LlamaIndex ingestion and query engines, not LangChain.",
       "files": [],
-      "should_trigger": false,
+      "should_trigger": true,
       "better_skill": "llamaindex",
       "origin_skill": "langchain"
     },

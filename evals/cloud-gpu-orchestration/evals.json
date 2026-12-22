@@ -35,9 +35,9 @@
     {
       "id": 5,
       "prompt": "I have credits on AWS, GCP and Azure. Write a config that runs my training job on whichever cloud has the cheapest spot H100 and automatically recovers if it's preempted.",
-      "expected_output": "Identifies a multi-cloud spot orchestration task and uses SkyPilot (task YAML with resources, spot recovery) instead of Lambda Labs-specific instance setup.",
+      "expected_output": "(Handled inside the merged skill via its references.) Identifies a multi-cloud spot orchestration task and uses SkyPilot (task YAML with resources, spot recovery) instead of Lambda Labs-specific instance setup.",
       "files": [],
-      "should_trigger": false,
+      "should_trigger": true,
       "better_skill": "skypilot-multi-cloud-orchestration",
       "origin_skill": "lambda-labs-gpu-cloud"
     },
@@ -74,9 +74,9 @@
     {
       "id": 10,
       "prompt": "I've got a Lambda Labs account. How do I SSH into a reserved 8xH100 instance and attach a persistent filesystem for my datasets?",
-      "expected_output": "Answers using Lambda Labs-specific instance and persistent filesystem workflows, not SkyPilot multi-cloud orchestration.",
+      "expected_output": "(Handled inside the merged skill via its references.) Answers using Lambda Labs-specific instance and persistent filesystem workflows, not SkyPilot multi-cloud orchestration.",
       "files": [],
-      "should_trigger": false,
+      "should_trigger": true,
       "better_skill": "lambda-labs-gpu-cloud",
       "origin_skill": "skypilot-multi-cloud-orchestration"
     }

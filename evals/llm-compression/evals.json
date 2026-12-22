@@ -26,9 +26,9 @@
     {
       "id": 4,
       "prompt": "I want to fine-tune Llama 2 7B with QLoRA on a single 16GB GPU. How do I set up the 4-bit NF4 quantization config?",
-      "expected_output": "Should use bitsandbytes with BitsAndBytesConfig (load_in_4bit, nf4, double quant, compute dtype) plus PEFT LoRA, not AWQ.",
+      "expected_output": "(Handled inside the merged skill via its references.) Should use bitsandbytes with BitsAndBytesConfig (load_in_4bit, nf4, double quant, compute dtype) plus PEFT LoRA, not AWQ.",
       "files": [],
-      "should_trigger": false,
+      "should_trigger": true,
       "better_skill": "quantizing-models-bitsandbytes",
       "origin_skill": "awq-quantization"
     },

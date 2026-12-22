@@ -65,9 +65,9 @@
     {
       "id": 9,
       "prompt": "Write me an Axolotl YAML config for DPO training on Llama-3 8B with FSDP across 4 GPUs.",
-      "expected_output": "Recognizes this as Axolotl-specific (YAML config, DPO, FSDP) and not LLaMA-Factory, so it should use the axolotl skill.",
+      "expected_output": "(Handled inside the merged skill via its references.) Recognizes this as Axolotl-specific (YAML config, DPO, FSDP) and not LLaMA-Factory, so it should use the axolotl skill.",
       "files": [],
-      "should_trigger": false,
+      "should_trigger": true,
       "better_skill": "axolotl",
       "origin_skill": "llama-factory"
     },
@@ -113,9 +113,9 @@
     {
       "id": 15,
       "prompt": "Set up a LLaMA-Factory YAML config and use its WebUI to fine-tune Qwen2-VL with 4-bit QLoRA on my image-caption dataset.",
-      "expected_output": "Should not use the unsloth skill. Uses llama-factory guidance for the WebUI or YAML config, the dataset_info.json registration, and quantization_bit settings for multimodal QLoRA.",
+      "expected_output": "(Handled inside the merged skill via its references.) Should not use the unsloth skill. Uses llama-factory guidance for the WebUI or YAML config, the dataset_info.json registration, and quantization_bit settings for multimodal QLoRA.",
       "files": [],
-      "should_trigger": false,
+      "should_trigger": true,
       "better_skill": "llama-factory",
       "origin_skill": "unsloth"
     },
@@ -143,9 +143,9 @@
     {
       "id": 19,
       "prompt": "Using Unsloth, fine-tune Qwen 2.5 7B with QLoRA on my Colab T4 for a medical Q&A dataset. How do I set up the trainer and speed it up?",
-      "expected_output": "Uses the unsloth skill for Unsloth-specific QLoRA setup on a T4 (FastLanguageModel, 4-bit loading, the trainer). Does not use LitGPT workflows.",
+      "expected_output": "(Handled inside the merged skill via its references.) Uses the unsloth skill for Unsloth-specific QLoRA setup on a T4 (FastLanguageModel, 4-bit loading, the trainer). Does not use LitGPT workflows.",
       "files": [],
-      "should_trigger": false,
+      "should_trigger": true,
       "better_skill": "unsloth",
       "origin_skill": "implementing-llms-litgpt"
     },

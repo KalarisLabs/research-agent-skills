@@ -60,9 +60,9 @@
     {
       "id": 9,
       "prompt": "I have 20k human-labeled chosen/rejected response pairs for my assistant. Walk me through aligning the model with DPO in TRL.",
-      "expected_output": "Recognizes that high-quality preference pairs call for DPO, not GRPO. Should be handled by the fine-tuning-with-trl skill with a DPOTrainer setup (pair-formatted dataset, beta, reference model), without building custom GRPO reward functions.",
+      "expected_output": "(Handled inside the merged skill via its references.) Recognizes that high-quality preference pairs call for DPO, not GRPO. Should be handled by the fine-tuning-with-trl skill with a DPOTrainer setup (pair-formatted dataset, beta, reference model), without building custom GRPO reward functions.",
       "files": [],
-      "should_trigger": false,
+      "should_trigger": true,
       "better_skill": "fine-tuning-with-trl",
       "origin_skill": "grpo-rl-training"
     },
@@ -99,9 +99,9 @@
     {
       "id": 14,
       "prompt": "Using TRL's DPOTrainer, help me fine-tune Qwen2.5-7B on my preference dataset with a frozen reference model. I need the trainer config and the beta setting for the DPO loss.",
-      "expected_output": "Uses the TRL DPOTrainer workflow with a reference model and the DPO beta. It does not switch to SimPO, because the user explicitly asked for DPO in TRL.",
+      "expected_output": "(Handled inside the merged skill via its references.) Uses the TRL DPOTrainer workflow with a reference model and the DPO beta. It does not switch to SimPO, because the user explicitly asked for DPO in TRL.",
       "files": [],
-      "should_trigger": false,
+      "should_trigger": true,
       "better_skill": "fine-tuning-with-trl",
       "origin_skill": "simpo-training"
     },

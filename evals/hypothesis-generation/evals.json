@@ -59,9 +59,9 @@
     {
       "id": 9,
       "prompt": "I think a high-fat diet alters gut microbiome diversity via bile acid signaling. Help me turn this into a falsifiable hypothesis with testable predictions and a study design.",
-      "expected_output": "Recognizes this as researcher-led hypothesis formulation, not HypoGeniC software use. Redirects to the hypothesis-generation skill, without running dataset-driven LLM hypothesis mining.",
+      "expected_output": "(Handled inside the merged skill via its references.) Recognizes this as researcher-led hypothesis formulation, not HypoGeniC software use. Redirects to the hypothesis-generation skill, without running dataset-driven LLM hypothesis mining.",
       "files": [],
-      "should_trigger": false,
+      "should_trigger": true,
       "better_skill": "hypothesis-generation",
       "origin_skill": "hypogenic"
     },

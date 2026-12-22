@@ -26,9 +26,9 @@
     {
       "id": 4,
       "prompt": "Set up MLflow tracking for my scikit-learn pipeline: log params and metrics, then register the best model in the MLflow Model Registry and move it to Staging.",
-      "expected_output": "Uses MLflow (mlflow.log_param, log_metric, mlflow.sklearn.log_model, registered model and stage transition), not wandb.",
+      "expected_output": "(Handled inside the merged skill via its references.) Uses MLflow (mlflow.log_param, log_metric, mlflow.sklearn.log_model, registered model and stage transition), not wandb.",
       "files": [],
-      "should_trigger": false,
+      "should_trigger": true,
       "better_skill": "mlflow",
       "origin_skill": "weights-and-biases"
     },
@@ -65,9 +65,9 @@
     {
       "id": 9,
       "prompt": "I want to run a Bayesian hyperparameter sweep over learning rate and batch size with a W&B sweep config and see parallel-coordinates plots in a shared dashboard. How do I write the sweep YAML and launch agents?",
-      "expected_output": "Explains the W&B sweep YAML (method: bayes, metric, parameters) and launching with wandb sweep and wandb agent. It should not use MLflow, since this is a W&B sweep workflow.",
+      "expected_output": "(Handled inside the merged skill via its references.) Explains the W&B sweep YAML (method: bayes, metric, parameters) and launching with wandb sweep and wandb agent. It should not use MLflow, since this is a W&B sweep workflow.",
       "files": [],
-      "should_trigger": false,
+      "should_trigger": true,
       "better_skill": "weights-and-biases",
       "origin_skill": "mlflow"
     },
@@ -104,9 +104,9 @@
     {
       "id": 14,
       "prompt": "Set up Weights & Biases for my training script so my team can share dashboards, compare sweeps, and track model artifacts in a registry.",
-      "expected_output": "Recognizes this is hosted, collaborative experiment tracking and should be handled by the weights-and-biases skill (wandb.init, sweeps, artifacts, registry), not TensorBoard.",
+      "expected_output": "(Handled inside the merged skill via its references.) Recognizes this is hosted, collaborative experiment tracking and should be handled by the weights-and-biases skill (wandb.init, sweeps, artifacts, registry), not TensorBoard.",
       "files": [],
-      "should_trigger": false,
+      "should_trigger": true,
       "better_skill": "weights-and-biases",
       "origin_skill": "tensorboard"
     },
@@ -143,9 +143,9 @@
     {
       "id": 19,
       "prompt": "Add wandb.init and wandb.log to my training script, and set up a hyperparameter sweep with a W&B sweep config.",
-      "expected_output": "Should not use the SwanLab skill; this is Weights & Biases work including sweeps, so the weights-and-biases skill applies.",
+      "expected_output": "(Handled inside the merged skill via its references.) Should not use the SwanLab skill; this is Weights & Biases work including sweeps, so the weights-and-biases skill applies.",
       "files": [],
-      "should_trigger": false,
+      "should_trigger": true,
       "better_skill": "weights-and-biases",
       "origin_skill": "experiment-tracking-swanlab"
     },

@@ -74,9 +74,9 @@
     {
       "id": 10,
       "prompt": "Help me set up verl with the FSDP backend to run GRPO on a Qwen 72B model, and explain how to configure the rollout workers.",
-      "expected_output": "Uses verl's own configuration and rollout worker setup (Volcano Engine RL), not OpenRLHF commands or flags.",
+      "expected_output": "(Handled inside the merged skill via its references.) Uses verl's own configuration and rollout worker setup (Volcano Engine RL), not OpenRLHF commands or flags.",
       "files": [],
-      "should_trigger": false,
+      "should_trigger": true,
       "better_skill": "verl-rl-training",
       "origin_skill": "openrlhf-training"
     },
@@ -113,9 +113,9 @@
     {
       "id": 15,
       "prompt": "Help me set up PPO RLHF with verl on a Ray cluster, using FSDP as the training backend and vLLM for rollouts.",
-      "expected_output": "Recognizes that this is verl territory (flexible backends, PPO/RLHF) and routes to verl-rl-training, not slime.",
+      "expected_output": "(Handled inside the merged skill via its references.) Recognizes that this is verl territory (flexible backends, PPO/RLHF) and routes to verl-rl-training, not slime.",
       "files": [],
-      "should_trigger": false,
+      "should_trigger": true,
       "better_skill": "verl-rl-training",
       "origin_skill": "slime-rl-training"
     },

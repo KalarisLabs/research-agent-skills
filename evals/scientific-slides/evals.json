@@ -69,9 +69,9 @@
     {
       "id": 10,
       "prompt": "Help me put together slides for my PhD thesis defense next week. It's a 45-minute seminar for my committee, covering three chapters.",
-      "expected_output": "Does not use the conference-talk skill, since this is a thesis defense and not a conference talk generated from one compiled paper. Uses scientific-slides for thesis-defense structure, timing and design.",
+      "expected_output": "(Handled inside the merged skill via its references.) Does not use the conference-talk skill, since this is a thesis defense and not a conference talk generated from one compiled paper. Uses scientific-slides for thesis-defense structure, timing and design.",
       "files": [],
-      "should_trigger": false,
+      "should_trigger": true,
       "better_skill": "scientific-slides",
       "origin_skill": "presenting-conference-talks"
     }

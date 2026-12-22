@@ -26,9 +26,9 @@
     {
       "id": 4,
       "prompt": "I want to upload a chest X-ray-style figure to a model and have a back-and-forth conversation about it, asking follow-up questions like 'what is the arrow pointing to?' and getting free-form answers.",
-      "expected_output": "Recognizes that this needs a multi-turn vision-language chat model, not CLIP's embedding similarity. Points to LLaVA (or a similar VLM) and mentions caveats about using such a model for medical images.",
+      "expected_output": "(Handled inside the merged skill via its references.) Recognizes that this needs a multi-turn vision-language chat model, not CLIP's embedding similarity. Points to LLaVA (or a similar VLM) and mentions caveats about using such a model for medical images.",
       "files": [],
-      "should_trigger": false,
+      "should_trigger": true,
       "better_skill": "llava",
       "origin_skill": "clip"
     },
@@ -65,9 +65,9 @@
     {
       "id": 9,
       "prompt": "I want a multi-turn chatbot where users upload an image and have a back-and-forth conversation about it, following detailed instructions. Which model should I set up?",
-      "expected_output": "Recommends LLaVA (or InstructBLIP) for instruction-following multimodal chat rather than BLIP-2, and does not set up a BLIP-2 pipeline.",
+      "expected_output": "(Handled inside the merged skill via its references.) Recommends LLaVA (or InstructBLIP) for instruction-following multimodal chat rather than BLIP-2, and does not set up a BLIP-2 pipeline.",
       "files": [],
-      "should_trigger": false,
+      "should_trigger": true,
       "better_skill": "llava",
       "origin_skill": "blip-2-vision-language"
     },
@@ -104,18 +104,18 @@
     {
       "id": 14,
       "prompt": "I need zero-shot classification of 5,000 wildlife camera-trap images into 12 species labels, and I want to rank images by similarity to a text query like 'fox at night'.",
-      "expected_output": "Recommends CLIP for zero-shot classification and text-image similarity retrieval, using image and text embeddings and cosine similarity. Does not use LLaVA, which is slower and designed for conversation.",
+      "expected_output": "(Handled inside the merged skill via its references.) Recommends CLIP for zero-shot classification and text-image similarity retrieval, using image and text embeddings and cosine similarity. Does not use LLaVA, which is slower and designed for conversation.",
       "files": [],
-      "should_trigger": false,
+      "should_trigger": true,
       "better_skill": "clip",
       "origin_skill": "llava"
     },
     {
       "id": 15,
       "prompt": "Using Hugging Face Transformers, generate short one-sentence captions for my 2,000 product photos with BLIP-2 OPT-2.7b and extract image-text matching scores.",
-      "expected_output": "Uses the BLIP-2 skill with Blip2Processor and Blip2ForConditionalGeneration, with batched caption generation and image-text matching. Does not use LLaVA's conversational pipeline.",
+      "expected_output": "(Handled inside the merged skill via its references.) Uses the BLIP-2 skill with Blip2Processor and Blip2ForConditionalGeneration, with batched caption generation and image-text matching. Does not use LLaVA's conversational pipeline.",
       "files": [],
-      "should_trigger": false,
+      "should_trigger": true,
       "better_skill": "blip-2-vision-language",
       "origin_skill": "llava"
     }

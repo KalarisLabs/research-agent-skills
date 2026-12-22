@@ -26,9 +26,9 @@
     {
       "id": 4,
       "prompt": "I want to train a SentencePiece unigram model with a 16k vocab on my Japanese raw text corpus, using spm_train and the resulting .model file for a T5-style model. What flags should I use for character coverage?",
-      "expected_output": "Should use the sentencepiece skill: explain spm_train / SentencePieceTrainer with model_type=unigram, vocab_size=16000, and character_coverage around 0.9995 for Japanese, then load the .model file. Should not walk through the HF tokenizers library.",
+      "expected_output": "(Handled inside the merged skill via its references.) Should use the sentencepiece skill: explain spm_train / SentencePieceTrainer with model_type=unigram, vocab_size=16000, and character_coverage around 0.9995 for Japanese, then load the .model file. Should not walk through the HF tokenizers library.",
       "files": [],
-      "should_trigger": false,
+      "should_trigger": true,
       "better_skill": "sentencepiece",
       "origin_skill": "huggingface-tokenizers"
     },
@@ -65,9 +65,9 @@
     {
       "id": 9,
       "prompt": "I need to train a WordPiece tokenizer with a BertNormalizer and BertPreTokenizer using the HuggingFace tokenizers library, then enable padding and truncation and get offset alignment for NER labels.",
-      "expected_output": "Should use the huggingface-tokenizers skill, which covers the normalizer/pre-tokenizer pipeline, WordPiece training, padding/truncation and alignment tracking. SentencePiece is not the right tool here.",
+      "expected_output": "(Handled inside the merged skill via its references.) Should use the huggingface-tokenizers skill, which covers the normalizer/pre-tokenizer pipeline, WordPiece training, padding/truncation and alignment tracking. SentencePiece is not the right tool here.",
       "files": [],
-      "should_trigger": false,
+      "should_trigger": true,
       "better_skill": "huggingface-tokenizers",
       "origin_skill": "sentencepiece"
     },
