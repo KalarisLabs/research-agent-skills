@@ -220,5 +220,6 @@ For detailed information on specific components:
 
 ## Related skills
 
-- `llm-finetuning-frontends`: Config-driven LLM fine-tuning front-ends: Unsloth (fast low-memory LoRA/QLoRA), Axolotl (YAML configs, DPO/KTO/ORPO/GRPO, multi-GPU), LLaMA?
-- `tokenizers`: Train, load and inspect subword tokenizers (BPE, WordPiece, Unigram) with HuggingFace Tokenizers or SentencePiece. Use when building a cust?
+- `sentence-transformers`: Generates sentence, text, and image embeddings locally with the Python sentence-transformers (SBERT) library, using pre-trained Hugging Fac…
+- `tokenizers`: Train, load and inspect subword tokenizers (BPE, WordPiece, Unigram) with HuggingFace Tokenizers or SentencePiece.
+- `peft-fine-tuning`: Fine-tunes LLMs with Hugging Face PEFT, using LoRA, QLoRA, IA3, AdaLoRA, prefix tuning, and prompt tuning so that under 1% of parameters ar…

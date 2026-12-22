@@ -813,8 +813,7 @@
       "source": "upstream-a",
       "path": "skills/literature-review",
       "category": "literature-review",
-      "rewrite_status": "original",
-      "license": "MIT"
+      "rewrite_status": "original"
     },
     {
       "name": "llama-cpp",
@@ -926,8 +925,7 @@
       "source": "upstream-b",
       "path": "20-ml-paper-writing/ml-paper-writing",
       "category": "research-writing",
-      "rewrite_status": "original",
-      "license": "MIT"
+      "rewrite_status": "original"
     },
     {
       "name": "ml-training-recipes",
@@ -1495,8 +1493,7 @@
       "source": "upstream-a",
       "path": "skills/research-grants",
       "category": "research-writing",
-      "rewrite_status": "original",
-      "license": "MIT"
+      "rewrite_status": "original"
     },
     {
       "name": "research-lookup",
@@ -1580,8 +1577,7 @@
       "source": "upstream-a",
       "path": "skills/scientific-writing",
       "category": "research-writing",
-      "rewrite_status": "original",
-      "license": "MIT"
+      "rewrite_status": "original"
     },
     {
       "name": "scikit-bio",
@@ -1749,8 +1745,7 @@
       "source": "upstream-a",
       "path": "skills/statistical-power",
       "category": "ideation-and-design",
-      "rewrite_status": "original",
-      "license": "MIT"
+      "rewrite_status": "original"
     },
     {
       "name": "statsmodels",
@@ -1773,8 +1768,7 @@
       "source": "upstream-b",
       "path": "20-ml-paper-writing/systems-paper-writing",
       "category": "research-writing",
-      "rewrite_status": "original",
-      "license": "MIT"
+      "rewrite_status": "original"
     },
     {
       "name": "tamarind",

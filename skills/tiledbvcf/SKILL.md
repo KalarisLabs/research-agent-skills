@@ -462,4 +462,3 @@ dataset_uri = "tiledb://shared-namespace/population-study"
 
 - `pysam`: Python/HTSlib workflows for genomic files.
 - `polars-bio`: Python library polars-bio for genomic interval operations and bioinformatics file I/O on Polars DataFrames, built on Arrow and DataFusion.
-- `vector-search`: Choose and use a vector store for research retrieval and RAG: FAISS or Chroma locally, Qdrant or Pinecone hosted or at scale. Use when stor?

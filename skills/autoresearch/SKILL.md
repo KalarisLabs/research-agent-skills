@@ -469,6 +469,3 @@ Three questions: Do you have a strongly supported finding? Can you explain WHY i
 - **Detailed agent continuity**: [references/agent-continuity.md](references/agent-continuity.md)
 - **Progress presentation templates**: [references/progress-reporting.md](references/progress-reporting.md)
 - **Complete skill routing**: [references/skill-routing.md](references/skill-routing.md)
-
-## Related skills
-

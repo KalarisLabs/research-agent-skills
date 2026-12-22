@@ -376,4 +376,4 @@ Load these templates and customize for your specific research and conference req
 
 - `pptx-posters`: Create and audit editable scientific posters in macro-free PowerPoint (.pptx) from author-approved local content and assets.
 - `venue-templates`: Prepare journal manuscripts, conference papers, research posters, and grant documents using venue-specific formatting guidance and bundled…
-- `scientific-slides`: Build slide decks and presentations for research talks. Use this for making PowerPoint slides, conference presentations, seminar talks, res?
+- `scientific-slides`: Build slide decks and presentations for research talks.

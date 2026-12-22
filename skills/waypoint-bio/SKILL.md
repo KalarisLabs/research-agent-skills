@@ -299,4 +299,3 @@ Microbiome with Transformers.* bioRxiv. Per-artefact DOIs are listed at
 ## Related skills
 
 - `scikit-bio`: Python library scikit-bio for biological sequence and community-ecology analysis: DNA/RNA/protein sequences, pair_align alignment, phylogen…
-- `llm-pretraining-at-scale`: Large-scale LLM pretraining with Megatron-Core (tensor, pipeline, sequence, context and expert parallelism, FP8, MoE) or torchtitan (PyTorc?

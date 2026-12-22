@@ -332,4 +332,3 @@ sandboxed load. Never use `latest` in a reproducible evaluation.
 ## Related skills
 
 - `stable-baselines3`: Production-ready reinforcement learning algorithms (PPO, SAC, DQN, TD3, DDPG, A2C) with scikit-learn-like API.
-- `robot-vla-policies`: Fine-tune, serve and evaluate vision-language-action robot policies: OpenVLA-OFT (LIBERO and ALOHA), openpi (pi0, pi0-fast, pi0.5 on ALOHA,?

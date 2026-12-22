@@ -463,5 +463,6 @@ mask_generator = SamAutomaticMaskGenerator(
 
 ## Related skills
 
-- `vision-language-models`: Use pretrained vision-language models in research: CLIP (zero-shot image classification, image-text matching, cross-modal retrieval), BLIP-?
+- `vision-language-models`: Use pretrained vision-language models in research: CLIP (zero-shot image classification, image-text matching, cross-modal retrieval), BLIP-…
 - `generate-image`: Generate or edit images with AI models through the OpenRouter Image API (Gemini, Seedream, Recraft, GPT-Image, Riverflow).
+- `histolab`: Extracts tiles and preprocesses H&E whole slide images with the histolab Python library (OpenSlide), covering slide inspection, tissue mask…

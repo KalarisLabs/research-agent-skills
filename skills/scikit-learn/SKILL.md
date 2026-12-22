@@ -351,4 +351,4 @@ model = MiniBatchKMeans(n_clusters=8, batch_size=100)
 
 - `scanpy`: Standard single-cell RNA-seq analysis pipeline.
 - `aeon`: This skill should be used for time series machine learning tasks including classification, regression, clustering, forecasting, anomaly det…
-- `experiment-tracking`: Log metrics, hyperparameters, artifacts and sweeps for ML training runs with Weights & Biases (wandb), MLflow, TensorBoard or SwanLab. Use?
+- `experiment-tracking`: Log metrics, hyperparameters, artifacts and sweeps for ML training runs with Weights & Biases (wandb), MLflow, TensorBoard or SwanLab.

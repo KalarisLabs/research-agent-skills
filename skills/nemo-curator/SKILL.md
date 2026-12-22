@@ -405,6 +405,4 @@ cluster.close()
 
 ## Related skills
 
-- `llm-guardrails`: Safety classifiers and runtime rails for LLM applications: Meta LlamaGuard (prompt/response safety classification), Prompt Guard (prompt-in?
-- `modal`: Modal is a serverless cloud platform for running Python on demand, including on-demand GPUs.
-- `web-research-apis`: Paid web search and extraction APIs for research: Exa (semantic search, research-paper category, URL content extraction) and Parallel (`par?
+- `whisper`: Transcribes and translates audio with OpenAI's Whisper (openai-whisper Python package and whisper CLI), covering model sizes from tiny to l…

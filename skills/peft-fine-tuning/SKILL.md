@@ -434,5 +434,6 @@ TrainingArguments(learning_rate=1e-4)
 
 ## Related skills
 
-- `llm-finetuning-frontends`: Config-driven LLM fine-tuning front-ends: Unsloth (fast low-memory LoRA/QLoRA), Axolotl (YAML configs, DPO/KTO/ORPO/GRPO, multi-GPU), LLaMA?
-- `generate-image`: Generate or edit images with AI models through the OpenRouter Image API (Gemini, Seedream, Recraft, GPT-Image, Riverflow). Use for photos,?
+- `llm-finetuning-frontends`: Config-driven LLM fine-tuning front-ends: Unsloth (fast low-memory LoRA/QLoRA), Axolotl (YAML configs, DPO/KTO/ORPO/GRPO, multi-GPU), LLaMA…
+- `modal`: Run Python and GPU workloads on Modal (serverless cloud) with the Modal SDK.
+- `ml-training-recipes`: Battle-tested PyTorch training recipes for all domains — LLMs, vision, diffusion, medical imaging, protein/drug discovery, spatial omics, g…

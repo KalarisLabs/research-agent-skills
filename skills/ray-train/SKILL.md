@@ -431,5 +431,5 @@ dataloader = DataLoader(dataset, num_workers=8)
 ## Related skills
 
 - `ray-data`: Scalable data processing for ML workloads.
-- `pytorch-lightning`: Organizes PyTorch training code with the lightning package (PyTorch Lightning): LightningModule, LightningDataModule, Trainer, callbacks su?
-- `experiment-tracking`: Log metrics, hyperparameters, artifacts and sweeps for ML training runs with Weights & Biases (wandb), MLflow, TensorBoard or SwanLab. Use?
+- `huggingface-accelerate`: Wraps existing PyTorch training scripts with HuggingFace Accelerate (Accelerator class, accelerate config, accelerate launch) so the same c…
+- `experiment-tracking`: Log metrics, hyperparameters, artifacts and sweeps for ML training runs with Weights & Biases (wandb), MLflow, TensorBoard or SwanLab.

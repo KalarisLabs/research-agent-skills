@@ -419,3 +419,4 @@ Load these references as needed when users require detailed information about sp
 
 - `dask`: Distributed computing for larger-than-RAM pandas/NumPy workflows.
 - `ray-data`: Scalable data processing for ML workloads.
+- `nnsight-remote-interpretability`: Provides guidance for interpreting and manipulating neural network internals using nnsight with optional NDIF remote execution.

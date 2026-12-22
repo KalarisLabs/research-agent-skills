@@ -323,6 +323,6 @@ results is a great outcome. For systematic agent-driven experimentation, see `re
 
 ## Related skills
 
-- `llm-serving`: Serve LLMs for high-throughput batch or API inference with vLLM (default), SGLang or TensorRT-LLM. Use when deploying a model behind an Ope?
+- `modal`: Run Python and GPU workloads on Modal (serverless cloud) with the Modal SDK.
 - `peft-fine-tuning`: Fine-tunes LLMs with Hugging Face PEFT, using LoRA, QLoRA, IA3, AdaLoRA, prefix tuning, and prompt tuning so that under 1% of parameters ar…
-- `llm-finetuning-frontends`: Config-driven LLM fine-tuning front-ends: Unsloth (fast low-memory LoRA/QLoRA), Axolotl (YAML configs, DPO/KTO/ORPO/GRPO, multi-GPU), LLaMA?
+- `huggingface-accelerate`: Wraps existing PyTorch training scripts with HuggingFace Accelerate (Accelerator class, accelerate config, accelerate launch) so the same c…

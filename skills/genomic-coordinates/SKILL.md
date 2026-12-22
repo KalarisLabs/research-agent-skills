@@ -216,3 +216,4 @@ went.
 
 - `polars-bio`: Python library polars-bio for genomic interval operations and bioinformatics file I/O on Polars DataFrames, built on Arrow and DataFusion.
 - `gtars`: Inspects and plans work with Gtars, the Rust/Python/CLI toolkit for genomic intervals: BED RegionSet set algebra (reduce, setdiff, intersec…
+- `pysam`: Python/HTSlib workflows for genomic files.

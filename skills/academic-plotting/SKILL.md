@@ -484,4 +484,4 @@ figures/
 
 - `scientific-visualization`: Create and audit truthful, accessible, publication-ready scientific figures with Matplotlib, Seaborn, or Plotly.
 - `scientific-schematics`: Generates publication-style scientific diagrams as raster PNG images from a natural-language prompt, using Nano Banana 2 via OpenRouter, th…
-- `generate-image`: Generate or edit images with AI models through the OpenRouter Image API (Gemini, Seedream, Recraft, GPT-Image, Riverflow). Use for photos,?
+- `matplotlib`: Low-level plotting library for full customization.

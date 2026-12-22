@@ -429,7 +429,3 @@ Read the relevant reference file(s) based on the specific LaminDB capability nee
 - Never report a metric you did not compute in this session; show the code path that produced every number.
 - Treat version-specific details here as possibly outdated: confirm them against the official documentation for the installed version.
 - Ask before actions that cost money, consume shared GPUs or cloud quota, touch personal or patient data, or cannot be undone.
-
-## Related skills
-
-- `vector-search`: Choose and use a vector store for research retrieval and RAG: FAISS or Chroma locally, Qdrant or Pinecone hosted or at scale. Use when stor?

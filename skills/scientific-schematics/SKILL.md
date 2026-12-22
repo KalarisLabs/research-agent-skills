@@ -375,3 +375,4 @@ Use this skill to create clear, accessible, publication-quality diagrams that ef
 
 - `generate-image`: Generate or edit images with AI models through the OpenRouter Image API (Gemini, Seedream, Recraft, GPT-Image, Riverflow).
 - `academic-plotting`: Generates publication-quality figures for ML papers from research context.
+- `matplotlib`: Low-level plotting library for full customization.

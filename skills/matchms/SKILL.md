@@ -301,4 +301,3 @@ Read only the reference needed for the task:
 ## Related skills
 
 - `pyopenms`: Complete mass spectrometry analysis platform.
-- `vector-search`: Choose and use a vector store for research retrieval and RAG: FAISS or Chroma locally, Qdrant or Pinecone hosted or at scale. Use when stor?

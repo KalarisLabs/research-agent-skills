@@ -412,5 +412,4 @@ cfg = LanguageModelSAERunnerConfig(
 ## Related skills
 
 - `nnsight-remote-interpretability`: Provides guidance for interpreting and manipulating neural network internals using nnsight with optional NDIF remote execution.
-- `llm-finetuning-frontends`: Config-driven LLM fine-tuning front-ends: Unsloth (fast low-memory LoRA/QLoRA), Axolotl (YAML configs, DPO/KTO/ORPO/GRPO, multi-GPU), LLaMA?
 - `transformer-lens-interpretability`: Provides guidance for mechanistic interpretability research using TransformerLens to inspect and manipulate transformer internals via HookP…

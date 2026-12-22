@@ -390,6 +390,6 @@ Flash Attention uses float16/bfloat16 for speed. Float32 not supported.
 
 ## Related skills
 
-- `efficient-sequence-architectures`: Sub-quadratic sequence models: Mamba selective state-space models (Mamba-1, Mamba-2) and RWKV (RNN/Transformer hybrid, RWKV-7). Use when yo?
+- `long-context`: Extend context windows of transformer models using RoPE, YaRN, ALiBi, and position interpolation techniques.
 - `llama-cpp`: Runs LLM inference on CPU, Apple Silicon, and consumer GPUs without NVIDIA hardware.
-- `llm-serving`: Serve LLMs for high-throughput batch or API inference with vLLM (default), SGLang or TensorRT-LLM. Use when deploying a model behind an Ope?
+- `nanogpt`: Provides nanoGPT, Karpathy's minimal PyTorch GPT implementation (model.py and train.py), with workflows for training character-level Shakes…
