@@ -107,6 +107,9 @@ def main(argv=None) -> int:
     a = ap.parse_args(argv)
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8")
+    if not (0 < a.alpha < 1):
+        print("error: --alpha must be strictly between 0 and 1", file=sys.stderr)
+        return 2
     if not (0 <= a.icc < 1) or a.cluster_size < 1 or any(m < 2 for m in a.clusters_per_arm) or a.sims < 100:
         print("error: need 0 <= icc < 1, cluster-size >= 1, clusters-per-arm >= 2, sims >= 100", file=sys.stderr)
         return 2

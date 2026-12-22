@@ -90,7 +90,9 @@ def parse(text: str) -> tuple[list[dict], int]:
             continue
         m = HEADING.match(raw)
         if m:
-            blocks.append({"heading": m.group(2).strip(), "level": len(m.group(1)), "body": 0, "captions": 0})
+            # Heading words count toward the section: journals count them in the word limit.
+            blocks.append({"heading": m.group(2).strip(), "level": len(m.group(1)), "body": count_words(clean(m.group(2))),
+                           "captions": 0})
             continue
         if stripped.startswith("!["):
             continue

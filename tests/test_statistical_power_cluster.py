@@ -69,3 +69,9 @@ def test_target_not_reached_exits_1():
 def test_usage_errors():
     assert run("--effect", 0.4, "--icc", 1.2, "--cluster-size", 5, "--clusters-per-arm", 10).returncode == 2
     assert run("--effect", 0.4, "--icc", 0.1, "--cluster-size", 5, "--clusters-per-arm", 1).returncode == 2
+
+
+@pytest.mark.parametrize("alpha", ["0", "1", "-0.1", "1.5"])
+def test_alpha_must_be_strictly_between_0_and_1(alpha):
+    r = run("--effect", "0.3", "--icc", "0.05", "--cluster-size", "10", "--clusters-per-arm", "10", "--alpha", alpha)
+    assert r.returncode == 2 and "alpha" in r.stderr

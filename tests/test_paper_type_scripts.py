@@ -53,10 +53,10 @@ def test_section_budget_counts_and_excludes(tmp_path: Path):
     assert r.returncode == 0, r.stderr
     rep = json.loads(r.stdout)
     secs = {s["heading"]: s for s in rep["sections"]}
-    assert secs["Abstract"]["words"] == 7
-    assert secs["1. Introduction"]["words"] == 7  # includes Background, not the caption or code
+    assert secs["Abstract"]["words"] == 8  # heading word included
+    assert secs["1. Introduction"]["words"] == 10  # 7 body + 3 heading words (incl. Background); no caption or code
     assert secs["References"]["excluded"] is True
-    assert rep["total_words_counted"] == 14
+    assert rep["total_words_counted"] == 18
     assert rep["caption_words"] == 7
 
 
