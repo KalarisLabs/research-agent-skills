@@ -1,0 +1,123 @@
+{
+  "skill_name": "structured-llm-output",
+  "provenance": "merged in wave-0 consolidation from guidance: generated (claude-sonnet-5-5), pending review; outlines: generated (claude-sonnet-5-5), pending review; instructor: generated (claude-sonnet-5-5), pending review",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "How do I force a local Llama model to only output a date like 2024-03-15? Regex-constrained decoding please.",
+      "expected_output": "Uses Guidance with a regex constraint (gen(regex=...)) on a local backend such as Transformers or llama.cpp, shows a date pattern like \\d{4}-\\d{2}-\\d{2}, and explains that invalid tokens are masked during generation. Suggests testing with a small known input first.",
+      "files": [],
+      "origin_skill": "guidance"
+    },
+    {
+      "id": 2,
+      "prompt": "I'm labeling clinical trial abstracts in abstracts.csv into exactly four categories (RCT, cohort, case report, review) using a llama.cpp GGUF model on my workstation. Sometimes the model returns 'Randomized study' or adds explanations and my pandas parsing breaks. How can I make it only ever emit one of the four labels?",
+      "expected_output": "Recommends Guidance select() with the four fixed labels on the llama.cpp backend so output is guaranteed to be one of them, with a loop over the CSV rows. Includes a check on a small labeled subset and notes the installed version's API should be verified.",
+      "files": [],
+      "origin_skill": "guidance"
+    },
+    {
+      "id": 3,
+      "prompt": "I want a model to produce SQL-like queries for my lab's sample database, and the output must always parse under a specific grammar, no syntax errors ever. I also want it to first think of the table to use, then fill in the query, in several steps with Python if-statements in between. How should I build this?",
+      "expected_output": "Proposes Guidance with a context-free grammar and @guidance functions combining multi-step generation with Python control flow, using a backend that supports grammar constraints (local models preferred). Notes that hosted API backends may have limited grammar support and asks about the target grammar and model.",
+      "files": [],
+      "origin_skill": "guidance"
+    },
+    {
+      "id": 4,
+      "prompt": "I have a Pydantic model for extracting patient-reported outcomes from notes. If validation fails I want the LLM to automatically retry with the error message fed back. What's the best way to set this up with the Anthropic API?",
+      "expected_output": "(Handled inside the merged skill via its references.) Recognizes this as a Pydantic response model with validation-error retries, which is Instructor's use case, not Guidance. Recommends Instructor with max_retries and a validator.",
+      "files": [],
+      "should_trigger": true,
+      "better_skill": "instructor",
+      "origin_skill": "guidance"
+    },
+    {
+      "id": 5,
+      "prompt": "I need to guarantee that my vLLM-served model returns JSON matching a Pydantic schema, using an FSM-based approach and integer/float type constraints. Which library should I use?",
+      "expected_output": "Identifies this as schema-driven structured generation with Pydantic and FSM sampling on vLLM, which is Outlines' domain, and recommends Outlines rather than Guidance.",
+      "files": [],
+      "should_trigger": false,
+      "better_skill": "outlines",
+      "origin_skill": "guidance"
+    },
+    {
+      "id": 6,
+      "prompt": "How do I force a local Llama model to only output one of 'positive', 'negative', or 'neutral' for my tweets?",
+      "expected_output": "Uses Outlines choice/Literal-constrained generation on a local Transformers (or llama.cpp) model so output is always one of the three labels. Shows model loading and a generator call, and notes the guarantee comes from token-level constraint, not retries.",
+      "files": [],
+      "origin_skill": "outlines"
+    },
+    {
+      "id": 7,
+      "prompt": "I'm running Qwen2.5-7B-Instruct via vLLM on our lab GPU box and need to extract patient-free trial metadata from 2,000 abstracts in abstracts.jsonl into a Pydantic model (fields: sample_size int, design enum, primary_endpoint str, funding Optional[str]). My json.loads keeps failing on about 8% of outputs with 'Expecting , delimiter'. How do I make this always parse?",
+      "expected_output": "Recommends Outlines with the Pydantic model as the JSON schema on the vLLM backend, with batch generation over the abstracts. Uses Enum/Literal for design and Optional for funding, and runs a small test first and validates outputs against the model. Checks the installed Outlines version's API rather than inventing calls, and notes that syntactically valid JSON does not guarantee semantically correct extraction.",
+      "files": [],
+      "origin_skill": "outlines"
+    },
+    {
+      "id": 8,
+      "prompt": "I have a small local model and need every generated sample ID to look like 'SMP-2024-0001' (three letters, year, four digits), with no malformed IDs ever coming out. Can I enforce this at decoding time instead of filtering afterward?",
+      "expected_output": "Proposes grammar-level constrained decoding with Outlines using a regex generator, e.g. SMP-\\d{4}-\\d{4} or a stricter pattern, on a local backend. Explains that invalid tokens are masked during sampling, so no post-filtering is needed. Suggests a quick test on a few samples.",
+      "files": [],
+      "origin_skill": "outlines"
+    },
+    {
+      "id": 9,
+      "prompt": "I'm calling the Claude API to extract invoice fields into Pydantic models, and sometimes validation fails. I want it to automatically retry with the validation error fed back to the model. What should I use?",
+      "expected_output": "(Handled inside the merged skill via its references.) Recommends Instructor, not Outlines, because this is an API model that needs automatic retries with validation-error feedback. Shows a Pydantic response_model with max_retries.",
+      "files": [],
+      "should_trigger": true,
+      "better_skill": "instructor",
+      "origin_skill": "outlines"
+    },
+    {
+      "id": 10,
+      "prompt": "I want to write a Guidance program with a context-free grammar and token healing so the model fills in a template for a chemistry lab report, running through the OpenAI backend.",
+      "expected_output": "Points to Guidance, which provides CFG-based constraints, token healing, and @guidance functions, rather than Outlines. Does not use Outlines.",
+      "files": [],
+      "should_trigger": false,
+      "better_skill": "guidance",
+      "origin_skill": "outlines"
+    },
+    {
+      "id": 11,
+      "prompt": "I have 300 free-text clinical trial abstracts. How do I get a typed Python object out of each one with sample size, intervention, and primary endpoint?",
+      "expected_output": "Uses Instructor with a Pydantic response model (e.g. sample_size: int, intervention: str, primary_endpoint: str, Optional fields where absent). Runs a single abstract first and inspects the output, then batches. Mentions validation and max_retries, and asks which provider/model to use before spending API credits.",
+      "files": [],
+      "origin_skill": "instructor"
+    },
+    {
+      "id": 12,
+      "prompt": "pydantic ValidationError: 1 validation error for PaperMeta, year: Input should be less than or equal to 2026 [input_value=2206]. My extraction from Claude keeps failing on this. Can I make it fix itself instead of crashing?",
+      "expected_output": "Explains that Instructor's max_retries re-sends the validation error to the model so it can correct the output. Shows from_anthropic or instructor.from_provider with response_model=PaperMeta and max_retries=3. Suggests a Field(ge/le) or field_validator with a clear error message and a Field description. Notes how to catch InstructorRetryException if retries are exhausted.",
+      "files": [],
+      "origin_skill": "instructor"
+    },
+    {
+      "id": 13,
+      "prompt": "I'm labeling 5,000 patient forum posts as one of: symptom report, medication question, side effect, or other. The model's replies are sloppy and I need every answer to be exactly one of those labels as a Python value, running locally through Ollama. Best approach?",
+      "expected_output": "Recommends defining an Enum (or Literal) for the four categories in a Pydantic model and calling Instructor against Ollama's OpenAI-compatible endpoint, using JSON mode. Adds retries for invalid labels. Notes the sensitivity of patient data (local inference is fine) and suggests testing on a small labeled subset first.",
+      "files": [],
+      "origin_skill": "instructor"
+    },
+    {
+      "id": 14,
+      "prompt": "My DSPy pipeline for question answering over papers scores 62% on my dev set. How can I automatically optimize the prompts and few-shot examples to improve it?",
+      "expected_output": "Recognizes this is prompt optimization, not structured extraction. Recommends DSPy optimizers (e.g. MIPROv2 or BootstrapFewShot) with a metric and a dev set, and does not use Instructor.",
+      "files": [],
+      "should_trigger": false,
+      "better_skill": "dspy",
+      "origin_skill": "instructor"
+    },
+    {
+      "id": 15,
+      "prompt": "I'm running Llama 3 through llama.cpp with a GBNF-style constraint and want to force output to match the regex ^[A-Z]{2}\\d{6}$ at the token level, with no retries. What should I use?",
+      "expected_output": "(Handled inside the merged skill via its references.) Recognizes that token-level regex-constrained generation on a local llama.cpp backend belongs to a constrained-decoding library such as Outlines or Guidance, not Instructor's validate-and-retry approach. Explains the difference briefly.",
+      "files": [],
+      "should_trigger": true,
+      "better_skill": "outlines",
+      "origin_skill": "instructor"
+    }
+  ]
+}

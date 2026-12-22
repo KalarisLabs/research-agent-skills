@@ -6,9 +6,17 @@ import pytest
 ROOT = Path(__file__).resolve().parents[1]
 
 
-@pytest.mark.parametrize("skill", ["langchain", "crewai-multi-agent", "dspy", "guidance"])
+SCRIPTS = {
+    "langchain": "llm-app-frameworks/scripts/langchain",
+    "crewai-multi-agent": "llm-app-frameworks/scripts/crewai-multi-agent",
+    "dspy": "dspy/scripts",
+    "guidance": "structured-llm-output/scripts/guidance",
+}
+
+
+@pytest.mark.parametrize("skill", sorted(SCRIPTS))
 def test_calculator_examples_allow_only_bounded_arithmetic(skill):
-    path = ROOT / "skills" / skill / "scripts" / "safe_arithmetic.py"
+    path = ROOT / "skills" / SCRIPTS[skill] / "safe_arithmetic.py"
     spec = importlib.util.spec_from_file_location(f"safe_arithmetic_{skill}", path)
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)

@@ -37,7 +37,6 @@ In Claude Code you can also add the marketplace with `/plugin marketplace add Ka
 ## Related
 
 - [`scikit-bio`](/skills/scikit-bio)
-- [`distributed-llm-pretraining-torchtitan`](/skills/distributed-llm-pretraining-torchtitan)
 - [Skills for biology and bioinformatics](/fields/biology)
 
 ## Full playbook

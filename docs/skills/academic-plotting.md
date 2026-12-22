@@ -40,7 +40,6 @@ In Claude Code you can also add the marketplace with `/plugin marketplace add Ka
 - [`ml-paper-writing`](/skills/ml-paper-writing)
 - [`scientific-schematics`](/skills/scientific-schematics)
 - [`scientific-visualization`](/skills/scientific-visualization)
-- [`infographics`](/skills/infographics)
 - [`markdown-mermaid-writing`](/skills/markdown-mermaid-writing)
 
 ## Full playbook

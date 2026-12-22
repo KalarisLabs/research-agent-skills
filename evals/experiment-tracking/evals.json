@@ -1,0 +1,162 @@
+{
+  "skill_name": "experiment-tracking",
+  "provenance": "merged in wave-0 consolidation from weights-and-biases: generated (claude-sonnet-5-5), pending review; mlflow: generated (claude-sonnet-5-5), pending review; tensorboard: generated (claude-sonnet-5-5), pending review; experiment-tracking-swanlab: generated (claude-sonnet-5-5), pending review",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "How do I log my loss curves to wandb?",
+      "expected_output": "Shows wandb.init with a project name and wandb.log called with a metrics dict inside the training loop. Mentions wandb.login or API key setup and that wandb.finish() ends the run.",
+      "files": [],
+      "origin_skill": "weights-and-biases"
+    },
+    {
+      "id": 2,
+      "prompt": "I'm fine-tuning bert-base-uncased with HuggingFace Trainer in train_glue.py on a cluster with a flaky network, and my run keeps crashing with 'wandb: ERROR Error communicating with wandb process' and 'CommError: Run initialization has timed out'. I want to keep the metrics and upload them later. How should I set this up?",
+      "expected_output": "Recommends offline mode (WANDB_MODE=offline or wandb.init(mode='offline')) with report_to='wandb' in TrainingArguments. Explains syncing later with `wandb sync <run dir>`, and suggests tuning init timeout settings. Confirms the installed wandb version rather than assuming flags.",
+      "files": [],
+      "origin_skill": "weights-and-biases"
+    },
+    {
+      "id": 3,
+      "prompt": "I've trained 40 ResNet variants with different learning rates, batch sizes and weight decays. I want the search over those settings automated so I can see which combination gives the best validation accuracy, and then share a summary with my labmates. What should I do?",
+      "expected_output": "Proposes a W&B sweep: define a sweep config (method such as bayes or random, metric and goal, parameter ranges), create it with wandb.sweep, and run agents with wandb.agent. Then compares runs in the dashboard and builds a shareable report for the team. Asks about search budget and the metric name before launching.",
+      "files": [],
+      "origin_skill": "weights-and-biases"
+    },
+    {
+      "id": 4,
+      "prompt": "Set up MLflow tracking for my scikit-learn pipeline: log params and metrics, then register the best model in the MLflow Model Registry and move it to Staging.",
+      "expected_output": "(Handled inside the merged skill via its references.) Uses MLflow (mlflow.log_param, log_metric, mlflow.sklearn.log_model, registered model and stage transition), not wandb.",
+      "files": [],
+      "should_trigger": true,
+      "better_skill": "mlflow",
+      "origin_skill": "weights-and-biases"
+    },
+    {
+      "id": 5,
+      "prompt": "I just want to view my PyTorch training loss and accuracy curves locally with SummaryWriter, no cloud account. How do I add scalars and launch the viewer?",
+      "expected_output": "Uses torch.utils.tensorboard SummaryWriter with add_scalar and launches `tensorboard --logdir`, without wandb.",
+      "files": [],
+      "should_trigger": false,
+      "better_skill": "tensorboard",
+      "origin_skill": "weights-and-biases"
+    },
+    {
+      "id": 6,
+      "prompt": "How do I log my sklearn model's accuracy to MLflow?",
+      "expected_output": "Shows starting a run with mlflow.start_run and logging accuracy via mlflow.log_metric, optionally with log_param and mlflow.sklearn.log_model or autolog. Notes the tracking URI and experiment name being used.",
+      "files": [],
+      "origin_skill": "mlflow"
+    },
+    {
+      "id": 7,
+      "prompt": "I'm training an XGBoost classifier on train.csv for churn prediction and have a tracking server at http://localhost:5000. I ran 12 configs with different max_depth and learning_rate, and now want to pull the run with the best val_auc, register that model as 'churn-xgb', and move it to Production. Getting 'RestException: RESOURCE_DOES_NOT_EXIST' when I call transition_model_version_stage. What should I do?",
+      "expected_output": "Uses mlflow.search_runs ordered by metrics.val_auc DESC to find the best run, registers it with register_model using the runs:/<run_id>/model URI, and explains that the error likely comes from a wrong model name or version that was not yet created. Notes that stages are deprecated in newer MLflow versions in favor of aliases, and says to check the installed version's docs rather than inventing APIs.",
+      "files": [],
+      "origin_skill": "mlflow"
+    },
+    {
+      "id": 8,
+      "prompt": "I fine-tuned a BERT classifier last month and can't remember which learning rate and epoch count gave my best F1. I'd like each training run automatically recorded with its settings, scores and saved weights so I can compare them side by side later and ask a teammate to rerun the exact best one on their machine. How should I set that up?",
+      "expected_output": "Recommends MLflow-style tracking with HuggingFace Transformers autologging (or manual logging of params, metrics and artifacts), comparing runs in the UI or via search_runs, and packaging the code as an MLflow Project or logging the environment and git commit so a teammate can reproduce it. Asks about or states assumptions on the tracking server and framework versions.",
+      "files": [],
+      "origin_skill": "mlflow"
+    },
+    {
+      "id": 9,
+      "prompt": "I want to run a Bayesian hyperparameter sweep over learning rate and batch size with a W&B sweep config and see parallel-coordinates plots in a shared dashboard. How do I write the sweep YAML and launch agents?",
+      "expected_output": "(Handled inside the merged skill via its references.) Explains the W&B sweep YAML (method: bayes, metric, parameters) and launching with wandb sweep and wandb agent. It should not use MLflow, since this is a W&B sweep workflow.",
+      "files": [],
+      "should_trigger": true,
+      "better_skill": "weights-and-biases",
+      "origin_skill": "mlflow"
+    },
+    {
+      "id": 10,
+      "prompt": "Write a LightningModule with a training_step, validation_step and a ModelCheckpoint callback that monitors val_loss, and a Trainer set up for 4-GPU DDP.",
+      "expected_output": "Provides a LightningModule, ModelCheckpoint(monitor='val_loss') and Trainer(strategy='ddp', devices=4) code. It does not focus on MLflow tracking or registry.",
+      "files": [],
+      "should_trigger": false,
+      "better_skill": "pytorch-lightning",
+      "origin_skill": "mlflow"
+    },
+    {
+      "id": 11,
+      "prompt": "How do I get my PyTorch loss curve showing up in TensorBoard?",
+      "expected_output": "Shows creating a torch.utils.tensorboard SummaryWriter with a log_dir, calling add_scalar('Loss/train', value, step) in the training loop, closing or flushing the writer, and launching with `tensorboard --logdir runs`.",
+      "files": [],
+      "origin_skill": "tensorboard"
+    },
+    {
+      "id": 12,
+      "prompt": "I'm training a ResNet-18 on CIFAR-10 in train.py with a Keras-free PyTorch loop. Val accuracy is flat after epoch 5 and I suspect vanishing gradients in the early conv layers. I already have a SummaryWriter at runs/resnet18_lr1e-3. Add logging so I can inspect the weight and gradient distributions per layer every epoch, and also log a few misclassified validation images.",
+      "expected_output": "Adds writer.add_histogram for each named parameter and its .grad every epoch (after backward, guarded for None grads), and add_images/add_image with properly normalized misclassified samples, using a global step. Explains how to read the Histograms/Distributions tabs, notes logging frequency to avoid huge event files, and closes the writer.",
+      "files": [],
+      "origin_skill": "tensorboard"
+    },
+    {
+      "id": 13,
+      "prompt": "I ran 12 learning-rate and batch-size combos of my transformer and want one view where I can see which settings gave the best validation loss, and see all the loss curves overlaid without a pile of separate folders to dig through.",
+      "expected_output": "Recommends separate descriptive run subdirectories under one logdir for overlaying curves, and the HParams dashboard via writer.add_hparams (or the TF hparams API) with metric dict so the table/parallel coordinates view compares configs. Mentions launching TensorBoard on the parent logdir and filtering runs with regex.",
+      "files": [],
+      "origin_skill": "tensorboard"
+    },
+    {
+      "id": 14,
+      "prompt": "Set up Weights & Biases for my training script so my team can share dashboards, compare sweeps, and track model artifacts in a registry.",
+      "expected_output": "(Handled inside the merged skill via its references.) Recognizes this is hosted, collaborative experiment tracking and should be handled by the weights-and-biases skill (wandb.init, sweeps, artifacts, registry), not TensorBoard.",
+      "files": [],
+      "should_trigger": true,
+      "better_skill": "weights-and-biases",
+      "origin_skill": "tensorboard"
+    },
+    {
+      "id": 15,
+      "prompt": "My PyTorch training across 8 nodes keeps hanging at init; help me scale it with fault tolerance and elastic workers.",
+      "expected_output": "Recognizes this is a distributed training orchestration problem, which belongs to the ray-train skill, not TensorBoard logging.",
+      "files": [],
+      "should_trigger": false,
+      "better_skill": "ray-train",
+      "origin_skill": "tensorboard"
+    },
+    {
+      "id": 16,
+      "prompt": "How do I log loss and accuracy per epoch to SwanLab?",
+      "expected_output": "Shows swanlab.init with project/experiment name, then swanlab.log({\"loss\":..., \"accuracy\":...}) inside the epoch loop, using stable metric names and ending/finishing the run. Notes that the swanlab package must be installed.",
+      "files": [],
+      "origin_skill": "experiment-tracking-swanlab"
+    },
+    {
+      "id": 17,
+      "prompt": "I'm fine-tuning bert-base-uncased on SST-2 with a HuggingFace Trainer in train_sst2.py. I want the loss curves and my learning rate / batch size / seed recorded so I can compare three seeds side by side. The cluster has no internet, so it has to work offline. How should I set this up?",
+      "expected_output": "Uses the SwanLab Transformers callback (or report_to integration) passed to Trainer, calls swanlab.init with config containing lr, batch size and seed, and uses mode=\"local\" with swanlab[dashboard] installed for offline viewing (swanlab watch). Explains comparing the three seed runs in the dashboard, and says to verify API details against the installed version's docs.",
+      "files": [],
+      "origin_skill": "experiment-tracking-swanlab"
+    },
+    {
+      "id": 18,
+      "prompt": "My lab doesn't want training data going to a third-party SaaS. I need something open-source that I can host on our own server to see training curves and also look at the generated images and audio samples from my GAN next to the loss plots. What should I use and how do I wire it into my PyTorch loop?",
+      "expected_output": "Recommends SwanLab in self-hosted or local mode, shows swanlab.init and swanlab.log with swanlab.Image and swanlab.Audio alongside scalar metrics in the PyTorch loop, mentions installing pillow/soundfile, and does not send data to a managed cloud without confirming.",
+      "files": [],
+      "origin_skill": "experiment-tracking-swanlab"
+    },
+    {
+      "id": 19,
+      "prompt": "Add wandb.init and wandb.log to my training script, and set up a hyperparameter sweep with a W&B sweep config.",
+      "expected_output": "(Handled inside the merged skill via its references.) Should not use the SwanLab skill; this is Weights & Biases work including sweeps, so the weights-and-biases skill applies.",
+      "files": [],
+      "should_trigger": true,
+      "better_skill": "weights-and-biases",
+      "origin_skill": "experiment-tracking-swanlab"
+    },
+    {
+      "id": 20,
+      "prompt": "Write a PyTorch Lightning LightningModule and Trainer with ModelCheckpoint and EarlyStopping for my image classifier, using DDP on 4 GPUs. No experiment tracking needed.",
+      "expected_output": "Should not use the SwanLab skill; this is about structuring Lightning training code, callbacks and multi-GPU strategies, which belongs to the pytorch-lightning skill.",
+      "files": [],
+      "should_trigger": false,
+      "better_skill": "pytorch-lightning",
+      "origin_skill": "experiment-tracking-swanlab"
+    }
+  ]
+}

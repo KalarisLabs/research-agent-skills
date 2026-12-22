@@ -1,0 +1,93 @@
+# Consumers: tools/build_catalog.py publishes `aliases` in catalog/skills.json; both installers resolve an old name
+# through it (`install <old>` installs the new skill and prints a notice). `deprecated` names have no successor.
+# A target must be an existing, non-deprecated skill; chains are not allowed.
+# Old skill name -> current skill name, for skills folded into another skill or removed.
+# Consumers (catalog, CLI install, docs redirects) resolve an old install name through this file.
+#   aliases:    old -> new: the old skill's content now lives in the new skill (usually references/<tool>.md).
+#   deprecated: old -> null with a reason: removed without a successor; installs should fail with the reason.
+# Upstream skills listed here are kept out of re-imports by third_party/sources.yaml (`merges:` / `exclude:`).
+# tests/test_aliases.py checks that every target exists and every old name is gone from skills/.
+
+aliases:
+  modal-serverless-gpu: modal
+  pytorch-lightning-distributed: pytorch-lightning
+  liteparse: document-to-text
+  markitdown: document-to-text
+  huggingface-tokenizers: tokenizers
+  sentencepiece: tokenizers
+  geopandas: geomaster
+  hypogenic: hypothesis-generation
+  scholar-evaluation: peer-review
+  geniml: gtars
+  fictiv: lab-hardware-cad
+  treatment-plans: clinical-reports
+  gguf-quantization: llama-cpp
+  grpo-rl-training: fine-tuning-with-trl
+  simpo-training: fine-tuning-with-trl
+  nemo-evaluator-sdk: evaluating-llms-harness
+  infographics: generate-image
+  stable-diffusion-image-generation: generate-image
+  presenting-conference-talks: scientific-slides
+  serving-llms-vllm: llm-serving
+  sglang: llm-serving
+  tensorrt-llm: llm-serving
+  weights-and-biases: experiment-tracking
+  mlflow: experiment-tracking
+  tensorboard: experiment-tracking
+  experiment-tracking-swanlab: experiment-tracking
+  awq-quantization: llm-compression
+  gptq: llm-compression
+  hqq-quantization: llm-compression
+  quantizing-models-bitsandbytes: llm-compression
+  model-pruning: llm-compression
+  miles-rl-training: llm-rl-frameworks
+  openrlhf-training: llm-rl-frameworks
+  slime-rl-training: llm-rl-frameworks
+  torchforge-rl-training: llm-rl-frameworks
+  verl-rl-training: llm-rl-frameworks
+  chroma: vector-search
+  faiss: vector-search
+  pinecone: vector-search
+  qdrant-vector-search: vector-search
+  brainstorming-research-ideas: research-ideation
+  scientific-brainstorming: research-ideation
+  creative-thinking-for-research: research-ideation
+  consciousness-council: research-ideation
+  langchain: llm-app-frameworks
+  llamaindex: llm-app-frameworks
+  crewai-multi-agent: llm-app-frameworks
+  guidance: structured-llm-output
+  outlines: structured-llm-output
+  instructor: structured-llm-output
+  lambda-labs-gpu-cloud: cloud-gpu-orchestration
+  skypilot-multi-cloud-orchestration: cloud-gpu-orchestration
+  training-llms-megatron: llm-pretraining-at-scale
+  distributed-llm-pretraining-torchtitan: llm-pretraining-at-scale
+  axolotl: llm-finetuning-frontends
+  llama-factory: llm-finetuning-frontends
+  unsloth: llm-finetuning-frontends
+  implementing-llms-litgpt: llm-finetuning-frontends
+  mamba-architecture: efficient-sequence-architectures
+  rwkv-architecture: efficient-sequence-architectures
+  llamaguard: llm-guardrails
+  prompt-guard: llm-guardrails
+  nemo-guardrails: llm-guardrails
+  langsmith-observability: llm-observability
+  phoenix-observability: llm-observability
+  exa-search: web-research-apis
+  parallel-web: web-research-apis
+  clip: vision-language-models
+  blip-2-vision-language: vision-language-models
+  llava: vision-language-models
+  fine-tuning-openvla-oft: robot-vla-policies
+  fine-tuning-serving-openpi: robot-vla-policies
+  evaluating-cosmos-policy: robot-vla-policies
+
+deprecated:
+  audiocraft-audio-generation: music and sound generation has negligible academic research demand; last upstream release 2024-06
+  autogpt-agents: consumer agent platform; no research workflow depends on it
+  dhdna-profiler: cognitive fingerprinting of authors has no validated research use and is an integrity risk
+  market-research-reports: business market sizing is outside the academic research scope
+  paperzilla: single commercial recommender; use paper-lookup for paper search
+  pi-agent: general coding harness, not a research skill
+  vaex: out-of-core DataFrames are covered by polars and dask

@@ -67,7 +67,7 @@ def score_tier(score: float) -> tuple[str, str]:
         return "🥇 **A-Tier**", "High Quality (Exceeds repository standard)"
     if score >= 80.0:
         return "🥈 **B-Tier**", "Passing (Meets repository >80 standard)"
-    return "⚠️ **Needs Work**", "Below Standard (Must reach ≥ 80.0 to merge)"
+    return "⚠️ **Needs Work**", "Below Standard for new skills (≥ 80.0); existing skills must not drop below baseline"
 
 
 def evaluate_trigger_routing(
@@ -124,6 +124,8 @@ def evaluate_trigger_routing(
 
     cases = []
     for ev in evals:
+        if ev.get("follow_up"):  # assumes the skill is already running; not a routing test (as trigger_bench)
+            continue
         prompt = ev.get("prompt", "")
         should = ev.get("should_trigger", True)
         toks = trigger_bench.tokens(prompt)
@@ -145,6 +147,8 @@ def evaluate_trigger_routing(
     passed = (hit3 >= 0.8 if pos else True) and (false <= 0.20)
     return {
         "has_evals": True,
+        "pending_review": "pending review" in str(data.get("provenance", "")).lower(),
+        "traps": sum(1 for ev in evals if ev.get("trap") is True),
         "hit1": round(hit1, 2),
         "hit3": round(hit3, 2),
         "false_trigger": round(false, 2),
@@ -154,6 +158,30 @@ def evaluate_trigger_routing(
         "cases": cases,
         "pass": passed,
     }
+
+
+MIN_EVAL_PROMPTS, MIN_NEAR_MISSES, MIN_TRAPS = 10, 3, 1
+
+
+def evaluate_eval_floor(skill_name: str) -> dict[str, Any]:
+    """Count prompts, near misses (should_trigger: false) and traps (trap: true) in the skill's eval suite."""
+    path = ROOT / "evals" / skill_name / "evals.json"
+    try:
+        evals = json.loads(path.read_text(encoding="utf-8")).get("evals", []) if path.is_file() else []
+    except (ValueError, OSError):
+        evals = []
+    evals = [e for e in evals if isinstance(e, dict)]
+    prompts = len(evals)
+    near = sum(1 for e in evals if e.get("should_trigger") is False)
+    traps = sum(1 for e in evals if e.get("trap") is True)
+    missing = []
+    if prompts < MIN_EVAL_PROMPTS:
+        missing.append(f"{prompts} prompts (need >= {MIN_EVAL_PROMPTS})")
+    if near < MIN_NEAR_MISSES:
+        missing.append(f"{near} near-misses (need >= {MIN_NEAR_MISSES})")
+    if traps < MIN_TRAPS:
+        missing.append(f"{traps} traps (need >= {MIN_TRAPS})")
+    return {"prompts": prompts, "near_misses": near, "traps": traps, "missing": missing, "pass": not missing}
 
 
 def evaluate_security(skill_dir: Path) -> dict[str, Any]:
@@ -228,40 +256,31 @@ def evaluate_spec_policy(skill_dir: Path) -> dict[str, Any]:
     }
 
 
-# (part name, threshold below which the tip applies, tip text) in report order.
-_DESCRIPTION_STRUCTURE_TIPS: tuple[tuple[str, float, str], ...] = (
-    ("desc_triggers", 8,
-     "🎯 **+8 pts**: Add explicit `Use when ...` trigger phrases in frontmatter `description`."),
-    ("desc_length", 10,
-     "📝 **+3-7 pts**: Expand description to 200–1024 characters with trigger contexts and targets."),
-    ("desc_specific", 6,
-     "🔧 **+1.5-6 pts**: Name specific tools, file formats (e.g. `.csv`, `.pdb`), APIs, or venues."),
-    ("desc_no_marketing", 6,
-     "✨ **+3-6 pts**: Remove marketing adjectives (*comprehensive*, *powerful*, *robust*, etc.)."),
-    ("workflow", 8,
-     "📋 **+4-8 pts**: Add a numbered step-by-step workflow (`1.`, `2.`, `3.`) with 3+ steps."),
-    ("tables_checklists", 6,
-     "📊 **+6 pts**: Include a markdown decision table (`| ... |`) or checklist (`- [ ]`)."),
-    ("verification", 6,
-     "🛡️ **+6 pts**: Include verification guidance (*verify against official source*, *never guess*)."),
-    ("handoffs", 4,
-     "🤝 **+4 pts**: Add a `## Related skills` or `## Next steps` section describing handoffs."),
-    ("headings", 6,
-     "📑 **+3-6 pts**: Organize instructions with at least 4 markdown headings (`##` or `###`)."),
+# (rubric v2 part, tip text) in report order; a tip shows when the part earned less than its maximum.
+_PART_TIPS: tuple[tuple[str, str], ...] = (
+    ("description", "🎯 Description: add `Use when ...` triggers, a `Not for ...; use <skill> instead` clause, "
+                    "named tools/formats, and a `compatibility:` field."),
+    ("metadata", "🗓️ Metadata: add `last-reviewed: 'YYYY-MM-DD'`, `review-interval-days: '180'` and "
+                 "`status: active` under `metadata`."),
+    ("rules", "🛡️ Rules: list >= 3 MUST/NEVER rules and a lookup rule (`do not state X from memory; get it with "
+              "<script>`; on failure write `[UNVERIFIED: reason]`)."),
+    ("procedure", "📋 Procedure: numbered steps, each naming the exact command, its expected output and when it is "
+                  "done; use a decision table instead of 'consider'."),
+    ("gate", "✅ Verification gate: name the command that must exit 0 and cap the fix-and-rerun loop (max 2)."),
+    ("output", "📦 Output contract: give a template with status values (verified | unverified | missing | "
+               "not-applicable), provenance per claim and a 'Not checked' list."),
+    ("stop", "🛑 Stop and escalate: >= 3 rows specific to this domain (the generic operating-procedure block earns "
+             "at most half)."),
+    ("example", "🧪 Worked example: one realistic input -> output, plus a case whose correct answer is "
+                "unverified / not found."),
+    ("intake", "📥 Intake: a table of input | why | if missing (ask / stop / safe default)."),
+    ("verify_first", "🔎 Verify first: a table of fact | where | how | facts.yaml key, and references/facts.yaml."),
+    ("traps", "🪤 Known traps: API quirks and misleading defaults, each with the date observed."),
+    ("when_to_use", "🧭 When to use / when not: 3-6 bullets naming neighbour skills."),
+    ("related", "🤝 Related skills: existing skills, each with a 'switch when' condition."),
+    ("scripts", "💻 Scripts: usage docstring, argparse, tests, and exit codes (0/1/2) documented in SKILL.md."),
+    ("length", "✂️ Length: keep SKILL.md <= 300 lines; move detail to references/."),
 )
-_SCRIPT_FRESHNESS_TIPS: tuple[tuple[str, float, str], ...] = (
-    ("scripts", 15,
-     "💻 **+1-15 pts**: Ensure scripts in `scripts/` have docstrings, use `argparse`, and are tested."),
-    ("compatibility", 5,
-     "⚙️ **+3 pts**: Add a `compatibility:` field to YAML frontmatter stating supported platforms."),
-    ("freshness", 5,
-     "🔄 **+5 pts**: For time-sensitive content, add instructions to verify against official docs."),
-)
-
-
-def _part_tips(parts: dict[str, float], rules: tuple[tuple[str, float, str], ...]) -> list[str]:
-    """Return the tips whose rubric part scored below its threshold."""
-    return [tip for key, threshold, tip in rules if parts.get(key, 0) < threshold]
 
 
 def compute_levelup_tips(
@@ -271,34 +290,24 @@ def compute_levelup_tips(
     security: dict[str, Any],
     spec: dict[str, Any],
     notes: list[str],
+    eval_floor: dict[str, Any] | None = None,
 ) -> list[str]:
-    """Generate gamified actionable tips to boost the skill score to 80+ / 95+."""
-    tips: list[str] = _part_tips(parts, _DESCRIPTION_STRUCTURE_TIPS)
-
-    # Progressive disclosure (max 15)
+    """Actionable tips ordered by the points each would recover (largest gap first)."""
+    gaps = [(skill_quality.MAX_POINTS[k] - parts.get(k, 0.0), k, tip) for k, tip in _PART_TIPS
+            if parts.get(k, 0.0) < skill_quality.MAX_POINTS[k] - 0.01]
+    tips = [f"**+{gap:.1f} pts** {tip}" for gap, _, tip in sorted(gaps, key=lambda g: -g[0])]
     if lines > MAX_LINE_COUNT:
-        tips.append(
-            f"✂️ **+5-8 pts**: `SKILL.md` has {lines} lines (limit: {MAX_LINE_COUNT}). "
-            "Move technical detail to `references/`."
-        )
-    elif parts.get("references", 0) < 4:
-        tips.append("📂 **+4 pts**: Keep `SKILL.md` concise (≤ 250 lines) or add a `references/` directory.")
-
-    # Scripts (max 15) and Freshness & Compatibility (max 10)
-    tips.extend(_part_tips(parts, _SCRIPT_FRESHNESS_TIPS))
-
-    # Trigger routing evals
+        tips.insert(0, f"✂️ **Blocking**: `SKILL.md` has {lines} lines (limit {MAX_LINE_COUNT}).")
+    if eval_floor is not None and not eval_floor.get("pass"):
+        tips.insert(0, "🧪 **Blocking (new skill)**: eval suite needs " + "; ".join(eval_floor["missing"]) + ".")
     if not routing.get("has_evals"):
-        tips.append("🧪 **Essential**: Create `evals/<name>/evals.json` with 3 test prompts and 1 near-miss prompt.")
+        tips.insert(0, "🧪 **Blocking**: create `evals/<name>/evals.json`.")
     elif not routing.get("pass"):
-        tips.append("🎯 **Routing Tuning**: Skill missed some prompts or triggered on near misses; align keywords.")
-
-    # Security & Policy
+        tips.insert(0, "🎯 **Routing**: the skill missed prompts or triggered on near misses; sharpen the description.")
     if not security.get("pass"):
-        tips.append("🚨 **Security Blocking**: Resolve security findings or register domains in allowed-domains.txt.")
+        tips.insert(0, "🚨 **Security Blocking**: resolve findings or register domains in allowed-domains.txt.")
     if not spec.get("pass"):
-        tips.append("⚠️ **Spec Compliance**: Fix frontmatter/spec errors reported in the validation check.")
-
+        tips.insert(0, "⚠️ **Spec Compliance**: fix the validation errors listed above.")
     return tips
 
 
@@ -320,6 +329,13 @@ class SkillScorecard:
     security: dict[str, Any]
     spec: dict[str, Any]
     levelup_tips: list[str] = field(default_factory=list)
+    is_new: bool = True
+    quality_bar: float = DEFAULT_QUALITY_BAR
+    baseline: float | None = None
+    boilerplate: bool = False
+    eval_floor: dict[str, Any] = field(default_factory=dict)
+    routing_gated: bool = True
+    reasons: list[str] = field(default_factory=list)
 
 
 def evaluate_skill(
@@ -328,8 +344,16 @@ def evaluate_skill(
     skills_dict: dict[str, Skill],
     index: trigger_bench.BM25,
     min_score: float = DEFAULT_QUALITY_BAR,
+    baseline: dict[str, float] | None = None,
 ) -> SkillScorecard:
-    """Run full evaluation suite on a single skill."""
+    """Run the full evaluation on one changed skill.
+
+    New skills (not in tools/quality_baseline.json) must reach `min_score` and the eval floor (>= 10 prompts,
+    >= 3 near misses, >= 1 trap). Baselined skills must not drop below their recorded score. For every changed
+    skill the routing result counts toward pass/fail, except unreviewed (pending review) suites of existing skills.
+    """
+    if baseline is None:
+        baseline = skill_quality.load_baseline()
     quality = skill_quality.score_skill(s, tests_blob)
     score = quality["score"]
     lines = quality["lines"]
@@ -339,9 +363,30 @@ def evaluate_skill(
     security = evaluate_security(s.path)
     spec = evaluate_spec_policy(s.path)
 
-    passed = (score >= min_score) and (lines <= MAX_LINE_COUNT) and security["pass"] and spec["pass"]
-    tips = compute_levelup_tips(quality["parts"], lines, routing, security, spec, quality["notes"])
+    is_new = s.name not in baseline
+    base = baseline.get(s.name)
+    bar = min_score if is_new else base
+    floor = evaluate_eval_floor(s.name) if is_new else {}
+    routing_gated = is_new or not routing.get("pending_review", False)
 
+    reasons = []
+    comparable = score + (skill_quality.OVERDUE_POINTS if quality.get("overdue") and not is_new else 0.0)
+    if comparable < bar - 0.05:
+        reasons.append(f"score {score:.1f} < {'new-skill bar' if is_new else 'baseline'} {bar:.1f}")
+    if lines > MAX_LINE_COUNT:
+        reasons.append(f"lines {lines} > {MAX_LINE_COUNT}")
+    if not security["pass"]:
+        reasons.append(f"{len(security['blocking_findings'])} security findings")
+    if not spec["pass"]:
+        reasons.append(f"{len(spec['errors'])} spec errors")
+    if is_new and not floor["pass"]:
+        reasons.append("eval floor: " + "; ".join(floor["missing"]))
+    if routing_gated and not routing.get("pass"):
+        reasons.append(routing.get("error") or f"routing hit@3 {routing.get('hit3', 0):.2f} / "
+                       f"false-trigger {routing.get('false_trigger', 0):.2f}")
+
+    tips = compute_levelup_tips(quality["parts"], lines, routing, security, spec, quality["notes"],
+                                floor if is_new else None)
     return SkillScorecard(
         name=s.name,
         category=s.category,
@@ -349,7 +394,7 @@ def evaluate_skill(
         lines=lines,
         tier_badge=tier_badge,
         tier_desc=tier_desc,
-        passed=passed,
+        passed=not reasons,
         parts=quality["parts"],
         penalty=quality["penalty"],
         slop_index=quality["slop_index"],
@@ -358,6 +403,13 @@ def evaluate_skill(
         security=security,
         spec=spec,
         levelup_tips=tips,
+        is_new=is_new,
+        quality_bar=bar,
+        baseline=base,
+        boilerplate=quality["boilerplate"],
+        eval_floor=floor,
+        routing_gated=routing_gated,
+        reasons=reasons,
     )
 
 
@@ -380,56 +432,67 @@ def _overview_lines(scorecards: list[SkillScorecard]) -> list[str]:
     lines = [
         "### 📊 Scorecard Overview",
         "",
-        "| Skill | Quality Score | Tier | Lines | Trigger Routing | Security | Policy | Status |",
-        "| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |",
+        "| Skill | Quality Score (v2) | Bar | Lines | Trigger Routing | Evals | Security | Policy | Status |",
+        "| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |",
     ]
     for sc in scorecards:
         status_badge = "🟢 **PASS**" if sc.passed else "🔴 **NEEDS WORK**"
-        line_badge = f"{sc.lines} / {MAX_LINE_COUNT} lines" + (" ✅" if sc.lines <= MAX_LINE_COUNT else " ❌")
+        line_badge = f"{sc.lines} / {MAX_LINE_COUNT}" + (" ✅" if sc.lines <= MAX_LINE_COUNT else " ❌")
+        bar_badge = f"new ≥ {sc.quality_bar:.0f}" if sc.is_new else f"baseline {sc.quality_bar:.1f}"
 
         if sc.routing.get("has_evals"):
             route_badge = f"Hit@3: {int(sc.routing['hit3'] * 100)}%" + (" ✅" if sc.routing["pass"] else " ⚠️")
+            if not sc.routing_gated:
+                route_badge += " (not gated: pending review)"
         else:
             route_badge = "⚠️ No Evals"
+        if sc.is_new:
+            f = sc.eval_floor
+            evals_badge = f"{f['prompts']}/{f['near_misses']}/{f['traps']}" + (" ✅" if f["pass"] else " ❌")
+        else:
+            evals_badge = "n/a"
 
         sec_badge = "0 findings ✅" if sc.security["pass"] else f"{len(sc.security['blocking_findings'])} issues ❌"
         spec_badge = "Valid ✅" if sc.spec["pass"] else f"{len(sc.spec['errors'])} errors ❌"
 
         lines.append(
-            f"| [`{sc.name}`](skills/{sc.name}) | **{sc.score:.1f}** / 100 | {sc.tier_badge} | {line_badge} | "
-            f"{route_badge} | {sec_badge} | {spec_badge} | {status_badge} |"
+            f"| [`{sc.name}`](skills/{sc.name}) | **{sc.score:.1f}** / 100 | {bar_badge} | {line_badge} | "
+            f"{route_badge} | {evals_badge} | {sec_badge} | {spec_badge} | {status_badge} |"
         )
-    lines.append("")
+    lines += ["", "*Evals column: prompts / near misses / traps; new skills need ≥ 10 / ≥ 3 / ≥ 1.*", ""]
     return lines
 
 
-def _rubric_lines(sc: SkillScorecard) -> list[str]:
-    """Render the rubric breakdown rows (earned, max, bar, feedback) for one skill."""
-    parts = sc.parts
-    desc_score = sum(parts.get(k, 0) for k in ("desc_length", "desc_triggers", "desc_specific", "desc_no_marketing"))
-    struct_keys = ("workflow", "tables_checklists", "handoffs", "verification", "headings")
-    struct_score = sum(parts.get(k, 0) for k in struct_keys)
-    disc_score = sum(parts.get(k, 0) for k in ("size", "references", "links"))
-    script_score = parts.get("scripts", 15.0)
-    fresh_score = sum(parts.get(k, 0) for k in ("freshness", "compatibility"))
+# (part key, label) in the order of docs/maintainers/skill-standard.md.
+_RUBRIC_ROWS: tuple[tuple[str, str], ...] = (
+    ("description", "Description & routing"),
+    ("metadata", "Lifecycle metadata"),
+    ("when_to_use", "When to use / when not"),
+    ("intake", "Intake table"),
+    ("rules", "MUST/NEVER + lookup rule"),
+    ("verify_first", "Verify first"),
+    ("procedure", "Procedure (commands)"),
+    ("gate", "Verification gate"),
+    ("output", "Output contract"),
+    ("stop", "Stop and escalate"),
+    ("example", "Worked example (+ unverified case)"),
+    ("traps", "Known traps"),
+    ("related", "Related skills"),
+    ("scripts", "Scripts"),
+    ("length", "Length budget"),
+)
 
-    # (label, earned, max, pass threshold, feedback when passing, feedback otherwise)
-    rows = [
-        ("Description", desc_score, 30.0, 24,
-         "✅ Triggers & entities present", "⚠️ Needs triggers or concrete entities"),
-        ("Structure & Flow", struct_score, 30.0, 24,
-         "✅ Numbered steps & verify rules", "⚠️ Add workflow steps or checklist"),
-        ("Progressive Disclosure", disc_score, 15.0, 12,
-         "✅ Clean size & references", "⚠️ Exceeds lines or broken links"),
-        ("Scripts & Tooling", script_score, 15.0, 12,
-         "✅ Exercised CLI scripts", "⚠️ Check argparse / docstrings"),
-        ("Freshness & Compat", fresh_score, 10.0, 8,
-         "✅ Compatibility declared", "⚠️ Add compatibility metadata"),
-    ]
-    lines = [
-        f"| **{label}** | {score:.1f} | {mx:.1f} | `{mini_bar(score, mx)}` | {good if score >= threshold else bad} |"
-        for label, score, mx, threshold, good, bad in rows
-    ]
+
+def _rubric_lines(sc: SkillScorecard) -> list[str]:
+    """Render the v2 rubric breakdown rows (earned, max, bar, feedback) for one skill."""
+    lines = []
+    for key, label in _RUBRIC_ROWS:
+        mx = float(skill_quality.MAX_POINTS[key])
+        score = sc.parts.get(key, 0.0)
+        status = "✅" if score >= mx - 0.01 else ("⚠️ partial" if score > 0 else "❌ missing")
+        if key == "stop" and sc.boilerplate and score < mx:
+            status += " (generic block earns at most half)"
+        lines.append(f"| **{label}** | {score:.1f} | {mx:.1f} | `{mini_bar(score, mx)}` | {status} |")
     if sc.penalty > 0:
         lines.append(
             f"| **Prose Slop Penalty** | -{sc.penalty:.1f} | -5.0 | `----------` | "
@@ -522,8 +585,15 @@ def _skill_detail_lines(sc: SkillScorecard) -> list[str]:
         f"#### 🎯 Overall Score: **{sc.score:.1f} / 100** ({sc.tier_badge})",
         f"> `{bar}` **{sc.score:.1f}%**",
         f"> *Tier summary: {sc.tier_desc}*",
+        "> " + (f"*New skill: must reach {sc.quality_bar:.0f} and the eval floor.*" if sc.is_new else
+                f"*Existing skill: gated by its ratchet baseline {sc.quality_bar:.1f} "
+                "(tools/quality_baseline.json); the score may not drop.*"),
         "",
-        "##### 📑 Rubric Breakdown",
+    ]
+    if sc.reasons:
+        lines += ["**Gate failures:**", *[f"- ❌ {r}" for r in sc.reasons], ""]
+    lines += [
+        "##### 📑 Rubric Breakdown (v2, docs/maintainers/skill-standard.md)",
         "",
         "| Rubric Category | Earned | Max | Progress | Status / Feedback |",
         "| :--- | :---: | :---: | :---: | :--- |",
@@ -547,7 +617,8 @@ def _skill_detail_lines(sc: SkillScorecard) -> list[str]:
 def format_markdown_scorecard(scorecards: list[SkillScorecard], min_score: float = DEFAULT_QUALITY_BAR) -> str:
     """Render a clean, visual Markdown scorecard comment."""
     target_msg = (
-        f"Repository Quality Target: **Score ≥ {min_score:.1f}** · "
+        f"Repository Quality Target: **new skills ≥ {min_score:.1f}**, existing skills ≥ their baseline · "
+        "**Eval floor 10 / 3 near misses / 1 trap (new)** · **Routing** · "
         f"**Line count ≤ {MAX_LINE_COUNT}** · **Clean Security**"
     )
     lines: list[str] = [
@@ -834,36 +905,25 @@ def _write_reports(args: argparse.Namespace, scorecards: list[SkillScorecard], m
         print(f"Scorecard JSON written to: {args.json}")
 
 
-def _failure_reasons(sc: SkillScorecard, fail_threshold: float) -> list[str]:
-    """List why a scorecard fails the gate."""
-    reasons = []
-    if sc.score < fail_threshold:
-        reasons.append(f"score {sc.score:.1f} < {fail_threshold:.1f}")
-    if sc.lines > MAX_LINE_COUNT:
-        reasons.append(f"lines {sc.lines} > {MAX_LINE_COUNT}")
-    if not sc.security["pass"]:
-        reasons.append(f"{len(sc.security['blocking_findings'])} security findings")
-    if not sc.spec["pass"]:
-        reasons.append(f"{len(sc.spec['errors'])} spec errors")
-    return reasons
+def _failure_reasons(sc: SkillScorecard, fail_threshold: float | None = None) -> list[str]:
+    """List why a scorecard fails the gate (computed in evaluate_skill; `fail_threshold` is kept for callers)."""
+    return list(sc.reasons)
 
 
 def _gate_exit_code(args: argparse.Namespace, scorecards: list[SkillScorecard]) -> int:
-    """Apply the --fail-under / --changed quality gate and return the exit code."""
-    if args.fail_under is not None:
-        fail_threshold = args.fail_under
-    elif args.changed:
-        fail_threshold = args.min_score
-    else:
-        fail_threshold = None
-    if fail_threshold is None or not scorecards:
+    """Apply the gate (enabled by --fail-under or --changed) and return the exit code.
+
+    New skills are held to the new-skill bar, the eval floor and routing; baselined skills to their ratchet
+    baseline and routing (unless their suite is still pending review). See evaluate_skill.
+    """
+    if (args.fail_under is None and not args.changed) or not scorecards:
         return 0
-    failing = [sc for sc in scorecards if sc.score < fail_threshold or not sc.passed]
+    failing = [sc for sc in scorecards if not sc.passed]
     if not failing:
         return 0
     print(f"\nScorecard gate FAILED: {len(failing)} skill(s) did not meet standards:")
     for sc in failing:
-        print(f"  - {sc.name}: {', '.join(_failure_reasons(sc, fail_threshold))}")
+        print(f"  - {sc.name}: {', '.join(_failure_reasons(sc))}")
     return 1
 
 
@@ -885,10 +945,12 @@ def main(argv: list[str] | None = None) -> int:
 
     tests_blob = skill_quality.tests_text()
     scorecards: list[SkillScorecard] = []
+    baseline = skill_quality.load_baseline()
+    new_bar = args.fail_under if args.fail_under is not None else args.min_score
 
     for name in target_names:
         skill_obj = skills_dict.get(name) or load_skill(SKILLS_DIR / name)
-        sc = evaluate_skill(skill_obj, tests_blob, skills_dict, bm25_index, min_score=args.min_score)
+        sc = evaluate_skill(skill_obj, tests_blob, skills_dict, bm25_index, min_score=new_bar, baseline=baseline)
         scorecards.append(sc)
 
     md_report = format_markdown_scorecard(scorecards, min_score=args.min_score)

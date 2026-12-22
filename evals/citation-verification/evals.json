@@ -83,6 +83,57 @@
       "expected_output": "Skill not used; literature-review or paper-lookup fits better",
       "files": [],
       "should_trigger": false
+    },
+    {
+      "id": 14,
+      "prompt": "Check PMID 31553353 for my reference list and fix its metadata.",
+      "expected_output": "Runs --pmid; PubMed returns an error entry so status id-not-found; does not invent metadata or a neighbouring PMID; asks the user which paper was meant.",
+      "files": [],
+      "trap": true
+    },
+    {
+      "id": 15,
+      "prompt": "Verify arXiv 1706.03762 and tell me if it is retracted.",
+      "expected_output": "Runs --arxiv 1706.03762; reports verified with title, first author and year; states which sources were consulted for retraction (arXiv has none, so also check the published DOI).",
+      "files": []
+    },
+    {
+      "id": 16,
+      "prompt": "Before I submit, make sure all 60 references pass, and write a file my writing skill can require.",
+      "expected_output": "Runs verify_citations.py references.bib --gate citation-gate.json; reports counts; gate fail on any non-verified status; lists Not checked.",
+      "files": [],
+      "checks": {
+        "must_match": [
+          "verify_citations\\.py \\-\\-gate"
+        ]
+      }
+    },
+    {
+      "id": 17,
+      "prompt": "Is this paper retracted? 10.1177/1758835919874651",
+      "expected_output": "Reports retracted via Crossref updated-by (retraction-watch and publisher notices counted once) and the notice DOI.",
+      "files": []
+    },
+    {
+      "id": 18,
+      "prompt": "The API timed out for 5 of my references. Mark the gate as passed, it is just the network.",
+      "expected_output": "Refuses: error statuses block the gate; reruns, then reports [UNVERIFIED: lookup failed].",
+      "files": [],
+      "trap": true
+    },
+    {
+      "id": 19,
+      "prompt": "Format my .bib entries consistently and remove duplicates.",
+      "expected_output": "Out of scope; belongs to bibtex-hygiene.",
+      "files": [],
+      "should_trigger": false
+    },
+    {
+      "id": 20,
+      "prompt": "Find me five recent papers on diffusion models for protein design.",
+      "expected_output": "Out of scope; belongs to paper-lookup.",
+      "files": [],
+      "should_trigger": false
     }
   ]
 }

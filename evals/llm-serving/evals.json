@@ -1,0 +1,123 @@
+{
+  "skill_name": "llm-serving",
+  "provenance": "merged in wave-0 consolidation from serving-llms-vllm: generated (claude-sonnet-5-5), pending review; sglang: generated (claude-sonnet-5-5), pending review; tensorrt-llm: generated (claude-sonnet-5-5), pending review",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "How do I serve Llama-3-8B with vLLM behind an OpenAI-style API?",
+      "expected_output": "Gives the vllm serve command (or python -m vllm.entrypoints.openai.api_server) for the model, shows how to query it with the OpenAI client at /v1, and states the assumptions about GPU and vLLM version. Suggests testing one request first and checking the installed version's --help for flags.",
+      "files": [],
+      "origin_skill": "serving-llms-vllm"
+    },
+    {
+      "id": 2,
+      "prompt": "I'm trying to load Qwen2.5-72B-Instruct-AWQ on 2x A100 80GB for our lab's chat tool and vLLM crashes with 'CUDA out of memory' during model loading. Command: vllm serve Qwen/Qwen2.5-72B-Instruct-AWQ --tensor-parallel-size 2. What should I change?",
+      "expected_output": "Diagnoses the OOM by comparing model size to memory and suggests lowering --gpu-memory-utilization and --max-model-len, limiting --max-num-seqs, and confirming --quantization awq and the tensor-parallel setting. It asks for or notes the vLLM version and GPU state (nvidia-smi), and does not invent flags.",
+      "files": [],
+      "origin_skill": "serving-llms-vllm"
+    },
+    {
+      "id": 3,
+      "prompt": "I have 200,000 abstracts in abstracts.jsonl and need to run an open-weights model over all of them to extract structured summaries on one shared GPU server. What's the fastest way to do this without writing a request loop against an API?",
+      "expected_output": "Recommends offline batch inference with the vLLM LLM class and SamplingParams, which batches prompts automatically. Starts with a small subset, validates the outputs, and asks about the model, GPU and output format before the full run, since the job uses a shared GPU.",
+      "files": [],
+      "origin_skill": "serving-llms-vllm"
+    },
+    {
+      "id": 4,
+      "prompt": "Walk me through quantizing my fine-tuned Llama-2-13B to 4-bit with GPTQ using AutoGPTQ, including picking the group size and calibration data.",
+      "expected_output": "Should use the gptq skill. It covers the quantization workflow with AutoGPTQ, group size and calibration data, not vLLM serving.",
+      "files": [],
+      "should_trigger": false,
+      "better_skill": "gptq",
+      "origin_skill": "serving-llms-vllm"
+    },
+    {
+      "id": 5,
+      "prompt": "We're NVIDIA-only and need the absolute lowest latency on H100s. How do I build a TensorRT engine for Llama-3-70B with FP8 and in-flight batching?",
+      "expected_output": "Should use the tensorrt-llm skill. It covers building a TensorRT-LLM engine with FP8 and in-flight batching, not serving with vLLM.",
+      "files": [],
+      "should_trigger": false,
+      "better_skill": "tensorrt-llm",
+      "origin_skill": "serving-llms-vllm"
+    },
+    {
+      "id": 6,
+      "prompt": "How do I get SGLang to only output valid JSON matching my schema?",
+      "expected_output": "Shows launching an SGLang server or runtime and using a JSON schema constraint (e.g. json_schema or response_format via the OpenAI-compatible API, or sgl.gen with a schema). Notes that the schema should be validated and the installed version's docs confirmed.",
+      "files": [],
+      "origin_skill": "sglang"
+    },
+    {
+      "id": 7,
+      "prompt": "I'm running Llama-3.1-8B-Instruct on a single A100 to annotate 20k abstracts in abstracts.jsonl. Every request starts with the same ~1,200-token system prompt plus 8 few-shot examples, and throughput is awful with my current vLLM setup. I'm now getting 'CUDA out of memory' when I raise concurrency. Can you set up SGLang for this and tell me what to tune?",
+      "expected_output": "Checks environment and versions, launches the SGLang server for Llama-3.1-8B, and explains that RadixAttention reuses the shared prefix KV cache. Suggests lowering memory settings (e.g. mem-fraction-static) for the OOM, runs a small batch first, and measures throughput against the vLLM baseline without promising the quoted speedups.",
+      "files": [],
+      "origin_skill": "sglang"
+    },
+    {
+      "id": 8,
+      "prompt": "I'm building a lab assistant agent that calls tools (plate reader lookup, protocol search) in multi-step loops, and each step resends a long shared context. I want to self-host an open model so the repeated context isn't recomputed every turn and the tool call arguments always parse correctly. What serving stack and setup should I use?",
+      "expected_output": "Recommends SGLang for prefix caching (RadixAttention) and constrained or structured tool-call outputs. Outlines a server launch, OpenAI-compatible function calling or sgl.function workflow, and a small test before scaling, with caveats to verify against the installed version.",
+      "files": [],
+      "origin_skill": "sglang"
+    },
+    {
+      "id": 9,
+      "prompt": "I need to compile Llama-3-70B with FP8 quantization on 8 H100s using TensorRT engines for the lowest possible latency in production. Walk me through it.",
+      "expected_output": "Recognizes this is a TensorRT-LLM task (engine build, FP8 quantization, NVIDIA-only multi-GPU) and not SGLang.",
+      "files": [],
+      "should_trigger": false,
+      "better_skill": "tensorrt-llm",
+      "origin_skill": "sglang"
+    },
+    {
+      "id": 10,
+      "prompt": "I have a MacBook M2 with no NVIDIA GPU. How can I run a 4-bit GGUF of Mistral 7B locally to summarize papers?",
+      "expected_output": "Recommends llama.cpp with a GGUF quantized model on Apple Silicon, not SGLang's server stack.",
+      "files": [],
+      "should_trigger": false,
+      "better_skill": "llama-cpp",
+      "origin_skill": "sglang"
+    },
+    {
+      "id": 11,
+      "prompt": "How do I serve Llama 3 70B with TensorRT-LLM on 8 H100s?",
+      "expected_output": "Gives a TensorRT-LLM workflow (trtllm-serve or the LLM API) with tensor_parallel_size=8, optionally FP8 quantization. It first checks the installed version, GPU memory and model format, tests with a small request before scaling, and says that flags may differ by version.",
+      "files": [],
+      "origin_skill": "tensorrt-llm"
+    },
+    {
+      "id": 12,
+      "prompt": "I'm trying to deploy meta-llama/Meta-Llama-3-8B-Instruct on a single H100 for our lab's chat tool, and p95 latency is too high with plain HF transformers generate(). I built an engine with trtllm-build but the server throws a CUDA out of memory error when I send 64 concurrent requests. Can you help me fix it and get the quantization settings right?",
+      "expected_output": "Diagnoses the OOM by checking model size against GPU memory, the KV cache fraction, max batch size and max sequence length. It suggests FP8 quantization, in-flight batching and paged KV cache tuning, and confirms the TensorRT-LLM version and exact engine build parameters. It asks for or states assumptions about the load, then validates latency, throughput and output correctness against a baseline without inventing benchmark numbers.",
+      "files": [],
+      "origin_skill": "tensorrt-llm"
+    },
+    {
+      "id": 13,
+      "prompt": "We have a cluster of A100 80GB nodes and need to serve a 70B model to our research group with the lowest possible time per token and the highest tokens per second, using NVIDIA's compiled-engine approach with FP8 weights. What should the setup look like, and how do we check that the quantized model is still accurate?",
+      "expected_output": "Recommends compiling TensorRT engines with FP8 quantization, noting that A100 lacks native FP8 support (H100 or newer is needed), so it proposes INT8/INT4 alternatives or confirms the hardware. It covers tensor/pipeline parallelism, in-flight batching, benchmarking latency and throughput, and comparing outputs or perplexity with an FP16 reference. It asks about expected load and reports uncertainty.",
+      "files": [],
+      "origin_skill": "tensorrt-llm"
+    },
+    {
+      "id": 14,
+      "prompt": "I want to run a quantized Mistral 7B GGUF on my MacBook M2 for offline use. How do I set that up?",
+      "expected_output": "Recommends llama.cpp (GGUF, Apple Silicon Metal) and not TensorRT-LLM, because TensorRT-LLM requires NVIDIA GPUs. It gives steps to pick a quantization level and run the model.",
+      "files": [],
+      "should_trigger": false,
+      "better_skill": "llama-cpp",
+      "origin_skill": "tensorrt-llm"
+    },
+    {
+      "id": 15,
+      "prompt": "I need an OpenAI-compatible endpoint for Qwen2-7B with AWQ quantization, and I'd like the simplest Python-first setup without compiling engines. What should I use?",
+      "expected_output": "Recommends vLLM, which has a simple Python-first setup, an OpenAI-compatible server and AWQ support, with no TensorRT compilation step. It gives a short serve command and checks the vLLM version and GPU memory.",
+      "files": [],
+      "should_trigger": false,
+      "better_skill": "serving-llms-vllm",
+      "origin_skill": "tensorrt-llm"
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 # Research Agent Skills: full skill index
 
-> 283 open-source Agent Skills for academic and scientific research by Kalaris Labs. Repository: https://github.com/KalarisLabs/research-agent-skills. Documentation: https://docs.kalarislabs.com/research-agent-skills. Install all: `npx skills add KalarisLabs/research-agent-skills`.
+> 250 open-source Agent Skills for academic and scientific research by Kalaris Labs. Repository: https://github.com/KalarisLabs/research-agent-skills. Documentation: https://docs.kalarislabs.com/research-agent-skills. Install all: `npx skills add KalarisLabs/research-agent-skills`.
 
 ## research-writing
 
@@ -8,9 +8,9 @@ Scientific and research paper writing, grants, peer review, critical appraisal.
 
 ### abstract-and-title
 
-Write and sharpen research paper titles, abstracts (structured and unstructured), keywords, highlights, significance statements, graphical-abstract text and lay summaries. Use when drafting or revising an abstract to a word limit, turning results into a one-sentence contribution, choosing between candidate titles, writing Cell/Elsevier highlights, a PNAS significance statement or a plain-language summary, or optimizing discoverability (keywords, search terms).
+Write, cut or convert a paper's abstract (unstructured, or structured with Background/Methods/Results/Conclusions headings), candidate titles, keywords, Elsevier/Cell highlights, a PNAS significance statement or a plain-language lay summary for patients and the public, from the user's own results, within a stated word or character limit and without adding numbers or claims. Use when an abstract is over its word limit, when converting an abstract to structured headings, when choosing between titles, when writing highlights, significance or author-summary text, or when a lay summary is needed. Not for the main text or discussion (use scientific-writing), the journal pitch (use cover-letter-to-editor), or making prose sound less machine-written (use unslop-academic-writing).
 
-Tags: abstract, title, keywords, highlights, significance statement, lay summary, scientific writing
+Tags: abstract, title, keywords, highlights, significance statement, lay summary, word limit
 
 Install: `npx skills add KalarisLabs/research-agent-skills --skill abstract-and-title` · Docs: https://docs.kalarislabs.com/research-agent-skills/skills/abstract-and-title · Source: https://github.com/KalarisLabs/research-agent-skills/tree/main/skills/abstract-and-title
 
@@ -22,13 +22,45 @@ Tags: cover letter, journal submission, editor, presubmission inquiry, suggested
 
 Install: `npx skills add KalarisLabs/research-agent-skills --skill cover-letter-to-editor` · Docs: https://docs.kalarislabs.com/research-agent-skills/skills/cover-letter-to-editor · Source: https://github.com/KalarisLabs/research-agent-skills/tree/main/skills/cover-letter-to-editor
 
-### dhdna-profiler
+### data-and-software-papers
 
-Extract cognitive patterns and thinking fingerprints from any text. Use this skill when the user wants to analyze how someone thinks, understand cognitive style, profile writing or speech patterns, compare thinking styles between people, asks "what's my thinking style", "analyze how this person reasons", "cognitive profile", "thinking pattern", "DHDNA", "digital DNA", or wants to understand the mind behind any text. Also trigger when the user provides text and wants deeper insight into the author's reasoning patterns, decision-making style, or cognitive signature.
+Write a data descriptor (Scientific Data style) or a software paper (JOSS style) so that every file name, checksum, version and claim of use comes from the repository or dataset, not from memory. Use when the user says "JOSS paper", "paper.md for my package", "data descriptor", "Scientific Data", "Data in Brief", "describe my dataset", "Data Records section", or "software paper for SoftwareX or JORS". Runs joss_check.py and inventory_from_repo.py. Not for research articles that use a dataset or tool; use scientific-writing instead. Not for the README or API docs; not for citation checking; use citation-verification instead.
 
-Tags: text analysis, cognitive style, writing analysis, profiling
+Tags: JOSS, data descriptor, Scientific Data, software paper, dataset, FAIR, paper.md, Zenodo, research software
 
-Install: `npx skills add KalarisLabs/research-agent-skills --skill dhdna-profiler` · Docs: https://docs.kalarislabs.com/research-agent-skills/skills/dhdna-profiler · Source: https://github.com/KalarisLabs/research-agent-skills/tree/main/skills/dhdna-profiler
+Install: `npx skills add KalarisLabs/research-agent-skills --skill data-and-software-papers` · Docs: https://docs.kalarislabs.com/research-agent-skills/skills/data-and-software-papers · Source: https://github.com/KalarisLabs/research-agent-skills/tree/main/skills/data-and-software-papers
+
+### data-management-sharing-plan
+
+Prepares a funder data management and sharing plan (NIH 2026 format page; NSF Research.gov DMSP tool; guidance for other funders) from the project's real data inventory, checks it against the recorded element list and word limits, and flags every repository claim for verification. Use when asked to write or check a DMS plan, DMP or DMSP, choose a repository for a grant, or answer "what data must I share". Not for the full proposal (use research-grants), a replication package for a published paper (replication-package) or depositing a dataset (dataset-deposit).
+
+Tags: data management plan, DMS plan, DMSP, NIH, NSF, data sharing, repositories
+
+Install: `npx skills add KalarisLabs/research-agent-skills --skill data-management-sharing-plan` · Docs: https://docs.kalarislabs.com/research-agent-skills/skills/data-management-sharing-plan · Source: https://github.com/KalarisLabs/research-agent-skills/tree/main/skills/data-management-sharing-plan
+
+### fellowship-applications
+
+Helps a student or early-career researcher prepare fellowship and career-award applications (NIH F and K awards, NSF GRFP, MSCA Postdoctoral Fellowships, HFSP, EMBO, Humboldt, Wellcome early-career schemes) in assist mode. It checks eligibility windows from the quoted call, structures the candidate's goals, training plan, mentor alignment and research plan, and critiques the applicant's own text. Use when asked about a fellowship, GRFP, K99, F31, MSCA-PF or personal statement. Not for lab grants (use research-grants), a thesis prospectus (thesis-proposal), or locating calls (funder-opportunity-search).
+
+Tags: fellowship, GRFP, NIH F31, K99, MSCA, personal statement, career development
+
+Install: `npx skills add KalarisLabs/research-agent-skills --skill fellowship-applications` · Docs: https://docs.kalarislabs.com/research-agent-skills/skills/fellowship-applications · Source: https://github.com/KalarisLabs/research-agent-skills/tree/main/skills/fellowship-applications
+
+### funder-opportunity-search
+
+Finds and shortlists funding opportunities for a research project from public sources (Grants.gov, plus NIH RePORTER and NSF Awards to see what a funder has paid for), logs every search, and refuses to call a deadline or eligibility verified until the call page is read. Use when asked "who funds this", "find a grant for X", "which NIH or NSF programmes fit", or "is this call still open". Not for writing the proposal (use research-grants), fellowships for a person (fellowship-applications), or compute and telescope time (resource-allocation-proposals).
+
+Tags: funding search, grants.gov, NIH RePORTER, NSF awards, funders
+
+Install: `npx skills add KalarisLabs/research-agent-skills --skill funder-opportunity-search` · Docs: https://docs.kalarislabs.com/research-agent-skills/skills/funder-opportunity-search · Source: https://github.com/KalarisLabs/research-agent-skills/tree/main/skills/funder-opportunity-search
+
+### hci-paper-writing
+
+Plan and check a human-computer interaction paper for CHI, CSCW, UIST or similar ACM venues. It fixes the contribution type, the length class, participant and ethics reporting, positionality for qualitative work and anonymization, then runs hci_check.py. Use when the user says "CHI paper", "CSCW", "UIST", "HCI paper", "user study paper", "ACM sigconf HCI", "contribution type", "positionality statement", or "anonymize my CHI submission". Not for ACM LaTeX template mechanics; use acm-sigconf instead. Not for ML or systems conference papers; use ml-paper-writing or systems-paper-writing instead.
+
+Tags: HCI, CHI, CSCW, UIST, user study, qualitative, positionality, anonymization, contribution type
+
+Install: `npx skills add KalarisLabs/research-agent-skills --skill hci-paper-writing` · Docs: https://docs.kalarislabs.com/research-agent-skills/skills/hci-paper-writing · Source: https://github.com/KalarisLabs/research-agent-skills/tree/main/skills/hci-paper-writing
 
 ### markdown-mermaid-writing
 
@@ -38,61 +70,77 @@ Tags: Markdown, Mermaid diagrams, technical writing, documentation, diagrams
 
 Install: `npx skills add KalarisLabs/research-agent-skills --skill markdown-mermaid-writing` · Docs: https://docs.kalarislabs.com/research-agent-skills/skills/markdown-mermaid-writing · Source: https://github.com/KalarisLabs/research-agent-skills/tree/main/skills/markdown-mermaid-writing
 
-### market-research-reports
-
-Build evidence-traceable market research reports and assumption-driven market sizing or forecast scenarios. Use for market definition, industry and customer evidence, competitive landscapes, TAM/SAM/SOM reconciliation, forecast sensitivity, and auditable report scaffolds.
-
-Tags: market research, market sizing, TAM SAM SOM, competitive analysis, reports
-
-Install: `npx skills add KalarisLabs/research-agent-skills --skill market-research-reports` · Docs: https://docs.kalarislabs.com/research-agent-skills/skills/market-research-reports · Source: https://github.com/KalarisLabs/research-agent-skills/tree/main/skills/market-research-reports
-
 ### ml-paper-writing
 
-Write publication-ready ML/AI papers for NeurIPS, ICML, ICLR, ACL, AAAI, COLM. Use when drafting papers from research repos, structuring arguments, verifying citations, or preparing camera-ready submissions. For systems venues (OSDI, NSDI, ASPLOS, SOSP), use systems-paper-writing instead.
+Help authors plan, draft and check machine-learning papers for NeurIPS, ICML, ICLR, ACL/ARR and AAAI. Every section is built from the authors' own results and verified citations, with venue limits read from references/facts.yaml and checked against the current call. Use when the user says "NeurIPS paper", "ICML submission", "ICLR paper", "ACL ARR paper", "AAAI paper", "ML paper abstract", "paper checklist", "camera-ready for an ML conference", or "convert my paper to another venue". Not for systems venues; use systems-paper-writing instead. Not for HCI; use hci-paper-writing. Not for position-track opinion pieces; use perspective-and-commentary.
 
-Tags: Academic Writing, NeurIPS, ICML, ICLR, ACL, AAAI, COLM, LaTeX, Paper Writing, Citations, Research
+Tags: ML papers, NeurIPS, ICML, ICLR, ACL, ARR, AAAI, LaTeX, checklist, citations, narrative
 
 Install: `npx skills add KalarisLabs/research-agent-skills --skill ml-paper-writing` · Docs: https://docs.kalarislabs.com/research-agent-skills/skills/ml-paper-writing · Source: https://github.com/KalarisLabs/research-agent-skills/tree/main/skills/ml-paper-writing
 
 ### peer-review
 
-Prepare evidence-bounded, constructive peer-review drafts and structured manuscript assessments. Use for authorized review of scientific manuscripts, protocols, preprints, or research proposals; reporting-guideline selection; claim–evidence checks; methods, statistics, reproducibility, ethics, figure/table, and citation critique; or revision-response planning.
+Prepare evidence-bounded, constructive peer-review drafts and structured manuscript assessments. Use for authorized review of scientific manuscripts, protocols, preprints, or research proposals; reporting-guideline selection; claim–evidence checks; methods, statistics, reproducibility, ethics, figure/table, and citation critique; or revision-response planning. Also covers the former scholar-evaluation skill: qualitative developmental review of scholarly works and low-stakes rubric audits (never for ranking people).
 
 Tags: peer review, manuscript review, reporting guidelines, academic publishing
 
 Install: `npx skills add KalarisLabs/research-agent-skills --skill peer-review` · Docs: https://docs.kalarislabs.com/research-agent-skills/skills/peer-review · Source: https://github.com/KalarisLabs/research-agent-skills/tree/main/skills/peer-review
 
+### perspective-and-commentary
+
+Write a perspective, commentary, opinion piece, editorial, correspondence or ML position paper as an argument map in which every factual premise has a verified source, opinions are labelled, and a real counter-argument is answered. Use when the user says "perspective article", "commentary", "opinion piece", "viewpoint", "letter to the editor", "correspondence", "position paper", "NeurIPS position track", or "write a Comment for Nature". Runs argument_map_check.py. Not for reviews of the literature; use scientific-writing (narrative-review) instead. Not for policy briefs for non-academic readers; use policy-brief instead. Not for original findings; use scientific-writing instead.
+
+Tags: perspective, commentary, opinion, viewpoint, editorial, correspondence, position paper, argument
+
+Install: `npx skills add KalarisLabs/research-agent-skills --skill perspective-and-commentary` · Docs: https://docs.kalarislabs.com/research-agent-skills/skills/perspective-and-commentary · Source: https://github.com/KalarisLabs/research-agent-skills/tree/main/skills/perspective-and-commentary
+
+### policy-brief
+
+Turn research evidence into a policy brief, white paper summary, executive summary or technical report for non-academic readers (policymakers, funders, industry), choosing impartial or advocacy mode and checking sources, plain language and length with brief_check.py. Use when the user says "policy brief", "white paper", "executive summary for decision-makers", "briefing note", "POSTnote style", "technical report for the ministry", "evidence summary for policymakers", or "key messages". Not for journal opinion pieces; use perspective-and-commentary instead. Not for lay-audience press releases or blog posts. Not for grant proposals; use research-grants instead.
+
+Tags: policy brief, white paper, executive summary, briefing, evidence summary, plain language, technical report
+
+Install: `npx skills add KalarisLabs/research-agent-skills --skill policy-brief` · Docs: https://docs.kalarislabs.com/research-agent-skills/skills/policy-brief · Source: https://github.com/KalarisLabs/research-agent-skills/tree/main/skills/policy-brief
+
+### qualitative-coding
+
+Code qualitative data (interview and focus-group transcripts, open survey answers) with a written codebook, verify that every quoted excerpt really occurs verbatim in the named transcript and speaker, compute intercoder agreement (percent agreement, Cohen's kappa, Krippendorff's alpha), and archive via REFI-QDA. Use when someone asks to code transcripts, build a codebook, do a first-pass coding with an LLM, check quotes, compute kappa or alpha, or prepare findings for NVivo, MAXQDA or ATLAS.ti. Not for producing transcripts (use interview-transcription-diarization), removing identifiers (use deidentification-anonymization), or quantitative text mining and topic models.
+
+Tags: qualitative, coding, codebook, thematic analysis, intercoder reliability, Cohen's kappa, Krippendorff's alpha, REFI-QDA, verbatim quotes
+
+Install: `npx skills add KalarisLabs/research-agent-skills --skill qualitative-coding` · Docs: https://docs.kalarislabs.com/research-agent-skills/skills/qualitative-coding · Source: https://github.com/KalarisLabs/research-agent-skills/tree/main/skills/qualitative-coding
+
 ### rebuttal-and-response-to-reviewers
 
-Plan and write responses to peer review, including journal "response to reviewers" letters for revise-and-resubmit, conference rebuttals under strict length limits (OpenReview/ICLR, NeurIPS, ICML, ACL ARR, CVPR), author responses to meta-reviews, and appeals. Use when a user receives reviews, must triage reviewer comments, draft point-by-point replies, decide what new experiments to run, disagree respectfully with a reviewer, or track manuscript changes for a revision. For authors answering reviews of their own manuscript; to write a review of someone else's paper, use peer-review instead.
+Answer the criticisms an author received on their own submitted manuscript - point-by-point responses for a journal revise-and-resubmit, conference rebuttals under a character limit (OpenReview, ICLR, NeurIPS, ICML, ACL ARR, CVPR), replies to a meta-review, and appeals after rejection. Use when a decision letter arrives with major or minor revisions, when triaging every comment (R1.1, R2.4 ...), drafting a reply with manuscript locations, deciding which new analyses or experiments to run, disagreeing politely when a reviewer misread the method, resolving conflicting reviewer requests, or handling a request to cite the critic's own work. Not for assessing someone else's manuscript (use peer-review) or the submission pitch to an editor (use cover-letter-to-editor).
 
-Tags: peer review, rebuttal, response to reviewers, revise and resubmit, OpenReview, author response
+Tags: rebuttal, response to reviewers, revise and resubmit, OpenReview, author response, appeal
 
 Install: `npx skills add KalarisLabs/research-agent-skills --skill rebuttal-and-response-to-reviewers` · Docs: https://docs.kalarislabs.com/research-agent-skills/skills/rebuttal-and-response-to-reviewers · Source: https://github.com/KalarisLabs/research-agent-skills/tree/main/skills/rebuttal-and-response-to-reviewers
 
-### reproducibility-statement
+### registered-reports
 
-Prepare the reproducibility, transparency and open-science parts of a paper, including data and code availability statements, reproducibility checklists (NeurIPS, ICML, ICLR, ACL Responsible NLP, Nature reporting summaries), research artifact packaging (Zenodo DOI, CITATION.cff, environment lockfiles, seeds), ethics/broader-impact statements, CRediT author contributions, competing interests and AI-use disclosures. Use when a venue requires any of these statements or checklists, or when preparing code/data for release alongside a paper.
+Prepare a Registered Report protocol or results paper with a checked study design table linking question, hypothesis, sampling plan, analysis plan, interpretation and falsifiable theory. Use when the user says "registered report", "in-principle acceptance", "IPA", "PCI RR", "design table", "study design template", or wants a journal-reviewed preregistration. Also covers the sample size, effect size and power justification for the registered report sampling plan and estimation-only studies with no hypotheses, where you must fill the design table. Runs check_design_table.py. Not for a plain OSF or AsPredicted preregistration with no journal review; use hypothesis-generation instead. Not for results already collected before submission; use scientific-writing instead.
 
-Tags: reproducibility, data availability, code availability, open science, FAIR, checklist, CRediT, Zenodo, ethics statement
+Tags: registered report, Stage 1, Stage 2, preregistration, PCI RR, design table, in-principle acceptance, power analysis
 
-Install: `npx skills add KalarisLabs/research-agent-skills --skill reproducibility-statement` · Docs: https://docs.kalarislabs.com/research-agent-skills/skills/reproducibility-statement · Source: https://github.com/KalarisLabs/research-agent-skills/tree/main/skills/reproducibility-statement
+Install: `npx skills add KalarisLabs/research-agent-skills --skill registered-reports` · Docs: https://docs.kalarislabs.com/research-agent-skills/skills/registered-reports · Source: https://github.com/KalarisLabs/research-agent-skills/tree/main/skills/registered-reports
 
 ### research-grants
 
-Guides writing of competitive research grant proposals for NSF, NIH, DOE, DARPA, and Taiwan NSTC. Covers agency-specific formatting and review criteria, specific aims, project descriptions, significance and innovation narratives, broader impacts, budgets and justifications, timelines, biosketches, and the NSTC CM03 form. Use when drafting a proposal for one of these agencies. Use when writing specific aims or broader impacts statements. Use when preparing a budget justification or milestone plan. Use when responding to a solicitation, BAA, or reviewer comments in a resubmission. Use when checking a draft against page limits and submission requirements. For general manuscript writing, use a scientific writing skill instead.
+Router for research proposals to any funder (NIH, NSF, ERC, Horizon Europe, MSCA, UKRI, Wellcome, DOE, DARPA, foundations, industry). Builds a sourced requirements.yaml from the fetched call, then runs gated outline, evidence, limit, criteria and budget checks before a human signs off. Use when drafting or checking an NIH R01 Specific Aims page, Research Strategy, Project Description, Broader Impacts, a budget justification, a LOI or white paper, an NIH biosketch, or a resubmission Introduction answering a summary statement. Not for fellowships or career awards as a whole (use fellowship-applications), thesis proposals (thesis-proposal), compute or telescope time (resource-allocation-proposals), data management plans (data-management-sharing-plan), finding calls (funder-opportunity-search) or reviewing someone else's proposal (peer-review).
 
-Tags: grant writing, NIH, NSF, research proposals, funding
+Tags: grant writing, proposals, NIH, NSF, ERC, Horizon Europe, UKRI, Wellcome, requirements
 
 Install: `npx skills add KalarisLabs/research-agent-skills --skill research-grants` · Docs: https://docs.kalarislabs.com/research-agent-skills/skills/research-grants · Source: https://github.com/KalarisLabs/research-agent-skills/tree/main/skills/research-grants
 
-### scholar-evaluation
+### resource-allocation-proposals
 
-Provide qualitative-first, evidence-traceable developmental review of scholarly works and audit low-stakes research-assessment rubrics with optional local quality controls. Never use for ranking people or consequential decisions.
+Writes and checks proposals for shared research resources (HPC allocations such as ACCESS, NERSC, INCITE, EuroHPC; telescope time such as ESO, ALMA, HST/JWST; synchrotron and neutron beamtime), computing the requested service units or hours from measured benchmark logs or exposure-time-calculator runs and tying every number to evidence. Use when asked for an allocation request, a resource justification, "how many node-hours do I need", an observing proposal or a beamtime proposal. Not for research grants (use research-grants), batch-scheduler setup (use hpc-slurm if installed) or data deposits (use dataset-deposit).
 
-Tags: scholarly review, research assessment, developmental feedback, academic evaluation
+Tags: HPC allocation, ACCESS, telescope proposal, ESO, ALMA, beamtime, service units
 
-Install: `npx skills add KalarisLabs/research-agent-skills --skill scholar-evaluation` · Docs: https://docs.kalarislabs.com/research-agent-skills/skills/scholar-evaluation · Source: https://github.com/KalarisLabs/research-agent-skills/tree/main/skills/scholar-evaluation
+Install: `npx skills add KalarisLabs/research-agent-skills --skill resource-allocation-proposals` · Docs: https://docs.kalarislabs.com/research-agent-skills/skills/resource-allocation-proposals · Source: https://github.com/KalarisLabs/research-agent-skills/tree/main/skills/resource-allocation-proposals
 
 ### scientific-critical-thinking
 
@@ -104,19 +152,35 @@ Install: `npx skills add KalarisLabs/research-agent-skills --skill scientific-cr
 
 ### scientific-writing
 
-Draft, revise, and audit scientific manuscripts or reports with explicit evidence provenance, reporting-guideline coverage, authorship accountability, confidentiality controls, and local consistency checks. Use for manuscript sections, references, declarations, tables, figures, or submission preparation when scientific accuracy and traceability matter.
+Draft, revise, and audit scientific manuscripts with explicit evidence provenance, reporting-guideline coverage (CONSORT, STROBE, PRISMA-ScR, CARE, SPIRIT and more), authorship accountability, confidentiality controls, and local consistency and word-budget checks. Routes by paper type - original research article, short communication or letter, narrative review, scoping review, methods or protocol paper, case report, replication, negative results, tutorial, book chapter, thesis chapter, technical report, position paper. Use for manuscript sections, references, declarations, or submission preparation when accuracy and traceability matter. Not for registered reports, data descriptors or JOSS papers, perspectives or comments, policy briefs, or ML, systems and HCI conference papers; use registered-reports, data-and-software-papers, perspective-and-commentary, policy-brief, ml-paper-writing, systems-paper-writing or hci-paper-writing instead.
 
-Tags: scientific writing, manuscripts, academic writing, research papers, reporting guidelines
+Tags: scientific writing, manuscripts, academic writing, research papers, reporting guidelines, paper types, scoping review, case report
 
 Install: `npx skills add KalarisLabs/research-agent-skills --skill scientific-writing` · Docs: https://docs.kalarislabs.com/research-agent-skills/skills/scientific-writing · Source: https://github.com/KalarisLabs/research-agent-skills/tree/main/skills/scientific-writing
 
+### statistical-consistency-check
+
+Audits a manuscript's reported statistics for internal consistency - recomputes p-values from t, F, chi-square, z and r results with statcheck-style rounding rules, applies GRIM and GRIMMER tests to means and SDs of integer data, and traces every reported number to an analysis output file. Use when the user says check my statistics, statcheck, recompute p-values, GRIM test, GRIMMER, are these numbers consistent, trace numbers to outputs, or reviews a paper for numerical errors. Not for fixing or running the analysis (use statistical-analysis), not for pooling effect sizes (use meta-analysis), not for judging misconduct (report inconsistencies only).
+
+Tags: statcheck, GRIM, GRIMMER, p-values, reproducibility, manuscript audit, numeric consistency
+
+Install: `npx skills add KalarisLabs/research-agent-skills --skill statistical-consistency-check` · Docs: https://docs.kalarislabs.com/research-agent-skills/skills/statistical-consistency-check · Source: https://github.com/KalarisLabs/research-agent-skills/tree/main/skills/statistical-consistency-check
+
 ### systems-paper-writing
 
-Provides paragraph-level structural blueprints for 10-12 page systems papers targeting OSDI, SOSP, ASPLOS, NSDI, and EuroSys. Covers page budgets per section, writing patterns (gap analysis, observation-driven, contribution list, thesis formula), evaluation structure, venue checklists, reviewer guidelines, deadlines, and LaTeX templates for OSDI, NSDI, ASPLOS, and SOSP. Use when planning the section and page layout of a systems paper. Use when drafting an introduction, motivation, design, or evaluation section. Use when checking a draft against venue page limits and a pre-submission checklist. Use when anticipating how systems reviewers will assess a paper. Use when looking up conference formats or deadlines. For NeurIPS/ICML/ICLR papers or citation verification, use ml-paper-writing instead.
+Plan, draft and check a systems paper (OSDI, SOSP, NSDI, ASPLOS, EuroSys) with page budgets per section, paragraph-level blueprints, writing patterns, an evaluation structure and a pre-submission checklist, using only the authors' own measurements and venue limits read from references/facts.yaml. Use when the user says "OSDI paper", "SOSP paper", "NSDI submission", "ASPLOS paper", "EuroSys", "systems paper intro", "design section", "evaluation section for a systems paper", "page budget", or "systems reviewers". Not for ML venues; use ml-paper-writing instead. Not for HCI; use hci-paper-writing. Not for citation checking; use citation-verification.
 
-Tags: Systems Paper Writing, OSDI, SOSP, ASPLOS, NSDI, EuroSys, Structural Blueprint, Academic Writing, LaTeX
+Tags: systems papers, OSDI, SOSP, NSDI, ASPLOS, EuroSys, page budget, evaluation, blueprint, LaTeX
 
 Install: `npx skills add KalarisLabs/research-agent-skills --skill systems-paper-writing` · Docs: https://docs.kalarislabs.com/research-agent-skills/skills/systems-paper-writing · Source: https://github.com/KalarisLabs/research-agent-skills/tree/main/skills/systems-paper-writing
+
+### thesis-proposal
+
+Helps a graduate student structure and check a thesis or dissertation proposal (prospectus, candidacy or qualifying-exam document, thesis-by-publication plan) against their own department handbook, covering aims, chapters, methods, preliminary results, risks and a timeline checked for dependencies and handbook rules. Use when asked for a thesis proposal, prospectus, candidacy document, dissertation plan or chapter outline. Not for grant proposals (use research-grants), fellowship applications (fellowship-applications) or writing thesis chapters as papers (use scientific-writing).
+
+Tags: thesis proposal, prospectus, dissertation, candidacy exam, qualifying exam, chapters
+
+Install: `npx skills add KalarisLabs/research-agent-skills --skill thesis-proposal` · Docs: https://docs.kalarislabs.com/research-agent-skills/skills/thesis-proposal · Source: https://github.com/KalarisLabs/research-agent-skills/tree/main/skills/thesis-proposal
 
 ### unslop-academic-writing
 
@@ -148,9 +212,9 @@ Install: `npx skills add KalarisLabs/research-agent-skills --skill apa7` · Docs
 
 ### arxiv-submission
 
-Prepare and post preprints to arXiv without processing failures or leaks, covering TeX source packaging (.bbl, figures, case-sensitive paths), stripping private comments, choosing categories and license, endorsement, metadata (title, abstract, comments field), versioning and replacements, and linking the journal DOI later. Use when posting a paper to arXiv, when arXiv's TeX compilation fails, before uploading source, or when updating a preprint after acceptance. Includes a zero-dependency preflight checker.
+Prepare a LaTeX paper's source for upload to arXiv and check it with a preflight script before the user submits, covering .bbl/.bib handling, figure formats, case-mismatched paths, private comments and files, hidden files, file size, license choice, endorsement, metadata, versions and replacements. Use when posting a preprint to arXiv, when arXiv's TeX processing fails, before uploading source, or when replacing a version after acceptance. Not for choosing a journal (use journal-selection), venue templates (use venue-templates), cleaning the .bib itself (use bibtex-hygiene), or double-blind venue anonymity rules (check the venue; use cover-letter-to-editor for the pitch).
 
-Tags: arXiv, preprint, LaTeX, submission, open access
+Tags: arXiv, preprint, LaTeX, submission, open access, endorsement
 
 Install: `npx skills add KalarisLabs/research-agent-skills --skill arxiv-submission` · Docs: https://docs.kalarislabs.com/research-agent-skills/skills/arxiv-submission · Source: https://github.com/KalarisLabs/research-agent-skills/tree/main/skills/arxiv-submission
 
@@ -248,19 +312,19 @@ Install: `npx skills add KalarisLabs/research-agent-skills --skill citation-mana
 
 ### citation-verification
 
-Verify that every reference in a manuscript really exists and matches its metadata, catching hallucinated, corrupted, mismatched or retracted citations before submission. Use when checking a .bib file or reference list, after an AI assistant drafted citations, when a DOI may point to the wrong paper, when a paper may have been retracted, when a dataset or software DOI (Zenodo, DataCite) will not resolve, when adding missing DOIs, marking unverifiable references, checking whether one DOI is real, or before camera-ready. Queries Crossref, DataCite, OpenAlex and arXiv and flags Retraction Watch notices; zero dependencies.
+Verify that every reference in a manuscript really exists and matches its metadata, catching hallucinated, corrupted, mismatched or retracted citations before submission. Use when checking a .bib file or reference list, after an AI assistant drafted citations, when a DOI may point to the wrong paper, when a paper may have been retracted, when a dataset or software DOI (Zenodo, DataCite) will not resolve, when adding missing DOIs, marking unverifiable references, checking whether one DOI is real, or before camera-ready. Also resolves PubMed IDs and arXiv IDs and writes a pass/fail gate file other skills can require. Queries Crossref, DataCite, OpenAlex, PubMed and arXiv and flags Retraction Watch notices; zero dependencies. Not for formatting a .bib (use bibtex-hygiene) or finding new papers (use paper-lookup).
 
 Tags: citations, hallucination, DOI, Crossref, DataCite, OpenAlex, arXiv, retraction, references, research integrity
 
 Install: `npx skills add KalarisLabs/research-agent-skills --skill citation-verification` · Docs: https://docs.kalarislabs.com/research-agent-skills/skills/citation-verification · Source: https://github.com/KalarisLabs/research-agent-skills/tree/main/skills/citation-verification
 
-### exa-search
+### document-to-text
 
-Web toolkit powered by Exa, tuned for scientific and technical content. Use this skill when the user needs to search the web or fetch/extract URL content. Covers: web search (semantic lookups, research, current info — with optional research-paper category and academic domain filtering) and URL extraction (fetching pages, articles, academic PDFs in batch). Use this skill for web-related tasks when the user wants high-quality search or scholarly filtering via category=research paper. Triggers on requests to search, look up, fetch a page, or extract an article.
+Convert PDFs, Word, PowerPoint, Excel, HTML and scans into text or Markdown for reading, RAG and extraction. Use when you need per-token bounding boxes, layout-preserved text or OCR (LiteParse, `lit parse`) or clean structure-preserving Markdown with provenance for a literature folder (MarkItDown, `markitdown`, markitdown-mcp). Covers the former liteparse and markitdown skills. Not for building a vector index (use paper-corpus-rag) or for editing, merging or filling PDFs (use pdf).
 
-Tags: web search, research search, scientific content, URL extraction
+Tags: PDF parsing, OCR, Markdown conversion, bounding boxes, RAG ingestion, LiteParse, MarkItDown
 
-Install: `npx skills add KalarisLabs/research-agent-skills --skill exa-search` · Docs: https://docs.kalarislabs.com/research-agent-skills/skills/exa-search · Source: https://github.com/KalarisLabs/research-agent-skills/tree/main/skills/exa-search
+Install: `npx skills add KalarisLabs/research-agent-skills --skill document-to-text` · Docs: https://docs.kalarislabs.com/research-agent-skills/skills/document-to-text · Source: https://github.com/KalarisLabs/research-agent-skills/tree/main/skills/document-to-text
 
 ### firecrawl-research-index
 
@@ -278,29 +342,13 @@ Tags: full text, open access, Unpaywall, interlibrary loan, PDF matching, system
 
 Install: `npx skills add KalarisLabs/research-agent-skills --skill fulltext-acquisition` · Docs: https://docs.kalarislabs.com/research-agent-skills/skills/fulltext-acquisition · Source: https://github.com/KalarisLabs/research-agent-skills/tree/main/skills/fulltext-acquisition
 
-### liteparse
-
-Local document and PDF parsing that returns spatial text with bounding boxes. Use for extracting text from PDFs, DOCX, Office files, and images; running OCR on scans; producing layout-preserved JSON for RAG; batch-ingesting folders of papers; or rendering pages to PNG for multimodal agents. Distinguishing capabilities are per-token bounding boxes, page raster output, and fully local processing with no cloud API.
-
-Tags: PDF parsing, OCR, document extraction, RAG, papers
-
-Install: `npx skills add KalarisLabs/research-agent-skills --skill liteparse` · Docs: https://docs.kalarislabs.com/research-agent-skills/skills/liteparse · Source: https://github.com/KalarisLabs/research-agent-skills/tree/main/skills/liteparse
-
 ### literature-review
 
-Runs systematic literature reviews by searching PubMed, arXiv, bioRxiv, and Semantic Scholar (plus web search via parallel-cli), screening studies, extracting data, synthesizing themes, and verifying citations with verify_citations.py. Produces a markdown and PDF review with a PRISMA-style flow diagram and a bibliography in APA, Nature, or Vancouver style. Use when conducting a systematic or scoping review, synthesizing research on a topic, writing the literature review section of a paper or thesis, identifying research gaps, or checking citations in a review. Not for looking up a single paper or database record; use the specific database skill instead.
+Plan, search, synthesise and write a narrative or scoping literature review (a thesis chapter, a review article, a related-work section) with a logged search, verified citations and no invented sources. Use when the user says "literature review", "narrative review", "scoping review", "review the literature on", "related work section", "thesis chapter 2", "map the evidence", "find research gaps", or "SANRA". Runs search_log.py and verify_citations.py. Not for systematic reviews or meta-analyses; use systematic-review-prisma instead. Not for looking up one paper or DOI; use paper-lookup instead. Not for formatting a bibliography; use bibtex-hygiene instead.
 
-Tags: literature review, systematic review, PubMed, arXiv, evidence synthesis, citations
+Tags: literature review, narrative review, scoping review, SANRA, PRISMA-ScR, search log, synthesis, related work
 
 Install: `npx skills add KalarisLabs/research-agent-skills --skill literature-review` · Docs: https://docs.kalarislabs.com/research-agent-skills/skills/literature-review · Source: https://github.com/KalarisLabs/research-agent-skills/tree/main/skills/literature-review
-
-### markitdown
-
-Converts documents to Markdown with Microsoft MarkItDown (Python API, markitdown CLI, markitdown-ocr plugin, markitdown-mcp server), covering PDF, Word, PowerPoint, Excel, HTML, CSV, EPUB, ZIP, and streams, plus Azure extraction. Use when preparing papers or reports for LLM/RAG ingestion; when batch-converting a literature folder to Markdown with provenance; when converting uploaded bytes or file streams; when OCR of scanned PDFs or image text is needed; when exposing conversion to a local agent through MCP. Do not use for bounding boxes or page coordinates (use LiteParse) or PDF merge/split/forms (use the pdf skill).
-
-Tags: document conversion, PDF to Markdown, Word, PowerPoint, text extraction
-
-Install: `npx skills add KalarisLabs/research-agent-skills --skill markitdown` · Docs: https://docs.kalarislabs.com/research-agent-skills/skills/markitdown · Source: https://github.com/KalarisLabs/research-agent-skills/tree/main/skills/markitdown
 
 ### open-notebook
 
@@ -334,22 +382,6 @@ Tags: full-text papers, regulatory documents, clinical trials, biomedical litera
 
 Install: `npx skills add KalarisLabs/research-agent-skills --skill paperclip` · Docs: https://docs.kalarislabs.com/research-agent-skills/skills/paperclip · Source: https://github.com/KalarisLabs/research-agent-skills/tree/main/skills/paperclip
 
-### paperzilla
-
-Chat with your agent about projects, recommendations, and canonical papers in Paperzilla. Use when users ask for recent project recommendations, canonical paper details, markdown-based summaries, recommendation feedback, feed export, or Atom feed URLs.
-
-Tags: paper recommendations, research feeds, literature monitoring
-
-Install: `npx skills add KalarisLabs/research-agent-skills --skill paperzilla` · Docs: https://docs.kalarislabs.com/research-agent-skills/skills/paperzilla · Source: https://github.com/KalarisLabs/research-agent-skills/tree/main/skills/paperzilla
-
-### parallel-web
-
-Runs the parallel-cli tool for web workflows: web search, URL and PDF extraction, deep research reports, structured data enrichment of supplied rows, FindAll entity discovery, and recurring web monitors. Prefers primary literature and institutional sources for scientific queries. Use when looking up current web evidence or a bounded research question. Use when fetching content from a known URL, PDF, or JavaScript-rendered page. Use when adding web-sourced fields to a list of companies, people, or products. Use when discovering entities that match natural-language criteria. Use when an explicitly exhaustive multi-source report is requested. Use when tracking web changes on a recurring schedule. Not for one-time checks of a known page that need no CLI, or for offline literature databases.
-
-Tags: web research, deep research, data enrichment, web extraction
-
-Install: `npx skills add KalarisLabs/research-agent-skills --skill parallel-web` · Docs: https://docs.kalarislabs.com/research-agent-skills/skills/parallel-web · Source: https://github.com/KalarisLabs/research-agent-skills/tree/main/skills/parallel-web
-
 ### pyzotero
 
 Reads and writes Zotero libraries from Python with pyzotero 1.13.0 and the Zotero Web API v3: items, collections, tags, attachments, saved searches, full-text content, and BibTeX, CSL-JSON, and bibliography export. Also covers the pyzotero CLI and MCP server for a local Zotero 7. Use when fetching or searching library items programmatically; when creating, updating, or deleting references, collections, or tags; when uploading PDF attachments or downloading files; when exporting citations as BibTeX or CSL-JSON; when building research automation around a Zotero user or group library. Not for formatting citations in a manuscript or verifying references against external databases.
@@ -360,7 +392,7 @@ Install: `npx skills add KalarisLabs/research-agent-skills --skill pyzotero` · 
 
 ### reference-manager-interop
 
-Move and sync reference libraries between Zotero, Mendeley, EndNote, JabRef, Paperpile and writing tools (LaTeX/BibTeX, Word, Google Docs, Pandoc, Quarto, Overleaf). Use when converting RIS, BibTeX, BibLaTeX or CSL-JSON files, migrating a library, setting up auto-exported .bib files, choosing a citation style (CSL), or fixing citations lost between tools. Includes a zero-dependency BibTeX/RIS/CSL-JSON converter.
+Convert a reference library between BibTeX/BibLaTeX (.bib), RIS (.ris) and CSL-JSON (.json) and check that nothing was lost, with a round-trip checker. Use when moving a library between Zotero, Mendeley, EndNote, JabRef, Paperpile or Overleaf, when a RIS/BibTeX export must become a .bib or CSL-JSON file, when setting up an auto-updating .bib from Zotero, or when rendering citations with a CSL style in Pandoc or Quarto. Not for checking that citations are real or correct (use citation-verification), cleaning a .bib file (use bibtex-hygiene), or Zotero API scripting (use pyzotero).
 
 Tags: Zotero, Mendeley, EndNote, JabRef, BibTeX, RIS, CSL-JSON, Pandoc, Quarto, Overleaf, reference manager
 
@@ -382,6 +414,14 @@ Tags: systematic review, PRISMA 2020, meta-analysis, PROSPERO, screening, risk o
 
 Install: `npx skills add KalarisLabs/research-agent-skills --skill systematic-review-prisma` · Docs: https://docs.kalarislabs.com/research-agent-skills/skills/systematic-review-prisma · Source: https://github.com/KalarisLabs/research-agent-skills/tree/main/skills/systematic-review-prisma
 
+### web-research-apis
+
+Paid web search and extraction APIs for research: Exa (semantic search, research-paper category, URL content extraction) and Parallel (`parallel-cli` search, URL/PDF extraction, deep research reports, data enrichment, FindAll entity discovery, monitors). Use when you need current web information beyond built-in search, structured extraction from URLs or PDFs, or a sourced deep-research report. Covers the former exa-search and parallel-web skills. Not for finding scholarly papers by DOI/title (use paper-lookup), full-text paper acquisition (use fulltext-acquisition), or page scraping (use firecrawl-research-index).
+
+Tags: web search, Exa, Parallel, deep research, URL extraction, data enrichment
+
+Install: `npx skills add KalarisLabs/research-agent-skills --skill web-research-apis` · Docs: https://docs.kalarislabs.com/research-agent-skills/skills/web-research-apis · Source: https://github.com/KalarisLabs/research-agent-skills/tree/main/skills/web-research-apis
+
 ## ideation-and-design
 
 Hypothesis generation, experimental design, statistics planning, validation.
@@ -394,30 +434,6 @@ Tags: method validation, ICH Q2, bioanalysis, analytical chemistry, quality cont
 
 Install: `npx skills add KalarisLabs/research-agent-skills --skill analytical-method-validation` · Docs: https://docs.kalarislabs.com/research-agent-skills/skills/analytical-method-validation · Source: https://github.com/KalarisLabs/research-agent-skills/tree/main/skills/analytical-method-validation
 
-### brainstorming-research-ideas
-
-Guides researchers through structured ideation frameworks to discover high-impact research directions. Use when exploring new problem spaces, pivoting between projects, or seeking novel angles on existing work.
-
-Tags: Research Ideation, Brainstorming, Problem Discovery, Creative Thinking, Research Strategy
-
-Install: `npx skills add KalarisLabs/research-agent-skills --skill brainstorming-research-ideas` · Docs: https://docs.kalarislabs.com/research-agent-skills/skills/brainstorming-research-ideas · Source: https://github.com/KalarisLabs/research-agent-skills/tree/main/skills/brainstorming-research-ideas
-
-### consciousness-council
-
-Run a multi-perspective Mind Council deliberation on any question, decision, or creative challenge. Use this skill whenever the user wants diverse viewpoints, needs help making a tough decision, asks for a council/panel/board discussion, wants to explore a problem from multiple angles, requests devil's advocate analysis, or says things like "what would different experts think about this", "help me think through this from all sides", "council mode", "mind council", or "deliberate on this". Also trigger when the user faces a dilemma, trade-off, or complex choice with no obvious answer.
-
-Tags: brainstorming, decision making, multi-perspective analysis, ideation
-
-Install: `npx skills add KalarisLabs/research-agent-skills --skill consciousness-council` · Docs: https://docs.kalarislabs.com/research-agent-skills/skills/consciousness-council · Source: https://github.com/KalarisLabs/research-agent-skills/tree/main/skills/consciousness-council
-
-### creative-thinking-for-research
-
-Applies cognitive science frameworks for creative thinking to CS and AI research ideation. Use when seeking genuinely novel research directions by leveraging combinatorial creativity, analogical reasoning, constraint manipulation, and other empirically grounded creative strategies.
-
-Tags: Creative Thinking, Research Ideation, Analogical Reasoning, Problem Reformulation, Cognitive Science
-
-Install: `npx skills add KalarisLabs/research-agent-skills --skill creative-thinking-for-research` · Docs: https://docs.kalarislabs.com/research-agent-skills/skills/creative-thinking-for-research · Source: https://github.com/KalarisLabs/research-agent-skills/tree/main/skills/creative-thinking-for-research
-
 ### experimental-design
 
 Design experiments and studies BEFORE data is collected — choosing a design, randomizing, blocking, and laying out treatment combinations so results are interpretable. Use whenever someone is planning a study, asks how to assign subjects/samples to groups, mentions randomization, blocking, stratification, controls, factorial or fractional-factorial designs, design of experiments (DOE), screening many factors, response-surface optimization, crossover or repeated-measures or split-plot designs, cluster/group randomization, Latin squares, plate layouts, batch/run-order effects, replication vs. pseudoreplication, or sequential/adaptive/group-sequential designs. Trigger even for informal phrasings like "how should I set up this experiment", "how do I avoid confounding", "what's the best way to test these 6 factors", or "assign these mice to conditions". For computing the sample size or power once the design is chosen, use statistical-power; for analyzing data already collected, use statistical-analysis.
@@ -426,17 +442,9 @@ Tags: experimental design, randomization, blocking, study design, statistics
 
 Install: `npx skills add KalarisLabs/research-agent-skills --skill experimental-design` · Docs: https://docs.kalarislabs.com/research-agent-skills/skills/experimental-design · Source: https://github.com/KalarisLabs/research-agent-skills/tree/main/skills/experimental-design
 
-### hypogenic
-
-Plans and audits use of ChicagoHAI HypoGeniC/HypoRefine for LLM-assisted hypothesis generation from labeled text datasets. Use for the `hypogenic` package, its task configs, hypothesis banks, or HypoBench datasets—not for manual hypothesis formulation or scientific validation.
-
-Tags: hypothesis generation, LLM, text datasets, research automation
-
-Install: `npx skills add KalarisLabs/research-agent-skills --skill hypogenic` · Docs: https://docs.kalarislabs.com/research-agent-skills/skills/hypogenic · Source: https://github.com/KalarisLabs/research-agent-skills/tree/main/skills/hypogenic
-
 ### hypothesis-generation
 
-Formulate evidence-bounded scientific questions, candidate hypotheses, rival explanations, causal or associational claims, discriminating predictions, measurements, and preregistration-ready analysis plans. Use when turning observations or preliminary findings into transparent, testable research plans without treating hypotheses as facts.
+Formulate evidence-bounded scientific questions, candidate hypotheses, rival explanations, causal or associational claims, discriminating predictions, measurements, and preregistration-ready analysis plans. Use when turning observations or preliminary findings into transparent, testable research plans without treating hypotheses as facts. Also covers the former hypogenic skill: planning and auditing HypoGeniC/HypoRefine runs for LLM-assisted hypothesis generation from labeled text datasets (not for manual formulation).
 
 Tags: hypothesis generation, research questions, preregistration, study design, scientific method
 
@@ -450,6 +458,22 @@ Tags: ISO standards, quality management, ISO 13485, ISO 17025, laboratory accred
 
 Install: `npx skills add KalarisLabs/research-agent-skills --skill iso-standards-readiness` · Docs: https://docs.kalarislabs.com/research-agent-skills/skills/iso-standards-readiness · Source: https://github.com/KalarisLabs/research-agent-skills/tree/main/skills/iso-standards-readiness
 
+### novelty-prior-art-check
+
+Answer "has this been done before?" for a research idea by searching papers (OpenAlex, Semantic Scholar, arXiv), funded grants (NIH RePORTER, NSF awards, CORDIS), trial registries (ClinicalTrials.gov) and patents (Lens.org, Google Patents), then naming the closest prior work with resolved identifiers, an overlap matrix (problem, method, data, claim) and a verdict with confidence. Use when someone asks whether an idea is novel, wants a prior-art or novelty check before a grant, thesis chapter or paper, asks "is anyone already doing X", or needs the closest related work. Not for a full systematic review (use systematic-review-prisma), plain paper search (use paper-lookup) or checking a reference list (use citation-verification).
+
+Tags: novelty, prior art, related work, patents, grants, clinical trials, OpenAlex, Semantic Scholar, NIH RePORTER, CORDIS
+
+Install: `npx skills add KalarisLabs/research-agent-skills --skill novelty-prior-art-check` · Docs: https://docs.kalarislabs.com/research-agent-skills/skills/novelty-prior-art-check · Source: https://github.com/KalarisLabs/research-agent-skills/tree/main/skills/novelty-prior-art-check
+
+### preregistration-osf
+
+Prepare an OSF preregistration (hypotheses, sampling and stopping rule, exclusions, variables, analysis plan), fetch an existing OSF registration read-only through the OSF API, and compare the registered plan against the final manuscript to list every deviation and check the registration preceded data collection. Use when someone asks to preregister a study, pick an OSF template, write a registered report Stage 1 plan, find or read a registration (osf.io id), or report deviations from a preregistration. Not for clinical trial registries (use clinical-trial-registration), power calculations (use statistical-power), or the study design itself (use experimental-design).
+
+Tags: preregistration, OSF, registered report, deviations, open science, confirmatory, secondary data
+
+Install: `npx skills add KalarisLabs/research-agent-skills --skill preregistration-osf` · Docs: https://docs.kalarislabs.com/research-agent-skills/skills/preregistration-osf · Source: https://github.com/KalarisLabs/research-agent-skills/tree/main/skills/preregistration-osf
+
 ### relsa-severity-assessment
 
 Multivariate severity assessment and humane endpoint prediction for laboratory animal studies using the RELSA (RELative Severity Assessment) score and ARIMA-based foRcast forecasting. Use when combining welfare readouts — body weight or weight loss, body temperature, clinical or nesting scores, biomarkers, activity, heart rate, burrowing, wheel running — into one severity score per animal per day, when asking which animals are at risk of reaching a humane endpoint or when one will be reached, when defining attention/danger zones or thresholds on a severity scale by kernel density estimation, or when reporting severity for a 3Rs, refinement, animal-welfare, or EU Directive 2010/63/EU severity-assessment context. Covers directionality ("turned" variables), baseline normalization, reference sets, RELSA weights, ARIMA prediction intervals, and RMSE/PICP/MPIW evaluation.
@@ -458,13 +482,13 @@ Tags: animal welfare, laboratory animals, humane endpoints, severity assessment
 
 Install: `npx skills add KalarisLabs/research-agent-skills --skill relsa-severity-assessment` · Docs: https://docs.kalarislabs.com/research-agent-skills/skills/relsa-severity-assessment · Source: https://github.com/KalarisLabs/research-agent-skills/tree/main/skills/relsa-severity-assessment
 
-### scientific-brainstorming
+### research-ideation
 
-Facilitates evidence-aware scientific ideation with independent generation, structured discussion, explicit assumptions, transparent evaluation, adversarial review, and decision logs. Use for early-stage research brainstorming or prioritizing candidate directions; hand off empirical validation, study design, ethics or regulatory review, and clinical questions to appropriate experts or skills.
+Generate, critique and rank research ideas in structured modes: framework-driven ideation (abstraction ladder, problem reformulation, analogy), evidence-aware facilitated brainstorming with scripted scoring, cognitive-science creativity strategies for CS/AI research, and a multi-perspective council or devil's-advocate critique. Use when exploring a new problem space, pivoting a project, prioritizing candidate directions, or stress-testing an idea. Covers the former brainstorming-research-ideas, scientific-brainstorming, creative-thinking-for-research and consciousness-council skills. Not for forming testable hypotheses with predictions (use hypothesis-generation) or checking novelty against literature (use paper-lookup and literature-review).
 
-Tags: brainstorming, research ideation, research directions, scientific method
+Tags: research ideation, brainstorming, creativity, idea evaluation, devil's advocate, prioritization
 
-Install: `npx skills add KalarisLabs/research-agent-skills --skill scientific-brainstorming` · Docs: https://docs.kalarislabs.com/research-agent-skills/skills/scientific-brainstorming · Source: https://github.com/KalarisLabs/research-agent-skills/tree/main/skills/scientific-brainstorming
+Install: `npx skills add KalarisLabs/research-agent-skills --skill research-ideation` · Docs: https://docs.kalarislabs.com/research-agent-skills/skills/research-ideation · Source: https://github.com/KalarisLabs/research-agent-skills/tree/main/skills/research-ideation
 
 ### statistical-power
 
@@ -494,9 +518,25 @@ Tags: time series, classification, forecasting, anomaly detection, machine learn
 
 Install: `npx skills add KalarisLabs/research-agent-skills --skill aeon` · Docs: https://docs.kalarislabs.com/research-agent-skills/skills/aeon · Source: https://github.com/KalarisLabs/research-agent-skills/tree/main/skills/aeon
 
+### bayesian-workflow-stan
+
+Runs a disciplined Bayesian workflow with Stan (CmdStanPy or brms/cmdstanr) - prior predictive checks, a fitting run, a hard diagnostics gate (divergences, treedepth, E-BFMI, rank-normalised R-hat, bulk and tail ESS), posterior predictive checks, and LOO model comparison - and reports posteriors honestly. Use when the user says Stan, CmdStanPy, cmdstanr, brms, NUTS, divergent transitions, R-hat, ESS, prior predictive, posterior predictive, LOO, ArviZ, or hierarchical Bayesian model. Not for frequentist mixed models (use mixed-effects-models), not for PyMC-based modelling (use pymc), not for summary-statistic pooling without priors (use meta-analysis).
+
+Tags: stan, cmdstanpy, brms, bayesian, NUTS, divergences, R-hat, ESS, LOO, prior predictive
+
+Install: `npx skills add KalarisLabs/research-agent-skills --skill bayesian-workflow-stan` · Docs: https://docs.kalarislabs.com/research-agent-skills/skills/bayesian-workflow-stan · Source: https://github.com/KalarisLabs/research-agent-skills/tree/main/skills/bayesian-workflow-stan
+
+### causal-inference-panel
+
+Estimates treatment effects from panel data with difference-in-differences and event studies - checks the panel design, chooses an estimator that is valid under staggered adoption (Callaway-Sant'Anna, Sun-Abraham, imputation) instead of plain two-way fixed effects, runs pre-trend and sensitivity checks, and reports effects with the assumptions stated. Use when the user says difference-in-differences, DiD, event study, staggered adoption, TWFE, parallel trends, pre-trend, synthetic control, pyfixest, fixest, did package, diff-diff, HonestDiD, or has unit-by-period data with a policy or treatment rollout. Not for randomised experiments (use statistical-analysis), not for instrumental-variable or regression-discontinuity designs with no panel, not for repeated-measures mixed models (use mixed-effects-models).
+
+Tags: difference-in-differences, event study, staggered adoption, parallel trends, pyfixest, fixest, Callaway-Sant'Anna, HonestDiD, causal inference
+
+Install: `npx skills add KalarisLabs/research-agent-skills --skill causal-inference-panel` · Docs: https://docs.kalarislabs.com/research-agent-skills/skills/causal-inference-panel · Source: https://github.com/KalarisLabs/research-agent-skills/tree/main/skills/causal-inference-panel
+
 ### dask
 
-Distributed computing for larger-than-RAM pandas/NumPy workflows. Use when you need to scale existing pandas/NumPy code beyond memory or across clusters. Best for parallel file processing, distributed ML, integration with existing pandas code. For out-of-core analytics on single machine use vaex; for in-memory speed use polars.
+Distributed computing for larger-than-RAM pandas/NumPy workflows. Use when you need to scale existing pandas/NumPy code beyond memory or across clusters. Best for parallel file processing, distributed ML, integration with existing pandas code. For out-of-core analytics on a single machine or in-memory speed use polars.
 
 Tags: parallel computing, big data, pandas, distributed computing, data science
 
@@ -550,11 +590,27 @@ Tags: MATLAB, GNU Octave, numerical computing, scientific computing
 
 Install: `npx skills add KalarisLabs/research-agent-skills --skill matlab` · Docs: https://docs.kalarislabs.com/research-agent-skills/skills/matlab · Source: https://github.com/KalarisLabs/research-agent-skills/tree/main/skills/matlab
 
+### meta-analysis
+
+Pools study results into a random-effects meta-analysis with REML, heterogeneity (Q, I2, tau2, prediction interval), meta-regression on moderators, three-level models for dependent effects, and small-study/publication-bias checks (funnel plot, Egger, PET-PEESE, RoBMA pointer), with forest and funnel plots. Converts reported statistics into effect sizes (Hedges' g from means/SDs, t or F; log OR; log RR; Fisher z; d-logOR-r conversions). Use when the user says meta-analysis, pooled effect, forest plot, I2, heterogeneity, metafor, escalc, rma, Egger test, or has an extraction sheet of study results. Not for searching or screening studies (use systematic-review-prisma), not for single-study power (use statistical-power), not for checking reported p-values (use statistical-consistency-check).
+
+Tags: meta-analysis, metafor, random effects, REML, heterogeneity, forest plot, Egger, publication bias, effect size
+
+Install: `npx skills add KalarisLabs/research-agent-skills --skill meta-analysis` · Docs: https://docs.kalarislabs.com/research-agent-skills/skills/meta-analysis · Source: https://github.com/KalarisLabs/research-agent-skills/tree/main/skills/meta-analysis
+
+### mixed-effects-models
+
+Fits and reports linear and generalized mixed-effects (multilevel, hierarchical, repeated-measures) models with random intercepts and slopes, checks the grouping structure first, handles singular fits and convergence, picks denominator-df methods for p-values, and reports variance components, ICC and post-hoc contrasts. Use when the user says mixed model, lmer, glmer, glmmTMB, random effects, random slope, multilevel, hierarchical model, nested or crossed, repeated measures, longitudinal, ICC, singular fit, emmeans, statsmodels MixedLM, or pymer4. Not for pooling summary statistics from studies (use meta-analysis), not for fully Bayesian multilevel models (use bayesian-workflow-stan), not for sample-size planning (use statistical-power), not for fixed-effect-only regression (use statsmodels).
+
+Tags: mixed models, lme4, lmer, glmmTMB, random effects, multilevel, repeated measures, ICC, emmeans, statsmodels
+
+Install: `npx skills add KalarisLabs/research-agent-skills --skill mixed-effects-models` · Docs: https://docs.kalarislabs.com/research-agent-skills/skills/mixed-effects-models · Source: https://github.com/KalarisLabs/research-agent-skills/tree/main/skills/mixed-effects-models
+
 ### modal
 
-Modal is a serverless cloud platform for running Python on demand, including on-demand GPUs. Use when deploying or serving AI/ML models, running GPU-accelerated workloads (training, fine-tuning, inference), serving web endpoints, scheduling batch jobs, or scaling Python code to cloud containers with the Modal SDK.
+Run Python and GPU workloads on Modal (serverless cloud) with the Modal SDK. Use when deploying or serving ML models, running GPU training, fine-tuning or batch inference, building web endpoints, scheduling jobs, or fixing Modal errors (cold starts, CUDA OOM, image builds). Covers the former modal-serverless-gpu skill. Not for local-only GPU training (use pytorch-lightning) or renting raw GPU VMs (use cloud-gpu-orchestration when available).
 
-Tags: serverless GPU, cloud computing, model deployment, ML inference
+Tags: serverless GPU, cloud computing, model deployment, ML inference, modal-serverless-gpu
 
 Install: `npx skills add KalarisLabs/research-agent-skills --skill modal` · Docs: https://docs.kalarislabs.com/research-agent-skills/skills/modal · Source: https://github.com/KalarisLabs/research-agent-skills/tree/main/skills/modal
 
@@ -613,6 +669,14 @@ Organizes PyTorch training code with the lightning package (PyTorch Lightning): 
 Tags: PyTorch Lightning, deep learning, model training, multi-GPU, machine learning
 
 Install: `npx skills add KalarisLabs/research-agent-skills --skill pytorch-lightning` · Docs: https://docs.kalarislabs.com/research-agent-skills/skills/pytorch-lightning · Source: https://github.com/KalarisLabs/research-agent-skills/tree/main/skills/pytorch-lightning
+
+### r-tidyverse-analysis
+
+Run R analyses non-interactively and reproducibly. Detects R/Rscript, bootstraps a project library with renv (renv.lock), runs .R scripts through the run_r.py bridge with a timeout and captures stdout, stderr, exit code and output files as JSON, and gives dplyr/tidyr, modelsummary/gt and marginaleffects idioms that write tables to files. Use when the user wants to run an R script, set up renv, make tidyverse code reproducible, produce regression tables with modelsummary, or when another skill (meta-analysis, mixed-effects-models, bayesian-workflow-stan, causal-inference-panel) needs Rscript. Not for pure Python statistics (use statsmodels or statistical-analysis), Stata, or freezing a whole machine image (use environment-capture).
+
+Tags: R, Rscript, renv, tidyverse, dplyr, tidyr, modelsummary, marginaleffects, gt, reproducibility
+
+Install: `npx skills add KalarisLabs/research-agent-skills --skill r-tidyverse-analysis` · Docs: https://docs.kalarislabs.com/research-agent-skills/skills/r-tidyverse-analysis · Source: https://github.com/KalarisLabs/research-agent-skills/tree/main/skills/r-tidyverse-analysis
 
 ### scikit-learn
 
@@ -710,14 +774,6 @@ Tags: UMAP, dimensionality reduction, embeddings, data visualization
 
 Install: `npx skills add KalarisLabs/research-agent-skills --skill umap-learn` · Docs: https://docs.kalarislabs.com/research-agent-skills/skills/umap-learn · Source: https://github.com/KalarisLabs/research-agent-skills/tree/main/skills/umap-learn
 
-### vaex
-
-Processes and analyzes tabular datasets too large for RAM using Vaex, a Python library for lazy, out-of-core DataFrames over memory-mapped HDF5 and Arrow files, with CSV and Parquet import/export. Covers virtual columns, filtering, groupby aggregations, large-data heatmaps and histograms, and vaex-ml transformers, PCA, and K-means. Use when opening or converting multi-gigabyte CSV/HDF5/Arrow/Parquet files, computing fast statistics on billions of rows, visualizing massive datasets, building ML pipelines that do not fit in memory, or speeding up slow aggregations with lazy evaluation and delay=True. Prefer polars when data fits in RAM, or dask for cluster-distributed work.
-
-Tags: big data, out-of-core DataFrames, HDF5, data analysis, Python
-
-Install: `npx skills add KalarisLabs/research-agent-skills --skill vaex` · Docs: https://docs.kalarislabs.com/research-agent-skills/skills/vaex · Source: https://github.com/KalarisLabs/research-agent-skills/tree/main/skills/vaex
-
 ### zarr-python
 
 Guides use of Zarr-Python 3 for storing chunked, compressed N-dimensional arrays and groups, with local, in-memory, ZIP, and fsspec-backed S3/GCS/HTTP stores, plus NumPy, Dask, and Xarray integration. Covers array creation, resizing and appending, attributes, chunk and shard sizing, codecs, consolidated metadata, and v2-to-v3 migration. Use when creating or opening Zarr arrays or groups, choosing chunk sizes or compression for large datasets, reading or writing arrays on S3 or GCS, appending to time-series arrays, or migrating code from Zarr-Python 2 to 3. Use when setting up parallel I/O with Dask or Xarray. For labeled multi-dimensional datasets, use Xarray instead.
@@ -740,19 +796,11 @@ Install: `npx skills add KalarisLabs/research-agent-skills --skill academic-plot
 
 ### generate-image
 
-Generate or edit images with AI models through the OpenRouter Image API (Gemini, Seedream, Recraft, GPT-Image, Riverflow). Use for photos, illustrations, artwork, concept art, visual assets, logos, and image editing or compositing from reference images. For flowcharts, circuits, pathways, and other technical diagrams, use the scientific-schematics skill instead.
+Generate or edit images with AI models through the OpenRouter Image API (Gemini, Seedream, Recraft, GPT-Image, Riverflow). Use for photos, illustrations, artwork, concept art, visual assets, logos, and image editing or compositing from reference images. For flowcharts, circuits, pathways, and other technical diagrams, use the scientific-schematics skill instead. Also covers the former infographics skill (scripted infographics with Nano Banana Pro, optional research and quality review) and stable-diffusion-image-generation (local Diffusers: SD 1.5, SDXL, SD 3, Flux, inpainting, ControlNet, LoRA).
 
 Tags: image generation, illustrations, figures, visual assets, AI images
 
 Install: `npx skills add KalarisLabs/research-agent-skills --skill generate-image` · Docs: https://docs.kalarislabs.com/research-agent-skills/skills/generate-image · Source: https://github.com/KalarisLabs/research-agent-skills/tree/main/skills/generate-image
-
-### infographics
-
-Generates infographics from natural-language prompts using Nano Banana Pro image generation, with optional Perplexity Sonar research for facts and a Gemini 3.6 Flash quality review that regenerates only when the score is below a document-type threshold. Supports 10 types (statistical, timeline, process, comparison, list, geographic, hierarchical, anatomical, resume, social), 8 industry styles, and colorblind-safe palettes (wong, ibm, tol). Use when turning data or statistics into a visual summary. Use when building timelines, process guides, or side-by-side comparisons. Use when making geographic or organizational chart graphics. Use when producing social media or marketing visuals. Not for technical flowcharts, pathway diagrams, or CONSORT/PRISMA diagrams; use scientific-schematics instead.
-
-Tags: infographics, data visualization, science communication, figures
-
-Install: `npx skills add KalarisLabs/research-agent-skills --skill infographics` · Docs: https://docs.kalarislabs.com/research-agent-skills/skills/infographics · Source: https://github.com/KalarisLabs/research-agent-skills/tree/main/skills/infographics
 
 ### latex-posters
 
@@ -778,14 +826,6 @@ Tags: research posters, PowerPoint, conference posters, academic presentations
 
 Install: `npx skills add KalarisLabs/research-agent-skills --skill pptx-posters` · Docs: https://docs.kalarislabs.com/research-agent-skills/skills/pptx-posters · Source: https://github.com/KalarisLabs/research-agent-skills/tree/main/skills/pptx-posters
 
-### presenting-conference-talks
-
-Generates conference presentation slides (Beamer LaTeX PDF and editable PPTX) from a compiled paper with speaker notes and talk script. Use when preparing oral talks, spotlight presentations, or invited talks for ML and systems conferences.
-
-Tags: Presenting Conference Talks, Beamer, PPTX, Slides, Speaker Notes, OSDI, SOSP, ASPLOS, NeurIPS, ICML
-
-Install: `npx skills add KalarisLabs/research-agent-skills --skill presenting-conference-talks` · Docs: https://docs.kalarislabs.com/research-agent-skills/skills/presenting-conference-talks · Source: https://github.com/KalarisLabs/research-agent-skills/tree/main/skills/presenting-conference-talks
-
 ### scientific-schematics
 
 Generates publication-style scientific diagrams as raster PNG images from a natural-language prompt, using Nano Banana 2 via OpenRouter, then scores each image with Gemini 3.6 Flash against a document-type threshold (journal, conference, thesis, grant, preprint, poster, etc.) and regenerates up to twice. Writes versioned PNGs and a review_log.json. Use when drawing neural network architectures, CONSORT or PRISMA flowcharts, biological signaling pathways, system or block diagrams, or circuit schematics. Use when a figure needs a quality score and critique recorded for a paper, poster, or grant. Not for vector, PDF, SVG, or EPS output, or for data plots; use a plotting skill for those. Prompts leave the machine, so avoid unpublished or patient data.
@@ -796,7 +836,7 @@ Install: `npx skills add KalarisLabs/research-agent-skills --skill scientific-sc
 
 ### scientific-slides
 
-Build slide decks and presentations for research talks. Use this for making PowerPoint slides, conference presentations, seminar talks, research presentations, thesis defense slides, or any scientific talk. Provides slide structure, design templates, timing guidance, and visual validation. Works with PowerPoint and LaTeX Beamer.
+Build slide decks and presentations for research talks. Use this for making PowerPoint slides, conference presentations, seminar talks, research presentations, thesis defense slides, or any scientific talk. Provides slide structure, design templates, timing guidance, and visual validation. Works with PowerPoint and LaTeX Beamer. Also covers the former presenting-conference-talks skill: Beamer and PPTX conference talks from a compiled paper with speaker notes and talk script (ML and systems conferences).
 
 Tags: presentations, slides, conference talks, thesis defense, academic presentations
 
@@ -822,45 +862,13 @@ Install: `npx skills add KalarisLabs/research-agent-skills --skill seaborn` · D
 
 Vector databases, embeddings, RAG and knowledge graphs over research corpora.
 
-### chroma
-
-Open-source embedding database for AI applications. Store embeddings and metadata, perform vector and full-text search, filter by metadata. Simple 4-function API. Scales from notebooks to production clusters. Use for semantic search, RAG applications, or document retrieval. Best for local development and open-source projects.
-
-Tags: RAG, Chroma, Vector Database, Embeddings, Semantic Search, Open Source, Self-Hosted, Document Retrieval, Metadata Filtering
-
-Install: `npx skills add KalarisLabs/research-agent-skills --skill chroma` · Docs: https://docs.kalarislabs.com/research-agent-skills/skills/chroma · Source: https://github.com/KalarisLabs/research-agent-skills/tree/main/skills/chroma
-
-### faiss
-
-Facebook's library for efficient similarity search and clustering of dense vectors. Supports billions of vectors, GPU acceleration, and various index types (Flat, IVF, HNSW). Use for fast k-NN search, large-scale vector retrieval, or when you need pure similarity search without metadata. Best for high-performance applications.
-
-Tags: RAG, FAISS, Similarity Search, Vector Search, Facebook AI, GPU Acceleration, Billion-Scale, K-NN, HNSW, High Performance, Large Scale
-
-Install: `npx skills add KalarisLabs/research-agent-skills --skill faiss` · Docs: https://docs.kalarislabs.com/research-agent-skills/skills/faiss · Source: https://github.com/KalarisLabs/research-agent-skills/tree/main/skills/faiss
-
 ### paper-corpus-rag
 
-Build grounded question answering over your own collection of research papers, with answers that cite the exact paper, page and passage. Use when a user wants to chat with or search a folder of PDFs, summarize what a set of papers says, synthesize evidence across a literature corpus, find which paper says X, convert PDFs to citable Markdown with a quality grade, handle scanned PDFs or damaged tables, decide whether a vector database is needed, evaluate whether a paper-QA pipeline is any good, or build a hybrid index (SQLite FTS5 BM25 plus embeddings fused by reciprocal rank). Search locates papers; the agent then reads the full converted file before synthesizing.
+Answer questions over the user's own folder of research PDFs with citations to the exact file and page, by converting PDFs to page-marked Markdown with a quality grade, indexing them in SQLite (BM25, optional embeddings fused by reciprocal rank), locating papers, reading the full converted files, and checking every citation with a script. Use when a user wants to chat with or search a PDF collection, find which paper says X, synthesize evidence across a corpus, handle scanned PDFs or damaged tables, choose between keyword and hybrid retrieval or decide whether a few thousand papers even need a vector database, run conceptual or semantic queries when keyword search misses differently worded papers, or evaluate a paper-QA pipeline. Not for new literature discovery beyond the user's own files (use paper-lookup), verifying that references exist (use citation-verification), nor for indexing anything other than research PDFs.
 
 Tags: RAG, retrieval, hybrid search, SQLite FTS5, BM25, PDF conversion, literature synthesis, citations, evaluation
 
 Install: `npx skills add KalarisLabs/research-agent-skills --skill paper-corpus-rag` · Docs: https://docs.kalarislabs.com/research-agent-skills/skills/paper-corpus-rag · Source: https://github.com/KalarisLabs/research-agent-skills/tree/main/skills/paper-corpus-rag
-
-### pinecone
-
-Guides use of Pinecone, a managed serverless vector database, through its Python client and the LangChain and LlamaIndex integrations. Covers creating indexes, upserting and querying vectors, metadata filtering, namespaces, hybrid dense and sparse search, index management, and deleting vectors. Use when building a production RAG system on a hosted vector store, adding semantic search or recommendations without running infrastructure, isolating per-user or per-tenant data with namespaces, combining dense and sparse vectors in one query, or filtering results by metadata. Do not use for self-hosted or local stores (Chroma, Weaviate) or offline similarity search (FAISS).
-
-Tags: RAG, Pinecone, Vector Database, Managed Service, Serverless, Hybrid Search, Production, Auto-Scaling, Low Latency, Recommendations
-
-Install: `npx skills add KalarisLabs/research-agent-skills --skill pinecone` · Docs: https://docs.kalarislabs.com/research-agent-skills/skills/pinecone · Source: https://github.com/KalarisLabs/research-agent-skills/tree/main/skills/pinecone
-
-### qdrant-vector-search
-
-High-performance vector similarity search engine for RAG and semantic search. Use when building production RAG systems requiring fast nearest neighbor search, hybrid search with filtering, or scalable vector storage with Rust-powered performance.
-
-Tags: RAG, Vector Search, Qdrant, Semantic Search, Embeddings, Similarity Search, HNSW, Production, Distributed
-
-Install: `npx skills add KalarisLabs/research-agent-skills --skill qdrant-vector-search` · Docs: https://docs.kalarislabs.com/research-agent-skills/skills/qdrant-vector-search · Source: https://github.com/KalarisLabs/research-agent-skills/tree/main/skills/qdrant-vector-search
 
 ### research-knowledge-graph
 
@@ -877,6 +885,14 @@ Generates sentence, text, and image embeddings locally with the Python sentence-
 Tags: Sentence Transformers, Embeddings, Semantic Similarity, RAG, Multilingual, Multimodal, Pre-Trained Models, Clustering, Semantic Search, Production
 
 Install: `npx skills add KalarisLabs/research-agent-skills --skill sentence-transformers` · Docs: https://docs.kalarislabs.com/research-agent-skills/skills/sentence-transformers · Source: https://github.com/KalarisLabs/research-agent-skills/tree/main/skills/sentence-transformers
+
+### vector-search
+
+Choose and use a vector store for research retrieval and RAG: FAISS or Chroma locally, Qdrant or Pinecone hosted or at scale. Use when storing embeddings, running nearest-neighbour or hybrid search, filtering by metadata, or deciding between FAISS, Chroma, Qdrant and Pinecone for a corpus of papers or data. Covers the former chroma, faiss, pinecone and qdrant-vector-search skills. Not for building the whole paper-retrieval pipeline with citations (use paper-corpus-rag) or for producing the embeddings (use sentence-transformers).
+
+Tags: vector database, FAISS, Chroma, Qdrant, Pinecone, embeddings, similarity search, RAG
+
+Install: `npx skills add KalarisLabs/research-agent-skills --skill vector-search` · Docs: https://docs.kalarislabs.com/research-agent-skills/skills/vector-search · Source: https://github.com/KalarisLabs/research-agent-skills/tree/main/skills/vector-search
 
 ## scientific-databases
 
@@ -1086,14 +1102,6 @@ Tags: clinical genomics, variant interpretation, ClinGen, germline variants, gen
 
 Install: `npx skills add KalarisLabs/research-agent-skills --skill folklore-variant-evidence` · Docs: https://docs.kalarislabs.com/research-agent-skills/skills/folklore-variant-evidence · Source: https://github.com/KalarisLabs/research-agent-skills/tree/main/skills/folklore-variant-evidence
 
-### geniml
-
-Plans and audits local genomic-interval machine learning workflows with Geniml (0.8.4) and Gtars: validates BED files against chromosome sizes and assembly contracts, plans Region2Vec, scEmbed, and BEDspace runs, checks model, tokenizer, and universe.bed compatibility, and assesses consensus universes (CC, CCF, ML, HMM, assess-universe). Bundled scripts only validate or plan; they do not train. Use when checking BED coordinates, contigs, or assembly before analysis. Use when planning Region2Vec or scEmbed training on tokenized Parquet data. Use when verifying that a checkpoint, config.yaml, and universe match. Use when building or assessing a consensus peak universe. Use when reviewing BEDbase or Hugging Face download risks. Not for general BED manipulation or peak calling; use bedtools or similar tools.
-
-Tags: genomic intervals, BED files, machine learning, embeddings, genomics
-
-Install: `npx skills add KalarisLabs/research-agent-skills --skill geniml` · Docs: https://docs.kalarislabs.com/research-agent-skills/skills/geniml · Source: https://github.com/KalarisLabs/research-agent-skills/tree/main/skills/geniml
-
 ### genomic-intelligence
 
 Predict regulatory features, gene structure, and expression directly from DNA sequence using Genomic Intelligence's hosted transformer DNA language models — no local GPU or model weights. Six tasks over a REST API and a hosted MCP server (keyless public demo): promoter regions, splice donor/acceptor sites, enhancer activity, chromatin state, sequence-to-expression (log TPM), and de-novo gene annotation, plus a composite find-genes-then-predict-expression workflow. Use when the user has a gene symbol, a genomic region, or a DNA/FASTA sequence and wants any of these predictions, mentions Genomic Intelligence, genomicintelligence.ai, api.genomicintelligence.ai, or mcp.genomicintelligence.ai.
@@ -1104,7 +1112,7 @@ Install: `npx skills add KalarisLabs/research-agent-skills --skill genomic-intel
 
 ### gtars
 
-Inspects and plans work with Gtars, the Rust/Python/CLI toolkit for genomic intervals: BED RegionSet set algebra (reduce, setdiff, intersect, closest, cluster, gaps), overlap counts, consensus peak sets, coverage, tokenizers, fragment processing, and refget/BEDbase stores. Use when merging or comparing BED interval sets, building a consensus or universe from peaks, tokenizing regions for ML models, working with fragment files, or planning refget sequence-collection and BEDbase cache use. Use when checking BED coordinates, contigs, or strand before running gtars. Not for general BAM/VCF processing; use samtools or bedtools for that.
+Inspects and plans work with Gtars, the Rust/Python/CLI toolkit for genomic intervals: BED RegionSet set algebra (reduce, setdiff, intersect, closest, cluster, gaps), overlap counts, consensus peak sets, coverage, tokenizers, fragment processing, and refget/BEDbase stores. Use when merging or comparing BED interval sets, building a consensus or universe from peaks, tokenizing regions for ML models, working with fragment files, or planning refget sequence-collection and BEDbase cache use. Use when checking BED coordinates, contigs, or strand before running gtars. Not for general BAM/VCF processing; use samtools or bedtools for that. Also covers the former geniml skill: Geniml Region2Vec, scEmbed and BEDspace planning, consensus universes (CC, CCF, ML, HMM), BED/assembly compatibility audits.
 
 Tags: genomic intervals, BED files, peak sets, genomics, bioinformatics
 
@@ -1360,11 +1368,19 @@ Install: `npx skills add KalarisLabs/research-agent-skills --skill clinical-deci
 
 ### clinical-reports
 
-Generates fail-closed draft JSON templates and runs local deterministic structure and consistency checks for clinical reports: CARE case reports, radiology, pathology and lab scaffolds, CONSORT 2025, SPIRIT 2025, ICH E3 CSRs, aggregate adverse-event tables, provenance manifests, terminology schemas, and de-identification process checklists. Use when drafting a case report for publication from a verified source-fact manifest. Use when checking a trial results manuscript, protocol, or CSR draft against its reporting structure. Use when building an aggregate safety table from synthetic or de-identified data. Use when routing an artifact to the right guideline. Not for diagnosis, treatment advice, individual case safety report creation, or filing and submission.
+Generates fail-closed draft JSON templates and runs local deterministic structure and consistency checks for clinical reports: CARE case reports, radiology, pathology and lab scaffolds, CONSORT 2025, SPIRIT 2025, ICH E3 CSRs, aggregate adverse-event tables, provenance manifests, terminology schemas, and de-identification process checklists. Use when drafting a case report for publication from a verified source-fact manifest. Use when checking a trial results manuscript, protocol, or CSR draft against its reporting structure. Use when building an aggregate safety table from synthetic or de-identified data. Use when routing an artifact to the right guideline. Not for diagnosis, treatment advice, individual case safety report creation, or filing and submission. Also covers the former treatment-plans skill: formatting and structure-checking clinician-supplied treatment-plan documentation (never clinical decision-making).
 
 Tags: clinical reports, CONSORT, case reports, clinical trials, medical writing
 
 Install: `npx skills add KalarisLabs/research-agent-skills --skill clinical-reports` · Docs: https://docs.kalarislabs.com/research-agent-skills/skills/clinical-reports · Source: https://github.com/KalarisLabs/research-agent-skills/tree/main/skills/clinical-reports
+
+### deidentification-anonymization
+
+De-identify research data before sharing or analysis - redact direct identifiers from free text (interview transcripts, clinical notes, open survey answers) with a reviewable redaction log, check tabular data for k-anonymity and l-diversity, and map the result to HIPAA Safe Harbor (45 CFR 164.514(b)(2)), Expert Determination and GDPR pseudonymisation vs anonymisation. Uses Presidio when installed and a standard-library regex fallback. Use when someone asks to anonymise transcripts, remove PII or PHI, de-identify a dataset for a repository or IRB, check the 18 Safe Harbor identifiers, assess re-identification or linkage risk (for example a voter roll join), or check whether a patient CSV with quasi-identifiers such as age, sex and zip is safe to share at a required k. Not for DICOM pixel/header de-identification (pointer only), consent forms (use irb-ethics-application) or transcription itself (use interview-transcription-diarization).
+
+Tags: de-identification, anonymisation, PII, PHI, HIPAA Safe Harbor, GDPR, pseudonymisation, k-anonymity, l-diversity, Presidio, redaction
+
+Install: `npx skills add KalarisLabs/research-agent-skills --skill deidentification-anonymization` · Docs: https://docs.kalarislabs.com/research-agent-skills/skills/deidentification-anonymization · Source: https://github.com/KalarisLabs/research-agent-skills/tree/main/skills/deidentification-anonymization
 
 ### histolab
 
@@ -1373,6 +1389,14 @@ Extracts tiles and preprocesses H&E whole slide images with the histolab Python 
 Tags: digital pathology, whole slide images, H&E, tile extraction, medical imaging
 
 Install: `npx skills add KalarisLabs/research-agent-skills --skill histolab` · Docs: https://docs.kalarislabs.com/research-agent-skills/skills/histolab · Source: https://github.com/KalarisLabs/research-agent-skills/tree/main/skills/histolab
+
+### irb-ethics-application
+
+Draft the human-subjects ethics (IRB/REC) application and a plain-language informed consent form for a research study, screen which review path is likely (exempt candidate, expedited, full board) against 45 CFR 46.104, and check a consent draft for the nine 46.116(b) basic elements, the key-information opener and reading grade level. Use when someone asks for an IRB protocol, ethics application, consent form, information sheet, waiver of consent, exemption check, or readability of a consent form. Not for de-identifying data (use deidentification-anonymization), data management plans (use data-management-sharing-plan), clinical trial registration or reporting checklists (use reporting-guidelines-checker), or non-US/EU law questions beyond pointing to the institution.
+
+Tags: IRB, ethics, informed consent, 45 CFR 46, exempt research, readability, human subjects, waiver of consent
+
+Install: `npx skills add KalarisLabs/research-agent-skills --skill irb-ethics-application` · Docs: https://docs.kalarislabs.com/research-agent-skills/skills/irb-ethics-application · Source: https://github.com/KalarisLabs/research-agent-skills/tree/main/skills/irb-ethics-application
 
 ### pathml
 
@@ -1398,13 +1422,13 @@ Tags: clinical machine learning, EHR, MIMIC, healthcare AI, deep learning
 
 Install: `npx skills add KalarisLabs/research-agent-skills --skill pyhealth` · Docs: https://docs.kalarislabs.com/research-agent-skills/skills/pyhealth · Source: https://github.com/KalarisLabs/research-agent-skills/tree/main/skills/pyhealth
 
-### treatment-plans
+### reporting-guidelines-checker
 
-Format and structurally validate local treatment-plan documentation after clinical decisions have already been supplied and verified by authorized licensed professionals. Use for source traceability, clinician-authored intervention records, goals and checkpoints, shared-decision records, reconciliation handoffs, and release gates—not for clinical decision-making.
+Check a manuscript or protocol against the right reporting guideline (CONSORT 2025, SPIRIT 2025, STROBE, PRISMA 2020, ARRIVE 2.0, TRIPOD+AI, STARD 2015, CARE, COREQ, SRQR) by selecting the guideline, building an item-by-location table from the user's official checklist, and verifying every claimed location against the manuscript text. Use when someone asks which reporting guideline applies, to fill in or audit a CONSORT/PRISMA/STROBE/ARRIVE checklist, what is missing before journal submission, or for the version history of a guideline. Not for risk-of-bias tools (use systematic-review), trial registration (use clinical-trial-registration), or general manuscript editing (use scientific-writing).
 
-Tags: treatment plans, clinical documentation, medicine, healthcare
+Tags: reporting guidelines, CONSORT, SPIRIT, STROBE, PRISMA, ARRIVE, TRIPOD, STARD, CARE, COREQ, SRQR, EQUATOR, checklist
 
-Install: `npx skills add KalarisLabs/research-agent-skills --skill treatment-plans` · Docs: https://docs.kalarislabs.com/research-agent-skills/skills/treatment-plans · Source: https://github.com/KalarisLabs/research-agent-skills/tree/main/skills/treatment-plans
+Install: `npx skills add KalarisLabs/research-agent-skills --skill reporting-guidelines-checker` · Docs: https://docs.kalarislabs.com/research-agent-skills/skills/reporting-guidelines-checker · Source: https://github.com/KalarisLabs/research-agent-skills/tree/main/skills/reporting-guidelines-checker
 
 ## physical-sciences
 
@@ -1436,19 +1460,11 @@ Install: `npx skills add KalarisLabs/research-agent-skills --skill fluidsim` · 
 
 ### geomaster
 
-Provides geospatial and Earth observation workflows using GeoPandas, Rasterio, GDAL, Xarray, Shapely, Laspy, PDAL, Google Earth Engine, and STAC/Planetary Computer, covering Sentinel, Landsat, MODIS, SAR and hyperspectral imagery, spectral indices, terrain and network analysis, point clouds, COGs, CRS handling, and spatial ML, with code in Python, R, Julia, JavaScript, C++, Java, Go, and Rust. Use when computing NDVI or other indices from satellite imagery, when running vector overlays, reprojection, or spatial statistics on shapefiles, GeoJSON, or GeoPackage data, when searching STAC catalogs and reading cloud-optimized GeoTIFFs, when classifying land cover or training ML models on Earth observation data, or when doing terrain, hydrology, or point cloud analysis. Not for general non-spatial data analysis or tabular ML.
+Provides geospatial and Earth observation workflows using GeoPandas, Rasterio, GDAL, Xarray, Shapely, Laspy, PDAL, Google Earth Engine, and STAC/Planetary Computer, covering Sentinel, Landsat, MODIS, SAR and hyperspectral imagery, spectral indices, terrain and network analysis, point clouds, COGs, CRS handling, and spatial ML, with code in Python, R, Julia, JavaScript, C++, Java, Go, and Rust. Use when computing NDVI or other indices from satellite imagery, when running vector overlays, reprojection, or spatial statistics on shapefiles, GeoJSON, or GeoPackage data, when searching STAC catalogs and reading cloud-optimized GeoTIFFs, when classifying land cover or training ML models on Earth observation data, or when doing terrain, hydrology, or point cloud analysis. Not for general non-spatial data analysis or tabular ML. Also covers the former geopandas skill: GeoPandas GeoDataFrame CRS reprojection, geometry validity, sjoin and overlay audits, GeoParquet/GeoPackage export.
 
 Tags: geospatial, remote sensing, Earth observation, satellite imagery, GIS
 
 Install: `npx skills add KalarisLabs/research-agent-skills --skill geomaster` · Docs: https://docs.kalarislabs.com/research-agent-skills/skills/geomaster · Source: https://github.com/KalarisLabs/research-agent-skills/tree/main/skills/geomaster
-
-### geopandas
-
-Guidance and local audit CLIs for Python workflows using GeoPandas 1.1.4 GeoSeries and GeoDataFrame for planar vector data: CRS handling, geometry validity and repair, sjoin, overlay, clip, dissolve, union, GeoPackage, GeoParquet and PostGIS I/O, and plotting. Use when reprojecting or assigning a CRS, auditing invalid or empty geometries, running spatial joins and checking cardinality, exporting vector data with a reproducible contract, or migrating code from GeoPandas 0.14 to 1.x. Use when checking privacy risks in coordinate data. Do not use for raster data or geodesic-only calculations.
-
-Tags: geospatial, GIS, vector data, spatial analysis, Python
-
-Install: `npx skills add KalarisLabs/research-agent-skills --skill geopandas` · Docs: https://docs.kalarislabs.com/research-agent-skills/skills/geopandas · Source: https://github.com/KalarisLabs/research-agent-skills/tree/main/skills/geopandas
 
 ### openpiv
 
@@ -1490,6 +1506,62 @@ Tags: quantum dynamics, open quantum systems, quantum simulation, physics
 
 Install: `npx skills add KalarisLabs/research-agent-skills --skill qutip` · Docs: https://docs.kalarislabs.com/research-agent-skills/skills/qutip · Source: https://github.com/KalarisLabs/research-agent-skills/tree/main/skills/qutip
 
+## mathematics-and-formal-methods
+
+Proof assistants, formal verification and machine-checked mathematics.
+
+### lean4-formalization
+
+Formalize a mathematical statement or proof in Lean 4 with Mathlib and report it as proved only when a build gate passes, with no sorry, admit, custom axiom or native_decide behind it. Use when someone asks to formalize a theorem in Lean, write or repair a Lean 4 proof, audit a .lean file for sorry, check
+
+Tags: lean4, mathlib, theorem proving, formalization, lake, sorry, axioms, formal verification
+
+Install: `npx skills add KalarisLabs/research-agent-skills --skill lean4-formalization` · Docs: https://docs.kalarislabs.com/research-agent-skills/skills/lean4-formalization · Source: https://github.com/KalarisLabs/research-agent-skills/tree/main/skills/lean4-formalization
+
+## reproducibility-and-research-software
+
+Computational environments, HPC jobs, replication packages, dataset deposits and reproducibility statements.
+
+### dataset-deposit
+
+Prepare a dataset or code archive for deposit in a research repository. Validates deposit metadata (title, creators with ORCID check digits, publisher, year, resource type, license), builds DataCite and Zenodo metadata JSON, and dry-runs the upload against the Zenodo sandbox (file checks, secrets scan, size limits, exact requests) without publishing. Use when the user says "deposit my data", "get a DOI", "Zenodo", "DataCite metadata", "archive the code for the paper", "dataset citation", or "make this FAIR". Not for the paper's availability statements (use reproducibility-statement), the replication README and rerun (use replication-package), or de-identifying data (use deidentification-anonymization).
+
+Tags: Zenodo, DataCite, DOI, ORCID, metadata, FAIR, data deposit, research data, archive, license
+
+Install: `npx skills add KalarisLabs/research-agent-skills --skill dataset-deposit` · Docs: https://docs.kalarislabs.com/research-agent-skills/skills/dataset-deposit · Source: https://github.com/KalarisLabs/research-agent-skills/tree/main/skills/dataset-deposit
+
+### environment-capture
+
+Record the computational environment of a research project (OS, CPU, RAM, GPU/driver/CUDA, Python and packages, tool versions, git commit, lockfiles) into a JSON record plus a Markdown table, and check that the project environment is actually pinned (uv.lock, requirements ==, renv.lock, Docker digests, flake.lock). Use when the user says "record my environment", "what hardware did I run this on", "pin my dependencies", "make this reproducible", asks for the compute or software section of a methods or README, or runs capture_env.py or check_lockfiles.py. Not for running R code (use r-tidyverse-analysis), cluster job scripts (use hpc-slurm), or the full journal replication archive (use replication-package).
+
+Tags: reproducibility, environment, lockfile, uv, renv, docker, CUDA, GPU, hardware, provenance
+
+Install: `npx skills add KalarisLabs/research-agent-skills --skill environment-capture` · Docs: https://docs.kalarislabs.com/research-agent-skills/skills/environment-capture · Source: https://github.com/KalarisLabs/research-agent-skills/tree/main/skills/environment-capture
+
+### hpc-slurm
+
+Write, validate and debug Slurm batch jobs for research computing. make_sbatch.py generates an sbatch script and checks it against the partition limits the user supplies; parse_sacct.py turns sacct output into a failure and efficiency report (TIMEOUT, OUT_OF_MEMORY, memory and time actually used). Use when the user says "sbatch", "slurm", "submit to the cluster", "array job", "my job was killed", "sacct", "squeue", "how much memory did it use", or needs GPU or long-running jobs on a university HPC. Not for recording hardware and package versions (use environment-capture), cloud GPU rental (use modal), or running R locally (use r-tidyverse-analysis).
+
+Tags: slurm, sbatch, sacct, HPC, cluster, GPU, array job, job accounting, reproducibility
+
+Install: `npx skills add KalarisLabs/research-agent-skills --skill hpc-slurm` · Docs: https://docs.kalarislabs.com/research-agent-skills/skills/hpc-slurm · Source: https://github.com/KalarisLabs/research-agent-skills/tree/main/skills/hpc-slurm
+
+### replication-package
+
+Assemble and audit a journal replication package, meaning a README that follows the Social Science Data Editors template (data availability and provenance, dataset list, computational requirements, instructions, list of tables and programs), a single master script, a license, and a clean-copy rerun that compares regenerated outputs with the paper's. rerun_check.py audits the structure and does the rerun. Use when the user says "replication package", "replication archive", "data editor", "AEA data and code", "make my code reproducible for the journal", "README for the replication files", or "will this rerun on a clean machine". Not for the journal's checklist statements (use reproducibility-statement), depositing files to a repository (use dataset-deposit), or capturing hardware and package versions (use environment-capture).
+
+Tags: replication package, README, data editor, reproducibility, master script, data availability, AEA, social science
+
+Install: `npx skills add KalarisLabs/research-agent-skills --skill replication-package` · Docs: https://docs.kalarislabs.com/research-agent-skills/skills/replication-package · Source: https://github.com/KalarisLabs/research-agent-skills/tree/main/skills/replication-package
+
+### reproducibility-statement
+
+Prepare the reproducibility, transparency and open-science parts of a paper, including data and code availability statements, reproducibility checklists (NeurIPS, ICML, ICLR, ACL Responsible NLP, Nature reporting summaries), research artifact packaging (Zenodo DOI, CITATION.cff, environment lockfiles, seeds), ethics/broader-impact statements, CRediT author contributions, competing interests and AI-use disclosures. Use when a venue requires any of these statements or checklists, or when preparing code/data for release alongside a paper.
+
+Tags: CITATION.cff, reproducibility, data availability, code availability, open science, FAIR, checklist, CRediT, Zenodo, ethics statement
+
+Install: `npx skills add KalarisLabs/research-agent-skills --skill reproducibility-statement` · Docs: https://docs.kalarislabs.com/research-agent-skills/skills/reproducibility-statement · Source: https://github.com/KalarisLabs/research-agent-skills/tree/main/skills/reproducibility-statement
+
 ## lab-automation
 
 Lab platforms, ELNs, liquid handlers and manufacturing integrations.
@@ -1510,14 +1582,6 @@ Tags: genomics, cloud computing, bioinformatics pipelines, workflows, DNAnexus
 
 Install: `npx skills add KalarisLabs/research-agent-skills --skill dnanexus-integration` · Docs: https://docs.kalarislabs.com/research-agent-skills/skills/dnanexus-integration · Source: https://github.com/KalarisLabs/research-agent-skills/tree/main/skills/dnanexus-integration
 
-### fictiv
-
-Drives the Fictiv on-demand manufacturing web app (app.fictiv.com) in the user's browser, since there is no public API. Covers uploading CAD files (STEP, SLDPRT, STL), configuring process, material, finish, threads and tolerances, reading DFM feedback, instant or manual quotes, lead-time tiers, checkout by card or PO, order tracking and reorders. Use when the user mentions Fictiv. Use when they want a part CNC machined, 3D printed, sheet-metal fabricated, cast, or molded online. Use when they ask to get a quote or order parts from a STEP or STL file. Use when they need to check a Fictiv quote or order status. Use when a Fictiv upload, DFM warning, price or checkout fails. Not for ITAR-controlled parts, which Fictiv does not accept.
-
-Tags: manufacturing, CAD, prototyping, lab hardware
-
-Install: `npx skills add KalarisLabs/research-agent-skills --skill fictiv` · Docs: https://docs.kalarislabs.com/research-agent-skills/skills/fictiv · Source: https://github.com/KalarisLabs/research-agent-skills/tree/main/skills/fictiv
-
 ### ginkgo-cloud-lab
 
 Submit and manage protocols on Ginkgo Bioworks Cloud Lab (cloud.ginkgo.bio), a web-based interface for autonomous lab execution on Reconfigurable Automation Carts (RACs). Use when the user wants to run protein expression and purification (cell-free, E. coli, or Pichia), HiBiT or A280 or LabChip quantification, IVT mRNA/circRNA synthesis, thermal shift / developability assays, Echo-MS enzyme or analyte methods, SPR target onboarding, fluorescent pixel art, or otherwise interact with Ginkgo Cloud Lab services. Covers protocol selection, input preparation, pricing, and ordering workflows.
@@ -1528,7 +1592,7 @@ Install: `npx skills add KalarisLabs/research-agent-skills --skill ginkgo-cloud-
 
 ### lab-hardware-cad
 
-Design custom laboratory hardware as parametric build123d models and export fabrication-ready STEP, STL, and DXF files - microfluidic chips and molds, optomechanical mounts and breadboard adapters, cuvette and microplate holders, tube racks, animal-behavior rigs, and 3D-printed instrument fixtures. Use when a research task needs a physical part that must mate with standardized labware, an optical table, a cage system, or a printer, CNC, or laser process.
+Design custom laboratory hardware as parametric build123d models and export fabrication-ready STEP, STL, and DXF files - microfluidic chips and molds, optomechanical mounts and breadboard adapters, cuvette and microplate holders, tube racks, animal-behavior rigs, and 3D-printed instrument fixtures. Use when a research task needs a physical part that must mate with standardized labware, an optical table, a cage system, or a printer, CNC, or laser process. Also covers the former fictiv skill: ordering custom parts from the Fictiv manufacturing web app (CAD upload, DFM feedback, quoting, checkout).
 
 Tags: lab hardware, CAD, 3D printing, microfluidics, open hardware
 
@@ -1634,14 +1698,6 @@ Tags: skill authoring, workflow automation, research automation, AI agents
 
 Install: `npx skills add KalarisLabs/research-agent-skills --skill autoskill` · Docs: https://docs.kalarislabs.com/research-agent-skills/skills/autoskill · Source: https://github.com/KalarisLabs/research-agent-skills/tree/main/skills/autoskill
 
-### pi-agent
-
-Build with and use Pi, the minimal terminal coding harness. Use for installing Pi, configuring providers/models/settings/environment variables, creating Pi skills/extensions/packages/themes/prompt templates, embedding Pi through the SDK, integrating over RPC or JSON event streams, parsing sessions, running local models through the llama.cpp router, developing custom Pi providers and TUI components, or using ecosystem packages such as pi-subagents (delegation/orchestration), pi-mcp-adapter (MCP servers), pi-interview (interactive forms), and pi-web-access (web search, fetching, video understanding).
-
-Tags: coding agents, terminal agents, AI agents, developer tools
-
-Install: `npx skills add KalarisLabs/research-agent-skills --skill pi-agent` · Docs: https://docs.kalarislabs.com/research-agent-skills/skills/pi-agent · Source: https://github.com/KalarisLabs/research-agent-skills/tree/main/skills/pi-agent
-
 ### research-agent-skills
 
 Navigate the Research Agent Skills collection by Kalaris Labs for academia across AI, machine learning, biology, chemistry, medicine, physics, and academic writing. Use when a researcher needs to choose a field of study, identify relevant specialist SKILL.md files, or coordinate a cross-disciplinary research workflow. For a narrow task with a matching specialist skill already available, use that skill directly.
@@ -1662,22 +1718,6 @@ Install: `npx skills add KalarisLabs/research-agent-skills --skill research-skil
 
 Model architectures, tokenization, fine-tuning, post-training, distributed training, optimization.
 
-### awq-quantization
-
-Activation-aware weight quantization for 4-bit LLM compression with 3x speedup and minimal accuracy loss. Use when deploying large models (7B-70B) on limited GPU memory, when you need faster inference than GPTQ with better accuracy preservation, or for instruction-tuned and multimodal models. MLSys 2024 Best Paper Award winner.
-
-Tags: Optimization, AWQ, Quantization, 4-Bit, Activation-Aware, Memory Optimization, Fast Inference, vLLM Integration, Marlin Kernels
-
-Install: `npx skills add KalarisLabs/research-agent-skills --skill awq-quantization` · Docs: https://docs.kalarislabs.com/research-agent-skills/skills/awq-quantization · Source: https://github.com/KalarisLabs/research-agent-skills/tree/main/skills/awq-quantization
-
-### axolotl
-
-Provides guidance for fine-tuning large language models with Axolotl, covering YAML training configs, LoRA and QLoRA, preference training with DPO, KTO, ORPO and GRPO, multimodal models, FSDP and multi-GPU setups, sequence (context) parallelism, NCCL bandwidth tests, dataset formats, compressed model saving for vLLM and llmcompressor, and custom integrations. Use when writing or debugging an Axolotl YAML config, choosing a dataset format for a fine-tuning run, setting up FSDP or context_parallel_size across GPUs, or running DPO, KTO, ORPO or GRPO training. Use when saving a compressed model for vLLM inference, or when writing a custom Axolotl plugin or integration. Not for inference serving or general Hugging Face Trainer scripts outside Axolotl.
-
-Tags: Fine-Tuning, Axolotl, LLM, LoRA, QLoRA, DPO, KTO, ORPO, GRPO, YAML, HuggingFace, DeepSpeed, Multimodal
-
-Install: `npx skills add KalarisLabs/research-agent-skills --skill axolotl` · Docs: https://docs.kalarislabs.com/research-agent-skills/skills/axolotl · Source: https://github.com/KalarisLabs/research-agent-skills/tree/main/skills/axolotl
-
 ### deepspeed
 
 Covers DeepSpeed for distributed deep learning training and I/O: ZeRO optimization stages, pipeline parallelism, FP16/BF16/FP8 training, 1-bit Adam, sparse attention, and DeepNVMe (aio_handle, gds_handle, async_io and gds operators, ds_nvme_tune, ds_report) for fast transfers between NVMe storage and host or GPU tensors. Use when configuring ZeRO stages for large-model training, enabling mixed precision or 1-bit Adam, offloading parameters or optimizer state to NVMe with ZeRO-Infinity, writing or reading tensors to files with blocking or non-blocking DeepNVMe calls, or tuning NVMe I/O settings such as block size, queue depth and parallelism. Not for plain PyTorch DistributedDataParallel without DeepSpeed.
@@ -1686,53 +1726,29 @@ Tags: DeepSpeed, Distributed Training, ZeRO, Pipeline Parallelism, Mixed Precisi
 
 Install: `npx skills add KalarisLabs/research-agent-skills --skill deepspeed` · Docs: https://docs.kalarislabs.com/research-agent-skills/skills/deepspeed · Source: https://github.com/KalarisLabs/research-agent-skills/tree/main/skills/deepspeed
 
-### distributed-llm-pretraining-torchtitan
+### efficient-sequence-architectures
 
-Provides PyTorch-native distributed LLM pretraining using torchtitan with 4D parallelism (FSDP2, TP, PP, CP). Use when pretraining Llama 3.1, DeepSeek V3, or custom models at scale from 8 to 512+ GPUs with Float8, torch.compile, and distributed checkpointing.
+Sub-quadratic sequence models: Mamba selective state-space models (Mamba-1, Mamba-2) and RWKV (RNN/Transformer hybrid, RWKV-7). Use when you need linear-time or constant-memory sequence modelling, building or loading a Mamba or RWKV language model, long-sequence inference without a KV cache, or comparing them with Transformers. Covers the former mamba-architecture and rwkv-architecture skills. Not for standard Transformer fine-tuning (use llm-finetuning-frontends) or serving (use llm-serving).
 
-Tags: Model Architecture, Distributed Training, TorchTitan, FSDP2, Tensor Parallel, Pipeline Parallel, Context Parallel, Float8, Llama, Pretraining
+Tags: Mamba, RWKV, state space models, linear attention, long context
 
-Install: `npx skills add KalarisLabs/research-agent-skills --skill distributed-llm-pretraining-torchtitan` · Docs: https://docs.kalarislabs.com/research-agent-skills/skills/distributed-llm-pretraining-torchtitan · Source: https://github.com/KalarisLabs/research-agent-skills/tree/main/skills/distributed-llm-pretraining-torchtitan
+Install: `npx skills add KalarisLabs/research-agent-skills --skill efficient-sequence-architectures` · Docs: https://docs.kalarislabs.com/research-agent-skills/skills/efficient-sequence-architectures · Source: https://github.com/KalarisLabs/research-agent-skills/tree/main/skills/efficient-sequence-architectures
+
+### experiment-tracking
+
+Log metrics, hyperparameters, artifacts and sweeps for ML training runs with Weights & Biases (wandb), MLflow, TensorBoard or SwanLab. Use when instrumenting a training script, comparing runs, running hyperparameter sweeps, versioning model artifacts, or choosing between W&B, MLflow, TensorBoard and SwanLab for a lab. Covers the former weights-and-biases, mlflow, tensorboard and experiment-tracking-swanlab skills. Not for statistical analysis of results (use statistical-power or exploratory-data-analysis) or for pipeline orchestration.
+
+Tags: experiment tracking, Weights & Biases, wandb, MLflow, TensorBoard, SwanLab, sweeps, artifacts
+
+Install: `npx skills add KalarisLabs/research-agent-skills --skill experiment-tracking` · Docs: https://docs.kalarislabs.com/research-agent-skills/skills/experiment-tracking · Source: https://github.com/KalarisLabs/research-agent-skills/tree/main/skills/experiment-tracking
 
 ### fine-tuning-with-trl
 
-Fine-tune LLMs using reinforcement learning with TRL - SFT for instruction tuning, DPO for preference alignment, PPO/GRPO for reward optimization, and reward model training. Use when need RLHF, align model with preferences, or train from human feedback. Works with HuggingFace Transformers.
+Fine-tune LLMs using reinforcement learning with TRL - SFT for instruction tuning, DPO for preference alignment, PPO/GRPO for reward optimization, and reward model training. Use when need RLHF, align model with preferences, or train from human feedback. Works with HuggingFace Transformers. Also covers the former grpo-rl-training and simpo-training skills: GRPOTrainer reward functions and format-following RL, and SimPO reference-free preference optimization.
 
 Tags: Post-Training, TRL, Reinforcement Learning, Fine-Tuning, SFT, DPO, PPO, GRPO, RLHF, Preference Alignment, HuggingFace
 
 Install: `npx skills add KalarisLabs/research-agent-skills --skill fine-tuning-with-trl` · Docs: https://docs.kalarislabs.com/research-agent-skills/skills/fine-tuning-with-trl · Source: https://github.com/KalarisLabs/research-agent-skills/tree/main/skills/fine-tuning-with-trl
-
-### gguf-quantization
-
-GGUF format and llama.cpp quantization for efficient CPU/GPU inference. Use when deploying models on consumer hardware, Apple Silicon, or when needing flexible quantization from 2-8 bit without GPU requirements.
-
-Tags: GGUF, Quantization, llama.cpp, CPU Inference, Apple Silicon, Model Compression, Optimization
-
-Install: `npx skills add KalarisLabs/research-agent-skills --skill gguf-quantization` · Docs: https://docs.kalarislabs.com/research-agent-skills/skills/gguf-quantization · Source: https://github.com/KalarisLabs/research-agent-skills/tree/main/skills/gguf-quantization
-
-### gptq
-
-Quantizes LLMs to 4-bit (also 3-bit) with GPTQ using group-wise quantization (group size 128 by default), via AutoGPTQ and transformers. Covers loading pre-quantized GPTQ models, quantizing your own model, choosing group size, selecting ExLlamaV2, Marlin, or Triton kernels, and QLoRA fine-tuning with PEFT. Use when fitting 70B-class models onto limited or consumer GPUs, cutting memory about 4x versus FP16, speeding up inference, finding pre-quantized checkpoints on HuggingFace, or fine-tuning a quantized model with LoRA. For slightly better accuracy on newer GPUs use AWQ instead, and for simple 8-bit or on-the-fly quantization use bitsandbytes.
-
-Tags: Optimization, GPTQ, Quantization, 4-Bit, Post-Training, Memory Optimization, Consumer GPUs, Fast Inference, QLoRA, Group-Wise Quantization
-
-Install: `npx skills add KalarisLabs/research-agent-skills --skill gptq` · Docs: https://docs.kalarislabs.com/research-agent-skills/skills/gptq · Source: https://github.com/KalarisLabs/research-agent-skills/tree/main/skills/gptq
-
-### grpo-rl-training
-
-Guides GRPO (Group Relative Policy Optimization) fine-tuning of language models with the TRL library, including GRPOTrainer configuration, composing multiple reward functions (correctness, format, length, style), dataset prep in chat format, Unsloth setup, LoRA merging, and monitoring reward, reward_std and KL. Use when training a model to follow a strict output format such as XML or JSON. Use when teaching verifiable tasks like math or code with objective correctness rewards. Use when improving chain-of-thought reasoning with custom reward functions. Use when debugging flat rewards, mode collapse, or OOM in GRPO runs. Do not use for plain supervised fine-tuning (use SFT) or when high-quality preference pairs exist (use DPO or PPO).
-
-Tags: Post-Training, Reinforcement Learning, GRPO, TRL, RLHF, Reward Modeling, Reasoning, DPO, PPO, Structured Output
-
-Install: `npx skills add KalarisLabs/research-agent-skills --skill grpo-rl-training` · Docs: https://docs.kalarislabs.com/research-agent-skills/skills/grpo-rl-training · Source: https://github.com/KalarisLabs/research-agent-skills/tree/main/skills/grpo-rl-training
-
-### hqq-quantization
-
-Half-Quadratic Quantization for LLMs without calibration data. Use when quantizing models to 4/3/2-bit precision without needing calibration datasets, for fast quantization workflows, or when deploying with vLLM or HuggingFace Transformers.
-
-Tags: Quantization, HQQ, Optimization, Memory Efficiency, Inference, Model Compression
-
-Install: `npx skills add KalarisLabs/research-agent-skills --skill hqq-quantization` · Docs: https://docs.kalarislabs.com/research-agent-skills/skills/hqq-quantization · Source: https://github.com/KalarisLabs/research-agent-skills/tree/main/skills/hqq-quantization
 
 ### huggingface-accelerate
 
@@ -1742,45 +1758,37 @@ Tags: Distributed Training, HuggingFace, Accelerate, DeepSpeed, FSDP, Mixed Prec
 
 Install: `npx skills add KalarisLabs/research-agent-skills --skill huggingface-accelerate` · Docs: https://docs.kalarislabs.com/research-agent-skills/skills/huggingface-accelerate · Source: https://github.com/KalarisLabs/research-agent-skills/tree/main/skills/huggingface-accelerate
 
-### huggingface-tokenizers
+### llm-compression
 
-Provides the HuggingFace Tokenizers library (Rust core with Python and Node.js bindings) for training and using BPE, WordPiece, and Unigram tokenizers. Covers the pipeline of normalizers, pre-tokenizers, models, post-processors and decoders, padding and truncation, batch encoding, alignment tracking, and conversion to transformers PreTrainedTokenizerFast. Use when training a custom tokenizer or vocabulary on a new corpus, tokenizing large text corpora quickly, mapping tokens back to character offsets for NER or question answering, or configuring normalization and special tokens. Use when wrapping a custom tokenizer for transformers. For SentencePiece models or tiktoken, use those tools instead; for loading a pretrained tokenizer only, AutoTokenizer is enough.
+Post-training compression of LLMs so they fit and run on smaller GPUs, using bitsandbytes (8-bit/NF4, QLoRA), GPTQ, AWQ, HQQ quantization or Wanda/SparseGPT pruning. Use when a model does not fit in GPU memory, when choosing a quantization method, quantizing your own checkpoint, or pruning a model, and always with an eval-before/after check. Covers the former quantizing-models-bitsandbytes, gptq, awq-quantization, hqq-quantization and model-pruning skills. Not for GGUF/llama.cpp files (use llama-cpp) or for serving (use llm-serving).
 
-Tags: Tokenization, HuggingFace, BPE, WordPiece, Unigram, Fast Tokenization, Rust, Custom Tokenizer, Alignment Tracking, Production
+Tags: quantization, bitsandbytes, GPTQ, AWQ, HQQ, pruning, Wanda, SparseGPT, QLoRA, model compression
 
-Install: `npx skills add KalarisLabs/research-agent-skills --skill huggingface-tokenizers` · Docs: https://docs.kalarislabs.com/research-agent-skills/skills/huggingface-tokenizers · Source: https://github.com/KalarisLabs/research-agent-skills/tree/main/skills/huggingface-tokenizers
+Install: `npx skills add KalarisLabs/research-agent-skills --skill llm-compression` · Docs: https://docs.kalarislabs.com/research-agent-skills/skills/llm-compression · Source: https://github.com/KalarisLabs/research-agent-skills/tree/main/skills/llm-compression
 
-### implementing-llms-litgpt
+### llm-finetuning-frontends
 
-Implements and trains LLMs using Lightning AI's LitGPT with 20+ pretrained architectures (Llama, Gemma, Phi, Qwen, Mistral). Use when need clean model implementations, educational understanding of architectures, or production fine-tuning with LoRA/QLoRA. Single-file implementations, no abstraction layers.
+Config-driven LLM fine-tuning front-ends: Unsloth (fast low-memory LoRA/QLoRA), Axolotl (YAML configs, DPO/KTO/ORPO/GRPO, multi-GPU), LLaMA-Factory (WebUI and CLI, 100+ models) and LitGPT (clean single-file implementations). Use when setting up a LoRA or QLoRA fine-tune of an open-weight model, choosing between Unsloth, Axolotl, LLaMA-Factory and LitGPT, or debugging such a run. Covers the former axolotl, llama-factory, unsloth and implementing-llms-litgpt skills. Not for TRL-based trainers (use fine-tuning-with-trl), large RL (use llm-rl-frameworks) or pretraining (use llm-pretraining-at-scale).
 
-Tags: Model Architecture, LitGPT, Lightning AI, LLM Implementation, LoRA, QLoRA, Fine-Tuning, Llama, Gemma, Phi, Mistral, Educational
+Tags: fine-tuning, LoRA, QLoRA, Unsloth, Axolotl, LLaMA-Factory, LitGPT
 
-Install: `npx skills add KalarisLabs/research-agent-skills --skill implementing-llms-litgpt` · Docs: https://docs.kalarislabs.com/research-agent-skills/skills/implementing-llms-litgpt · Source: https://github.com/KalarisLabs/research-agent-skills/tree/main/skills/implementing-llms-litgpt
+Install: `npx skills add KalarisLabs/research-agent-skills --skill llm-finetuning-frontends` · Docs: https://docs.kalarislabs.com/research-agent-skills/skills/llm-finetuning-frontends · Source: https://github.com/KalarisLabs/research-agent-skills/tree/main/skills/llm-finetuning-frontends
 
-### llama-factory
+### llm-pretraining-at-scale
 
-Guides fine-tuning of large language models with LLaMA-Factory, covering the WebUI no-code interface, training across 100+ supported models, quantized QLoRA at 2/3/4/5/6/8-bit precision, and multimodal model support. Use when setting up or configuring a LLaMA-Factory fine-tuning run, choosing a quantization level for QLoRA training, using the WebUI instead of writing training code, fine-tuning a multimodal model, or debugging a LLaMA-Factory training error. Not for general-purpose inference serving or for other training frameworks; use the matching skill for those.
+Large-scale LLM pretraining with Megatron-Core (tensor, pipeline, sequence, context and expert parallelism, FP8, MoE) or torchtitan (PyTorch-native 4D parallelism with FSDP2, TP, PP, CP, Float8, distributed checkpointing). Use when planning or launching multi-node pretraining, choosing TP/PP/DP/CP sizes, or choosing between Megatron-Core and torchtitan. Covers the former training-llms-megatron and distributed-llm-pretraining-torchtitan skills. Not for fine-tuning (use llm-finetuning-frontends or fine-tuning-with-trl) or single-node scaling libraries (use deepspeed, fsdp2 or accelerate).
 
-Tags: Fine-Tuning, LLaMA Factory, LLM, WebUI, No-Code, QLoRA, LoRA, Multimodal, HuggingFace, Llama, Qwen, Gemma
+Tags: pretraining, Megatron-Core, torchtitan, 4D parallelism, FSDP2, FP8, MoE
 
-Install: `npx skills add KalarisLabs/research-agent-skills --skill llama-factory` · Docs: https://docs.kalarislabs.com/research-agent-skills/skills/llama-factory · Source: https://github.com/KalarisLabs/research-agent-skills/tree/main/skills/llama-factory
+Install: `npx skills add KalarisLabs/research-agent-skills --skill llm-pretraining-at-scale` · Docs: https://docs.kalarislabs.com/research-agent-skills/skills/llm-pretraining-at-scale · Source: https://github.com/KalarisLabs/research-agent-skills/tree/main/skills/llm-pretraining-at-scale
 
-### mamba-architecture
+### llm-rl-frameworks
 
-Explains how to use Mamba selective state-space models (state-spaces/mamba package, Mamba-1 with d_state=16 and Mamba-2 with multi-head structure and d_state=128) for linear-time sequence modeling. Covers installation, the Mamba block, building a language model with MambaLMHeadModel, loading pretrained state-spaces checkpoints (130M to 2.8B) from HuggingFace, and benchmarking against Transformers. Use when implementing or loading Mamba models, processing very long sequences without a KV cache, building streaming applications, choosing between Mamba-1 and Mamba-2, or fixing install and CUDA memory problems. Requires Linux and an NVIDIA GPU. Do not use for standard Transformer models, or for RWKV, RetNet, or Hyena architectures.
+Pick and run a multi-GPU or multi-node RL post-training framework for LLMs: verl, OpenRLHF, slime, miles or torchforge. Use when single-node TRL is not enough and you need PPO, GRPO, RLOO or agentic RL with Ray, vLLM, SGLang, Megatron or TorchTitan backends, or when comparing these frameworks. Covers the former verl-rl-training, openrlhf-training, slime-rl-training, miles-rl-training and torchforge-rl-training skills. Not for single-node SFT, DPO, GRPO or SimPO (use fine-tuning-with-trl) or for config-driven SFT (use llm-finetuning-frontends).
 
-Tags: Model Architecture, Mamba, State Space Models, SSM, Linear Complexity, Long Context, Efficient Inference, Hardware-Aware, Alternative To Transformers
+Tags: reinforcement learning, RLHF, GRPO, PPO, verl, OpenRLHF, slime, miles, torchforge
 
-Install: `npx skills add KalarisLabs/research-agent-skills --skill mamba-architecture` · Docs: https://docs.kalarislabs.com/research-agent-skills/skills/mamba-architecture · Source: https://github.com/KalarisLabs/research-agent-skills/tree/main/skills/mamba-architecture
-
-### miles-rl-training
-
-Provides guidance for enterprise-grade RL training using miles, a production-ready fork of slime. Use when training large MoE models with FP8/INT4, needing train-inference alignment, or requiring speculative RL for maximum throughput.
-
-Tags: Reinforcement Learning, MoE, FP8, INT4, Enterprise, SGLang, Megatron-LM
-
-Install: `npx skills add KalarisLabs/research-agent-skills --skill miles-rl-training` · Docs: https://docs.kalarislabs.com/research-agent-skills/skills/miles-rl-training · Source: https://github.com/KalarisLabs/research-agent-skills/tree/main/skills/miles-rl-training
+Install: `npx skills add KalarisLabs/research-agent-skills --skill llm-rl-frameworks` · Docs: https://docs.kalarislabs.com/research-agent-skills/skills/llm-rl-frameworks · Source: https://github.com/KalarisLabs/research-agent-skills/tree/main/skills/llm-rl-frameworks
 
 ### ml-training-recipes
 
@@ -1797,14 +1805,6 @@ Provides nanoGPT, Karpathy's minimal PyTorch GPT implementation (model.py and tr
 Tags: Model Architecture, NanoGPT, GPT-2, Educational, Andrej Karpathy, Transformer, Minimalist, From Scratch, Training
 
 Install: `npx skills add KalarisLabs/research-agent-skills --skill nanogpt` · Docs: https://docs.kalarislabs.com/research-agent-skills/skills/nanogpt · Source: https://github.com/KalarisLabs/research-agent-skills/tree/main/skills/nanogpt
-
-### openrlhf-training
-
-High-performance RLHF framework with Ray+vLLM acceleration. Use for PPO, GRPO, RLOO, DPO training of large models (7B-70B+). Built on Ray, vLLM, ZeRO-3. 2× faster than DeepSpeedChat with distributed architecture and GPU resource sharing.
-
-Tags: Post-Training, OpenRLHF, RLHF, PPO, GRPO, RLOO, DPO, Ray, vLLM, Distributed Training, Large Models, ZeRO-3
-
-Install: `npx skills add KalarisLabs/research-agent-skills --skill openrlhf-training` · Docs: https://docs.kalarislabs.com/research-agent-skills/skills/openrlhf-training · Source: https://github.com/KalarisLabs/research-agent-skills/tree/main/skills/openrlhf-training
 
 ### optimizing-attention-flash
 
@@ -1830,22 +1830,6 @@ Tags: PyTorch, FSDP2, Fully Sharded Data Parallel, Distributed Training, DTensor
 
 Install: `npx skills add KalarisLabs/research-agent-skills --skill pytorch-fsdp2` · Docs: https://docs.kalarislabs.com/research-agent-skills/skills/pytorch-fsdp2 · Source: https://github.com/KalarisLabs/research-agent-skills/tree/main/skills/pytorch-fsdp2
 
-### pytorch-lightning-distributed
-
-High-level PyTorch framework with Trainer class, automatic distributed training (DDP/FSDP/DeepSpeed), callbacks system, and minimal boilerplate. Scales from laptop to supercomputer with same code. Use when you want clean training loops with built-in best practices.
-
-Tags: PyTorch Lightning, Training Framework, Distributed Training, DDP, FSDP, DeepSpeed, High-Level API, Callbacks, Best Practices, Scalable
-
-Install: `npx skills add KalarisLabs/research-agent-skills --skill pytorch-lightning-distributed` · Docs: https://docs.kalarislabs.com/research-agent-skills/skills/pytorch-lightning-distributed · Source: https://github.com/KalarisLabs/research-agent-skills/tree/main/skills/pytorch-lightning-distributed
-
-### quantizing-models-bitsandbytes
-
-Quantizes LLMs to 8-bit or 4-bit for 50-75% memory reduction with minimal accuracy loss. Use when GPU memory is limited, need to fit larger models, or want faster inference. Supports INT8, NF4, FP4 formats, QLoRA training, and 8-bit optimizers. Works with HuggingFace Transformers.
-
-Tags: Optimization, Bitsandbytes, Quantization, 8-Bit, 4-Bit, Memory Optimization, QLoRA, NF4, INT8, HuggingFace, Efficient Inference
-
-Install: `npx skills add KalarisLabs/research-agent-skills --skill quantizing-models-bitsandbytes` · Docs: https://docs.kalarislabs.com/research-agent-skills/skills/quantizing-models-bitsandbytes · Source: https://github.com/KalarisLabs/research-agent-skills/tree/main/skills/quantizing-models-bitsandbytes
-
 ### ray-train
 
 Distributed training orchestration across clusters. Scales PyTorch/TensorFlow/HuggingFace from laptop to 1000s of nodes. Built-in hyperparameter tuning with Ray Tune, fault tolerance, elastic scaling. Use when training massive models across multiple machines or running distributed hyperparameter sweeps.
@@ -1854,69 +1838,13 @@ Tags: Ray Train, Distributed Training, Orchestration, Ray, Hyperparameter Tuning
 
 Install: `npx skills add KalarisLabs/research-agent-skills --skill ray-train` · Docs: https://docs.kalarislabs.com/research-agent-skills/skills/ray-train · Source: https://github.com/KalarisLabs/research-agent-skills/tree/main/skills/ray-train
 
-### rwkv-architecture
+### tokenizers
 
-Covers the RWKV (Receptance Weighted Key Value) architecture, an RNN/Transformer hybrid with O(n) inference and no KV cache, including RWKV-7, its parallel GPT-mode training and sequential RNN-mode inference, state passing, fine-tuning with DeepSpeed, and CUDA kernel setup. Use when generating text token by token with constant memory, processing very long contexts of 100K+ tokens, fine-tuning an RWKV model, comparing RWKV memory and speed against Transformers, or debugging RWKV state handling, loading, or out-of-memory errors. Prefer a standard Transformer when peak accuracy matters more than memory, and Mamba for state-space models.
+Train, load and inspect subword tokenizers (BPE, WordPiece, Unigram) with HuggingFace Tokenizers or SentencePiece. Use when building a custom vocabulary for a new corpus or language, converting a tokenizer to transformers PreTrainedTokenizerFast, tracking token-to-character alignment, or training a reproducible multilingual/CJK model with `spm_train`. Covers the former huggingface-tokenizers and sentencepiece skills. Not for LLM fine-tuning itself (use llm-finetuning-frontends or fine-tuning-with-trl) or for counting API tokens for billing.
 
-Tags: RWKV, Model Architecture, RNN, Transformer Hybrid, Linear Complexity, Infinite Context, Efficient Inference, Linux Foundation, Alternative Architecture
+Tags: tokenization, BPE, WordPiece, Unigram, HuggingFace Tokenizers, SentencePiece, vocabulary
 
-Install: `npx skills add KalarisLabs/research-agent-skills --skill rwkv-architecture` · Docs: https://docs.kalarislabs.com/research-agent-skills/skills/rwkv-architecture · Source: https://github.com/KalarisLabs/research-agent-skills/tree/main/skills/rwkv-architecture
-
-### sentencepiece
-
-Language-independent tokenizer treating text as raw Unicode. Supports BPE and Unigram algorithms. Fast (50k sentences/sec), lightweight (6MB memory), deterministic vocabulary. Used by T5, ALBERT, XLNet, mBART. Train on raw text without pre-tokenization. Use when you need multilingual support, CJK languages, or reproducible tokenization.
-
-Tags: Tokenization, SentencePiece, Language-Independent, BPE, Unigram, Multilingual, CJK Languages, Unicode, Deterministic, Google
-
-Install: `npx skills add KalarisLabs/research-agent-skills --skill sentencepiece` · Docs: https://docs.kalarislabs.com/research-agent-skills/skills/sentencepiece · Source: https://github.com/KalarisLabs/research-agent-skills/tree/main/skills/sentencepiece
-
-### simpo-training
-
-Simple Preference Optimization for LLM alignment. Reference-free alternative to DPO with better performance (+6.4 points on AlpacaEval 2.0). No reference model needed, more efficient than DPO. Use for preference alignment when want simpler, faster training than DPO/PPO.
-
-Tags: Post-Training, SimPO, Preference Optimization, Alignment, DPO Alternative, Reference-Free, LLM Alignment, Efficient Training
-
-Install: `npx skills add KalarisLabs/research-agent-skills --skill simpo-training` · Docs: https://docs.kalarislabs.com/research-agent-skills/skills/simpo-training · Source: https://github.com/KalarisLabs/research-agent-skills/tree/main/skills/simpo-training
-
-### slime-rl-training
-
-Provides guidance for LLM post-training with RL using slime, a Megatron+SGLang framework. Use when training GLM models, implementing custom data generation workflows, or needing tight Megatron-LM integration for RL scaling.
-
-Tags: Reinforcement Learning, Megatron-LM, SGLang, GRPO, Post-Training, GLM
-
-Install: `npx skills add KalarisLabs/research-agent-skills --skill slime-rl-training` · Docs: https://docs.kalarislabs.com/research-agent-skills/skills/slime-rl-training · Source: https://github.com/KalarisLabs/research-agent-skills/tree/main/skills/slime-rl-training
-
-### torchforge-rl-training
-
-Provides guidance for PyTorch-native agentic RL using torchforge, Meta's library separating infra from algorithms. Use when you want clean RL abstractions, easy algorithm experimentation, or scalable training with Monarch and TorchTitan.
-
-Tags: Reinforcement Learning, PyTorch, GRPO, SFT, Monarch, TorchTitan, Meta
-
-Install: `npx skills add KalarisLabs/research-agent-skills --skill torchforge-rl-training` · Docs: https://docs.kalarislabs.com/research-agent-skills/skills/torchforge-rl-training · Source: https://github.com/KalarisLabs/research-agent-skills/tree/main/skills/torchforge-rl-training
-
-### training-llms-megatron
-
-Trains large language models (2B-462B parameters) with NVIDIA Megatron-Core using tensor, pipeline, sequence, context, and expert parallelism, plus FP8 on H100 and MoE configuration for Mixtral-style models. Covers choosing TP/PP/DP/CP sizes, launching distributed training, tuning micro-batch size, and fixing low MFU, out-of-memory errors, and diverging loss. Use when training models above 10B parameters on NVIDIA A100/H100 GPUs, when setting up 3D parallelism for a LLaMA-style model, when configuring expert parallelism for MoE training, or when trying to raise MFU toward 40-47%. Use PyTorch FSDP, DeepSpeed, or HuggingFace Accelerate instead for models under 70B or simpler setups.
-
-Tags: Megatron-Core, Large-Scale Training, NVIDIA, Tensor Parallelism, Pipeline Parallelism, Model Parallelism, H100, Distributed Training, Production
-
-Install: `npx skills add KalarisLabs/research-agent-skills --skill training-llms-megatron` · Docs: https://docs.kalarislabs.com/research-agent-skills/skills/training-llms-megatron · Source: https://github.com/KalarisLabs/research-agent-skills/tree/main/skills/training-llms-megatron
-
-### unsloth
-
-Provides guidance on fine-tuning large language models with Unsloth, a library for faster, lower-memory training using LoRA and QLoRA, based on its official documentation (references/llms-txt.md). Use when setting up LoRA or QLoRA fine-tuning of an LLM with Unsloth, reducing GPU memory use during training, looking up Unsloth features or APIs, debugging Unsloth training code, or learning Unsloth best practices. Not for general model training with plain Hugging Face Transformers or PEFT without Unsloth.
-
-Tags: Fine-Tuning, Unsloth, Fast Training, LoRA, QLoRA, Memory-Efficient, Optimization, Llama, Mistral, Gemma, Qwen
-
-Install: `npx skills add KalarisLabs/research-agent-skills --skill unsloth` · Docs: https://docs.kalarislabs.com/research-agent-skills/skills/unsloth · Source: https://github.com/KalarisLabs/research-agent-skills/tree/main/skills/unsloth
-
-### verl-rl-training
-
-Provides guidance for training LLMs with reinforcement learning using verl (Volcano Engine RL). Use when implementing RLHF, GRPO, PPO, or other RL algorithms for LLM post-training at scale with flexible infrastructure backends.
-
-Tags: Reinforcement Learning, RLHF, GRPO, PPO, Post-Training, Distributed Training
-
-Install: `npx skills add KalarisLabs/research-agent-skills --skill verl-rl-training` · Docs: https://docs.kalarislabs.com/research-agent-skills/skills/verl-rl-training · Source: https://github.com/KalarisLabs/research-agent-skills/tree/main/skills/verl-rl-training
+Install: `npx skills add KalarisLabs/research-agent-skills --skill tokenizers` · Docs: https://docs.kalarislabs.com/research-agent-skills/skills/tokenizers · Source: https://github.com/KalarisLabs/research-agent-skills/tree/main/skills/tokenizers
 
 ## ml-evaluation-and-safety
 
@@ -1940,35 +1868,19 @@ Install: `npx skills add KalarisLabs/research-agent-skills --skill evaluating-co
 
 ### evaluating-llms-harness
 
-Evaluates LLMs across 60+ academic benchmarks (MMLU, HumanEval, GSM8K, TruthfulQA, HellaSwag). Use when benchmarking model quality, comparing models, reporting academic results, or tracking training progress. Industry standard used by EleutherAI, HuggingFace, and major labs. Supports HuggingFace, vLLM, APIs.
+Evaluates LLMs across 60+ academic benchmarks (MMLU, HumanEval, GSM8K, TruthfulQA, HellaSwag). Use when benchmarking model quality, comparing models, reporting academic results, or tracking training progress. Industry standard used by EleutherAI, HuggingFace, and major labs. Supports HuggingFace, vLLM, APIs. Also covers the former nemo-evaluator-sdk skill: NeMo Evaluator multi-backend benchmark runs on local Docker, Slurm or cloud.
 
 Tags: Evaluation, LM Evaluation Harness, Benchmarking, MMLU, HumanEval, GSM8K, EleutherAI, Model Quality, Academic Benchmarks, Industry Standard
 
 Install: `npx skills add KalarisLabs/research-agent-skills --skill evaluating-llms-harness` · Docs: https://docs.kalarislabs.com/research-agent-skills/skills/evaluating-llms-harness · Source: https://github.com/KalarisLabs/research-agent-skills/tree/main/skills/evaluating-llms-harness
 
-### llamaguard
+### llm-guardrails
 
-Classifies LLM prompts and responses as safe or unsafe using Meta's LlamaGuard (7B v1, 8B v2 and v3) across six categories: violence and hate, sexual content, guns and illegal weapons, regulated substances, suicide and self-harm, and criminal planning. Covers HuggingFace Transformers and vLLM inference, a FastAPI moderation endpoint, Sagemaker deployment, and NeMo Guardrails integration. Use when filtering user prompts before an LLM call, moderating model outputs before display, serving a self-hosted moderation API, or reducing latency and GPU memory of a moderation model with vLLM or quantization. Use when tuning thresholds to cut false positives. For a simpler hosted option, use the OpenAI Moderation API instead.
+Safety classifiers and runtime rails for LLM applications: Meta LlamaGuard (prompt/response safety classification), Prompt Guard (prompt-injection and jailbreak detection) and NVIDIA NeMo Guardrails (Colang flows, input/output checks). Use when filtering user input or retrieved documents for injection, classifying model responses as safe or unsafe, adding runtime rails to a research chatbot, or choosing between LlamaGuard, Prompt Guard and NeMo Guardrails. Covers the former llamaguard, prompt-guard and nemo-guardrails skills. Not for red-teaming research or alignment training (use fine-tuning-with-trl) or privacy redaction of datasets (use deidentification-anonymization when available).
 
-Tags: Safety Alignment, LlamaGuard, Content Moderation, Meta, Guardrails, Safety Classification, Input Filtering, Output Filtering, AI Safety
+Tags: guardrails, LlamaGuard, Prompt Guard, NeMo Guardrails, prompt injection, jailbreak, content safety
 
-Install: `npx skills add KalarisLabs/research-agent-skills --skill llamaguard` · Docs: https://docs.kalarislabs.com/research-agent-skills/skills/llamaguard · Source: https://github.com/KalarisLabs/research-agent-skills/tree/main/skills/llamaguard
-
-### nemo-evaluator-sdk
-
-Evaluates LLMs across 100+ benchmarks from 18+ harnesses (MMLU, HumanEval, GSM8K, safety, VLM) with multi-backend execution. Use when needing scalable evaluation on local Docker, Slurm HPC, or cloud platforms. NVIDIA's enterprise-grade platform with container-first architecture for reproducible benchmarking.
-
-Tags: Evaluation, NeMo, NVIDIA, Benchmarking, MMLU, HumanEval, Multi-Backend, Slurm, Docker, Reproducible, Enterprise
-
-Install: `npx skills add KalarisLabs/research-agent-skills --skill nemo-evaluator-sdk` · Docs: https://docs.kalarislabs.com/research-agent-skills/skills/nemo-evaluator-sdk · Source: https://github.com/KalarisLabs/research-agent-skills/tree/main/skills/nemo-evaluator-sdk
-
-### nemo-guardrails
-
-Adds runtime safety rails to LLM applications with NVIDIA NeMo Guardrails, configured through Colang 2.0 flows. Covers jailbreak and prompt-injection detection, self-check input/output validation, retrieval-based fact-checking, hallucination detection, PII filtering via Presidio, toxicity detection via ActiveFence, and LlamaGuard integration. Use when adding programmable safety rules to a production LLM app, blocking jailbreaks or prompt injection, filtering PII from model inputs and outputs, verifying generated claims against retrieved sources, or tuning false positives and latency of guardrail checks. For standalone moderation only, use LlamaGuard or the OpenAI Moderation API instead.
-
-Tags: Safety Alignment, NeMo Guardrails, NVIDIA, Jailbreak Detection, Guardrails, Colang, Runtime Safety, Hallucination Detection, PII Filtering, Production
-
-Install: `npx skills add KalarisLabs/research-agent-skills --skill nemo-guardrails` · Docs: https://docs.kalarislabs.com/research-agent-skills/skills/nemo-guardrails · Source: https://github.com/KalarisLabs/research-agent-skills/tree/main/skills/nemo-guardrails
+Install: `npx skills add KalarisLabs/research-agent-skills --skill llm-guardrails` · Docs: https://docs.kalarislabs.com/research-agent-skills/skills/llm-guardrails · Source: https://github.com/KalarisLabs/research-agent-skills/tree/main/skills/llm-guardrails
 
 ### nnsight-remote-interpretability
 
@@ -1977,14 +1889,6 @@ Provides guidance for interpreting and manipulating neural network internals usi
 Tags: nnsight, NDIF, Remote Execution, Mechanistic Interpretability, Model Internals
 
 Install: `npx skills add KalarisLabs/research-agent-skills --skill nnsight-remote-interpretability` · Docs: https://docs.kalarislabs.com/research-agent-skills/skills/nnsight-remote-interpretability · Source: https://github.com/KalarisLabs/research-agent-skills/tree/main/skills/nnsight-remote-interpretability
-
-### prompt-guard
-
-Classifies text with Meta's Prompt Guard, an 86M-parameter model loaded from HuggingFace, into BENIGN, INJECTION or JAILBREAK labels to detect prompt injections and jailbreak attempts in LLM applications. Covers user input filtering, third-party data and RAG document filtering, batch processing, threshold tuning, and sliding-window handling of texts over 512 tokens. Use when screening user prompts for jailbreaks before they reach an LLM. Use when filtering API responses or retrieved RAG documents for embedded instructions. Use when batch-scanning documents for injection. Use when tuning detection thresholds or false positives on security-related queries. Use when running a lightweight CPU or GPU classifier for 8 languages. Not for content moderation such as violence or hate; use LlamaGuard for that.
-
-Tags: Safety Alignment, Prompt Injection, Jailbreak Detection, Meta, Input Validation, Security, Content Filtering, Multilingual
-
-Install: `npx skills add KalarisLabs/research-agent-skills --skill prompt-guard` · Docs: https://docs.kalarislabs.com/research-agent-skills/skills/prompt-guard · Source: https://github.com/KalarisLabs/research-agent-skills/tree/main/skills/prompt-guard
 
 ### pyvene-interventions
 
@@ -2014,129 +1918,41 @@ Install: `npx skills add KalarisLabs/research-agent-skills --skill transformer-l
 
 Inference serving, GPU infrastructure, MLOps and observability.
 
-### experiment-tracking-swanlab
+### cloud-gpu-orchestration
 
-Tracks ML experiments with SwanLab, an open-source tool covering swanlab.init, config and metric logging, scalar charts, and media logging (images, audio, text, GIFs, point clouds, molecules), in cloud, local (mode="local" with swanlab[dashboard]), or self-hosted setups. Includes integrations for PyTorch, Transformers, PyTorch Lightning, and Fastai. Use when logging metrics and hyperparameters for training runs, comparing runs across seeds, checkpoints, or hyperparameters, running an offline or self-hosted dashboard instead of managed SaaS, logging media alongside scalars, or adding tracking callbacks to a Transformers, Lightning, or Fastai training loop. Not for other trackers such as Weights & Biases or MLflow.
+Rent and orchestrate GPUs for research jobs: Lambda Labs on-demand and reserved instances, or SkyPilot multi-cloud launches with spot recovery and cost control. Use when you need a GPU machine for training or inference, want to run a job across clouds, use spot instances with automatic recovery, or compare where to run. Covers the former lambda-labs-gpu-cloud and skypilot-multi-cloud-orchestration skills. Not for serverless functions (use modal), university clusters with Slurm (use hpc-slurm when available), or the training code itself.
 
-Tags: MLOps, SwanLab, Experiment Tracking, Open Source, Visualization, PyTorch, Transformers, PyTorch Lightning, Fastai, Self-Hosted
+Tags: GPU cloud, Lambda Labs, SkyPilot, spot instances, multi-cloud, cost control
 
-Install: `npx skills add KalarisLabs/research-agent-skills --skill experiment-tracking-swanlab` · Docs: https://docs.kalarislabs.com/research-agent-skills/skills/experiment-tracking-swanlab · Source: https://github.com/KalarisLabs/research-agent-skills/tree/main/skills/experiment-tracking-swanlab
-
-### lambda-labs-gpu-cloud
-
-Reserved and on-demand GPU cloud instances for ML training and inference. Use when you need dedicated GPU instances with simple SSH access, persistent filesystems, or high-performance multi-node clusters for large-scale training.
-
-Tags: Infrastructure, GPU Cloud, Training, Inference, Lambda Labs
-
-Install: `npx skills add KalarisLabs/research-agent-skills --skill lambda-labs-gpu-cloud` · Docs: https://docs.kalarislabs.com/research-agent-skills/skills/lambda-labs-gpu-cloud · Source: https://github.com/KalarisLabs/research-agent-skills/tree/main/skills/lambda-labs-gpu-cloud
-
-### langsmith-observability
-
-LLM observability platform for tracing, evaluation, and monitoring. Use when debugging LLM applications, evaluating model outputs against datasets, monitoring production systems, or building systematic testing pipelines for AI applications.
-
-Tags: Observability, LangSmith, Tracing, Evaluation, Monitoring, Debugging, Testing, LLM Ops, Production
-
-Install: `npx skills add KalarisLabs/research-agent-skills --skill langsmith-observability` · Docs: https://docs.kalarislabs.com/research-agent-skills/skills/langsmith-observability · Source: https://github.com/KalarisLabs/research-agent-skills/tree/main/skills/langsmith-observability
+Install: `npx skills add KalarisLabs/research-agent-skills --skill cloud-gpu-orchestration` · Docs: https://docs.kalarislabs.com/research-agent-skills/skills/cloud-gpu-orchestration · Source: https://github.com/KalarisLabs/research-agent-skills/tree/main/skills/cloud-gpu-orchestration
 
 ### llama-cpp
 
-Runs LLM inference on CPU, Apple Silicon, and consumer GPUs without NVIDIA hardware. Use for edge deployment, M1/M2/M3 Macs, AMD/Intel GPUs, or when CUDA is unavailable. Supports GGUF quantization (1.5-8 bit) for reduced memory and 4-10× speedup vs PyTorch on CPU.
+Runs LLM inference on CPU, Apple Silicon, and consumer GPUs without NVIDIA hardware. Use for edge deployment, M1/M2/M3 Macs, AMD/Intel GPUs, or when CUDA is unavailable. Supports GGUF quantization (1.5-8 bit) for reduced memory and 4-10× speedup vs PyTorch on CPU. Also covers the former gguf-quantization skill: GGUF conversion and 2-8 bit quantization types, convert/quantize workflows, llama-cpp-python usage.
 
 Tags: Inference Serving, Llama.cpp, CPU Inference, Apple Silicon, Edge Deployment, GGUF, Quantization, Non-NVIDIA, AMD GPUs, Intel GPUs, Embedded
 
 Install: `npx skills add KalarisLabs/research-agent-skills --skill llama-cpp` · Docs: https://docs.kalarislabs.com/research-agent-skills/skills/llama-cpp · Source: https://github.com/KalarisLabs/research-agent-skills/tree/main/skills/llama-cpp
 
-### mlflow
+### llm-observability
 
-Tracks machine learning experiments and manages model lifecycles with MLflow, covering mlflow.log_param, log_metric and log_artifact, autologging for scikit-learn, PyTorch Lightning, XGBoost and HuggingFace Transformers, the Model Registry with versions and stage transitions, run searching, and local or cloud model serving. Use when logging parameters, metrics and artifacts for training runs, comparing runs across experiments, registering and promoting model versions from Staging to Production, serving a logged model for inference, or reproducing an experiment from an MLflow project. Not for hyperparameter-sweep dashboards or general data versioning; use a dedicated tool for those.
+Trace, evaluate and monitor LLM pipelines with Arize Phoenix (open source, self-hosted) or LangSmith (hosted). Use when debugging an LLM or RAG application with traces, running evaluations over a dataset, comparing prompt or model versions, or choosing between Phoenix and LangSmith. Covers the former phoenix-observability and langsmith-observability skills. Not for ML training-run metrics (use experiment-tracking), for building the application (use llm-app-frameworks) or for safety filtering (use llm-guardrails).
 
-Tags: MLOps, MLflow, Experiment Tracking, Model Registry, ML Lifecycle, Deployment, Model Versioning, PyTorch, TensorFlow, Scikit-Learn, HuggingFace
+Tags: LLM observability, tracing, evaluation, Phoenix, LangSmith, OpenTelemetry
 
-Install: `npx skills add KalarisLabs/research-agent-skills --skill mlflow` · Docs: https://docs.kalarislabs.com/research-agent-skills/skills/mlflow · Source: https://github.com/KalarisLabs/research-agent-skills/tree/main/skills/mlflow
+Install: `npx skills add KalarisLabs/research-agent-skills --skill llm-observability` · Docs: https://docs.kalarislabs.com/research-agent-skills/skills/llm-observability · Source: https://github.com/KalarisLabs/research-agent-skills/tree/main/skills/llm-observability
 
-### modal-serverless-gpu
+### llm-serving
 
-Serverless GPU cloud platform for running ML workloads. Use when you need on-demand GPU access without infrastructure management, deploying ML models as APIs, or running batch jobs with automatic scaling.
+Serve LLMs for high-throughput batch or API inference with vLLM (default), SGLang or TensorRT-LLM. Use when deploying a model behind an OpenAI-compatible endpoint, running large offline inference over a dataset, needing structured/constrained JSON output with prefix caching (SGLang), or squeezing latency on NVIDIA GPUs (TensorRT-LLM), including `vllm serve`. Covers the former serving-llms-vllm, sglang and tensorrt-llm skills. Not for CPU or Apple Silicon inference (use llama-cpp), not for schema-valid output from a hosted API (use structured-llm-output), not for fine-tuning.
 
-Tags: Infrastructure, Serverless, GPU, Cloud, Deployment, Modal
+Tags: LLM serving, vLLM, SGLang, TensorRT-LLM, batch inference, OpenAI-compatible
 
-Install: `npx skills add KalarisLabs/research-agent-skills --skill modal-serverless-gpu` · Docs: https://docs.kalarislabs.com/research-agent-skills/skills/modal-serverless-gpu · Source: https://github.com/KalarisLabs/research-agent-skills/tree/main/skills/modal-serverless-gpu
-
-### phoenix-observability
-
-Open-source AI observability platform for LLM tracing, evaluation, and monitoring. Use when debugging LLM applications with detailed traces, running evaluations on datasets, or monitoring production AI systems with real-time insights.
-
-Tags: Observability, Phoenix, Arize, Tracing, Evaluation, Monitoring, LLM Ops, OpenTelemetry
-
-Install: `npx skills add KalarisLabs/research-agent-skills --skill phoenix-observability` · Docs: https://docs.kalarislabs.com/research-agent-skills/skills/phoenix-observability · Source: https://github.com/KalarisLabs/research-agent-skills/tree/main/skills/phoenix-observability
-
-### serving-llms-vllm
-
-Serves LLMs with high throughput using vLLM's PagedAttention and continuous batching. Use when deploying production LLM APIs, optimizing inference latency/throughput, or serving models with limited GPU memory. Supports OpenAI-compatible endpoints, quantization (GPTQ/AWQ/FP8), and tensor parallelism.
-
-Tags: vLLM, Inference Serving, PagedAttention, Continuous Batching, High Throughput, Production, OpenAI API, Quantization, Tensor Parallelism
-
-Install: `npx skills add KalarisLabs/research-agent-skills --skill serving-llms-vllm` · Docs: https://docs.kalarislabs.com/research-agent-skills/skills/serving-llms-vllm · Source: https://github.com/KalarisLabs/research-agent-skills/tree/main/skills/serving-llms-vllm
-
-### sglang
-
-Fast structured generation and serving for LLMs with RadixAttention prefix caching. Use for JSON/regex outputs, constrained decoding, agentic workflows with tool calls, or when you need 5× faster inference than vLLM with prefix sharing. Powers 300,000+ GPUs at xAI, AMD, NVIDIA, and LinkedIn.
-
-Tags: Inference Serving, SGLang, Structured Generation, RadixAttention, Prefix Caching, Constrained Decoding, Agents, JSON Output, Fast Inference, Production Scale
-
-Install: `npx skills add KalarisLabs/research-agent-skills --skill sglang` · Docs: https://docs.kalarislabs.com/research-agent-skills/skills/sglang · Source: https://github.com/KalarisLabs/research-agent-skills/tree/main/skills/sglang
-
-### skypilot-multi-cloud-orchestration
-
-Multi-cloud orchestration for ML workloads with automatic cost optimization. Use when you need to run training or batch jobs across multiple clouds, leverage spot instances with auto-recovery, or optimize GPU costs across providers.
-
-Tags: Infrastructure, Multi-Cloud, Orchestration, GPU, Cost Optimization, SkyPilot
-
-Install: `npx skills add KalarisLabs/research-agent-skills --skill skypilot-multi-cloud-orchestration` · Docs: https://docs.kalarislabs.com/research-agent-skills/skills/skypilot-multi-cloud-orchestration · Source: https://github.com/KalarisLabs/research-agent-skills/tree/main/skills/skypilot-multi-cloud-orchestration
-
-### tensorboard
-
-Logs and views ML training data in TensorBoard using PyTorch SummaryWriter and TensorFlow/Keras callbacks: scalars, images, text, histograms, model graphs, embedding projector, hyperparameter tables, PR curves, and TensorFlow or PyTorch profiler traces. Use when plotting loss and accuracy curves during training, comparing multiple runs in one dashboard, inspecting weight and gradient distributions, projecting embeddings with PCA or t-SNE, tracking hyperparameter experiments, or finding performance bottlenecks in a training loop. Not for hosted experiment tracking with team collaboration; use a dedicated tracking service for that.
-
-Tags: MLOps, TensorBoard, Visualization, Training Metrics, Model Debugging, PyTorch, TensorFlow, Experiment Tracking, Performance Profiling
-
-Install: `npx skills add KalarisLabs/research-agent-skills --skill tensorboard` · Docs: https://docs.kalarislabs.com/research-agent-skills/skills/tensorboard · Source: https://github.com/KalarisLabs/research-agent-skills/tree/main/skills/tensorboard
-
-### tensorrt-llm
-
-Optimizes LLM inference with NVIDIA TensorRT for maximum throughput and lowest latency. Use for production deployment on NVIDIA GPUs (A100/H100), when you need 10-100x faster inference than PyTorch, or for serving models with quantization (FP8/INT4), in-flight batching, and multi-GPU scaling.
-
-Tags: Inference Serving, TensorRT-LLM, NVIDIA, Inference Optimization, High Throughput, Low Latency, Production, FP8, INT4, In-Flight Batching, Multi-GPU
-
-Install: `npx skills add KalarisLabs/research-agent-skills --skill tensorrt-llm` · Docs: https://docs.kalarislabs.com/research-agent-skills/skills/tensorrt-llm · Source: https://github.com/KalarisLabs/research-agent-skills/tree/main/skills/tensorrt-llm
-
-### weights-and-biases
-
-Logs and tracks machine learning experiments with Weights & Biases (W&B, wandb): metrics, hyperparameters, checkpoints, sweeps, artifacts with lineage, model registry, custom charts and shareable reports. Includes integrations for PyTorch, HuggingFace Transformers, PyTorch Lightning and Keras/TensorFlow. Use when logging training runs and comparing them across configurations, running automated hyperparameter sweeps, versioning datasets and models as artifacts, registering model versions, or sharing results with a team workspace. Use when setting up wandb.init for offline or unstable-connection training. Not for general data versioning outside ML runs.
-
-Tags: MLOps, Weights And Biases, WandB, Experiment Tracking, Hyperparameter Tuning, Model Registry, Collaboration, Real-Time Visualization, PyTorch, TensorFlow, HuggingFace
-
-Install: `npx skills add KalarisLabs/research-agent-skills --skill weights-and-biases` · Docs: https://docs.kalarislabs.com/research-agent-skills/skills/weights-and-biases · Source: https://github.com/KalarisLabs/research-agent-skills/tree/main/skills/weights-and-biases
+Install: `npx skills add KalarisLabs/research-agent-skills --skill llm-serving` · Docs: https://docs.kalarislabs.com/research-agent-skills/skills/llm-serving · Source: https://github.com/KalarisLabs/research-agent-skills/tree/main/skills/llm-serving
 
 ## llm-applications
 
 Agent frameworks, prompt engineering and structured generation.
-
-### autogpt-agents
-
-Autonomous AI agent platform for building and deploying continuous agents. Use when creating visual workflow agents, deploying persistent autonomous agents, or building complex multi-step AI automation systems.
-
-Tags: Agents, AutoGPT, Autonomous Agents, Workflow Automation, Visual Builder, AI Platform
-
-Install: `npx skills add KalarisLabs/research-agent-skills --skill autogpt-agents` · Docs: https://docs.kalarislabs.com/research-agent-skills/skills/autogpt-agents · Source: https://github.com/KalarisLabs/research-agent-skills/tree/main/skills/autogpt-agents
-
-### crewai-multi-agent
-
-Multi-agent orchestration framework for autonomous AI collaboration. Use when building teams of specialized agents working together on complex tasks, when you need role-based agent collaboration with memory, or for production workflows requiring sequential/hierarchical execution. Built without LangChain dependencies for lean, fast execution.
-
-Tags: Agents, CrewAI, Multi-Agent, Orchestration, Collaboration, Role-Based, Autonomous, Workflows, Memory, Production
-
-Install: `npx skills add KalarisLabs/research-agent-skills --skill crewai-multi-agent` · Docs: https://docs.kalarislabs.com/research-agent-skills/skills/crewai-multi-agent · Source: https://github.com/KalarisLabs/research-agent-skills/tree/main/skills/crewai-multi-agent
 
 ### dspy
 
@@ -2154,97 +1970,33 @@ Tags: Agent Evolution, Self-Improving Agents, Prompt Optimization, LLM, Benchmar
 
 Install: `npx skills add KalarisLabs/research-agent-skills --skill evolving-ai-agents` · Docs: https://docs.kalarislabs.com/research-agent-skills/skills/evolving-ai-agents · Source: https://github.com/KalarisLabs/research-agent-skills/tree/main/skills/evolving-ai-agents
 
-### guidance
+### llm-app-frameworks
 
-Constrains LLM output during generation with Guidance (Microsoft Research), using regex, select() choices, context-free grammars, token healing, and @guidance functions, with Anthropic, OpenAI, Transformers, and llama.cpp backends. Use when you need generated text to match a regex or fixed format such as dates, emails, or IDs. Use when you need guaranteed valid JSON, XML, or code from a model. Use when building multi-step generation workflows or ReAct-style agents with Python control flow. Use when classifying text into fixed categories with select(). Use when running local models and wanting grammar constraints. Not for Pydantic validation with automatic retries; use Instructor for that.
+Build LLM pipelines, RAG apps and agents when a research tool needs a framework: LangChain, LlamaIndex or CrewAI. Use when wiring document Q&A, retrieval chains, tool-calling agents or multi-agent crews, or choosing between LangChain, LlamaIndex and CrewAI. Covers the former langchain, llamaindex and crewai-multi-agent skills. Not for a ready-made research retrieval pipeline with citation checks (use paper-corpus-rag), for structured extraction only (use structured-llm-output), or for tracing (use llm-observability).
 
-Tags: Prompt Engineering, Guidance, Constrained Generation, Structured Output, JSON Validation, Grammar, Microsoft Research, Format Enforcement, Multi-Step Workflows
+Tags: LangChain, LlamaIndex, CrewAI, RAG, agents, LLM applications
 
-Install: `npx skills add KalarisLabs/research-agent-skills --skill guidance` · Docs: https://docs.kalarislabs.com/research-agent-skills/skills/guidance · Source: https://github.com/KalarisLabs/research-agent-skills/tree/main/skills/guidance
+Install: `npx skills add KalarisLabs/research-agent-skills --skill llm-app-frameworks` · Docs: https://docs.kalarislabs.com/research-agent-skills/skills/llm-app-frameworks · Source: https://github.com/KalarisLabs/research-agent-skills/tree/main/skills/llm-app-frameworks
 
-### instructor
+### structured-llm-output
 
-Extracts structured, validated data from LLM responses using the Instructor Python library with Pydantic response models, including nested models, enums, custom validators, automatic retries with validation error feedback, and streaming of partial objects or iterables. Works with Anthropic, OpenAI, and local Ollama models. Use when pulling typed fields or entities out of free text, when classifying text into fixed categories, when an LLM must return JSON that passes schema validation, when failed extractions need automatic retry, or when streaming partial structured results. Not for prompt optimization (use DSPy) or building multi-step chains (use LangChain).
+Get schema-valid output from LLMs for data extraction and coding with Instructor (Pydantic models and retries over API models), Outlines (grammar-constrained decoding for local models) or Guidance (regex, select and grammars). Use when extracting typed fields from papers or text, forcing JSON or regex-matching output, or choosing between Instructor, Outlines and Guidance. Covers the former guidance, outlines and instructor skills. Not for serving models (use llm-serving) or for judging whether extracted values are correct (use a verification step with a human sample).
 
-Tags: Prompt Engineering, Instructor, Structured Output, Pydantic, Data Extraction, JSON Parsing, Type Safety, Validation, Streaming, OpenAI, Anthropic
+Tags: structured output, JSON schema, Pydantic, Instructor, Outlines, Guidance, constrained decoding, extraction
 
-Install: `npx skills add KalarisLabs/research-agent-skills --skill instructor` · Docs: https://docs.kalarislabs.com/research-agent-skills/skills/instructor · Source: https://github.com/KalarisLabs/research-agent-skills/tree/main/skills/instructor
-
-### langchain
-
-Framework for building LLM-powered applications with agents, chains, and RAG. Supports multiple providers (OpenAI, Anthropic, Google), 500+ integrations, ReAct agents, tool calling, memory management, and vector store retrieval. Use for building chatbots, question-answering systems, autonomous agents, or RAG applications. Best for rapid prototyping and production deployments.
-
-Tags: Agents, LangChain, RAG, Tool Calling, ReAct, Memory Management, Vector Stores, LLM Applications, Chatbots, Production
-
-Install: `npx skills add KalarisLabs/research-agent-skills --skill langchain` · Docs: https://docs.kalarislabs.com/research-agent-skills/skills/langchain · Source: https://github.com/KalarisLabs/research-agent-skills/tree/main/skills/langchain
-
-### llamaindex
-
-Data framework for building LLM applications with RAG. Specializes in document ingestion (300+ connectors), indexing, and querying. Features vector indices, query engines, agents, and multi-modal support. Use for document Q&A, chatbots, knowledge retrieval, or building RAG pipelines. Best for data-centric LLM applications.
-
-Tags: Agents, LlamaIndex, RAG, Document Ingestion, Vector Indices, Query Engines, Knowledge Retrieval, Data Framework, Multimodal, Private Data, Connectors
-
-Install: `npx skills add KalarisLabs/research-agent-skills --skill llamaindex` · Docs: https://docs.kalarislabs.com/research-agent-skills/skills/llamaindex · Source: https://github.com/KalarisLabs/research-agent-skills/tree/main/skills/llamaindex
-
-### outlines
-
-Generates guaranteed-valid structured output from LLMs with Outlines (dottxt.ai), constraining token sampling via finite state machines for JSON schemas, Pydantic models, regex, choice lists, and integer/float types, on Transformers, llama.cpp, vLLM, and limited OpenAI backends. Use when you need output that always parses as valid JSON or matches a regex. Use when extracting typed data into Pydantic models from a local model. Use when classifying text into a fixed set of categories. Use when running batch structured generation on vLLM or Transformers. Use when controlling token sampling at the grammar level. Not for API models needing automatic retries (use Instructor).
-
-Tags: Prompt Engineering, Outlines, Structured Generation, JSON Schema, Pydantic, Local Models, Grammar-Based Generation, vLLM, Transformers, Type Safety
-
-Install: `npx skills add KalarisLabs/research-agent-skills --skill outlines` · Docs: https://docs.kalarislabs.com/research-agent-skills/skills/outlines · Source: https://github.com/KalarisLabs/research-agent-skills/tree/main/skills/outlines
+Install: `npx skills add KalarisLabs/research-agent-skills --skill structured-llm-output` · Docs: https://docs.kalarislabs.com/research-agent-skills/skills/structured-llm-output · Source: https://github.com/KalarisLabs/research-agent-skills/tree/main/skills/structured-llm-output
 
 ## multimodal-and-emerging
 
 Vision, audio, robotics, data processing and emerging techniques.
 
-### audiocraft-audio-generation
+### interview-transcription-diarization
 
-PyTorch library for audio generation including text-to-music (MusicGen) and text-to-sound (AudioGen). Use when you need to generate music from text descriptions, create sound effects, or perform melody-conditioned music generation.
+Transcribe interview or focus-group audio locally with WhisperX (faster-whisper plus pyannote speaker diarization), then quality-check the JSON transcript (unlabelled segments, wrong speaker count, repetition loops, low-confidence words, gaps) and produce a speaker-labelled text transcript ready for redaction and coding. Use when someone asks to transcribe interviews, label who is speaking, run WhisperX or pyannote, fix speaker labels, or check a transcript before analysis. Not for removing names and identifiers (use deidentification-anonymization), coding themes (use qualitative-coding), or live captioning and meeting-bot services.
 
-Tags: Multimodal, Audio Generation, Text-to-Music, Text-to-Audio, MusicGen
+Tags: transcription, diarization, WhisperX, pyannote, faster-whisper, interviews, focus groups, qualitative, speaker labels
 
-Install: `npx skills add KalarisLabs/research-agent-skills --skill audiocraft-audio-generation` · Docs: https://docs.kalarislabs.com/research-agent-skills/skills/audiocraft-audio-generation · Source: https://github.com/KalarisLabs/research-agent-skills/tree/main/skills/audiocraft-audio-generation
-
-### blip-2-vision-language
-
-Explains how to use Salesforce BLIP-2 (Q-Former bridging a frozen image encoder and an LLM such as OPT or FlanT5) through HuggingFace Transformers and LAVIS for image captioning, visual question answering, image-text matching, and feature extraction. Use when generating captions for images, building a VQA system, doing zero-shot image-text understanding without task-specific training, matching or retrieving images against text, or fitting a BLIP-2 model into limited GPU memory with INT8/INT4 quantization. Prefer LLaVA or InstructBLIP for instruction-following multimodal chat, and CLIP for plain image-text similarity.
-
-Tags: Multimodal, Vision-Language, Image Captioning, VQA, Zero-Shot
-
-Install: `npx skills add KalarisLabs/research-agent-skills --skill blip-2-vision-language` · Docs: https://docs.kalarislabs.com/research-agent-skills/skills/blip-2-vision-language · Source: https://github.com/KalarisLabs/research-agent-skills/tree/main/skills/blip-2-vision-language
-
-### clip
-
-OpenAI's model connecting vision and language. Enables zero-shot image classification, image-text matching, and cross-modal retrieval. Trained on 400M image-text pairs. Use for image search, content moderation, or vision-language tasks without fine-tuning. Best for general-purpose image understanding.
-
-Tags: Multimodal, CLIP, Vision-Language, Zero-Shot, Image Classification, OpenAI, Image Search, Cross-Modal Retrieval, Content Moderation
-
-Install: `npx skills add KalarisLabs/research-agent-skills --skill clip` · Docs: https://docs.kalarislabs.com/research-agent-skills/skills/clip · Source: https://github.com/KalarisLabs/research-agent-skills/tree/main/skills/clip
-
-### evaluating-cosmos-policy
-
-Evaluates NVIDIA Cosmos Policy on LIBERO and RoboCasa simulation environments. Use when setting up cosmos-policy for robot manipulation evaluation, running headless GPU evaluations with EGL rendering, or profiling inference latency on cluster or local GPU machines.
-
-Tags: Cosmos Policy, VLA, Robotics, LIBERO, RoboCasa, Simulation, Evaluation, Profiling, EGL Rendering
-
-Install: `npx skills add KalarisLabs/research-agent-skills --skill evaluating-cosmos-policy` · Docs: https://docs.kalarislabs.com/research-agent-skills/skills/evaluating-cosmos-policy · Source: https://github.com/KalarisLabs/research-agent-skills/tree/main/skills/evaluating-cosmos-policy
-
-### fine-tuning-openvla-oft
-
-Fine-tunes and evaluates OpenVLA-OFT and OpenVLA-OFT+ policies for robot action generation with continuous action heads, LoRA adaptation, and FiLM conditioning on LIBERO simulation and ALOHA real-world setups. Use when reproducing OpenVLA-OFT paper results, training custom VLA action heads (L1 or diffusion), deploying server-client inference for ALOHA, or debugging normalization, LoRA merge, and cross-GPU issues.
-
-Tags: OpenVLA, OpenVLA-OFT, VLA, Robotics, Fine-Tuning, LIBERO, ALOHA, LoRA, FiLM, Action Chunking, Deployment, Continuous Actions
-
-Install: `npx skills add KalarisLabs/research-agent-skills --skill fine-tuning-openvla-oft` · Docs: https://docs.kalarislabs.com/research-agent-skills/skills/fine-tuning-openvla-oft · Source: https://github.com/KalarisLabs/research-agent-skills/tree/main/skills/fine-tuning-openvla-oft
-
-### fine-tuning-serving-openpi
-
-Fine-tune and serve Physical Intelligence OpenPI models (pi0, pi0-fast, pi0.5) using JAX or PyTorch backends for robot policy inference across ALOHA, DROID, and LIBERO environments. Use when adapting pi0 models to custom datasets, converting JAX checkpoints to PyTorch, running policy inference servers, or debugging norm stats and GPU memory issues.
-
-Tags: OpenPI, Physical Intelligence, VLA, Robotics, JAX, PyTorch, Fine-Tuning, Policy Serving, ALOHA, DROID, LIBERO, pi0
-
-Install: `npx skills add KalarisLabs/research-agent-skills --skill fine-tuning-serving-openpi` · Docs: https://docs.kalarislabs.com/research-agent-skills/skills/fine-tuning-serving-openpi · Source: https://github.com/KalarisLabs/research-agent-skills/tree/main/skills/fine-tuning-serving-openpi
+Install: `npx skills add KalarisLabs/research-agent-skills --skill interview-transcription-diarization` · Docs: https://docs.kalarislabs.com/research-agent-skills/skills/interview-transcription-diarization · Source: https://github.com/KalarisLabs/research-agent-skills/tree/main/skills/interview-transcription-diarization
 
 ### knowledge-distillation
 
@@ -2253,14 +2005,6 @@ Compress large language models using knowledge distillation from teacher to stud
 Tags: Emerging Techniques, Knowledge Distillation, Model Compression, Teacher-Student, MiniLLM, Reverse KLD, Soft Targets, Temperature Scaling, Logit Distillation, Model Transfer
 
 Install: `npx skills add KalarisLabs/research-agent-skills --skill knowledge-distillation` · Docs: https://docs.kalarislabs.com/research-agent-skills/skills/knowledge-distillation · Source: https://github.com/KalarisLabs/research-agent-skills/tree/main/skills/knowledge-distillation
-
-### llava
-
-Large Language and Vision Assistant. Enables visual instruction tuning and image-based conversations. Combines CLIP vision encoder with Vicuna/LLaMA language models. Supports multi-turn image chat, visual question answering, and instruction following. Use for vision-language chatbots or image understanding tasks. Best for conversational image analysis.
-
-Tags: LLaVA, Vision-Language, Multimodal, Visual Question Answering, Image Chat, CLIP, Vicuna, Conversational AI, Instruction Tuning, VQA
-
-Install: `npx skills add KalarisLabs/research-agent-skills --skill llava` · Docs: https://docs.kalarislabs.com/research-agent-skills/skills/llava · Source: https://github.com/KalarisLabs/research-agent-skills/tree/main/skills/llava
 
 ### long-context
 
@@ -2277,14 +2021,6 @@ Merge multiple fine-tuned models using mergekit to combine capabilities without 
 Tags: Emerging Techniques, Model Merging, Mergekit, SLERP, TIES, DARE, Task Arithmetic, Model Fusion, No Retraining, Multi-Capability, Arcee AI
 
 Install: `npx skills add KalarisLabs/research-agent-skills --skill model-merging` · Docs: https://docs.kalarislabs.com/research-agent-skills/skills/model-merging · Source: https://github.com/KalarisLabs/research-agent-skills/tree/main/skills/model-merging
-
-### model-pruning
-
-Reduce LLM size and accelerate inference using pruning techniques like Wanda and SparseGPT. Use when compressing models without retraining, achieving 50% sparsity with minimal accuracy loss, or enabling faster inference on hardware accelerators. Covers unstructured pruning, structured pruning, N:M sparsity, magnitude pruning, and one-shot methods.
-
-Tags: Emerging Techniques, Model Pruning, Wanda, SparseGPT, Sparsity, Model Compression, N:M Sparsity, One-Shot Pruning, Structured Pruning, Unstructured Pruning, Fast Inference
-
-Install: `npx skills add KalarisLabs/research-agent-skills --skill model-pruning` · Docs: https://docs.kalarislabs.com/research-agent-skills/skills/model-pruning · Source: https://github.com/KalarisLabs/research-agent-skills/tree/main/skills/model-pruning
 
 ### moe-training
 
@@ -2310,6 +2046,14 @@ Tags: Data Processing, Ray Data, Distributed Computing, ML Pipelines, Batch Infe
 
 Install: `npx skills add KalarisLabs/research-agent-skills --skill ray-data` · Docs: https://docs.kalarislabs.com/research-agent-skills/skills/ray-data · Source: https://github.com/KalarisLabs/research-agent-skills/tree/main/skills/ray-data
 
+### robot-vla-policies
+
+Fine-tune, serve and evaluate vision-language-action robot policies: OpenVLA-OFT (LIBERO and ALOHA), openpi (pi0, pi0-fast, pi0.5 on ALOHA, DROID, LIBERO) and NVIDIA Cosmos Policy (LIBERO and RoboCasa evaluation). Use when reproducing a VLA paper result, adapting a policy to a custom robot dataset, converting JAX checkpoints to PyTorch, running headless simulation evaluations, or serving a policy to a robot client. Covers the former fine-tuning-openvla-oft, fine-tuning-serving-openpi and evaluating-cosmos-policy skills. Not for generic RL (use llm-rl-frameworks or stable-baselines3) or classic robot control and simulation (use a simulation skill).
+
+Tags: robotics, VLA, OpenVLA-OFT, openpi, pi0, Cosmos Policy, LIBERO, RoboCasa, ALOHA
+
+Install: `npx skills add KalarisLabs/research-agent-skills --skill robot-vla-policies` · Docs: https://docs.kalarislabs.com/research-agent-skills/skills/robot-vla-policies · Source: https://github.com/KalarisLabs/research-agent-skills/tree/main/skills/robot-vla-policies
+
 ### segment-anything-model
 
 Foundation model for image segmentation with zero-shot transfer. Use when you need to segment any object in images using points, boxes, or masks as prompts, or automatically generate all object masks in an image.
@@ -2326,13 +2070,13 @@ Tags: Emerging Techniques, Speculative Decoding, Medusa, Lookahead Decoding, Fas
 
 Install: `npx skills add KalarisLabs/research-agent-skills --skill speculative-decoding` · Docs: https://docs.kalarislabs.com/research-agent-skills/skills/speculative-decoding · Source: https://github.com/KalarisLabs/research-agent-skills/tree/main/skills/speculative-decoding
 
-### stable-diffusion-image-generation
+### vision-language-models
 
-Generates images with Stable Diffusion models (SD 1.5, SDXL, SD 3.0, Flux) through the HuggingFace Diffusers library, covering text-to-image, image-to-image, inpainting, outpainting, ControlNet conditioning, LoRA adapters, scheduler swapping, and GPU memory optimization. Use when generating images from text prompts, transforming or restyling an existing image, filling masked regions of an image, adding spatial control from edges, poses, or depth maps, loading LoRA style adapters, or fixing out-of-memory and black-image errors in a Diffusers pipeline. Not for API-only generation without a GPU, where DALL-E 3 fits better.
+Use pretrained vision-language models in research: CLIP (zero-shot image classification, image-text matching, cross-modal retrieval), BLIP-2 (captioning, visual question answering, image-text matching) and LLaVA (visual instruction chat). Use when labelling images without training data, searching images by text, captioning figures or specimens, or asking questions about images, and when choosing between CLIP, BLIP-2 and LLaVA. Covers the former clip, blip-2-vision-language and llava skills. Not for training a task-specific classifier (use pytorch-lightning or transformers), segmentation (use segment-anything-model) or OCR of documents (use document-to-text).
 
-Tags: Image Generation, Stable Diffusion, Diffusers, Text-to-Image, Multimodal, Computer Vision
+Tags: vision-language, CLIP, BLIP-2, LLaVA, zero-shot classification, image captioning, VQA
 
-Install: `npx skills add KalarisLabs/research-agent-skills --skill stable-diffusion-image-generation` · Docs: https://docs.kalarislabs.com/research-agent-skills/skills/stable-diffusion-image-generation · Source: https://github.com/KalarisLabs/research-agent-skills/tree/main/skills/stable-diffusion-image-generation
+Install: `npx skills add KalarisLabs/research-agent-skills --skill vision-language-models` · Docs: https://docs.kalarislabs.com/research-agent-skills/skills/vision-language-models · Source: https://github.com/KalarisLabs/research-agent-skills/tree/main/skills/vision-language-models
 
 ### whisper
 

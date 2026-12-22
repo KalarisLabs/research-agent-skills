@@ -122,22 +122,6 @@
       "license": "BSD-3-Clause license"
     },
     {
-      "name": "audiocraft-audio-generation",
-      "source": "upstream-b",
-      "path": "18-multimodal/audiocraft",
-      "category": "multimodal-and-emerging",
-      "rewrite_status": "imported",
-      "license": "MIT"
-    },
-    {
-      "name": "autogpt-agents",
-      "source": "upstream-b",
-      "path": "14-agents/autogpt",
-      "category": "llm-applications",
-      "rewrite_status": "imported",
-      "license": "MIT"
-    },
-    {
       "name": "autoresearch",
       "source": "upstream-b",
       "path": "0-autoresearch-skill",
@@ -157,17 +141,15 @@
       "name": "awq-quantization",
       "source": "upstream-b",
       "path": "10-optimization/awq",
-      "category": "ml-training",
-      "rewrite_status": "imported",
-      "license": "MIT"
+      "rewrite_status": "merged",
+      "merged_into": "llm-compression"
     },
     {
       "name": "axolotl",
       "source": "upstream-b",
       "path": "03-fine-tuning/axolotl",
-      "category": "ml-training",
-      "rewrite_status": "imported",
-      "license": "MIT"
+      "rewrite_status": "merged",
+      "merged_into": "llm-finetuning-frontends"
     },
     {
       "name": "benchling-integration",
@@ -213,17 +195,15 @@
       "name": "blip-2-vision-language",
       "source": "upstream-b",
       "path": "18-multimodal/blip-2",
-      "category": "multimodal-and-emerging",
-      "rewrite_status": "imported",
-      "license": "MIT"
+      "rewrite_status": "merged",
+      "merged_into": "vision-language-models"
     },
     {
       "name": "brainstorming-research-ideas",
       "source": "upstream-b",
       "path": "21-research-ideation/brainstorming-research-ideas",
-      "category": "ideation-and-design",
-      "rewrite_status": "imported",
-      "license": "MIT"
+      "rewrite_status": "merged",
+      "merged_into": "research-ideation"
     },
     {
       "name": "bulk-rnaseq",
@@ -245,9 +225,8 @@
       "name": "chroma",
       "source": "upstream-b",
       "path": "15-rag/chroma",
-      "category": "knowledge-and-rag",
-      "rewrite_status": "imported",
-      "license": "MIT"
+      "rewrite_status": "merged",
+      "merged_into": "vector-search"
     },
     {
       "name": "cirq",
@@ -278,16 +257,15 @@
       "source": "upstream-a",
       "path": "skills/clinical-reports",
       "category": "clinical-and-health",
-      "rewrite_status": "imported",
-      "license": "MIT"
+      "rewrite_status": "original",
+      "retains_upstream_content": true
     },
     {
       "name": "clip",
       "source": "upstream-b",
       "path": "18-multimodal/clip",
-      "category": "multimodal-and-emerging",
-      "rewrite_status": "imported",
-      "license": "MIT"
+      "rewrite_status": "merged",
+      "merged_into": "vision-language-models"
     },
     {
       "name": "cobrapy",
@@ -301,9 +279,8 @@
       "name": "consciousness-council",
       "source": "upstream-a",
       "path": "skills/consciousness-council",
-      "category": "ideation-and-design",
-      "rewrite_status": "imported",
-      "license": "MIT"
+      "rewrite_status": "merged",
+      "merged_into": "research-ideation"
     },
     {
       "name": "constitutional-ai",
@@ -317,17 +294,15 @@
       "name": "creative-thinking-for-research",
       "source": "upstream-b",
       "path": "21-research-ideation/creative-thinking-for-research",
-      "category": "ideation-and-design",
-      "rewrite_status": "imported",
-      "license": "MIT"
+      "rewrite_status": "merged",
+      "merged_into": "research-ideation"
     },
     {
       "name": "crewai-multi-agent",
       "source": "upstream-b",
       "path": "14-agents/crewai",
-      "category": "llm-applications",
-      "rewrite_status": "imported",
-      "license": "MIT"
+      "rewrite_status": "merged",
+      "merged_into": "llm-app-frameworks"
     },
     {
       "name": "dask",
@@ -394,14 +369,6 @@
       "license": "CC-BY-4.0"
     },
     {
-      "name": "dhdna-profiler",
-      "source": "upstream-a",
-      "path": "skills/dhdna-profiler",
-      "category": "research-writing",
-      "rewrite_status": "imported",
-      "license": "MIT"
-    },
-    {
       "name": "diffdock",
       "source": "upstream-a",
       "path": "skills/diffdock",
@@ -413,9 +380,8 @@
       "name": "distributed-llm-pretraining-torchtitan",
       "source": "upstream-b",
       "path": "01-model-architecture/torchtitan",
-      "category": "ml-training",
-      "rewrite_status": "imported",
-      "license": "MIT"
+      "rewrite_status": "merged",
+      "merged_into": "llm-pretraining-at-scale"
     },
     {
       "name": "dnanexus-integration",
@@ -461,17 +427,16 @@
       "name": "evaluating-cosmos-policy",
       "source": "upstream-b",
       "path": "18-multimodal/cosmos-policy",
-      "category": "multimodal-and-emerging",
-      "rewrite_status": "imported",
-      "license": "MIT"
+      "rewrite_status": "merged",
+      "merged_into": "robot-vla-policies"
     },
     {
       "name": "evaluating-llms-harness",
       "source": "upstream-b",
       "path": "11-evaluation/lm-evaluation-harness",
       "category": "ml-evaluation-and-safety",
-      "rewrite_status": "imported",
-      "license": "MIT"
+      "rewrite_status": "original",
+      "retains_upstream_content": true
     },
     {
       "name": "evolving-ai-agents",
@@ -485,17 +450,15 @@
       "name": "exa-search",
       "source": "upstream-a",
       "path": "skills/exa-search",
-      "category": "literature-review",
-      "rewrite_status": "imported",
-      "license": "MIT"
+      "rewrite_status": "merged",
+      "merged_into": "web-research-apis"
     },
     {
       "name": "experiment-tracking-swanlab",
       "source": "upstream-b",
       "path": "13-mlops/swanlab",
-      "category": "ml-inference-and-ops",
-      "rewrite_status": "imported",
-      "license": "MIT"
+      "rewrite_status": "merged",
+      "merged_into": "experiment-tracking"
     },
     {
       "name": "experimental-design",
@@ -517,41 +480,37 @@
       "name": "faiss",
       "source": "upstream-b",
       "path": "15-rag/faiss",
-      "category": "knowledge-and-rag",
-      "rewrite_status": "imported",
-      "license": "MIT"
+      "rewrite_status": "merged",
+      "merged_into": "vector-search"
     },
     {
       "name": "fictiv",
       "source": "upstream-a",
       "path": "skills/fictiv",
-      "category": "lab-automation",
-      "rewrite_status": "imported",
-      "license": "MIT"
+      "rewrite_status": "merged",
+      "merged_into": "lab-hardware-cad"
     },
     {
       "name": "fine-tuning-openvla-oft",
       "source": "upstream-b",
       "path": "18-multimodal/openvla-oft",
-      "category": "multimodal-and-emerging",
-      "rewrite_status": "imported",
-      "license": "MIT"
+      "rewrite_status": "merged",
+      "merged_into": "robot-vla-policies"
     },
     {
       "name": "fine-tuning-serving-openpi",
       "source": "upstream-b",
       "path": "18-multimodal/openpi",
-      "category": "multimodal-and-emerging",
-      "rewrite_status": "imported",
-      "license": "MIT"
+      "rewrite_status": "merged",
+      "merged_into": "robot-vla-policies"
     },
     {
       "name": "fine-tuning-with-trl",
       "source": "upstream-b",
       "path": "06-post-training/trl-fine-tuning",
       "category": "ml-training",
-      "rewrite_status": "imported",
-      "license": "MIT"
+      "rewrite_status": "original",
+      "retains_upstream_content": true
     },
     {
       "name": "flowio",
@@ -582,16 +541,15 @@
       "source": "upstream-a",
       "path": "skills/generate-image",
       "category": "visualization-and-presentation",
-      "rewrite_status": "imported",
-      "license": "MIT"
+      "rewrite_status": "original",
+      "retains_upstream_content": true
     },
     {
       "name": "geniml",
       "source": "upstream-a",
       "path": "skills/geniml",
-      "category": "life-sciences",
-      "rewrite_status": "imported",
-      "license": "MIT"
+      "rewrite_status": "merged",
+      "merged_into": "gtars"
     },
     {
       "name": "genomic-coordinates",
@@ -614,16 +572,15 @@
       "source": "upstream-a",
       "path": "skills/geomaster",
       "category": "physical-sciences",
-      "rewrite_status": "imported",
-      "license": "MIT"
+      "rewrite_status": "original",
+      "retains_upstream_content": true
     },
     {
       "name": "geopandas",
       "source": "upstream-a",
       "path": "skills/geopandas",
-      "category": "physical-sciences",
-      "rewrite_status": "imported",
-      "license": "MIT"
+      "rewrite_status": "merged",
+      "merged_into": "geomaster"
     },
     {
       "name": "get-available-resources",
@@ -645,9 +602,8 @@
       "name": "gguf-quantization",
       "source": "upstream-b",
       "path": "10-optimization/gguf",
-      "category": "ml-training",
-      "rewrite_status": "imported",
-      "license": "MIT"
+      "rewrite_status": "merged",
+      "merged_into": "llama-cpp"
     },
     {
       "name": "ginkgo-cloud-lab",
@@ -661,33 +617,30 @@
       "name": "gptq",
       "source": "upstream-b",
       "path": "10-optimization/gptq",
-      "category": "ml-training",
-      "rewrite_status": "imported",
-      "license": "MIT"
+      "rewrite_status": "merged",
+      "merged_into": "llm-compression"
     },
     {
       "name": "grpo-rl-training",
       "source": "upstream-b",
       "path": "06-post-training/grpo-rl-training",
-      "category": "ml-training",
-      "rewrite_status": "imported",
-      "license": "MIT"
+      "rewrite_status": "merged",
+      "merged_into": "fine-tuning-with-trl"
     },
     {
       "name": "gtars",
       "source": "upstream-a",
       "path": "skills/gtars",
       "category": "life-sciences",
-      "rewrite_status": "imported",
-      "license": "MIT"
+      "rewrite_status": "original",
+      "retains_upstream_content": true
     },
     {
       "name": "guidance",
       "source": "upstream-b",
       "path": "16-prompt-engineering/guidance",
-      "category": "llm-applications",
-      "rewrite_status": "imported",
-      "license": "MIT"
+      "rewrite_status": "merged",
+      "merged_into": "structured-llm-output"
     },
     {
       "name": "histolab",
@@ -701,9 +654,8 @@
       "name": "hqq-quantization",
       "source": "upstream-b",
       "path": "10-optimization/hqq",
-      "category": "ml-training",
-      "rewrite_status": "imported",
-      "license": "MIT"
+      "rewrite_status": "merged",
+      "merged_into": "llm-compression"
     },
     {
       "name": "hugging-science",
@@ -725,25 +677,23 @@
       "name": "huggingface-tokenizers",
       "source": "upstream-b",
       "path": "02-tokenization/huggingface-tokenizers",
-      "category": "ml-training",
-      "rewrite_status": "imported",
-      "license": "MIT"
+      "rewrite_status": "merged",
+      "merged_into": "tokenizers"
     },
     {
       "name": "hypogenic",
       "source": "upstream-a",
       "path": "skills/hypogenic",
-      "category": "ideation-and-design",
-      "rewrite_status": "imported",
-      "license": "MIT"
+      "rewrite_status": "merged",
+      "merged_into": "hypothesis-generation"
     },
     {
       "name": "hypothesis-generation",
       "source": "upstream-a",
       "path": "skills/hypothesis-generation",
       "category": "ideation-and-design",
-      "rewrite_status": "imported",
-      "license": "MIT"
+      "rewrite_status": "original",
+      "retains_upstream_content": true
     },
     {
       "name": "imaging-data-commons",
@@ -757,25 +707,22 @@
       "name": "implementing-llms-litgpt",
       "source": "upstream-b",
       "path": "01-model-architecture/litgpt",
-      "category": "ml-training",
-      "rewrite_status": "imported",
-      "license": "MIT"
+      "rewrite_status": "merged",
+      "merged_into": "llm-finetuning-frontends"
     },
     {
       "name": "infographics",
       "source": "upstream-a",
       "path": "skills/infographics",
-      "category": "visualization-and-presentation",
-      "rewrite_status": "imported",
-      "license": "MIT"
+      "rewrite_status": "merged",
+      "merged_into": "generate-image"
     },
     {
       "name": "instructor",
       "source": "upstream-b",
       "path": "16-prompt-engineering/instructor",
-      "category": "llm-applications",
-      "rewrite_status": "imported",
-      "license": "MIT"
+      "rewrite_status": "merged",
+      "merged_into": "structured-llm-output"
     },
     {
       "name": "iso-standards-readiness",
@@ -798,8 +745,8 @@
       "source": "upstream-a",
       "path": "skills/lab-hardware-cad",
       "category": "lab-automation",
-      "rewrite_status": "imported",
-      "license": "MIT"
+      "rewrite_status": "original",
+      "retains_upstream_content": true
     },
     {
       "name": "labarchive-integration",
@@ -813,9 +760,8 @@
       "name": "lambda-labs-gpu-cloud",
       "source": "upstream-b",
       "path": "09-infrastructure/lambda-labs",
-      "category": "ml-inference-and-ops",
-      "rewrite_status": "imported",
-      "license": "MIT"
+      "rewrite_status": "merged",
+      "merged_into": "cloud-gpu-orchestration"
     },
     {
       "name": "lamindb",
@@ -829,17 +775,15 @@
       "name": "langchain",
       "source": "upstream-b",
       "path": "14-agents/langchain",
-      "category": "llm-applications",
-      "rewrite_status": "imported",
-      "license": "MIT"
+      "rewrite_status": "merged",
+      "merged_into": "llm-app-frameworks"
     },
     {
       "name": "langsmith-observability",
       "source": "upstream-b",
       "path": "17-observability/langsmith",
-      "category": "ml-inference-and-ops",
-      "rewrite_status": "imported",
-      "license": "MIT"
+      "rewrite_status": "merged",
+      "merged_into": "llm-observability"
     },
     {
       "name": "latchbio-integration",
@@ -861,57 +805,51 @@
       "name": "liteparse",
       "source": "upstream-a",
       "path": "skills/liteparse",
-      "category": "literature-review",
-      "rewrite_status": "imported",
-      "license": "Apache-2.0"
+      "rewrite_status": "merged",
+      "merged_into": "document-to-text"
     },
     {
       "name": "literature-review",
       "source": "upstream-a",
       "path": "skills/literature-review",
       "category": "literature-review",
-      "rewrite_status": "imported",
-      "license": "MIT"
+      "rewrite_status": "original"
     },
     {
       "name": "llama-cpp",
       "source": "upstream-b",
       "path": "12-inference-serving/llama-cpp",
       "category": "ml-inference-and-ops",
-      "rewrite_status": "imported",
-      "license": "MIT"
+      "rewrite_status": "original",
+      "retains_upstream_content": true
     },
     {
       "name": "llama-factory",
       "source": "upstream-b",
       "path": "03-fine-tuning/llama-factory",
-      "category": "ml-training",
-      "rewrite_status": "imported",
-      "license": "MIT"
+      "rewrite_status": "merged",
+      "merged_into": "llm-finetuning-frontends"
     },
     {
       "name": "llamaguard",
       "source": "upstream-b",
       "path": "07-safety-alignment/llamaguard",
-      "category": "ml-evaluation-and-safety",
-      "rewrite_status": "imported",
-      "license": "MIT"
+      "rewrite_status": "merged",
+      "merged_into": "llm-guardrails"
     },
     {
       "name": "llamaindex",
       "source": "upstream-b",
       "path": "14-agents/llamaindex",
-      "category": "llm-applications",
-      "rewrite_status": "imported",
-      "license": "MIT"
+      "rewrite_status": "merged",
+      "merged_into": "llm-app-frameworks"
     },
     {
       "name": "llava",
       "source": "upstream-b",
       "path": "18-multimodal/llava",
-      "category": "multimodal-and-emerging",
-      "rewrite_status": "imported",
-      "license": "MIT"
+      "rewrite_status": "merged",
+      "merged_into": "vision-language-models"
     },
     {
       "name": "long-context",
@@ -925,9 +863,8 @@
       "name": "mamba-architecture",
       "source": "upstream-b",
       "path": "01-model-architecture/mamba",
-      "category": "ml-training",
-      "rewrite_status": "imported",
-      "license": "MIT"
+      "rewrite_status": "merged",
+      "merged_into": "efficient-sequence-architectures"
     },
     {
       "name": "markdown-mermaid-writing",
@@ -938,20 +875,11 @@
       "license": "Apache-2.0"
     },
     {
-      "name": "market-research-reports",
-      "source": "upstream-a",
-      "path": "skills/market-research-reports",
-      "category": "research-writing",
-      "rewrite_status": "imported",
-      "license": "MIT"
-    },
-    {
       "name": "markitdown",
       "source": "upstream-a",
       "path": "skills/markitdown",
-      "category": "literature-review",
-      "rewrite_status": "imported",
-      "license": "MIT"
+      "rewrite_status": "merged",
+      "merged_into": "document-to-text"
     },
     {
       "name": "matchms",
@@ -989,17 +917,15 @@
       "name": "miles-rl-training",
       "source": "upstream-b",
       "path": "06-post-training/miles",
-      "category": "ml-training",
-      "rewrite_status": "imported",
-      "license": "MIT"
+      "rewrite_status": "merged",
+      "merged_into": "llm-rl-frameworks"
     },
     {
       "name": "ml-paper-writing",
       "source": "upstream-b",
       "path": "20-ml-paper-writing/ml-paper-writing",
       "category": "research-writing",
-      "rewrite_status": "imported",
-      "license": "MIT"
+      "rewrite_status": "original"
     },
     {
       "name": "ml-training-recipes",
@@ -1013,25 +939,23 @@
       "name": "mlflow",
       "source": "upstream-b",
       "path": "13-mlops/mlflow",
-      "category": "ml-inference-and-ops",
-      "rewrite_status": "imported",
-      "license": "MIT"
+      "rewrite_status": "merged",
+      "merged_into": "experiment-tracking"
     },
     {
       "name": "modal",
       "source": "upstream-a",
       "path": "skills/modal",
       "category": "data-science-and-ml",
-      "rewrite_status": "imported",
-      "license": "Apache-2.0"
+      "rewrite_status": "original",
+      "retains_upstream_content": true
     },
     {
       "name": "modal-serverless-gpu",
       "source": "upstream-b",
       "path": "09-infrastructure/modal",
-      "category": "ml-inference-and-ops",
-      "rewrite_status": "imported",
-      "license": "MIT"
+      "rewrite_status": "merged",
+      "merged_into": "modal"
     },
     {
       "name": "model-merging",
@@ -1045,9 +969,8 @@
       "name": "model-pruning",
       "source": "upstream-b",
       "path": "19-emerging-techniques/model-pruning",
-      "category": "multimodal-and-emerging",
-      "rewrite_status": "imported",
-      "license": "MIT"
+      "rewrite_status": "merged",
+      "merged_into": "llm-compression"
     },
     {
       "name": "moe-training",
@@ -1101,17 +1024,15 @@
       "name": "nemo-evaluator-sdk",
       "source": "upstream-b",
       "path": "11-evaluation/nemo-evaluator",
-      "category": "ml-evaluation-and-safety",
-      "rewrite_status": "imported",
-      "license": "MIT"
+      "rewrite_status": "merged",
+      "merged_into": "evaluating-llms-harness"
     },
     {
       "name": "nemo-guardrails",
       "source": "upstream-b",
       "path": "07-safety-alignment/nemo-guardrails",
-      "category": "ml-evaluation-and-safety",
-      "rewrite_status": "imported",
-      "license": "MIT"
+      "rewrite_status": "merged",
+      "merged_into": "llm-guardrails"
     },
     {
       "name": "networkx",
@@ -1197,9 +1118,8 @@
       "name": "openrlhf-training",
       "source": "upstream-b",
       "path": "06-post-training/openrlhf",
-      "category": "ml-training",
-      "rewrite_status": "imported",
-      "license": "MIT"
+      "rewrite_status": "merged",
+      "merged_into": "llm-rl-frameworks"
     },
     {
       "name": "opentrons-integration",
@@ -1229,9 +1149,8 @@
       "name": "outlines",
       "source": "upstream-b",
       "path": "16-prompt-engineering/outlines",
-      "category": "llm-applications",
-      "rewrite_status": "imported",
-      "license": "MIT"
+      "rewrite_status": "merged",
+      "merged_into": "structured-llm-output"
     },
     {
       "name": "pacsomatic",
@@ -1258,20 +1177,11 @@
       "license": "MIT"
     },
     {
-      "name": "paperzilla",
-      "source": "upstream-a",
-      "path": "skills/paperzilla",
-      "category": "literature-review",
-      "rewrite_status": "imported",
-      "license": "MIT"
-    },
-    {
       "name": "parallel-web",
       "source": "upstream-a",
       "path": "skills/parallel-web",
-      "category": "literature-review",
-      "rewrite_status": "imported",
-      "license": "MIT"
+      "rewrite_status": "merged",
+      "merged_into": "web-research-apis"
     },
     {
       "name": "pathml",
@@ -1302,8 +1212,8 @@
       "source": "upstream-a",
       "path": "skills/peer-review",
       "category": "research-writing",
-      "rewrite_status": "imported",
-      "license": "MIT"
+      "rewrite_status": "original",
+      "retains_upstream_content": true
     },
     {
       "name": "peft-fine-tuning",
@@ -1325,25 +1235,15 @@
       "name": "phoenix-observability",
       "source": "upstream-b",
       "path": "17-observability/phoenix",
-      "category": "ml-inference-and-ops",
-      "rewrite_status": "imported",
-      "license": "MIT"
-    },
-    {
-      "name": "pi-agent",
-      "source": "upstream-a",
-      "path": "skills/pi-agent",
-      "category": "research-automation",
-      "rewrite_status": "imported",
-      "license": "MIT"
+      "rewrite_status": "merged",
+      "merged_into": "llm-observability"
     },
     {
       "name": "pinecone",
       "source": "upstream-b",
       "path": "15-rag/pinecone",
-      "category": "knowledge-and-rag",
-      "rewrite_status": "imported",
-      "license": "MIT"
+      "rewrite_status": "merged",
+      "merged_into": "vector-search"
     },
     {
       "name": "pkpd-modeling",
@@ -1381,17 +1281,15 @@
       "name": "presenting-conference-talks",
       "source": "upstream-b",
       "path": "20-ml-paper-writing/presenting-conference-talks",
-      "category": "visualization-and-presentation",
-      "rewrite_status": "imported",
-      "license": "MIT"
+      "rewrite_status": "merged",
+      "merged_into": "scientific-slides"
     },
     {
       "name": "prompt-guard",
       "source": "upstream-b",
       "path": "07-safety-alignment/prompt-guard",
-      "category": "ml-evaluation-and-safety",
-      "rewrite_status": "imported",
-      "license": "MIT"
+      "rewrite_status": "merged",
+      "merged_into": "llm-guardrails"
     },
     {
       "name": "protocolsio-integration",
@@ -1502,16 +1400,15 @@
       "source": "upstream-a",
       "path": "skills/pytorch-lightning",
       "category": "data-science-and-ml",
-      "rewrite_status": "imported",
-      "license": "Apache-2.0 license"
+      "rewrite_status": "original",
+      "retains_upstream_content": true
     },
     {
       "name": "pytorch-lightning-distributed",
       "source": "upstream-b",
       "path": "08-distributed-training/pytorch-lightning",
-      "category": "ml-training",
-      "rewrite_status": "imported",
-      "license": "MIT"
+      "rewrite_status": "merged",
+      "merged_into": "pytorch-lightning"
     },
     {
       "name": "pyvene-interventions",
@@ -1533,9 +1430,8 @@
       "name": "qdrant-vector-search",
       "source": "upstream-b",
       "path": "15-rag/qdrant",
-      "category": "knowledge-and-rag",
-      "rewrite_status": "imported",
-      "license": "MIT"
+      "rewrite_status": "merged",
+      "merged_into": "vector-search"
     },
     {
       "name": "qiskit",
@@ -1549,9 +1445,8 @@
       "name": "quantizing-models-bitsandbytes",
       "source": "upstream-b",
       "path": "10-optimization/bitsandbytes",
-      "category": "ml-training",
-      "rewrite_status": "imported",
-      "license": "MIT"
+      "rewrite_status": "merged",
+      "merged_into": "llm-compression"
     },
     {
       "name": "qutip",
@@ -1598,8 +1493,7 @@
       "source": "upstream-a",
       "path": "skills/research-grants",
       "category": "research-writing",
-      "rewrite_status": "imported",
-      "license": "MIT"
+      "rewrite_status": "original"
     },
     {
       "name": "research-lookup",
@@ -1621,9 +1515,8 @@
       "name": "rwkv-architecture",
       "source": "upstream-b",
       "path": "01-model-architecture/rwkv",
-      "category": "ml-training",
-      "rewrite_status": "imported",
-      "license": "MIT"
+      "rewrite_status": "merged",
+      "merged_into": "efficient-sequence-architectures"
     },
     {
       "name": "scanpy",
@@ -1637,17 +1530,15 @@
       "name": "scholar-evaluation",
       "source": "upstream-a",
       "path": "skills/scholar-evaluation",
-      "category": "research-writing",
-      "rewrite_status": "imported",
-      "license": "MIT"
+      "rewrite_status": "merged",
+      "merged_into": "peer-review"
     },
     {
       "name": "scientific-brainstorming",
       "source": "upstream-a",
       "path": "skills/scientific-brainstorming",
-      "category": "ideation-and-design",
-      "rewrite_status": "imported",
-      "license": "MIT"
+      "rewrite_status": "merged",
+      "merged_into": "research-ideation"
     },
     {
       "name": "scientific-critical-thinking",
@@ -1670,8 +1561,8 @@
       "source": "upstream-a",
       "path": "skills/scientific-slides",
       "category": "visualization-and-presentation",
-      "rewrite_status": "imported",
-      "license": "MIT"
+      "rewrite_status": "original",
+      "retains_upstream_content": true
     },
     {
       "name": "scientific-visualization",
@@ -1686,8 +1577,7 @@
       "source": "upstream-a",
       "path": "skills/scientific-writing",
       "category": "research-writing",
-      "rewrite_status": "imported",
-      "license": "MIT"
+      "rewrite_status": "original"
     },
     {
       "name": "scikit-bio",
@@ -1757,25 +1647,22 @@
       "name": "sentencepiece",
       "source": "upstream-b",
       "path": "02-tokenization/sentencepiece",
-      "category": "ml-training",
-      "rewrite_status": "imported",
-      "license": "MIT"
+      "rewrite_status": "merged",
+      "merged_into": "tokenizers"
     },
     {
       "name": "serving-llms-vllm",
       "source": "upstream-b",
       "path": "12-inference-serving/vllm",
-      "category": "ml-inference-and-ops",
-      "rewrite_status": "imported",
-      "license": "MIT"
+      "rewrite_status": "merged",
+      "merged_into": "llm-serving"
     },
     {
       "name": "sglang",
       "source": "upstream-b",
       "path": "12-inference-serving/sglang",
-      "category": "ml-inference-and-ops",
-      "rewrite_status": "imported",
-      "license": "MIT"
+      "rewrite_status": "merged",
+      "merged_into": "llm-serving"
     },
     {
       "name": "shap",
@@ -1789,9 +1676,8 @@
       "name": "simpo-training",
       "source": "upstream-b",
       "path": "06-post-training/simpo",
-      "category": "ml-training",
-      "rewrite_status": "imported",
-      "license": "MIT"
+      "rewrite_status": "merged",
+      "merged_into": "fine-tuning-with-trl"
     },
     {
       "name": "simpy",
@@ -1805,17 +1691,15 @@
       "name": "skypilot-multi-cloud-orchestration",
       "source": "upstream-b",
       "path": "09-infrastructure/skypilot",
-      "category": "ml-inference-and-ops",
-      "rewrite_status": "imported",
-      "license": "MIT"
+      "rewrite_status": "merged",
+      "merged_into": "cloud-gpu-orchestration"
     },
     {
       "name": "slime-rl-training",
       "source": "upstream-b",
       "path": "06-post-training/slime",
-      "category": "ml-training",
-      "rewrite_status": "imported",
-      "license": "MIT"
+      "rewrite_status": "merged",
+      "merged_into": "llm-rl-frameworks"
     },
     {
       "name": "sparse-autoencoder-training",
@@ -1845,9 +1729,8 @@
       "name": "stable-diffusion-image-generation",
       "source": "upstream-b",
       "path": "18-multimodal/stable-diffusion",
-      "category": "multimodal-and-emerging",
-      "rewrite_status": "imported",
-      "license": "MIT"
+      "rewrite_status": "merged",
+      "merged_into": "generate-image"
     },
     {
       "name": "statistical-analysis",
@@ -1862,8 +1745,7 @@
       "source": "upstream-a",
       "path": "skills/statistical-power",
       "category": "ideation-and-design",
-      "rewrite_status": "imported",
-      "license": "MIT"
+      "rewrite_status": "original"
     },
     {
       "name": "statsmodels",
@@ -1886,8 +1768,7 @@
       "source": "upstream-b",
       "path": "20-ml-paper-writing/systems-paper-writing",
       "category": "research-writing",
-      "rewrite_status": "imported",
-      "license": "MIT"
+      "rewrite_status": "original"
     },
     {
       "name": "tamarind",
@@ -1901,17 +1782,15 @@
       "name": "tensorboard",
       "source": "upstream-b",
       "path": "13-mlops/tensorboard",
-      "category": "ml-inference-and-ops",
-      "rewrite_status": "imported",
-      "license": "MIT"
+      "rewrite_status": "merged",
+      "merged_into": "experiment-tracking"
     },
     {
       "name": "tensorrt-llm",
       "source": "upstream-b",
       "path": "12-inference-serving/tensorrt-llm",
-      "category": "ml-inference-and-ops",
-      "rewrite_status": "imported",
-      "license": "MIT"
+      "rewrite_status": "merged",
+      "merged_into": "llm-serving"
     },
     {
       "name": "tiledbvcf",
@@ -1949,17 +1828,15 @@
       "name": "torchforge-rl-training",
       "source": "upstream-b",
       "path": "06-post-training/torchforge",
-      "category": "ml-training",
-      "rewrite_status": "imported",
-      "license": "MIT"
+      "rewrite_status": "merged",
+      "merged_into": "llm-rl-frameworks"
     },
     {
       "name": "training-llms-megatron",
       "source": "upstream-b",
       "path": "08-distributed-training/megatron-core",
-      "category": "ml-training",
-      "rewrite_status": "imported",
-      "license": "MIT"
+      "rewrite_status": "merged",
+      "merged_into": "llm-pretraining-at-scale"
     },
     {
       "name": "transformer-lens-interpretability",
@@ -1981,9 +1858,8 @@
       "name": "treatment-plans",
       "source": "upstream-a",
       "path": "skills/treatment-plans",
-      "category": "clinical-and-health",
-      "rewrite_status": "imported",
-      "license": "MIT"
+      "rewrite_status": "merged",
+      "merged_into": "clinical-reports"
     },
     {
       "name": "umap-learn",
@@ -2005,23 +1881,14 @@
       "name": "unsloth",
       "source": "upstream-b",
       "path": "03-fine-tuning/unsloth",
-      "category": "ml-training",
-      "rewrite_status": "imported",
-      "license": "MIT"
+      "rewrite_status": "merged",
+      "merged_into": "llm-finetuning-frontends"
     },
     {
       "name": "usfiscaldata",
       "source": "upstream-a",
       "path": "skills/usfiscaldata",
       "category": "scientific-databases",
-      "rewrite_status": "imported",
-      "license": "MIT"
-    },
-    {
-      "name": "vaex",
-      "source": "upstream-a",
-      "path": "skills/vaex",
-      "category": "data-science-and-ml",
       "rewrite_status": "imported",
       "license": "MIT"
     },
@@ -2037,9 +1904,8 @@
       "name": "verl-rl-training",
       "source": "upstream-b",
       "path": "06-post-training/verl",
-      "category": "ml-training",
-      "rewrite_status": "imported",
-      "license": "MIT"
+      "rewrite_status": "merged",
+      "merged_into": "llm-rl-frameworks"
     },
     {
       "name": "waypoint-bio",
@@ -2053,9 +1919,8 @@
       "name": "weights-and-biases",
       "source": "upstream-b",
       "path": "13-mlops/weights-and-biases",
-      "category": "ml-inference-and-ops",
-      "rewrite_status": "imported",
-      "license": "MIT"
+      "rewrite_status": "merged",
+      "merged_into": "experiment-tracking"
     },
     {
       "name": "whisper",

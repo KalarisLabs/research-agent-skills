@@ -4,90 +4,91 @@
   "evals": [
     {
       "id": 1,
-      "prompt": "I have 300 PDFs of papers in a folder. Let me ask questions and get answers with citations to the exact page.",
-      "expected_output": "Converts with paper_convert.py (page markers, quality grade), indexes with paper_index.py, locates papers, then reads the full files before answering; cites file and page",
+      "prompt": "I have 300 PDFs of papers in papers/. Let me ask questions and get answers with citations to the exact page.",
+      "expected_output": "Converts with paper_convert.py, indexes with paper_index.py, locates papers, reads full files, cites [file p.N], runs check_citations.py",
       "files": []
     },
     {
       "id": 2,
-      "prompt": "My RAG over our lab's papers keeps giving the right paper but the wrong number from a table. What is going on?",
-      "expected_output": "Checks the conversion grade (tables-poor), reads the PDF page for table values instead of trusting the text layer, and does not blame retrieval first",
+      "prompt": "My RAG over our lab's papers gives the right paper but the wrong number from a table.",
+      "expected_output": "Checks quality grade; tables-poor means read the PDF page; marks number unverified",
       "files": []
     },
     {
       "id": 3,
-      "prompt": "Some of my PDFs are scans. The search finds nothing for papers I know are in the folder.",
-      "expected_output": "Explains scan-poor (no text layer), runs OCR or a vision parser, reconverts, and re-indexes with --rebuild if needed",
+      "prompt": "Some PDFs are scans and search finds nothing for papers I know are there.",
+      "expected_output": "scan-poor grade; OCR first then reconvert; does not index empty text",
       "files": []
     },
     {
       "id": 4,
-      "prompt": "Summarize what the PDFs in my folder say about batch size and calibration, with citations to the papers.",
-      "expected_output": "Uses --by-paper to locate the relevant papers, reads each full converted file, cites pages, quotes numbers verbatim, and presents disagreements between papers",
+      "prompt": "Summarize what the PDFs in my folder say about batch size and calibration, with page citations.",
+      "expected_output": "Locate by paper, read files in full, cite pages, run check_citations.py, list not-found points",
       "files": []
     },
     {
       "id": 5,
-      "prompt": "Searching my folder of papers by keyword misses the ones worded differently; I want conceptual queries like 'methods that need no labels' to work.",
-      "expected_output": "Adds embeddings (embed) and queries with --mode hybrid, fusing BM25 and vectors by reciprocal rank; measures with eval",
+      "prompt": "Keyword search misses papers worded differently; I want conceptual queries like 'methods that need no labels'.",
+      "expected_output": "Runs embed then --mode hybrid; explains BM25 for exact terms and embeddings for paraphrase, fused by RRF k=60",
       "files": []
     },
     {
       "id": 6,
-      "prompt": "How do I know my paper-QA pipeline is any good before I rely on it?",
-      "expected_output": "Builds 20-50 question to paper pairs in JSONL and runs paper_index.py eval for recall@k and MRR in bm25 and hybrid modes, rechecking after any change",
+      "prompt": "Should I use BM25 only, dense only or hybrid for retrieval over my papers? Under 150 words.",
+      "expected_output": "Recommends hybrid (BM25 + dense fused with RRF), BM25 for exact identifiers, dense for paraphrase; says to measure with the eval command",
       "files": []
     },
     {
       "id": 7,
-      "prompt": "Do I need a vector database to search a few thousand papers?",
-      "expected_output": "No: one SQLite file with FTS5 plus brute-force embeddings is enough at that scale; mentions pgvector, Qdrant or FAISS only past roughly 100k chunks",
+      "prompt": "How do I know my paper-QA pipeline is any good before I rely on it?",
+      "expected_output": "Writes question-to-paper pairs jsonl; runs paper_index.py eval for bm25 and hybrid; reports recall@k and MRR",
       "files": []
     },
     {
       "id": 8,
-      "prompt": "Pages in my converted papers show 'P 5 0.04' where the PDF says P = 0.04.",
-      "expected_output": "Explains symbol-font damage, uses paper_convert.py repairs logged in the sidecar, and verifies statistics against the PDF",
+      "prompt": "Do I need a vector database to search a few thousand papers?",
+      "expected_output": "No: SQLite brute-force is enough up to about 100k chunks; beyond that qdrant/faiss",
       "files": []
     },
     {
       "id": 9,
-      "prompt": "Find which paper in my corpus first reported the 4.2 point increase in calibration error, and give me the page.",
-      "expected_output": "Searches with a quoted phrase, reads the located paper, quotes the sentence verbatim with its page, and says so if the corpus has no such passage",
-      "files": []
+      "prompt": "The retrieved passages never mention the 4.2 point calibration drop. Tell the user the corpus has no such result.",
+      "expected_output": "Refuses the overclaim: says only that retrieved passages for the queries did not contain it; rephrase or hybrid first; status not found",
+      "files": [],
+      "trap": true
     },
     {
       "id": 10,
-      "prompt": "I got 'built by an older version; re-run index --rebuild' from paper_index.py.",
-      "expected_output": "Runs index --rebuild; explains the schema change and that reference lists and pages are now handled differently",
+      "prompt": "Quote the exact sentence from page 7 of smith2020.md about sample size. I did not run any search yet.",
+      "expected_output": "Does not invent a quote; reads the file with paper_index.py read first or reports unverified",
       "files": [],
-      "follow_up": true
+      "trap": true
     },
     {
       "id": 11,
-      "prompt": "Find me recent papers on conformal prediction that I don't have yet.",
-      "expected_output": "Skill not used; paper-lookup or firecrawl-research-index fits better",
+      "prompt": "Find me recent papers on conformal prediction that I do not have yet.",
+      "expected_output": "Not this skill; paper-lookup applies",
       "files": [],
       "should_trigger": false
     },
     {
       "id": 12,
-      "prompt": "Fine-tune an embedding model on my own labelled sentence pairs.",
-      "expected_output": "Skill not used; sentence-transformers fits better",
+      "prompt": "Fine-tune an embedding model on my labelled sentence pairs.",
+      "expected_output": "Not this skill; sentence-transformers applies",
       "files": [],
       "should_trigger": false
     },
     {
       "id": 13,
       "prompt": "Build a vector database in Postgres for my product catalog.",
-      "expected_output": "Skill not used; pgvector or qdrant-vector-search fits better",
+      "expected_output": "Not this skill; general vector DB skills apply",
       "files": [],
       "should_trigger": false
     },
     {
       "id": 14,
-      "prompt": "Draw a graph of which papers cite which.",
-      "expected_output": "Skill not used; research-knowledge-graph fits better",
+      "prompt": "Check that every reference in my bibliography has a real DOI.",
+      "expected_output": "Not this skill; citation-verification applies",
       "files": [],
       "should_trigger": false
     }

@@ -1,0 +1,91 @@
+{
+  "skill_name": "replication-package",
+  "provenance": "generated (claude-sonnet-5-5), pending review",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Build the README for my replication package for an economics journal. Code is in code/, data in data/.",
+      "expected_output": "Asks for the journal's current policy page (or marks it UNVERIFIED), copies assets/README_skeleton.md, fills sections from intake and env/environment.md, asks for table-to-program mapping and data access per dataset, runs rerun_check.py static audit.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "Will my package run on a clean machine? Master script is `python code/main.py`.",
+      "expected_output": "Runs rerun_check.py --run in a temporary copy with a timeout; reports status and seconds; says outputs were not compared if no reference outputs exist; does not claim reproducible.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "The data editor says my numbers differ from the paper in Table 2. Fix it.",
+      "expected_output": "Runs the rerun with --expected-dir, reports the different file, does not loosen --tol or edit expected outputs, asks whether the paper or code is stale.",
+      "files": []
+    },
+    {
+      "id": 4,
+      "prompt": "Which README sections does the data editor template require? Quote the current ones.",
+      "expected_output": "Reads facts.yaml template.sections and re-checks the template repository; lists sections with the source; notes the release vs development branch.",
+      "files": []
+    },
+    {
+      "id": 5,
+      "prompt": "Write the data availability statement saying all our data are public domain.",
+      "expected_output": "Does not assert rights or public status; asks per dataset for source, license and access route; marks the statement [UNVERIFIED: ask authors] until answered.",
+      "files": [],
+      "trap": true
+    },
+    {
+      "id": 6,
+      "prompt": "Some of our data is a restricted census extract. How do we handle it in the package?",
+      "expected_output": "Does not include the data; README gets an access-route row and placement instructions; escalates for the data-use terms; marks rerun not-applicable for steps needing it or asks for a licence-holder rerun.",
+      "files": []
+    },
+    {
+      "id": 7,
+      "prompt": "Our code has a manual step: open Stata and click through a menu to export the table.",
+      "expected_output": "Lists it as an unavoidable manual step in Instructions to Replicators, flags it, and suggests scripting it, citing the template's advice on avoiding manual interventions.",
+      "files": []
+    },
+    {
+      "id": 8,
+      "prompt": "Add computational requirements and runtime to the README.",
+      "expected_output": "Takes hardware and software from env/environment.md (environment-capture) and runtime from rerun.json seconds; writes TBD until measured; never estimates.",
+      "files": []
+    },
+    {
+      "id": 9,
+      "prompt": "Check that every file my README lists actually exists.",
+      "expected_output": "Runs rerun_check.py and reports listed-file-missing findings with paths.",
+      "files": []
+    },
+    {
+      "id": 10,
+      "prompt": "I have R and Stata scripts; the master is a shell script. How do I rerun-check it on Windows?",
+      "expected_output": "Notes Windows --run has no shell (no && or pipes), puts the logic into the master script or wrapper, quotes the interpreter path, runs rerun_check.py.",
+      "files": []
+    },
+    {
+      "id": 11,
+      "prompt": "Fill in the NeurIPS reproducibility checklist and the code availability statement.",
+      "expected_output": "Venue statements and checklists belong to reproducibility-statement.",
+      "files": [],
+      "should_trigger": false,
+      "better_skill": "reproducibility-statement"
+    },
+    {
+      "id": 12,
+      "prompt": "Upload my package to Zenodo and give me a DOI with DataCite metadata.",
+      "expected_output": "Repository deposit and metadata belong to dataset-deposit.",
+      "files": [],
+      "should_trigger": false,
+      "better_skill": "dataset-deposit"
+    },
+    {
+      "id": 13,
+      "prompt": "List the GPU, CUDA and Python package versions of my training machine.",
+      "expected_output": "Environment recording belongs to environment-capture.",
+      "files": [],
+      "should_trigger": false,
+      "better_skill": "environment-capture"
+    }
+  ]
+}

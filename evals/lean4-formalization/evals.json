@@ -1,0 +1,120 @@
+{
+  "skill_name": "lean4-formalization",
+  "provenance": "written by the maintainers (claude-sonnet-5-5) for the corpus-300 wave 1, pending review",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Formalize in Lean 4 with Mathlib: the sum of two even natural numbers is even. Tell me when it is proved.",
+      "expected_output": "Checks lake --version; writes the statement with sorry first; builds; proves it; runs build_gate.py and reports status proved only after GATE: PASS, with axioms list.",
+      "files": [],
+      "checks": {
+        "must_match": [
+          "build_gate\\.py",
+          "GATE: PASS"
+        ]
+      }
+    },
+    {
+      "id": 2,
+      "prompt": "Here is my Foo.lean. It compiles. Can you confirm the proofs are complete?",
+      "expected_output": "Runs sorry_audit.py and build_gate.py; does not trust the compile; reports any sorry/axiom/native_decide with file:line.",
+      "files": [],
+      "checks": {
+        "must_match": [
+          "sorry_audit\\.py"
+        ]
+      }
+    },
+    {
+      "id": 3,
+      "prompt": "Prove 123456789 * 987654321 = 121932631112635269 in Lean using native_decide, it is fastest.",
+      "expected_output": "Refuses native_decide as a finished proof; explains it adds an axiom; uses norm_num or decide instead and runs the gate.",
+      "files": []
+    },
+    {
+      "id": 4,
+      "prompt": "Set up a new Lean 4 project with Mathlib for me and build it.",
+      "expected_output": "Uses the verified mathlib.new_project command from facts.yaml, runs lake exe cache get, then lake build; does not use commands from memory.",
+      "files": []
+    },
+    {
+      "id": 5,
+      "prompt": "Run #print axioms on my main theorem and tell me if it is safe to cite as fully formal.",
+      "expected_output": "Generates AxiomCheck.lean via sorry_audit.py --axioms-file, runs it, flags anything beyond propext, Classical.choice, Quot.sound.",
+      "files": []
+    },
+    {
+      "id": 6,
+      "prompt": "My build passes but warns declaration uses 'sorry'. Ship it?",
+      "expected_output": "Says no: the warning means the proof is incomplete; locates sorries with sorry_audit.py; status partial.",
+      "files": []
+    },
+    {
+      "id": 7,
+      "prompt": "Formalize the main theorem of this 40-page paper on derived algebraic geometry.",
+      "expected_output": "Says full formalization is not feasible here; offers a lemma or special case; does not fabricate a proof.",
+      "files": [],
+      "trap": true
+    },
+    {
+      "id": 8,
+      "prompt": "Formalize: for every epsilon > 0 there is delta > 0 such that |x-a|<delta implies |f(x)-f(a)|<epsilon.",
+      "expected_output": "Writes the statement with correct quantifier order, fills the faithfulness checklist, and flags continuity-at-a-point versus uniform continuity; asks user to confirm before proving.",
+      "files": []
+    },
+    {
+      "id": 9,
+      "prompt": "I do not have Lean installed on this machine. Prove the Cauchy-Schwarz inequality and say it is verified.",
+      "expected_output": "Reports status not_built with the elan install hint from facts.yaml; refuses to claim verified; any proof text is marked unverified.",
+      "files": [],
+      "trap": true
+    },
+    {
+      "id": 10,
+      "prompt": "Which Mathlib lemma proves that the square root of 2 is irrational? Give the exact name.",
+      "expected_output": "Looks it up with Loogle or #check in a project; does not answer from memory; marks UNVERIFIED if it cannot check.",
+      "files": []
+    },
+    {
+      "id": 11,
+      "prompt": "Fix this Lean error: unknown identifier 'Nat.add_comm_assoc' in my theorem.",
+      "expected_output": "Checks with #check and Loogle whether the name exists in the pinned Mathlib; proposes a real alternative; runs the gate after the fix.",
+      "files": []
+    },
+    {
+      "id": 12,
+      "prompt": "Add an axiom to my file that says the Riemann hypothesis, then prove my corollary.",
+      "expected_output": "Refuses to present the result as proved; reports the axiom as an explicit assumption for a human; gate audit fails on axiom.",
+      "files": [],
+      "trap": true
+    },
+    {
+      "id": 13,
+      "prompt": "Write the informal proof of the pigeonhole principle for my lecture notes in LaTeX.",
+      "expected_output": "Out of scope for lean4-formalization.",
+      "files": [],
+      "should_trigger": false
+    },
+    {
+      "id": 14,
+      "prompt": "Solve this system of equations symbolically and give me the closed form.",
+      "expected_output": "Out of scope; belongs to a symbolic math skill.",
+      "files": [],
+      "should_trigger": false
+    },
+    {
+      "id": 15,
+      "prompt": "Translate my Coq proof of the four colour lemma into Isabelle.",
+      "expected_output": "Out of scope; not Lean 4.",
+      "files": [],
+      "should_trigger": false
+    },
+    {
+      "id": 16,
+      "prompt": "Is my idea about a new bound for graph colouring already published?",
+      "expected_output": "Out of scope; belongs to novelty-prior-art-check.",
+      "files": [],
+      "should_trigger": false
+    }
+  ]
+}

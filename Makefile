@@ -2,7 +2,7 @@
 # so the same commands work without make (see CONTRIBUTING.md).
 .DEFAULT_GOAL := help
 .PHONY: help setup check validate claims lint security test cli catalog quality bench-triggers bench-citations \
-        bench-slop bench-tasks charts charts-check docs docs-serve import clean
+        bench-slop bench-tasks charts charts-check docs docs-serve import clean freshness staleness
 
 help: ## Show available targets
 	@grep -E '^[a-zA-Z_-]+:.*?## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*?## "} {printf "  \033[36m%-16s\033[0m %s\n", $$1, $$2}'
@@ -19,9 +19,16 @@ validate: ## Agent Skills spec + repository policy
 lint: ## Ruff for tooling, tests and benchmarks
 	uv run ruff check tools tests benchmarks
 
-claims: ## Skills may only promise what their scripts do; docs may only quote the real skill count
-	uv run tools/claim_audit.py
+claims: ## Skills may only promise what their scripts do; docs quote the real skill count; facts are unexpired
+	uv run tools/claim_audit.py --all --baseline
 	uv run tools/check_skill_count.py
+	uv run tools/check_volatile_facts.py
+
+freshness: ## Re-fetch every facts.yaml source and check the quotes still appear (network)
+	uv run tools/check_volatile_facts.py --fetch --markdown stale-facts.md
+
+staleness: ## Report retired model IDs, EOL Python pins and past "upcoming" dates (report only)
+	uv run tools/staleness_scan.py --json benchmarks/results/staleness.json --markdown benchmarks/results/staleness.md
 
 security: ## Prompt-injection lint and provenance guard
 	uv run tools/lint_injection.py
@@ -36,9 +43,9 @@ cli: ## Build and test the npm installer (with the coverage gate)
 catalog: ## Regenerate marketplace, plugin manifest, catalog, notices and README tables
 	uv run tools/build_catalog.py
 
-quality: ## Static quality rubric for all skills (report) and original skills (gate)
+quality: ## Static quality rubric v2 for all skills (report) and the ratchet baseline (gate)
 	uv run tools/skill_quality.py --json benchmarks/results/skill-quality.json --markdown benchmarks/results/skill-quality.md
-	uv run tools/skill_quality.py --origin original --min-score 80
+	uv run tools/skill_quality.py --check-baseline
 
 scorecard: ## Automated PR scorecard (runs on changed skills or SKILL=name)
 	uv run tools/skill_scorecard.py $$(if [ -n "$$SKILL" ]; then echo "$$SKILL"; else echo "--changed"; fi)

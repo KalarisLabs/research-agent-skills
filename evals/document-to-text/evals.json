@@ -1,0 +1,96 @@
+{
+  "skill_name": "document-to-text",
+  "provenance": "merged in wave-0 consolidation from liteparse: generated (claude-sonnet-5-5), pending review; markitdown: generated (claude-sonnet-5-5), pending review",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "How do I get word-level bounding boxes out of a PDF locally? No cloud APIs please.",
+      "expected_output": "Uses liteparse locally (Python parse or `lit parse --format json`) and explains the JSON output has per-page text_items with x/y/width/height coordinates. Notes processing is fully local and mentions --no-ocr for born-digital PDFs.",
+      "files": [],
+      "origin_skill": "liteparse"
+    },
+    {
+      "id": 2,
+      "prompt": "I have a folder of ~300 scanned supplementary PDFs in ./supp_pdfs/ from a proteomics project. Some are image-only scans and OCR is crawling. I need layout-preserved JSON for each, written to ./parsed/, and only pages 5-12 of each since that's where the methods are. What should I run, and how do I speed it up?",
+      "expected_output": "Recommends `lit batch-parse` with --recursive/--extension and a JSON output format, restricts pages via target_pages, and uses num_workers for parallel OCR. Advises --no-ocr for born-digital files, adjusting dpi, and runs a small test batch first.",
+      "files": [],
+      "origin_skill": "liteparse"
+    },
+    {
+      "id": 3,
+      "prompt": "I'm building a RAG system over my lab's papers, and I want to highlight the exact region of the page where an answer came from, and also show a vision model the page image alongside it. How should I set up the ingestion?",
+      "expected_output": "Proposes liteparse JSON parsing (text_items with bounding boxes) combined with page PNG screenshots for the same pages. Explains how to map the bboxes to the rendered pages for citation grounding, and that this runs locally.",
+      "files": [],
+      "origin_skill": "liteparse"
+    },
+    {
+      "id": 4,
+      "prompt": "Convert these 40 PDFs, a few Word docs, and an EPUB of a textbook into clean Markdown so I can feed them to an LLM for summarization.",
+      "expected_output": "(Handled inside the merged skill via its references.) Does not use liteparse because it produces no Markdown and does not support EPUB. Recommends the markitdown skill for Markdown conversion.",
+      "files": [],
+      "should_trigger": true,
+      "better_skill": "markitdown",
+      "origin_skill": "liteparse"
+    },
+    {
+      "id": 5,
+      "prompt": "Merge these three PDF chapters into one file, then rotate the pages of the last one by 90 degrees and add a watermark.",
+      "expected_output": "Does not use liteparse, since this is PDF manipulation rather than text extraction. Points to the pdf skill (merge, rotate, watermark).",
+      "files": [],
+      "should_trigger": false,
+      "origin_skill": "liteparse"
+    },
+    {
+      "id": 6,
+      "prompt": "How do I turn a .docx into markdown with python? Want it clean for feeding to an LLM.",
+      "expected_output": "Recommends MarkItDown with the docx extra installed, and shows convert_local() reading result.markdown (not the deprecated text_content). Notes that the output is meant for LLM ingestion and not for visual fidelity.",
+      "files": [],
+      "origin_skill": "markitdown"
+    },
+    {
+      "id": 7,
+      "prompt": "I have ~300 PDFs in ./lit/ named like Smith_2025_CRISPR-screens.pdf and I need them as .md files for a RAG index. I want each one to record where it came from, and ideally they'd be grouped by year. Some are scans, though. What's the cleanest way to do this on Windows?",
+      "expected_output": "Uses the bundled literature helper/batch conversion with local PDF conversion, YAML front matter provenance, and year organization inferred from the filenames. Warns that built-in PDF conversion does not OCR scanned pages and offers markitdown-ocr (configured through the Python API) or Azure options, with user approval before sending content externally. Suggests writing with -o for UTF-8 on Windows and checking quality of the output.",
+      "files": [],
+      "origin_skill": "markitdown"
+    },
+    {
+      "id": 8,
+      "prompt": "My web backend receives uploaded report files as raw bytes (no filename on disk). I need to extract their text as markdown for a summarizer, and I'm worried about untrusted content. What should I do?",
+      "expected_output": "Recommends convert_stream() with a binary seekable io.BytesIO and StreamInfo hints (extension/mimetype) rather than convert() or convert_uri(). Advises treating the converted markdown as untrusted data (prompt injection), and mentions that non-seekable streams are fully buffered into memory.",
+      "files": [],
+      "origin_skill": "markitdown"
+    },
+    {
+      "id": 9,
+      "prompt": "I need the bounding box coordinates for every text block on page 3 of this PDF so I can highlight them in a viewer.",
+      "expected_output": "(Handled inside the merged skill via its references.) Recognizes that this needs spatial/layout output, which MarkItDown does not provide, and directs the user to LiteParse (a layout-aware parser) for bounding boxes.",
+      "files": [],
+      "should_trigger": true,
+      "better_skill": "liteparse",
+      "origin_skill": "markitdown"
+    },
+    {
+      "id": 10,
+      "prompt": "Merge these three PDFs into a single file and then split off pages 5-8 into a separate document.",
+      "expected_output": "Identifies this as PDF merge/split manipulation, not Markdown conversion, and uses the pdf skill instead of MarkItDown.",
+      "files": [],
+      "should_trigger": false,
+      "origin_skill": "markitdown"
+    },
+    {
+      "id": 11,
+      "prompt": "Merge these three PDF chapters into one file and add page numbers.",
+      "expected_output": "Uses a PDF editing skill (merge and stamp); no text or Markdown conversion is needed.",
+      "files": [],
+      "should_trigger": false
+    },
+    {
+      "id": 12,
+      "prompt": "Fill in the fields of this PDF application form for me.",
+      "expected_output": "Treats this as PDF form filling and uses the pdf skill; no extraction pipeline.",
+      "files": [],
+      "should_trigger": false
+    }
+  ]
+}

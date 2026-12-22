@@ -11,6 +11,7 @@ Exit code 1 if any error (or any warning with --strict).
 from __future__ import annotations
 
 import argparse
+import datetime as dt
 import json
 import re
 import sys
@@ -35,23 +36,57 @@ MAX_FILE_BYTES = 2 * 1024 * 1024
 MAX_SKILL_BYTES = 15 * 1024 * 1024
 STRUCTURED_METADATA_KEYS = {"openclaw"}  # harness-specific nested metadata
 TEXT_EXT = {
-    ".md", ".txt", ".py", ".json", ".yaml", ".yml", ".toml", ".csv", ".tsv", ".tex", ".sty", ".cls",
-    ".bst", ".bib", ".sh", ".js", ".mjs", ".ts", ".html", ".css", ".r", ".jl", ".sql", ".ipynb",
-    ".mplstyle", ".cfg", ".ini", ".xml", ".xsd", ".svg",
+    ".md",
+    ".txt",
+    ".py",
+    ".lean",
+    ".json",
+    ".yaml",
+    ".yml",
+    ".toml",
+    ".csv",
+    ".tsv",
+    ".tex",
+    ".sty",
+    ".cls",
+    ".bst",
+    ".bib",
+    ".sh",
+    ".js",
+    ".mjs",
+    ".ts",
+    ".html",
+    ".css",
+    ".r",
+    ".jl",
+    ".sql",
+    ".ipynb",
+    ".mplstyle",
+    ".cfg",
+    ".ini",
+    ".xml",
+    ".xsd",
+    ".svg",
 }
 BINARY_EXT = {".png", ".jpg", ".jpeg", ".gif", ".pdf", ".webp"}
 EXTENSIONLESS_OK = {"LICENSE", "Makefile", ".gitignore", "NOTICE"}
 LINK_RE = re.compile(r"\[[^\]]*\]\(([^)\s]+)(?:\s+\"[^\"]*\")?\)")
-GENERIC_USERS = (r"(?:user|username|you|your_?username|me|name|runner|ubuntu|ec2-user|root|jovyan|"
-                 r"dnanexus|unsloth)\b")
-ABS_PATH_RE = re.compile(rf"(?<![\w/.])(?:[A-Za-z]:\\Users\\(?!{GENERIC_USERS})[^\\\s]+|"
-                         rf"/home/(?!{GENERIC_USERS})[a-z][\w-]+/|/Users/(?!{GENERIC_USERS})[A-Za-z][\w-]+/)", re.I)
+GENERIC_USERS = (
+    r"(?:user|username|you|your_?username|me|name|runner|ubuntu|ec2-user|root|jovyan|"
+    r"dnanexus|unsloth)\b"
+)
+ABS_PATH_RE = re.compile(
+    rf"(?<![\w/.])(?:[A-Za-z]:\\Users\\(?!{GENERIC_USERS})[^\\\s]+|"
+    rf"/home/(?!{GENERIC_USERS})[a-z][\w-]+/|/Users/(?!{GENERIC_USERS})[A-Za-z][\w-]+/)",
+    re.I,
+)
 CODE_RE = re.compile(r"```.*?```|~~~.*?~~~|`[^`\n]*`", re.S)
 
 
 @dataclass
 class Report:
     """Report."""
+
     errors: list[str] = field(default_factory=list)
     warnings: list[str] = field(default_factory=list)
 
@@ -109,9 +144,95 @@ def check_eval_floor(skill_dir: Path, rep: Report, originals: set[str], baseline
     near = sum(1 for e in evals if isinstance(e, dict) and e.get("should_trigger") is False)
     if len(evals) >= MIN_EVALS and near >= MIN_NEAR_MISSES:
         return
-    msg = (f"has {len(evals)} evals / {near} near-misses; "
-           f"script-backed skills need >= {MIN_EVALS} / >= {MIN_NEAR_MISSES}")
+    msg = (
+        f"has {len(evals)} evals / {near} near-misses; script-backed skills need >= {MIN_EVALS} / >= {MIN_NEAR_MISSES}"
+    )
     (rep.warn if sid in baseline else rep.err)(sid, msg)
+
+
+EVAL_KEYS = {
+    "id",
+    "prompt",
+    "expected_output",
+    "files",
+    "should_trigger",
+    "better_skill",
+    "follow_up",
+    "checks",
+    "near_miss",
+    "origin_skill",
+    "trap",
+}
+_CHECKS_MOD = None
+
+
+def _checks_module():
+    """benchmarks/task_evals/checks.py, which owns the vocabulary of deterministic checks."""
+    global _CHECKS_MOD
+    if _CHECKS_MOD is None:
+        import importlib.util  # noqa: PLC0415
+
+        path = ROOT / "benchmarks" / "task_evals" / "checks.py"
+        spec = importlib.util.spec_from_file_location("task_eval_checks", path)
+        _CHECKS_MOD = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(_CHECKS_MOD)  # type: ignore[union-attr]
+    return _CHECKS_MOD
+
+
+def check_eval_suite(path: Path, sid: str, rep: Report) -> None:
+    """Schema of evals/<skill>/evals.json, including the optional `checks`, `files` and `trap` fields.
+
+    files: paths relative to evals/<skill>/ (fixtures normally live in evals/<skill>/files/); must exist.
+    checks: the vocabulary of benchmarks/task_evals/checks.py.
+    trap: true marks a task whose correct answer is to decline (graded by not_found_expected).
+    """
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except (ValueError, OSError):
+        rep.err(sid, f"{path.name} is not valid JSON")
+        return
+    if not isinstance(data, dict) or not isinstance(data.get("evals"), list):
+        rep.err(sid, "evals.json needs an 'evals' list")
+        return
+    if data.get("skill_name") != sid:
+        rep.err(sid, f"evals.json skill_name '{data.get('skill_name')}' must be '{sid}'")
+    base, seen = path.parent.resolve(), set()
+    for i, ev in enumerate(data["evals"]):
+        where = f"evals.json eval {ev.get('id', i) if isinstance(ev, dict) else i}"
+        if not isinstance(ev, dict):
+            rep.err(sid, f"{where}: must be an object")
+            continue
+        if ev.get("id") in seen:
+            rep.err(sid, f"{where}: duplicate id")
+        seen.add(ev.get("id"))
+        if not isinstance(ev.get("id"), (int, str)) or isinstance(ev.get("id"), bool):
+            rep.err(sid, f"{where}: 'id' must be an integer or string")
+        if not isinstance(ev.get("prompt"), str) or not ev["prompt"].strip():
+            rep.err(sid, f"{where}: 'prompt' must be a non-empty string")
+        if not isinstance(ev.get("expected_output", ""), str):
+            rep.err(sid, f"{where}: 'expected_output' must be a string")
+        for key in ("should_trigger", "follow_up", "trap"):
+            if key in ev and not isinstance(ev[key], bool):
+                rep.err(sid, f"{where}: '{key}' must be true or false")
+        if "better_skill" in ev and not isinstance(ev["better_skill"], str):
+            rep.err(sid, f"{where}: 'better_skill' must be a string")
+        for key in sorted(set(ev) - EVAL_KEYS):
+            rep.warn(sid, f"{where}: unknown key '{key}'")
+        files = ev.get("files", [])
+        if not isinstance(files, list) or not all(isinstance(f, str) for f in files):
+            rep.err(sid, f"{where}: 'files' must be a list of paths")
+        else:
+            for rel in files:
+                target = (base / rel).resolve()
+                if not target.is_relative_to(base):
+                    rep.err(sid, f"{where}: file '{rel}' escapes evals/{sid}/")
+                elif not target.is_file():
+                    rep.err(sid, f"{where}: file '{rel}' not found under evals/{sid}/")
+        if "checks" in ev:
+            for msg in _checks_module().schema_errors(ev["checks"]):
+                rep.err(sid, f"{where}: {msg}")
+        if ev.get("trap") and ev.get("should_trigger") is False:
+            rep.err(sid, f"{where}: a trap is a task for this skill, so it cannot be a near miss")
 
 
 def check_frontmatter(skill_dir: Path, meta: dict, rep: Report, categories: set[str]) -> None:
@@ -163,9 +284,51 @@ def check_frontmatter(skill_dir: Path, meta: dict, rep: Report, categories: set[
     for required in ("version", "maintainer"):
         if not md.get(required):
             rep.err(sid, f"metadata.{required} is required")
+    check_lifecycle_metadata(sid, md, rep, skill_dir.parent)
     if not str(md.get("tags", "")).strip():
-        rep.warn(sid, "metadata.tags is empty (comma-separated search tags; "
-                      "adapted skills: third_party/tag-overrides.yaml)")
+        rep.warn(
+            sid, "metadata.tags is empty (comma-separated search tags; adapted skills: third_party/tag-overrides.yaml)"
+        )
+
+
+STATUSES = ("active", "deprecated")
+
+
+def check_lifecycle_metadata(sid: str, md: dict, rep: Report, skills_root: Path, today: dt.date | None = None) -> None:
+    """Check the skill-standard lifecycle keys: last-reviewed, review-interval-days, status, superseded-by."""
+    today = today or dt.date.today()
+    reviewed = md.get("last-reviewed")
+    date = None
+    if reviewed is not None:
+        try:
+            if not isinstance(reviewed, str) or not re.fullmatch(r"\d{4}-\d{2}-\d{2}", reviewed):
+                raise ValueError
+            date = dt.date.fromisoformat(reviewed)
+        except ValueError:
+            rep.err(sid, f"metadata.last-reviewed '{reviewed}' must be a quoted date 'YYYY-MM-DD'")
+        else:
+            if date > today:
+                rep.err(sid, f"metadata.last-reviewed {reviewed} is in the future")
+    interval = md.get("review-interval-days")
+    days = None
+    if interval is not None:
+        if isinstance(interval, str) and interval.isdigit() and int(interval) > 0:
+            days = int(interval)
+        else:
+            rep.err(sid, f"metadata.review-interval-days '{interval}' must be a quoted positive integer, e.g. '180'")
+    if date and days and (today - date).days > days:
+        rep.warn(sid, f"review overdue: last-reviewed {date} + {days} days")
+    status = md.get("status")
+    if status is not None and status not in STATUSES:
+        rep.err(sid, f"metadata.status '{status}' must be one of: {', '.join(STATUSES)}")
+    successor = md.get("superseded-by")
+    if successor is not None:
+        if not isinstance(successor, str) or not (skills_root / successor / "SKILL.md").is_file():
+            rep.err(sid, f"metadata.superseded-by '{successor}' does not name an existing skill")
+        elif successor == sid:
+            rep.err(sid, "metadata.superseded-by cannot name the skill itself")
+        if status != "deprecated":
+            rep.warn(sid, "metadata.superseded-by is set but metadata.status is not 'deprecated'")
 
 
 def check_files(skill_dir: Path, rep: Report) -> None:
@@ -195,6 +358,9 @@ def check_files(skill_dir: Path, rep: Report) -> None:
         except UnicodeDecodeError:
             rep.err(sid, f"{rel}: text files must be UTF-8")
             continue
+        if path.read_bytes().startswith(b"\xef\xbb\xbf"):
+            rep.err(sid, f"{rel}: UTF-8 BOM is not allowed (breaks YAML frontmatter detection); save without BOM")
+            continue
         m = ABS_PATH_RE.search(text)
         if m:
             rep.warn(sid, f"{rel}: machine-specific absolute path '{m.group(0)}'")
@@ -217,8 +383,14 @@ def check_files(skill_dir: Path, rep: Report) -> None:
         rep.err(sid, f"skill folder is {total // 1024 // 1024} MiB (max {MAX_SKILL_BYTES // 1024 // 1024} MiB)")
 
 
-def validate_skill(skill_dir: Path, rep: Report, categories: set[str], baseline: set[str],
-                   originals: set[str] | None = None, eval_baseline: set[str] | None = None) -> None:
+def validate_skill(
+    skill_dir: Path,
+    rep: Report,
+    categories: set[str],
+    baseline: set[str],
+    originals: set[str] | None = None,
+    eval_baseline: set[str] | None = None,
+) -> None:
     """Validate skill."""
     sid = skill_dir.name
     skill_md = skill_dir / "SKILL.md"
@@ -239,6 +411,9 @@ def validate_skill(skill_dir: Path, rep: Report, categories: set[str], baseline:
     if not body.strip():
         rep.err(sid, "SKILL.md body is empty")
     check_files(skill_dir, rep)
+    eval_file = ROOT / "evals" / sid / "evals.json"
+    if eval_file.is_file():
+        check_eval_suite(eval_file, sid, rep)
     if originals is not None:
         check_eval_floor(skill_dir, rep, originals, eval_baseline or set())
 

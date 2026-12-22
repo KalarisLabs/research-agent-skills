@@ -36,7 +36,6 @@ In Claude Code you can also add the marketplace with `/plugin marketplace add Ka
 
 ## Related
 
-- [`qdrant-vector-search`](/skills/qdrant-vector-search)
 - [Skills for machine learning research](/fields/machine-learning)
 
 ## Full playbook

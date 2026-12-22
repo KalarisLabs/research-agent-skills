@@ -1,18 +1,18 @@
 ---
 title: "systems-paper-writing — AI agent skill for research writing"
-description: "Provides paragraph-level structural blueprints for 10-12 page systems papers targeting OSDI, SOSP, ASPLOS, NSDI, and EuroSys."
-keywords: ["Systems Paper Writing", "OSDI", "SOSP", "ASPLOS", "NSDI", "EuroSys", "Structural Blueprint", "Academic Writing", "LaTeX"]
+description: "Plan, draft and check a systems paper (OSDI, SOSP, NSDI, ASPLOS, EuroSys) with page budgets per section, paragraph-level blueprints, writing patterns, an…"
+keywords: ["systems papers", "OSDI", "SOSP", "NSDI", "ASPLOS", "EuroSys", "page budget", "evaluation", "blueprint", "LaTeX"]
 ---
 
 # `systems-paper-writing`
 
-**Category:** [research-writing](/skills#research-writing) · **License:** MIT · **Version:** 1.1.0
+**Category:** [research-writing](/skills#research-writing) · **License:** MIT · **Version:** 2.0
 
-**Tags:** Systems Paper Writing, OSDI, SOSP, ASPLOS, NSDI, EuroSys, Structural Blueprint, Academic Writing, LaTeX
+**Tags:** systems papers, OSDI, SOSP, NSDI, ASPLOS, EuroSys, page budget, evaluation, blueprint, LaTeX
 
 ## When to use it
 
-Provides paragraph-level structural blueprints for 10-12 page systems papers targeting OSDI, SOSP, ASPLOS, NSDI, and EuroSys. Covers page budgets per section, writing patterns (gap analysis, observation-driven, contribution list, thesis formula), evaluation structure, venue checklists, reviewer guidelines, deadlines, and LaTeX templates for OSDI, NSDI, ASPLOS, and SOSP. Use when planning the section and page layout of a systems paper. Use when drafting an introduction, motivation, design, or evaluation section. Use when checking a draft against venue page limits and a pre-submission checklist. Use when anticipating how systems reviewers will assess a paper. Use when looking up conference formats or deadlines. For NeurIPS/ICML/ICLR papers or citation verification, use ml-paper-writing instead.
+Plan, draft and check a systems paper (OSDI, SOSP, NSDI, ASPLOS, EuroSys) with page budgets per section, paragraph-level blueprints, writing patterns, an evaluation structure and a pre-submission checklist, using only the authors' own measurements and venue limits read from references/facts.yaml. Use when the user says "OSDI paper", "SOSP paper", "NSDI submission", "ASPLOS paper", "EuroSys", "systems paper intro", "design section", "evaluation section for a systems paper", "page budget", or "systems reviewers". Not for ML venues; use ml-paper-writing instead. Not for HCI; use hci-paper-writing. Not for citation checking; use citation-verification.
 
 ## Example requests
 
@@ -36,8 +36,11 @@ In Claude Code you can also add the marketplace with `/plugin marketplace add Ka
 
 ## Related
 
+- [`hci-paper-writing`](/skills/hci-paper-writing)
 - [`ml-paper-writing`](/skills/ml-paper-writing)
-- [`research-grants`](/skills/research-grants)
+- [`scientific-writing`](/skills/scientific-writing)
+- [`citation-verification`](/skills/citation-verification)
+- [`rebuttal-and-response-to-reviewers`](/skills/rebuttal-and-response-to-reviewers)
 - [`venue-templates`](/skills/venue-templates)
 - [Write a research paper with AI](/guides/write-a-research-paper)
 

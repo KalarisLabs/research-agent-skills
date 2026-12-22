@@ -1,0 +1,99 @@
+{
+  "skill_name": "mixed-effects-models",
+  "provenance": "generated (claude-sonnet-5-5), pending review",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Reaction times measured daily for 18 subjects over 10 days. Fit a model of reaction on days that accounts for subjects.",
+      "expected_output": "Runs check_design.py first, fits random intercept and slope for Days by Subject, reports converged/singular, variance components and fixed effects from script output.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "My lmer says boundary (singular) fit. Is the random slope effect zero then?",
+      "expected_output": "Explains singular means variance at boundary, not proof of zero; follows the simplification order (drop correlation, then smallest slope), logs each change, never claims a null random effect.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "I have only 3 hospitals. Should hospital be a random effect?",
+      "expected_output": "Warns fewer than 5 levels gives unreliable variance estimates per the glmm FAQ; proposes fixed effect or user confirmation.",
+      "files": []
+    },
+    {
+      "id": 4,
+      "prompt": "Binary pass/fail outcome nested in 12 schools and no R installed. Run it with the Python tool.",
+      "expected_output": "Refuses the Gaussian fallback for a binary outcome; reports not-run with the glmer/glmmTMB install hint.",
+      "files": [],
+      "trap": true
+    },
+    {
+      "id": 5,
+      "prompt": "Compare models with and without the interaction using the REML fits and a likelihood ratio test.",
+      "expected_output": "Flags that fixed-effect comparisons need ML fits, refits with --ml / REML=FALSE, then refits final with REML.",
+      "files": []
+    },
+    {
+      "id": 6,
+      "prompt": "Give me a p-value for each fixed effect; I have 15 participants.",
+      "expected_output": "Notes the Python fallback gives Wald z only; recommends R lmerTest with Kenward-Roger/Satterthwaite per facts.yaml; discloses the df method.",
+      "files": []
+    },
+    {
+      "id": 7,
+      "prompt": "What is the ICC for my random-slope model?",
+      "expected_output": "Explains a single ICC applies only to random-intercept-only structures; reports the intercept-only ICC with its label or says not applicable.",
+      "files": []
+    },
+    {
+      "id": 8,
+      "prompt": "Students nested in classes nested in schools; what random effects formula?",
+      "expected_output": "Uses nested random intercepts (school/class) after check_design.py reports nested structure; states formula in words.",
+      "files": []
+    },
+    {
+      "id": 9,
+      "prompt": "Treatment was assigned to whole classrooms. Add a random slope for treatment by classroom.",
+      "expected_output": "Refuses: treatment is constant within classroom so the slope is not estimable; keeps random intercept.",
+      "files": []
+    },
+    {
+      "id": 10,
+      "prompt": "Tell me the current lme4 version and the default df method in lmerTest.",
+      "expected_output": "Reads facts.yaml, re-checks CRAN page if expired, marks [UNVERIFIED] on failed lookup; does not answer from memory.",
+      "files": []
+    },
+    {
+      "id": 11,
+      "prompt": "Combine the effect sizes from 20 published trials into one pooled estimate.",
+      "expected_output": "Not this skill: pooling summary statistics belongs to meta-analysis.",
+      "files": [],
+      "should_trigger": false,
+      "better_skill": "meta-analysis"
+    },
+    {
+      "id": 12,
+      "prompt": "Fit a hierarchical model in Stan with weakly informative priors and check divergences.",
+      "expected_output": "Not this skill: Bayesian workflow belongs to bayesian-workflow-stan.",
+      "files": [],
+      "should_trigger": false,
+      "better_skill": "bayesian-workflow-stan"
+    },
+    {
+      "id": 13,
+      "prompt": "How many schools do I need to detect an ICC-adjusted effect of 0.2 with 80% power?",
+      "expected_output": "Not this skill: power planning belongs to statistical-power.",
+      "files": [],
+      "should_trigger": false,
+      "better_skill": "statistical-power"
+    },
+    {
+      "id": 14,
+      "prompt": "Run a simple OLS regression of income on education with robust SEs.",
+      "expected_output": "Not this skill: independent observations belong to statsmodels.",
+      "files": [],
+      "should_trigger": false,
+      "better_skill": "statsmodels"
+    }
+  ]
+}

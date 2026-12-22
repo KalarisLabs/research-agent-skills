@@ -37,7 +37,6 @@ In Claude Code you can also add the marketplace with `/plugin marketplace add Ka
 ## Related
 
 - [`benchling-integration`](/skills/benchling-integration)
-- [`omero-integration`](/skills/omero-integration)
 - [Skills for biology and bioinformatics](/fields/biology)
 
 ## Full playbook

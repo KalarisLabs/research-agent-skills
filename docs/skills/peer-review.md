@@ -12,7 +12,7 @@ keywords: ["peer review", "manuscript review", "reporting guidelines", "academic
 
 ## When to use it
 
-Prepare evidence-bounded, constructive peer-review drafts and structured manuscript assessments. Use for authorized review of scientific manuscripts, protocols, preprints, or research proposals; reporting-guideline selection; claim–evidence checks; methods, statistics, reproducibility, ethics, figure/table, and citation critique; or revision-response planning.
+Prepare evidence-bounded, constructive peer-review drafts and structured manuscript assessments. Use for authorized review of scientific manuscripts, protocols, preprints, or research proposals; reporting-guideline selection; claim–evidence checks; methods, statistics, reproducibility, ethics, figure/table, and citation critique; or revision-response planning. Also covers the former scholar-evaluation skill: qualitative developmental review of scholarly works and low-stakes rubric audits (never for ranking people).
 
 ## Example requests
 
@@ -36,14 +36,14 @@ In Claude Code you can also add the marketplace with `/plugin marketplace add Ka
 
 ## Related
 
+- [`hci-paper-writing`](/skills/hci-paper-writing)
+- [`paper-card`](/skills/paper-card)
 - [`cell-press`](/skills/cell-press)
 - [`citation-verification`](/skills/citation-verification)
 - [`reproducibility-statement`](/skills/reproducibility-statement)
 - [`scientific-writing`](/skills/scientific-writing)
 - [`rebuttal-and-response-to-reviewers`](/skills/rebuttal-and-response-to-reviewers)
-- [`scientific-brainstorming`](/skills/scientific-brainstorming)
-- [`scientific-critical-thinking`](/skills/scientific-critical-thinking)
-- [`systematic-review-prisma`](/skills/systematic-review-prisma)
+- [`research-grants`](/skills/research-grants)
 - [Write a research paper with AI](/guides/write-a-research-paper)
 
 ## Full playbook

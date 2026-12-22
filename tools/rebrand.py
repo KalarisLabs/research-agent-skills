@@ -214,7 +214,7 @@ def rebrand_skill(skill_dir: Path, name: str, category: str) -> None:
             text = path.read_bytes().decode("utf-8")  # no newline translation: CRLF is normalized below
         except UnicodeDecodeError:
             continue
-        new = text.replace("\r\n", "\n")
+        new = text.replace("\r\n", "\n").removeprefix("\ufeff")  # a BOM breaks frontmatter detection
         if path.suffix == ".md":
             new = strip_sections(new, PROMO_SECTION_HEADINGS)
             new = strip_marketing(new)

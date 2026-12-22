@@ -12,7 +12,7 @@ keywords: ["lab hardware", "CAD", "3D printing", "microfluidics", "open hardware
 
 ## When to use it
 
-Design custom laboratory hardware as parametric build123d models and export fabrication-ready STEP, STL, and DXF files - microfluidic chips and molds, optomechanical mounts and breadboard adapters, cuvette and microplate holders, tube racks, animal-behavior rigs, and 3D-printed instrument fixtures. Use when a research task needs a physical part that must mate with standardized labware, an optical table, a cage system, or a printer, CNC, or laser process.
+Design custom laboratory hardware as parametric build123d models and export fabrication-ready STEP, STL, and DXF files - microfluidic chips and molds, optomechanical mounts and breadboard adapters, cuvette and microplate holders, tube racks, animal-behavior rigs, and 3D-printed instrument fixtures. Use when a research task needs a physical part that must mate with standardized labware, an optical table, a cage system, or a printer, CNC, or laser process. Also covers the former fictiv skill: ordering custom parts from the Fictiv manufacturing web app (CAD upload, DFM feedback, quoting, checkout).
 
 ## Example requests
 
@@ -36,7 +36,6 @@ In Claude Code you can also add the marketplace with `/plugin marketplace add Ka
 
 ## Related
 
-- [`fictiv`](/skills/fictiv)
 - [Skills for biology and bioinformatics](/fields/biology)
 
 ## Full playbook

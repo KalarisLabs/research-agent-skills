@@ -23,6 +23,9 @@ export interface SkillEntry {
   path: string;
   has_scripts: boolean;
   tags: string[];
+  /** Present and "deprecated" when the skill was replaced; `superseded_by` names the replacement. */
+  status?: string;
+  superseded_by?: string;
 }
 
 export interface Catalog {
@@ -30,6 +33,10 @@ export interface Catalog {
   version: string;
   categories: { id: string; description: string; count: number }[];
   skills: SkillEntry[];
+  /** Old skill name -> replacement, from third_party/aliases.yaml. */
+  aliases?: Record<string, string>;
+  /** Removed skill name -> reason, from the `deprecated:` section of third_party/aliases.yaml. */
+  removed?: Record<string, string>;
 }
 
 export interface Source {

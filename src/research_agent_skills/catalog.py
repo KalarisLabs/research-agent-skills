@@ -23,6 +23,8 @@ class SkillEntry:
     path: str = ""
     has_scripts: bool = False
     origin: str = "adapted"
+    status: str = "active"
+    superseded_by: str = ""
 
 
 @dataclass
@@ -72,14 +74,33 @@ class Catalog:
                 path=s.get("path", f"skills/{s['name']}"),
                 has_scripts=s.get("has_scripts", False),
                 origin=s.get("origin", "adapted"),
+                status=s.get("status", "active"),
+                superseded_by=s.get("superseded_by", ""),
             )
             for s in data.get("skills", [])
         ]
+        self.aliases: dict[str, str] = dict(data.get("aliases", {}))
+        self.removed: dict[str, str] = dict(data.get("removed", {}))
         self._by_name: dict[str, SkillEntry] = {s.name: s for s in self.skills}
+        self.notices: list[str] = []
 
     def get_skill(self, name: str) -> SkillEntry | None:
         """Get skill."""
         return self._by_name.get(name)
+
+    def resolve(self, name: str) -> tuple[SkillEntry | None, str]:
+        """Resolve a name that may be an alias (merged/renamed) or a deprecated skill.
+
+        Returns (entry, notice). The notice is empty unless the name was redirected.
+        """
+        entry = self._by_name.get(name)
+        target = self.aliases.get(name, "") if entry is None else (
+            entry.superseded_by if entry.status == "deprecated" else "")
+        nxt = self._by_name.get(target) if target else None
+        if nxt is not None and nxt.status != "deprecated":
+            why = "deprecated" if entry else "merged or renamed"
+            return nxt, f"'{name}' was {why}; installing '{target}' instead"
+        return entry, ""
 
     def search(self, query: str) -> list[SkillEntry]:
         """Search."""
@@ -88,6 +109,8 @@ class Catalog:
             return self.skills
         results: list[tuple[int, SkillEntry]] = []
         for s in self.skills:
+            if s.status == "deprecated":
+                continue
             score = 0
             if q == s.name:
                 score += 100
@@ -112,15 +135,20 @@ class Catalog:
         all_skills: bool = False,
     ) -> list[SkillEntry]:
         """Select."""
+        active = [s for s in self.skills if s.status != "deprecated"]
         if all_skills:
-            return list(self.skills)
+            return active
 
         chosen: dict[str, SkillEntry] = {}
         for n in names or []:
-            s = self.get_skill(n)
+            s, notice = self.resolve(n)
             if not s:
+                if n in self.removed:
+                    raise ValueError(f"skill '{n}' was removed: {self.removed[n]}")
                 raise ValueError(f"unknown skill '{n}' (try: research-agent-skills search {n})")
-            chosen[n] = s
+            if notice:
+                self.notices.append(notice)
+            chosen[s.name] = s
 
         cats = set(categories or [])
         for b in bundles or []:
@@ -139,7 +167,7 @@ class Catalog:
             if not any(cat.id == c for cat in self.categories):
                 known_cats = ", ".join(c_obj.id for c_obj in self.categories)
                 raise ValueError(f"unknown category '{c}'. Known: {known_cats}")
-            for s in self.skills:
+            for s in active:
                 if s.category == c:
                     chosen[s.name] = s
 

@@ -37,7 +37,6 @@ In Claude Code you can also add the marketplace with `/plugin marketplace add Ka
 ## Related
 
 - [`dask`](/skills/dask)
-- [`nanogpt`](/skills/nanogpt)
 - [`pathml`](/skills/pathml)
 - [`polars`](/skills/polars)
 - [`ray-train`](/skills/ray-train)

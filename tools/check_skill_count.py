@@ -46,8 +46,8 @@ def real_count() -> int:
 
 
 def is_stale(n: int, count: int) -> bool:
-    """True for a number just below the real total (a former total), not a subset size."""
-    return count - WINDOW <= n < count
+    """True for a former total: just below the real total, or anywhere above it (a subset cannot exceed it)."""
+    return count - WINDOW <= n < count or n > count
 
 
 def in_scope(rel: str, lines: list[str]) -> list[int]:

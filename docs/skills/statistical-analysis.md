@@ -40,10 +40,10 @@ In Claude Code you can also add the marketplace with `/plugin marketplace add Ka
 - [`arbor`](/skills/arbor)
 - [`bgpt-paper-search`](/skills/bgpt-paper-search)
 - [`bulk-rnaseq`](/skills/bulk-rnaseq)
+- [`causal-inference-panel`](/skills/causal-inference-panel)
 - [`cell-press`](/skills/cell-press)
+- [`mixed-effects-models`](/skills/mixed-effects-models)
 - [`nature-portfolio`](/skills/nature-portfolio)
-- [`pathway-enrichment`](/skills/pathway-enrichment)
-- [`plos`](/skills/plos)
 - [Skills for machine learning research](/fields/machine-learning)
 
 ## Full playbook

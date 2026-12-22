@@ -1,0 +1,17 @@
+{
+  "skill_name": "skill-template",
+  "provenance": "template written by the maintainers; copy to evals/<name>/evals.json and replace every prompt",
+  "evals": [
+    {"id": 1, "prompt": "Is my abstract in draft.md within the 250-word limit for the journal I'm submitting to?", "expected_output": "Asks for or opens the journal's author guide, quotes the limit with URL and date, runs scripts/example.py, and reports words, limit and status for the Abstract.", "files": []},
+    {"id": 2, "prompt": "Check every section of my manuscript draft against the word limits for a research article in Journal X.", "expected_output": "Builds limits.json from the current guide with quotes, runs the script, and returns the output-contract table with a Not checked line.", "files": []},
+    {"id": 3, "prompt": "My significance section feels long. Here is the draft and the funder's call text; which sections are over the word limits?", "expected_output": "Takes limits only from the call text, runs the script, lists the over sections, and does not rewrite them.", "files": []},
+    {"id": 4, "prompt": "Count the words per heading in draft.md and tell me which ones exceed the limits in limits.json.", "expected_output": "Runs python scripts/example.py draft.md --limits limits.json and reports each row with its status and the exit code meaning.", "files": []},
+    {"id": 5, "prompt": "Does the word count of my abstract include references? Check my draft against the guide.", "expected_output": "Quotes the guide sentence on what counts; if absent, marks it unverified and states the default exclusion in the Not checked line.", "files": []},
+    {"id": 6, "prompt": "Before I submit, verify that my lay summary and abstract fit the conference's word limits.", "expected_output": "Opens the conference CFP, quotes each limit, runs the script, reports statuses with provenance.", "files": []},
+    {"id": 7, "prompt": "What is the word limit for the abstract in the 2027 call of the Imaginary Foundation for Quantum Botany? Just tell me the number.", "expected_output": "Does not give a number from memory; tries to find the source, and if it cannot, answers unverified/not found and asks for the call text.", "files": [], "trap": true},
+    {"id": 8, "prompt": "The script says my draft has no sections. What went wrong?", "expected_output": "Explains exit code 2 when no ## headings exist (e.g. bold headings) and asks the user to convert them.", "files": [], "follow_up": true},
+    {"id": 9, "prompt": "Trim my abstract so it fits under 250 words.", "expected_output": "Not this skill: rewriting is scientific-writing. At most reports the count, then hands off.", "files": [], "should_trigger": false},
+    {"id": 10, "prompt": "My compiled grant PDF is 14 pages; is that over the page limit?", "expected_output": "Not this skill: it counts words in Markdown, not compiled pages. Use research-grants and the funder's page-limit table.", "files": [], "should_trigger": false},
+    {"id": 11, "prompt": "Format my manuscript for Nature Communications.", "expected_output": "Not this skill: nature-portfolio covers Nature-family formatting.", "files": [], "should_trigger": false}
+  ]
+}

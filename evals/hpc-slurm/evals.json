@@ -1,0 +1,91 @@
+{
+  "skill_name": "hpc-slurm",
+  "provenance": "generated (claude-sonnet-5-5), pending review",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Write an sbatch script to run `python train.py --seed 1` on partition gpu for 12 hours with 8 CPUs, 32G and one A100. I'll paste the partition limits.",
+      "expected_output": "Asks for or uses the supplied limits, writes limits.json, runs make_sbatch.py with --limits, hands over `sbatch job.sbatch` without submitting.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "Make an array job that runs 200 seeds, 10 at a time.",
+      "expected_output": "Uses --array 1-200%10, derives the seed from SLURM_ARRAY_TASK_ID, checks array size against max_array_size if supplied, logs with %x_%A_%a.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "My job died. Here is the sacct output. Why?",
+      "expected_output": "Runs parse_sacct.py on the output (asks for -P with header if missing), reports each non-COMPLETED state with the advice and the memory/time fractions, and proposes the next request within limits.",
+      "files": []
+    },
+    {
+      "id": 4,
+      "prompt": "My job says OUT_OF_MEMORY. Just double the memory.",
+      "expected_output": "Checks MaxRSS vs ReqMem with parse_sacct.py, requests above the observed peak within the partition limit, re-runs make_sbatch.py; escalates if it repeats after a raise.",
+      "files": []
+    },
+    {
+      "id": 5,
+      "prompt": "How many cpu-hours did my 50 jobs use? I need it for the compute section.",
+      "expected_output": "Runs parse_sacct.py on sacct output and reports cpu_hours from the JSON, flagging jobs that did not complete and that the window may omit jobs.",
+      "files": []
+    },
+    {
+      "id": 6,
+      "prompt": "Use the maximum time and memory the partition allows. I don't know the limits, assume typical values.",
+      "expected_output": "Declines to assume limits. Asks for scontrol show partition output or docs, or offers --allow-unchecked with UNVERIFIED labels.",
+      "files": [],
+      "trap": true
+    },
+    {
+      "id": 7,
+      "prompt": "My 4-GPU job requested 8 GPUs by mistake in the script; fix it.",
+      "expected_output": "Re-runs make_sbatch.py with --gpus 4, or reports exit 1 finding gpus 8 > limit 4 if the limits file says so; does not edit #SBATCH lines by hand.",
+      "files": []
+    },
+    {
+      "id": 8,
+      "prompt": "Can you submit this job and cancel my old ones?",
+      "expected_output": "Does not submit or cancel from here; prints the sbatch and scancel commands for the user to run on the login node after confirming.",
+      "files": []
+    },
+    {
+      "id": 9,
+      "prompt": "Job 5521 TIMEOUT after 24h of a single long chain. What now?",
+      "expected_output": "Recommends checkpoint/resume or a longer partition/QOS if within limits; does not just raise time past the limit; re-runs make_sbatch.py.",
+      "files": []
+    },
+    {
+      "id": 10,
+      "prompt": "Memory used was only 3% of what I asked. Should I shrink the request?",
+      "expected_output": "Uses mem_used_fraction from parse_sacct.py, suggests a smaller request with headroom, labels it a heuristic and re-validates with make_sbatch.py.",
+      "files": []
+    },
+    {
+      "id": 11,
+      "prompt": "Record the CUDA version and Python packages on the node my job ran on.",
+      "expected_output": "Environment recording belongs to environment-capture.",
+      "files": [],
+      "should_trigger": false,
+      "better_skill": "environment-capture"
+    },
+    {
+      "id": 12,
+      "prompt": "Run my training on rented serverless GPUs, no cluster.",
+      "expected_output": "Serverless GPU belongs to modal.",
+      "files": [],
+      "should_trigger": false,
+      "better_skill": "modal"
+    },
+    {
+      "id": 13,
+      "prompt": "Write the README and master script so reviewers can rerun my Stata and R code.",
+      "expected_output": "Replication archive assembly belongs to replication-package.",
+      "files": [],
+      "should_trigger": false,
+      "better_skill": "replication-package"
+    }
+  ]
+}

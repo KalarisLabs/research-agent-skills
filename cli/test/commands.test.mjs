@@ -81,6 +81,37 @@ test("list, search and categories read the catalog", async () => {
   await assert.rejects(run(home, ["search", ...src]), /usage: research-agent-skills search/);
 });
 
+test("update retires an old name once its replacement is installed", async () => {
+  const home = freshHome();
+  const proj = join(home, "proj");
+  mkdirSync(proj);
+  const flags = ["--harness", "claude-code", "--project"];
+  const oldCheckout = join(base, "checkout-old");
+  writeCheckout(oldCheckout);
+  await run(home, ["install", "beta-skill", "--source", oldCheckout, ...flags], proj);
+  const skills = join(proj, ".claude", "skills");
+  assert.ok(existsSync(join(skills, "beta-skill", "SKILL.md")));
+
+  // Release N+1 merges beta-skill into alpha-skill.
+  const merged = join(base, "checkout-merged");
+  writeCheckout(merged);
+  const next = { ...catalog, version: "10.0.0", aliases: { "beta-skill": "alpha-skill" },
+    skills: catalog.skills.filter((s) => s.name !== "beta-skill") };
+  writeFileSync(join(merged, "catalog", "skills.json"), JSON.stringify(next));
+
+  const dry = await run(home, ["update", "--dry-run", "--source", merged, ...flags], proj);
+  assert.match(dry.out, /would remove retired beta-skill/);
+  assert.ok(existsSync(join(skills, "beta-skill")), "dry run must keep the old copy");
+  assert.ok(!existsSync(join(skills, "alpha-skill")), "dry run must not install the replacement");
+
+  const upd = await run(home, ["update", "--source", merged, ...flags], proj);
+  assert.match(upd.out, /removed retired beta-skill/);
+  assert.ok(existsSync(join(skills, "alpha-skill", "SKILL.md")));
+  assert.ok(!existsSync(join(skills, "beta-skill")), "old managed folder must be removed");
+  const lock = JSON.parse(readFileSync(join(skills, ".research-agent-skills.lock.json"), "utf8"));
+  assert.deepEqual(Object.keys(lock.skills), ["alpha-skill"]);
+});
+
 test("install, installed, doctor, update and uninstall for a project", async () => {
   const home = freshHome();
   const proj = join(home, "proj");

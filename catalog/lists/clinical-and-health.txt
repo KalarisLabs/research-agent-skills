@@ -1,7 +1,9 @@
 clinical-decision-support
 clinical-reports
+deidentification-anonymization
 histolab
+irb-ethics-application
 pathml
 pydicom
 pyhealth
-treatment-plans
+reporting-guidelines-checker

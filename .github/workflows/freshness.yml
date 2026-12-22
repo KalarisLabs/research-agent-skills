@@ -1,0 +1,61 @@
+name: Volatile facts freshness
+
+# Weekly: re-fetch the source of every fact in skills/*/references/facts.yaml and check the quoted text is still
+# there. Keeps one open issue labelled `stale-facts` up to date, and closes it when everything is current.
+
+on:
+  schedule:
+    - cron: "23 6 * * 1"
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: ${{ github.workflow }}
+  cancel-in-progress: false
+
+jobs:
+  facts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: step-security/harden-runner@2729a7c62761011636927c1fdd6ae297c79cf96c # v2.24.1
+        with:
+          egress-policy: audit
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          enable-cache: true
+      - name: Install tooling
+        run: uv sync --locked
+      - id: check
+        name: Fetch sources and check quotes
+        run: |
+          set +e
+          uv run tools/check_volatile_facts.py --fetch --fail-on-warn \
+            --markdown stale-facts.md --json stale-facts.json
+          echo "exit_code=$?" >> "$GITHUB_OUTPUT"
+      - name: Open, update or close the tracking issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EXIT_CODE: ${{ steps.check.outputs.exit_code }}
+        run: |
+          gh label create stale-facts --description "Reported by the weekly volatile-facts check" --color fbca04 --force
+          existing=$(gh issue list --label stale-facts --state open --json number --jq '.[0].number')
+          if [ "$EXIT_CODE" != "0" ]; then
+            if [ -n "$existing" ]; then gh issue edit "$existing" --body-file stale-facts.md
+            else gh issue create --title "Stale volatile facts" --label stale-facts --body-file stale-facts.md; fi
+          elif [ -n "$existing" ]; then
+            gh issue close "$existing" --comment "All volatile facts are current as of this run."
+          fi
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: stale-facts
+          path: stale-facts.*
+          if-no-files-found: ignore

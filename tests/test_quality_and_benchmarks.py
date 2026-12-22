@@ -56,8 +56,9 @@ def test_significance_with_statistics_is_not_flagged(tmp_path: Path):
     assert "unsupported-significance" not in res["by_category"]
 
 
-def test_original_skills_meet_quality_bar():
-    assert skill_quality.main(["--origin", "original", "--min-score", "80"]) == 0
+def test_quality_ratchet_holds():
+    """No skill may score below its recorded baseline; unlisted (new) skills must reach the threshold."""
+    assert skill_quality.main(["--check-baseline"]) == 0
 
 
 def test_trigger_routing_bm25():

@@ -1,4 +1,6 @@
 aeon
+bayesian-workflow-stan
+causal-inference-panel
 dask
 datalad
 exploratory-data-analysis
@@ -6,6 +8,8 @@ get-available-resources
 hugging-science
 lamindb
 matlab
+meta-analysis
+mixed-effects-models
 modal
 networkx
 optimize-for-gpu
@@ -14,6 +18,7 @@ pufferlib
 pymc
 pymoo
 pytorch-lightning
+r-tidyverse-analysis
 scikit-learn
 scikit-survival
 shap
@@ -26,5 +31,4 @@ timesfm-forecasting
 torch-geometric
 transformers
 umap-learn
-vaex
 zarr-python

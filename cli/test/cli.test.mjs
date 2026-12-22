@@ -8,7 +8,7 @@ import { gzipSync } from "node:zlib";
 import { parseArgs } from "../dist/cli.js";
 import { updateTaggedSection, configureHarness, autoConfigureAll } from "../dist/configure.js";
 import { harnesses, resolveHarnesses, targetDirs } from "../dist/harness.js";
-import { installSkills, readLock, selectSkills, uninstallSkills, verifyInstall } from "../dist/install.js";
+import { resolveSkillName, installSkills, readLock, selectSkills, uninstallSkills, verifyInstall } from "../dist/install.js";
 import { TOOLS } from "../dist/mcp.js";
 import { parseSums, sha256 } from "../dist/source.js";
 import { extractEntries, readTar, safeJoin } from "../dist/tar.js";
@@ -195,3 +195,24 @@ test("mcp: defines expected tools with valid json schemas", () => {
 });
 
 
+
+test("aliases and deprecated skills redirect to the replacement", () => {
+  const sk = (name, extra = {}) => ({ name, description: "d", category: "x", version: "1", license: "MIT", path: `skills/${name}`, has_scripts: false, tags: [], ...extra });
+  const catalog = {
+    name: "t", version: "1", categories: [{ id: "x", description: "", count: 3 }],
+    aliases: { gone: "new" },
+    skills: [sk("new"), sk("old", { status: "deprecated", superseded_by: "new" }), sk("other")],
+  };
+  const notes = [];
+  const note = (m) => notes.push(m);
+  assert.deepEqual(selectSkills(catalog, { names: ["gone"] }, note).map((s) => s.name), ["new"]);
+  assert.deepEqual(selectSkills(catalog, { names: ["old"] }, note).map((s) => s.name), ["new"]);
+  assert.equal(notes.length, 2);
+  assert.match(notes[0], /'gone' was merged or renamed/);
+  assert.deepEqual(selectSkills(catalog, { all: true }).map((s) => s.name), ["new", "other"]);
+  assert.deepEqual(selectSkills(catalog, { categories: ["x"] }).map((s) => s.name), ["new", "other"]);
+  assert.throws(() => selectSkills(catalog, { names: ["nope"] }, note), /unknown skill 'nope'/);
+  assert.equal(resolveSkillName(catalog, "other").notice, undefined);
+  const withRemoved = { ...catalog, removed: { vaex: "covered by polars and dask" } };
+  assert.throws(() => selectSkills(withRemoved, { names: ["vaex"] }, note), /skill 'vaex' was removed: covered by polars and dask/);
+});

@@ -6,13 +6,13 @@ keywords: ["geospatial", "remote sensing", "Earth observation", "satellite image
 
 # `geomaster`
 
-**Category:** [physical-sciences](/skills#physical-sciences) · **License:** MIT · **Version:** 1.3
+**Category:** [physical-sciences](/skills#physical-sciences) · **License:** MIT · **Version:** 1.3 · **Includes scripts**
 
 **Tags:** geospatial, remote sensing, Earth observation, satellite imagery, GIS
 
 ## When to use it
 
-Provides geospatial and Earth observation workflows using GeoPandas, Rasterio, GDAL, Xarray, Shapely, Laspy, PDAL, Google Earth Engine, and STAC/Planetary Computer, covering Sentinel, Landsat, MODIS, SAR and hyperspectral imagery, spectral indices, terrain and network analysis, point clouds, COGs, CRS handling, and spatial ML, with code in Python, R, Julia, JavaScript, C++, Java, Go, and Rust. Use when computing NDVI or other indices from satellite imagery, when running vector overlays, reprojection, or spatial statistics on shapefiles, GeoJSON, or GeoPackage data, when searching STAC catalogs and reading cloud-optimized GeoTIFFs, when classifying land cover or training ML models on Earth observation data, or when doing terrain, hydrology, or point cloud analysis. Not for general non-spatial data analysis or tabular ML.
+Provides geospatial and Earth observation workflows using GeoPandas, Rasterio, GDAL, Xarray, Shapely, Laspy, PDAL, Google Earth Engine, and STAC/Planetary Computer, covering Sentinel, Landsat, MODIS, SAR and hyperspectral imagery, spectral indices, terrain and network analysis, point clouds, COGs, CRS handling, and spatial ML, with code in Python, R, Julia, JavaScript, C++, Java, Go, and Rust. Use when computing NDVI or other indices from satellite imagery, when running vector overlays, reprojection, or spatial statistics on shapefiles, GeoJSON, or GeoPackage data, when searching STAC catalogs and reading cloud-optimized GeoTIFFs, when classifying land cover or training ML models on Earth observation data, or when doing terrain, hydrology, or point cloud analysis. Not for general non-spatial data analysis or tabular ML. Also covers the former geopandas skill: GeoPandas GeoDataFrame CRS reprojection, geometry validity, sjoin and overlay audits, GeoParquet/GeoPackage export.
 
 ## Example requests
 

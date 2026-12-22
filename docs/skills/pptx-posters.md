@@ -37,7 +37,6 @@ In Claude Code you can also add the marketplace with `/plugin marketplace add Ka
 ## Related
 
 - [`latex-posters`](/skills/latex-posters)
-- [`presenting-conference-talks`](/skills/presenting-conference-talks)
 - [`scientific-slides`](/skills/scientific-slides)
 
 ## Full playbook

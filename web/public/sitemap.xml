@@ -101,16 +101,6 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://skills.kalarislabs.com/skills/audiocraft-audio-generation</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://skills.kalarislabs.com/skills/autogpt-agents</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
     <loc>https://skills.kalarislabs.com/skills/autoresearch</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
@@ -121,12 +111,7 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://skills.kalarislabs.com/skills/awq-quantization</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://skills.kalarislabs.com/skills/axolotl</loc>
+    <loc>https://skills.kalarislabs.com/skills/bayesian-workflow-stan</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -161,17 +146,12 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://skills.kalarislabs.com/skills/blip-2-vision-language</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://skills.kalarislabs.com/skills/brainstorming-research-ideas</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
     <loc>https://skills.kalarislabs.com/skills/bulk-rnaseq</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://skills.kalarislabs.com/skills/causal-inference-panel</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -182,11 +162,6 @@
   </url>
   <url>
     <loc>https://skills.kalarislabs.com/skills/cellxgene-census</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://skills.kalarislabs.com/skills/chroma</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -216,17 +191,12 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://skills.kalarislabs.com/skills/clip</loc>
+    <loc>https://skills.kalarislabs.com/skills/cloud-gpu-orchestration</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://skills.kalarislabs.com/skills/cobrapy</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://skills.kalarislabs.com/skills/consciousness-council</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -241,17 +211,17 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://skills.kalarislabs.com/skills/creative-thinking-for-research</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://skills.kalarislabs.com/skills/crewai-multi-agent</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
     <loc>https://skills.kalarislabs.com/skills/dask</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://skills.kalarislabs.com/skills/data-and-software-papers</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://skills.kalarislabs.com/skills/data-management-sharing-plan</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -271,6 +241,11 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://skills.kalarislabs.com/skills/dataset-deposit</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://skills.kalarislabs.com/skills/deepchem</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
@@ -286,12 +261,12 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://skills.kalarislabs.com/skills/depmap</loc>
+    <loc>https://skills.kalarislabs.com/skills/deidentification-anonymization</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://skills.kalarislabs.com/skills/dhdna-profiler</loc>
+    <loc>https://skills.kalarislabs.com/skills/depmap</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -301,12 +276,12 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://skills.kalarislabs.com/skills/distributed-llm-pretraining-torchtitan</loc>
+    <loc>https://skills.kalarislabs.com/skills/dnanexus-integration</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://skills.kalarislabs.com/skills/dnanexus-integration</loc>
+    <loc>https://skills.kalarislabs.com/skills/document-to-text</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -316,7 +291,17 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://skills.kalarislabs.com/skills/efficient-sequence-architectures</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://skills.kalarislabs.com/skills/elsevier-cas</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://skills.kalarislabs.com/skills/environment-capture</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -336,11 +321,6 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://skills.kalarislabs.com/skills/evaluating-cosmos-policy</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
     <loc>https://skills.kalarislabs.com/skills/evaluating-llms-harness</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
@@ -351,12 +331,7 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://skills.kalarislabs.com/skills/exa-search</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://skills.kalarislabs.com/skills/experiment-tracking-swanlab</loc>
+    <loc>https://skills.kalarislabs.com/skills/experiment-tracking</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -371,22 +346,7 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://skills.kalarislabs.com/skills/faiss</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://skills.kalarislabs.com/skills/fictiv</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://skills.kalarislabs.com/skills/fine-tuning-openvla-oft</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://skills.kalarislabs.com/skills/fine-tuning-serving-openpi</loc>
+    <loc>https://skills.kalarislabs.com/skills/fellowship-applications</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -421,12 +381,12 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://skills.kalarislabs.com/skills/generate-image</loc>
+    <loc>https://skills.kalarislabs.com/skills/funder-opportunity-search</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://skills.kalarislabs.com/skills/geniml</loc>
+    <loc>https://skills.kalarislabs.com/skills/generate-image</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -446,11 +406,6 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://skills.kalarislabs.com/skills/geopandas</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
     <loc>https://skills.kalarislabs.com/skills/get-available-resources</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
@@ -461,22 +416,7 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://skills.kalarislabs.com/skills/gguf-quantization</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
     <loc>https://skills.kalarislabs.com/skills/ginkgo-cloud-lab</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://skills.kalarislabs.com/skills/gptq</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://skills.kalarislabs.com/skills/grpo-rl-training</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -486,7 +426,7 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://skills.kalarislabs.com/skills/guidance</loc>
+    <loc>https://skills.kalarislabs.com/skills/hci-paper-writing</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -496,7 +436,7 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://skills.kalarislabs.com/skills/hqq-quantization</loc>
+    <loc>https://skills.kalarislabs.com/skills/hpc-slurm</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -507,16 +447,6 @@
   </url>
   <url>
     <loc>https://skills.kalarislabs.com/skills/huggingface-accelerate</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://skills.kalarislabs.com/skills/huggingface-tokenizers</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://skills.kalarislabs.com/skills/hypogenic</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -536,17 +466,12 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://skills.kalarislabs.com/skills/implementing-llms-litgpt</loc>
+    <loc>https://skills.kalarislabs.com/skills/interview-transcription-diarization</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://skills.kalarislabs.com/skills/infographics</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://skills.kalarislabs.com/skills/instructor</loc>
+    <loc>https://skills.kalarislabs.com/skills/irb-ethics-application</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -571,22 +496,7 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://skills.kalarislabs.com/skills/lambda-labs-gpu-cloud</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
     <loc>https://skills.kalarislabs.com/skills/lamindb</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://skills.kalarislabs.com/skills/langchain</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://skills.kalarislabs.com/skills/langsmith-observability</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -601,7 +511,7 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://skills.kalarislabs.com/skills/liteparse</loc>
+    <loc>https://skills.kalarislabs.com/skills/lean4-formalization</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -616,22 +526,42 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://skills.kalarislabs.com/skills/llama-factory</loc>
+    <loc>https://skills.kalarislabs.com/skills/llm-app-frameworks</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://skills.kalarislabs.com/skills/llamaguard</loc>
+    <loc>https://skills.kalarislabs.com/skills/llm-compression</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://skills.kalarislabs.com/skills/llamaindex</loc>
+    <loc>https://skills.kalarislabs.com/skills/llm-finetuning-frontends</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://skills.kalarislabs.com/skills/llava</loc>
+    <loc>https://skills.kalarislabs.com/skills/llm-guardrails</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://skills.kalarislabs.com/skills/llm-observability</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://skills.kalarislabs.com/skills/llm-pretraining-at-scale</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://skills.kalarislabs.com/skills/llm-rl-frameworks</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://skills.kalarislabs.com/skills/llm-serving</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -641,22 +571,7 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://skills.kalarislabs.com/skills/mamba-architecture</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
     <loc>https://skills.kalarislabs.com/skills/markdown-mermaid-writing</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://skills.kalarislabs.com/skills/market-research-reports</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://skills.kalarislabs.com/skills/markitdown</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -681,7 +596,12 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://skills.kalarislabs.com/skills/miles-rl-training</loc>
+    <loc>https://skills.kalarislabs.com/skills/meta-analysis</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://skills.kalarislabs.com/skills/mixed-effects-models</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -696,27 +616,12 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://skills.kalarislabs.com/skills/mlflow</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
     <loc>https://skills.kalarislabs.com/skills/modal</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://skills.kalarislabs.com/skills/modal-serverless-gpu</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
     <loc>https://skills.kalarislabs.com/skills/model-merging</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://skills.kalarislabs.com/skills/model-pruning</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -756,16 +661,6 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://skills.kalarislabs.com/skills/nemo-evaluator-sdk</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://skills.kalarislabs.com/skills/nemo-guardrails</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
     <loc>https://skills.kalarislabs.com/skills/networkx</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
@@ -787,6 +682,11 @@
   </url>
   <url>
     <loc>https://skills.kalarislabs.com/skills/nnsight-remote-interpretability</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://skills.kalarislabs.com/skills/novelty-prior-art-check</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -816,11 +716,6 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://skills.kalarislabs.com/skills/openrlhf-training</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
     <loc>https://skills.kalarislabs.com/skills/opentrons-integration</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
@@ -832,11 +727,6 @@
   </url>
   <url>
     <loc>https://skills.kalarislabs.com/skills/optimizing-attention-flash</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://skills.kalarislabs.com/skills/outlines</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -862,16 +752,6 @@
   </url>
   <url>
     <loc>https://skills.kalarislabs.com/skills/paperclip</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://skills.kalarislabs.com/skills/paperzilla</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://skills.kalarislabs.com/skills/parallel-web</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -906,17 +786,7 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://skills.kalarislabs.com/skills/phoenix-observability</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://skills.kalarislabs.com/skills/pi-agent</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://skills.kalarislabs.com/skills/pinecone</loc>
+    <loc>https://skills.kalarislabs.com/skills/perspective-and-commentary</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -941,17 +811,17 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://skills.kalarislabs.com/skills/policy-brief</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://skills.kalarislabs.com/skills/pptx-posters</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://skills.kalarislabs.com/skills/presenting-conference-talks</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://skills.kalarislabs.com/skills/prompt-guard</loc>
+    <loc>https://skills.kalarislabs.com/skills/preregistration-osf</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -1026,11 +896,6 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://skills.kalarislabs.com/skills/pytorch-lightning-distributed</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
     <loc>https://skills.kalarislabs.com/skills/pyvene-interventions</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
@@ -1041,22 +906,22 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://skills.kalarislabs.com/skills/qdrant-vector-search</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
     <loc>https://skills.kalarislabs.com/skills/qiskit</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://skills.kalarislabs.com/skills/quantizing-models-bitsandbytes</loc>
+    <loc>https://skills.kalarislabs.com/skills/qualitative-coding</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://skills.kalarislabs.com/skills/qutip</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://skills.kalarislabs.com/skills/r-tidyverse-analysis</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -1086,7 +951,22 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://skills.kalarislabs.com/skills/registered-reports</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://skills.kalarislabs.com/skills/relsa-severity-assessment</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://skills.kalarislabs.com/skills/replication-package</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://skills.kalarislabs.com/skills/reporting-guidelines-checker</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -1106,6 +986,11 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://skills.kalarislabs.com/skills/research-ideation</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://skills.kalarislabs.com/skills/research-knowledge-graph</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
@@ -1121,12 +1006,17 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://skills.kalarislabs.com/skills/rowan</loc>
+    <loc>https://skills.kalarislabs.com/skills/resource-allocation-proposals</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://skills.kalarislabs.com/skills/rwkv-architecture</loc>
+    <loc>https://skills.kalarislabs.com/skills/robot-vla-policies</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://skills.kalarislabs.com/skills/rowan</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -1136,17 +1026,7 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://skills.kalarislabs.com/skills/scholar-evaluation</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
     <loc>https://skills.kalarislabs.com/skills/science-aaas</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://skills.kalarislabs.com/skills/scientific-brainstorming</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -1216,42 +1096,12 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://skills.kalarislabs.com/skills/sentencepiece</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://skills.kalarislabs.com/skills/serving-llms-vllm</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://skills.kalarislabs.com/skills/sglang</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
     <loc>https://skills.kalarislabs.com/skills/shap</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://skills.kalarislabs.com/skills/simpo-training</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
     <loc>https://skills.kalarislabs.com/skills/simpy</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://skills.kalarislabs.com/skills/skypilot-multi-cloud-orchestration</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://skills.kalarislabs.com/skills/slime-rl-training</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -1276,12 +1126,12 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://skills.kalarislabs.com/skills/stable-diffusion-image-generation</loc>
+    <loc>https://skills.kalarislabs.com/skills/statistical-analysis</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://skills.kalarislabs.com/skills/statistical-analysis</loc>
+    <loc>https://skills.kalarislabs.com/skills/statistical-consistency-check</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -1292,6 +1142,11 @@
   </url>
   <url>
     <loc>https://skills.kalarislabs.com/skills/statsmodels</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://skills.kalarislabs.com/skills/structured-llm-output</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -1316,12 +1171,7 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://skills.kalarislabs.com/skills/tensorboard</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://skills.kalarislabs.com/skills/tensorrt-llm</loc>
+    <loc>https://skills.kalarislabs.com/skills/thesis-proposal</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -1336,6 +1186,11 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://skills.kalarislabs.com/skills/tokenizers</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://skills.kalarislabs.com/skills/torch-geometric</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
@@ -1346,27 +1201,12 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://skills.kalarislabs.com/skills/torchforge-rl-training</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://skills.kalarislabs.com/skills/training-llms-megatron</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
     <loc>https://skills.kalarislabs.com/skills/transformer-lens-interpretability</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://skills.kalarislabs.com/skills/transformers</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://skills.kalarislabs.com/skills/treatment-plans</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -1386,17 +1226,12 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://skills.kalarislabs.com/skills/unsloth</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
     <loc>https://skills.kalarislabs.com/skills/usfiscaldata</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://skills.kalarislabs.com/skills/vaex</loc>
+    <loc>https://skills.kalarislabs.com/skills/vector-search</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -1406,7 +1241,7 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://skills.kalarislabs.com/skills/verl-rl-training</loc>
+    <loc>https://skills.kalarislabs.com/skills/vision-language-models</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -1416,7 +1251,7 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://skills.kalarislabs.com/skills/weights-and-biases</loc>
+    <loc>https://skills.kalarislabs.com/skills/web-research-apis</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>

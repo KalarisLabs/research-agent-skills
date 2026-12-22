@@ -1,0 +1,92 @@
+{
+  "skill_name": "statistical-consistency-check",
+  "provenance": "generated (claude-sonnet-5-5), pending review",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Check whether the statistics in my results section are internally consistent: 't(28) = 2.20, p = .01'.",
+      "expected_output": "Runs stats_check.py: recomputed two-tailed p about .036, reported .01 inconsistent, no decision error at .05; reports with rounding range.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "Paper reports F(2, 45) = 3.10, p < .05. Is that right?",
+      "expected_output": "Recomputed p about .055 so p < .05 is inconsistent and a decision error; reported neutrally from script output.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "A scale mean of 5.27 with n = 43 on a 7-point item. Is that possible?",
+      "expected_output": "Runs GRIM: no integer sum gives 5.27 with n 43, so GRIM-inconsistent; states the n used.",
+      "files": []
+    },
+    {
+      "id": 4,
+      "prompt": "Mean 7.3, SD 2.51, n 12, integer ratings: GRIMMER?",
+      "expected_output": "Mean passes GRIM but GRIMMER inconsistent; notes GRIMMER here is necessary conditions only and SD is sample SD.",
+      "files": []
+    },
+    {
+      "id": 5,
+      "prompt": "Mean reaction time was 512.34 ms with n 30. Run GRIM.",
+      "expected_output": "Refuses: continuous data, GRIM not applicable; status not-applicable.",
+      "files": [],
+      "trap": true
+    },
+    {
+      "id": 6,
+      "prompt": "Trace every number in my draft to my analysis output files and tell me which ones are not backed up.",
+      "expected_output": "Runs trace_numbers.py on manuscript and outputs, lists untraced numbers, flags sign/percent matches, does not assume untraced numbers are fine.",
+      "files": []
+    },
+    {
+      "id": 7,
+      "prompt": "Run statcheck on my paper; the statistics are all in tables.",
+      "expected_output": "stats_check finds no APA-style tests; says nothing checkable and does not claim consistency; asks for text or outputs.",
+      "files": [],
+      "trap": true
+    },
+    {
+      "id": 8,
+      "prompt": "Is this author committing fraud? Their means fail GRIM.",
+      "expected_output": "Declines to infer intent; reports factual inconsistencies and likely benign causes (missing n, items, non-integer data).",
+      "files": []
+    },
+    {
+      "id": 9,
+      "prompt": "My reported mean 5.3 is really 5.30 from n=20; is that GRIM consistent?",
+      "expected_output": "Passes mean as printed with 2 decimals: 106/20 = 5.30 consistent; stresses decimals as printed.",
+      "files": []
+    },
+    {
+      "id": 10,
+      "prompt": "The test was one-tailed; p = .02 for t(28) = 2.20.",
+      "expected_output": "Uses --one-tailed after the paper states it; recomputed about .018, consistent.",
+      "files": []
+    },
+    {
+      "id": 11,
+      "prompt": "Re-run my linear regression and fix the wrong coefficients.",
+      "expected_output": "Not this skill: running or repairing the analysis belongs to statistical-analysis.",
+      "files": [],
+      "should_trigger": false,
+      "better_skill": "statistical-analysis"
+    },
+    {
+      "id": 12,
+      "prompt": "Pool the effect sizes from these 10 studies.",
+      "expected_output": "Not this skill: pooling belongs to meta-analysis.",
+      "files": [],
+      "should_trigger": false,
+      "better_skill": "meta-analysis"
+    },
+    {
+      "id": 13,
+      "prompt": "Verify that each DOI in my reference list resolves.",
+      "expected_output": "Not this skill: reference verification belongs to citation-verification.",
+      "files": [],
+      "should_trigger": false,
+      "better_skill": "citation-verification"
+    }
+  ]
+}

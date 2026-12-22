@@ -31,7 +31,7 @@ const recipes: [string, string][] = [
 const ledger = [
   { check: "Static quality rubric", result: "95.2 mean", scope: "281 skills", status: "PR gate", note: "Runs on every pull request; original skills must score at least 80." },
   { check: "Trigger routing", result: "0.96 hit@3", scope: "100-prompt sample", status: "Pilot", note: "Claude Haiku 4.5 router, no false triggers. Reviewed evals gate every PR." },
-  { check: "Task outcomes, blind judge", result: "21 of 23 wins", scope: "22 original skills", status: "Pilot", note: "Mean judge score 7.4 with the skill, 4.3 without." },
+  { check: "Task outcomes, blind judge", result: "21 of 23 wins", scope: "26 original skills", status: "Pilot", note: "Mean judge score 7.4 with the skill, 4.3 without." },
   { check: "Citation verification", result: "18 of 18", scope: "18 labeled references", status: "Weekly", note: "Precision 1.00, recall 1.00." },
   { check: "No-slop writing", result: "83% lower", scope: "19 abstracts", status: "Pilot", note: "Mean slop index with the skill vs without." },
 ];

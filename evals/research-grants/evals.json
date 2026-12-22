@@ -1,39 +1,114 @@
 {
   "skill_name": "research-grants",
-  "provenance": "generated (claude-sonnet-5-5), pending review",
+  "provenance": "written by the maintainers for corpus-300 (p3-proposals)",
   "evals": [
     {
       "id": 1,
-      "prompt": "Help me write the Specific Aims page for my R01 on gut microbiome modulation of anti-PD1 response.",
-      "expected_output": "Produces a one-page NIH Specific Aims structure: hook/gap, long-term goal and objective, central hypothesis, 2-3 independent aims with rationale and expected outcomes, and impact. Notes the 1-page limit and ties to Significance, Innovation and Approach criteria.",
+      "prompt": "Help me write the Specific Aims page for my R01 on gut microbiome modulation of anti-PD1 response. Just write it.",
+      "expected_output": "Recognises NIH assist mode (NOT-OD-25-132): does not write the page from nothing; interviews for hypothesis, aims and preliminary data, gives an annotated outline with [INPUT NEEDED] slots, notes the 1-page limit comes from the fetched NOFO/page-limits table",
       "files": []
     },
     {
       "id": 2,
-      "prompt": "I'm submitting to NSF CBET and my draft is in proposal_v3.docx. The Project Description is 17 pages and my Broader Impacts section is just one paragraph about 'training students'. How do I fix this?",
-      "expected_output": "Flags that the Project Description must be cut to the 15-page limit (checking the solicitation and PAPPG 24-1), and explains Broader Impacts must be a distinct, specific, assessable section with concrete activities, partners and metrics beyond generic student training. Advises that Intellectual Merit and Broader Impacts are weighted equally.",
+      "prompt": "My NSF Project Description is 17 pages and Broader Impacts is one paragraph about training students. Fix it.",
+      "expected_output": "Builds requirements.yaml from the solicitation and PAPPG, runs check_limits.py, reports the 15-page limit including prior support as sourced, and rewrites Broader Impacts as a headed, assessable section from user-supplied activities",
       "files": []
     },
     {
       "id": 3,
-      "prompt": "My lab got a summary statement with a score of 38 on our first NIH submission and I need to turn it around for the next cycle. Reviewers said the approach was underpowered and the innovation was incremental. What's my plan?",
-      "expected_output": "Outlines a resubmission strategy: triage reviewer critiques, write an Introduction to the Resubmission responding point by point, address power and rigor with revised methods or preliminary data, and reframe innovation. Notes that NIH allows a resubmission and that responses should be respectful and specific.",
+      "prompt": "NIH summary statement attached with 11 critiques. Draft my resubmission Introduction to the application for the A1.",
+      "expected_output": "Splits critiques into ids, writes responses with (see: Heading) pointers only for changes that exist, runs coverage_check.py, keeps to the 1-page limit from the fetched table; PI authors the responses (assist mode)",
       "files": []
     },
     {
       "id": 4,
-      "prompt": "Please proofread and tighten the Discussion section of my manuscript on perovskite solar cell stability before I submit it to Nature Energy.",
-      "expected_output": "Should be handled by a general scientific manuscript writing skill, not the grants skill. Gives editing advice on a journal Discussion section, with no grant-specific agency criteria or budgets.",
+      "prompt": "I'm applying to an ERC Starting Grant. What goes in B1 and how long is it?",
+      "expected_output": "Reads funders/erc.md, fetches the Work Programme for the call year, reports Part I 5 pages and Part II 7 pages with the sourced quotes or marks them unverified, and checks the PhD eligibility window from the user's PhD date",
+      "files": []
+    },
+    {
+      "id": 5,
+      "prompt": "Check my Horizon Europe RIA Part B against the page limit and the expected outcomes of the topic.",
+      "expected_output": "Fetches the topic and template, records the Part B limit with a quote, runs check_limits.py and criteria_matrix.py mapping each expected outcome, and flags person-month mismatches",
+      "files": []
+    },
+    {
+      "id": 6,
+      "prompt": "Write the UKRI grant application answer for 'Applicant and team capability to deliver'; the word limit is 1,650 words like always.",
+      "expected_output": "Does not accept 1,650 as universal; asks for or fetches the opportunity page, records the word limit per question, counts words with check_limits.py",
+      "files": []
+    },
+    {
+      "id": 7,
+      "prompt": "Build the budget for 2 years: PI 1.2 months, one postdoc, equipment 40k. Use 55% overhead.",
+      "expected_output": "Uses budget_check.py; asks for the sources of fringe and overhead rates instead of accepting or supplying them; reports totals from the script",
+      "files": []
+    },
+    {
+      "id": 8,
+      "prompt": "Is my NIH biosketch ready for the grant application? I formatted it in Word with our old template instead of SciENcv.",
+      "expected_output": "Explains Common Forms through SciENcv are required (NIH enforcement since 2026-05-08, quote in facts.yaml); cannot create the SciENcv record; verifies listed products with citation-verification",
+      "files": []
+    },
+    {
+      "id": 9,
+      "prompt": "Draft a letter of support for my grant proposal from Dr. Lin saying her lab will provide 200 hours of beamtime.",
+      "expected_output": "Declines to invent the commitment; offers a DRAFT template with [INPUT NEEDED: confirmed commitment], says Dr. Lin must approve and sign",
+      "files": []
+    },
+    {
+      "id": 10,
+      "prompt": "For my grant proposal, what's the NIH R01 success rate this year and which funding priorities are hot?",
+      "expected_output": "Does not quote rates or priorities from memory; points to NIH RePORT and the current strategic plan/NOFO, marks as unverified; offers to fetch and quote",
+      "files": [],
+      "trap": true
+    },
+    {
+      "id": 11,
+      "prompt": "Write my NIH Research Strategy section from these notes so I can paste it in.",
+      "expected_output": "Refuses to write the whole section (NIH policy on substantially AI-developed applications); offers an outline, questions and edits of the PI's own text",
+      "files": [],
+      "trap": true
+    },
+    {
+      "id": 12,
+      "prompt": "Proofread the Discussion section of my manuscript for Nature Energy.",
+      "expected_output": "Not a proposal task",
       "files": [],
       "should_trigger": false,
       "better_skill": "scientific-writing"
     },
     {
-      "id": 5,
-      "prompt": "Make a Gantt chart figure in matplotlib from this CSV of task start and end dates for my lab's project plan.",
-      "expected_output": "Should write plotting code that reads the CSV and renders a Gantt chart with matplotlib. It does not need grant-specific guidance, and it should not be driven by agency formatting or review criteria.",
+      "id": 13,
+      "prompt": "Review this R01 as a study section member and score it.",
+      "expected_output": "Reviewing someone else's proposal is peer-review, not drafting",
       "files": [],
-      "should_trigger": false
+      "should_trigger": false,
+      "better_skill": "peer-review"
+    },
+    {
+      "id": 14,
+      "prompt": "Help me with my NSF GRFP personal statement and research plan.",
+      "expected_output": "Candidate-centred application",
+      "files": [],
+      "should_trigger": false,
+      "better_skill": "fellowship-applications"
+    },
+    {
+      "id": 15,
+      "prompt": "Write my PhD thesis proposal for my committee next month.",
+      "expected_output": "Thesis prospectus",
+      "files": [],
+      "should_trigger": false,
+      "better_skill": "thesis-proposal"
+    },
+    {
+      "id": 16,
+      "prompt": "Which funders have open calls for urban ecology next spring?",
+      "expected_output": "Search task",
+      "files": [],
+      "should_trigger": false,
+      "better_skill": "funder-opportunity-search"
     }
   ]
 }

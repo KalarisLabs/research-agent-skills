@@ -1,0 +1,54 @@
+diff --git a/skills/arbor/SKILL.md b/skills/arbor/SKILL.md
+index b7a5d27..197c22c 100644
+--- a/skills/arbor/SKILL.md
++++ b/skills/arbor/SKILL.md
+@@ -29,7 +29,7 @@ Reach for Arbor when the task is **iterative improvement of a concrete artifact
+ - Benchmark optimization: MLE-bench / Kaggle-style "improve the submission" tasks.
+ - Prompt/system optimization where you can score outputs automatically.
+ 
+-The distinguishing signals: there's an **artifact you can modify**, an **objective**, a way to **score** candidates, and you expect to run **many experiments**. If the user only wants a single fix or a one-shot answer, this is overkill — just do the work directly. If they want open-ended ideation with no evaluator, use `hypothesis-generation` or `scientific-brainstorming` instead.
++The distinguishing signals: there's an **artifact you can modify**, an **objective**, a way to **score** candidates, and you expect to run **many experiments**. If the user only wants a single fix or a one-shot answer, this is overkill — just do the work directly. If they want open-ended ideation with no evaluator, use `hypothesis-generation` or `research-ideation` instead.
+ 
+ ## The AO setup — pin this down first
+ 
+diff --git a/skills/autoresearch/SKILL.md b/skills/autoresearch/SKILL.md
+index f5a10bb..40f766b 100644
+--- a/skills/autoresearch/SKILL.md
++++ b/skills/autoresearch/SKILL.md
+@@ -148,8 +148,8 @@ Before entering the loops, understand the landscape. Keep this efficient — the
+    - What do Discussion sections flag as future work?
+ 
+ 3. **Form initial hypotheses** — invoke `21-research-ideation/` skills
+-   - `brainstorming-research-ideas` for structured diverge-converge workflow
+-   - `creative-thinking-for-research` for deeper cognitive frameworks
++   - `research-ideation` for structured diverge-converge workflow
++   - `research-ideation` (creativity-frameworks mode) for deeper cognitive frameworks
+    - Each hypothesis must be testable with a clear prediction
+ 
+ 4. **Define the evaluation**
+diff --git a/skills/autoskill/SKILL.md b/skills/autoskill/SKILL.md
+index 20ee565..bb98f7b 100644
+--- a/skills/autoskill/SKILL.md
++++ b/skills/autoskill/SKILL.md
+@@ -232,7 +232,7 @@ python -m pytest tests/autoskill -v
+ 
+ ## Composition with other skills in this repo
+ 
+-The autoskill's embedding index covers all 135 sibling skills. Workflows that look like scientific writing will match `scientific-writing` / `literature-review` / `citation-management`; figure work will match `scientific-schematics` / `generate-image` / `infographics`; slide prep matches `scientific-slides` / `pptx`; etc. When a cluster scores high against two or three sibling skills the emitted composition recipe names them explicitly, so the user's future agent invocations use the optimized paths already documented in this repo.
++The autoskill's embedding index covers all 135 sibling skills. Workflows that look like scientific writing will match `scientific-writing` / `literature-review` / `citation-management`; figure work will match `scientific-schematics` / `generate-image`; slide prep matches `scientific-slides` / `pptx`; etc. When a cluster scores high against two or three sibling skills the emitted composition recipe names them explicitly, so the user's future agent invocations use the optimized paths already documented in this repo.
+ 
+ ## Agent operating procedure
+ 
+diff --git a/skills/research-lookup/SKILL.md b/skills/research-lookup/SKILL.md
+index 79081ca..e945759 100644
+--- a/skills/research-lookup/SKILL.md
++++ b/skills/research-lookup/SKILL.md
+@@ -333,7 +333,7 @@ result envelope so a batch can continue.
+ 
+ ## Related skills
+ 
+-- `parallel-web` — advanced Search, Extract, Research, enrichment, FindAll, and
++- `web-research-apis` — advanced Search, Extract, Research, enrichment, FindAll, and
+   monitoring options
+ - `literature-review` — systematic review protocols, screening, and synthesis
+ - `citation-management` — DOI/PMID validation and bibliography formatting

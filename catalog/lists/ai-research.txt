@@ -2,11 +2,11 @@ autoresearch
 citation-verification
 dspy
 evaluating-llms-harness
-instructor
-llamaindex
+llm-app-frameworks
 ml-paper-writing
 paper-corpus-rag
 reproducibility-statement
 research-knowledge-graph
 research-skill-creator
+structured-llm-output
 transformer-lens-interpretability

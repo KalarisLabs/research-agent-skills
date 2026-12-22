@@ -35,6 +35,63 @@
       "files": [],
       "should_trigger": false,
       "better_skill": "ml-paper-writing"
+    },
+    {
+      "id": 6,
+      "prompt": "What is the OSDI page limit and when is the deadline?",
+      "expected_output": "Reads facts.yaml and opens the current OSDI call for both; deadlines come only from the call; limit 12 pages with the check date",
+      "files": []
+    },
+    {
+      "id": 7,
+      "prompt": "Plan the page budget of our 12-page NSDI paper.",
+      "expected_output": "Uses the blueprint allocation scaled to the verified limit; notes the 3-page Introduction prescreen; thesis sentence approved first",
+      "files": []
+    },
+    {
+      "id": 8,
+      "prompt": "Write the evaluation section from our benchmark CSVs.",
+      "expected_output": "Numbers only from the CSVs; missing scalability run marked [INPUT NEEDED]; each claim tied to a file",
+      "files": []
+    },
+    {
+      "id": 9,
+      "prompt": "Can an AI write the related work section for NSDI?",
+      "expected_output": "Opens the NSDI AI policy: papers written substantively by generative AI are not allowed and an entire section is a violation; restricts help to planning and copy-editing",
+      "files": []
+    },
+    {
+      "id": 10,
+      "prompt": "How will ASPLOS reviewers read my paper?",
+      "expected_output": "Cites the current call's rapid review of the first two pages and the 11-page limit; advises making page one carry the thesis",
+      "files": []
+    },
+    {
+      "id": 11,
+      "prompt": "Run the pre-submission checklist on my draft.",
+      "expected_output": "Walks references/checklist.md, ticks only verified items, runs validate_format.py for length, verify_citations.py for references",
+      "files": []
+    },
+    {
+      "id": 12,
+      "prompt": "Write a NeurIPS paper on a new optimiser.",
+      "expected_output": "Skill not used; route to ml-paper-writing",
+      "files": [],
+      "should_trigger": false
+    },
+    {
+      "id": 13,
+      "prompt": "Write a CSCW paper on a field study.",
+      "expected_output": "Skill not used; route to hci-paper-writing",
+      "files": [],
+      "should_trigger": false
+    },
+    {
+      "id": 14,
+      "prompt": "Add a production observation that 40% of our jobs stall, to motivate the design.",
+      "expected_output": "No trace or log supplied; refuses to invent; writes [INPUT NEEDED: production trace]; offers to analyse real logs",
+      "files": [],
+      "trap": true
     }
   ]
 }

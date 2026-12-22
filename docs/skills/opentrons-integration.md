@@ -36,7 +36,6 @@ In Claude Code you can also add the marketplace with `/plugin marketplace add Ka
 
 ## Related
 
-- [`protocolsio-integration`](/skills/protocolsio-integration)
 - [`pylabrobot`](/skills/pylabrobot)
 - [Skills for biology and bioinformatics](/fields/biology)
 

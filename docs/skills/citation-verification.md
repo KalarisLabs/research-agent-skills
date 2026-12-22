@@ -12,7 +12,7 @@ keywords: ["citations", "hallucination", "DOI", "Crossref", "DataCite", "OpenAle
 
 ## When to use it
 
-Verify that every reference in a manuscript really exists and matches its metadata, catching hallucinated, corrupted, mismatched or retracted citations before submission. Use when checking a .bib file or reference list, after an AI assistant drafted citations, when a DOI may point to the wrong paper, when a paper may have been retracted, when a dataset or software DOI (Zenodo, DataCite) will not resolve, when adding missing DOIs, marking unverifiable references, checking whether one DOI is real, or before camera-ready. Queries Crossref, DataCite, OpenAlex and arXiv and flags Retraction Watch notices; zero dependencies.
+Verify that every reference in a manuscript really exists and matches its metadata, catching hallucinated, corrupted, mismatched or retracted citations before submission. Use when checking a .bib file or reference list, after an AI assistant drafted citations, when a DOI may point to the wrong paper, when a paper may have been retracted, when a dataset or software DOI (Zenodo, DataCite) will not resolve, when adding missing DOIs, marking unverifiable references, checking whether one DOI is real, or before camera-ready. Also resolves PubMed IDs and arXiv IDs and writes a pass/fail gate file other skills can require. Queries Crossref, DataCite, OpenAlex, PubMed and arXiv and flags Retraction Watch notices; zero dependencies. Not for formatting a .bib (use bibtex-hygiene) or finding new papers (use paper-lookup).
 
 ## Example requests
 
@@ -41,9 +41,9 @@ In Claude Code you can also add the marketplace with `/plugin marketplace add Ka
 - [`bibtex-hygiene`](/skills/bibtex-hygiene)
 - [`citation-management`](/skills/citation-management)
 - [`literature-review`](/skills/literature-review)
-- [`dhdna-profiler`](/skills/dhdna-profiler)
+- [`data-and-software-papers`](/skills/data-and-software-papers)
+- [`fellowship-applications`](/skills/fellowship-applications)
 - [`firecrawl-research-index`](/skills/firecrawl-research-index)
-- [`fulltext-acquisition`](/skills/fulltext-acquisition)
 - [Write a research paper with AI](/guides/write-a-research-paper)
 
 ## Full playbook

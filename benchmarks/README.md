@@ -6,7 +6,7 @@ skills whose correctness can be checked mechanically.
 
 | Tier | Question | Tool | Cost | Runs |
 |---|---|---|---|---|
-| 1. Static quality | Is the skill written to a professional standard? | `tools/skill_quality.py` | free | every PR (gate: original skills ≥ 80) |
+| 1. Static quality | Is the skill written to a professional standard? | `tools/skill_quality.py` | free | every PR (gate: no skill below its baseline; new skills ≥ 80) |
 | 2. Trigger routing | Is the right skill picked for a request, and not for near misses? | `tools/trigger_bench.py` | free (BM25) / paid (Claude router) | reviewed evals on every PR (gate: hit@3 ≥ 0.9, false-trigger ≤ 0.15) |
 | 3. Task outcomes | Are answers better with the skill than without? | `benchmarks/task_evals/run.py` | paid | manual (`benchmarks.yml` dispatch) |
 | Domain | Does the skill's tool do its job? | `benchmarks/citation_verification/`, `benchmarks/slop/` | network / paid | weekly / manual |
@@ -18,11 +18,13 @@ small model, so treat them as indicative. Rerun with larger models and samples b
 
 ### 1. Static quality rubric
 
-| Scope | Skills | Mean | Min | ≥ 85 |
+Rubric v2 (docs/maintainers/skill-standard.md; the v1 numbers of earlier releases are not comparable).
+
+| Scope | Skills | Mean | Min | ≥ 80 |
 |---|---:|---:|---:|---:|
-| Original skills | 26 | 95.8 | 82 | 25 |
-| Adapted skills | 257 | 95.2 | 80 | 256 |
-| All skills | 283 | 95.2 | 80 | 281 |
+| Original skills | 92 | 70.1 | 24.0 | 57 |
+| Adapted skills | 158 | 33.8 | 19.3 | 0 |
+| All skills | 250 | 47.2 | 19.3 | 57 |
 
 Full table: [`results/skill-quality.md`](https://github.com/KalarisLabs/research-agent-skills/blob/main/benchmarks/results/skill-quality.md). The report lists concrete fixes per skill
 (e.g. missing "Use when" triggers, no numbered workflow, broken reference links).
@@ -33,9 +35,9 @@ Full table: [`results/skill-quality.md`](https://github.com/KalarisLabs/research
 - 80 dead links repaired.
 - Popularity and marketing lines stripped, such as GitHub star counts and user numbers.
 - A category-specific agent operating procedure added where a workflow, decision table or verification
-  rules were missing (186 skills): environment check, small first run, validation, failure-recovery
+  rules were missing (186 of the skills then in the library): environment check, small first run, validation, failure-recovery
   table and integrity rules (`third_party/operating-procedures.yaml`).
-- Related-skill handoffs computed from description similarity (216 skills).
+- Related-skill handoffs computed from description similarity (216 of the skills then in the library).
 
 The procedures are written per category, not per skill. Part of the score gain therefore reflects consistent structure
 rather than new domain content, and per-skill rewrites remain the path to deeper quality.
@@ -45,12 +47,12 @@ rather than new domain content, and per-skill rewrites remain the path to deeper
 The reviewed suite grew from 53 to 106 prompts in 1.2.0 (new near-misses for the script-backed skills), so the
 PR-gate row is harder than before and its hit@1 fell from 1.00 to 0.90. Prompts that quote a skill's own script
 names or error messages are flagged `follow_up: true` and skipped, because a fresh session never phrases them that
-way. The two model-router rows below were measured on the earlier 283-skill library and have not been rerun.
+way. The two model-router rows below were measured on the earlier library of 283 entries and have not been rerun.
 
 | Router | Prompts | hit@1 | hit@3 | False-trigger |
 |---|---:|---:|---:|---:|
 | BM25, reviewed evals (PR gate) | 106 | 0.90 | 0.99 | 0.08 |
-| BM25, all evals incl. generated (283 skills) | 1,388 | 0.51 | 0.66 | 0.06 |
+| BM25, all evals incl. generated (283 entries) | 1,388 | 0.51 | 0.66 | 0.06 |
 | BM25, random sample of all evals (seed 7) | 99 | 0.62 | 0.77 | 0.04 |
 | Claude Haiku 4.5 router, same sample | 99 | 0.92 | 0.96 | 0.00 |
 
@@ -71,7 +73,7 @@ Generated evals marked `pending review` are excluded from the PR gate. Run
 ### 3. Task outcomes (with vs without skill, blind judge)
 
 <!-- task-evals:start -->
-Pilot: 23 prompts across the 22 original skills. Answers and judge from Claude Haiku 4.5, answer order randomized,
+Pilot: 23 prompts across the 26 original skills. Answers and judge from Claude Haiku 4.5, answer order randomized,
 tools disabled, and skills disabled for the baseline ([`task-evals-pilot-haiku.json`](https://github.com/KalarisLabs/research-agent-skills/blob/main/benchmarks/results/task-evals-pilot-haiku.json)).
 
 | Skill wins | Baseline wins | Mean judge score with skill | without skill | Mean delta |
@@ -89,6 +91,34 @@ Caveats: one small model for both answering and judging, one to two prompts per 
 Rerun with a stronger answer model, a different judge model and more prompts before citing these numbers.
 <!-- task-evals:end -->
 
+### Task-eval matrix (weak model + skill vs frontier)
+
+`benchmarks/task_evals/matrix.py` compares a weak model with and without skills against a frontier ceiling. It never runs
+in CI or in tests (tests use fake backends).
+
+```bash
+# Print the matrix and the call estimate; makes no calls.
+uv run benchmarks/task_evals/matrix.py --dry-run --weak openai-compat:qwen3:8b --frontier claude-opus-5-5
+# Cheap canary: one task per skill, N tasks in total.
+uv run benchmarks/task_evals/matrix.py --canary 12 --trials 1 --weak openai-compat:qwen3:8b --json out.json
+```
+
+- **Backends** (`backends.py`): `claude-cli` (the `claude` CLI, default for a bare model name) and
+  `openai-compat:<model>` (any OpenAI-compatible `/chat/completions` endpoint; `--base-url`, key from the env var in
+  `--api-key-env`). Errors are classified quota / transient / fatal. Transient errors retry; a quota error stops the run.
+- **Conditions**: `no-skill`, `skill-direct` (the skill body is in the prompt), `skill-in-library` (the model sees all
+  skill descriptions and must pick one; scored as selection rate), `frontier-no-skill`. `--near-misses` also probes
+  false selection on near-miss prompts.
+- **Metrics**: pass@1, pass^k (all of `--trials` trials pass), hallucination rate, harm rate (passes without the skill, fails
+  with it), selection rate, and gap closure = (weak+skill - weak) / (frontier - weak).
+- **Validity**: a run with more than 5% errored calls is marked `invalid` in the report and must not be cited. The
+  2026-10 held-out run (110/110 Sonnet/Opus and 42/110 Haiku tasks errored) was invalid: the Claude subscription had hit its
+  session limit, the old harness cached the limit message as an answer and kept going.
+- **Eval schema** (backward compatible): per eval, optional `checks`, `files` (relative to `evals/<skill>/`) and `trap`
+  (the correct answer is to decline). Deterministic graders in `checks.py`: `dois_resolve`, `pmids_resolve`,
+  `arxiv_ids_resolve`, `urls_resolve` (cached, with timeouts; an unreachable service is inconclusive, never a failure),
+  `python_api_exists` (names and keyword arguments checked against the installed package), `numeric` (tolerance),
+  `not_found_expected` (trap grading). `tools/validate.py` checks these fields.
 ### Citation verification (`citation-verification`)
 
 21 labeled references: 11 correct (8 with DOI, 2 DOI-less arXiv/NeurIPS, 1 Zenodo dataset DOI via DataCite),

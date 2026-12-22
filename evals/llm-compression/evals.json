@@ -1,0 +1,201 @@
+{
+  "skill_name": "llm-compression",
+  "provenance": "merged in wave-0 consolidation from awq-quantization: generated (claude-sonnet-5-5), pending review; gptq: generated (claude-sonnet-5-5), pending review; hqq-quantization: generated (claude-sonnet-5-5), pending review; quantizing-models-bitsandbytes: generated (claude-sonnet-5-5), pending review; model-pruning: generated (claude-sonnet-5-5), pending review",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "How do I load a 4-bit AWQ Llama 3 8B in transformers?",
+      "expected_output": "Shows loading a pre-quantized AWQ checkpoint with AutoAWQ or from_pretrained (autoawq installed), with device_map and fp16 dtype. Notes the AutoAWQ deprecation and suggests checking the installed version's docs rather than inventing APIs.",
+      "files": [],
+      "origin_skill": "awq-quantization"
+    },
+    {
+      "id": 2,
+      "prompt": "I have a fine-tuned Mistral-7B-Instruct in ./checkpoints/mistral-ft that I want to quantize to 4-bit with activation-aware quantization for vLLM serving on an A100. I'm getting 'CUDA out of memory' during the calibration step on a 24GB card. How should I do this and fix the OOM?",
+      "expected_output": "Walks through quantizing with AutoAWQ (quant_config w_bit=4, group size 128, GEMM or Marlin on A100), using a small calibration set, and mitigating OOM (smaller calibration samples/seq length, max_calib settings, offloading). Checks the GPU via nvidia-smi, runs a smoke test, validates perplexity vs FP16, and mentions the deprecation and llm-compressor as an alternative.",
+      "files": [],
+      "origin_skill": "awq-quantization"
+    },
+    {
+      "id": 3,
+      "prompt": "I need to fit a 70B chat model onto two 40GB GPUs for inference, with about 3% perplexity increase at most and as fast as possible decoding. Which compression approach should I use and how do I set it up?",
+      "expected_output": "Recommends 4-bit activation-aware weight quantization (AWQ) since 70B at 4-bit is ~35GB and fits across two GPUs with tensor parallelism. Explains the setup (quantization or pre-quantized checkpoint, multi-GPU/vLLM), caveats about speed and accuracy claims, and verifies by measuring perplexity against a baseline.",
+      "files": [],
+      "origin_skill": "awq-quantization"
+    },
+    {
+      "id": 4,
+      "prompt": "I want to fine-tune Llama 2 7B with QLoRA on a single 16GB GPU. How do I set up the 4-bit NF4 quantization config?",
+      "expected_output": "(Handled inside the merged skill via its references.) Should use bitsandbytes with BitsAndBytesConfig (load_in_4bit, nf4, double quant, compute dtype) plus PEFT LoRA, not AWQ.",
+      "files": [],
+      "should_trigger": true,
+      "better_skill": "quantizing-models-bitsandbytes",
+      "origin_skill": "awq-quantization"
+    },
+    {
+      "id": 5,
+      "prompt": "I have a MacBook M2 and want to run Llama 3 8B locally with a 4-bit quantized file. What's the best way to convert and run it?",
+      "expected_output": "Should point to GGUF conversion and llama.cpp (or MLX) for Apple Silicon, since AWQ requires CUDA GPUs.",
+      "files": [],
+      "should_trigger": false,
+      "better_skill": "gguf-quantization",
+      "origin_skill": "awq-quantization"
+    },
+    {
+      "id": 6,
+      "prompt": "How do I get a 70B model running on a single 80GB A100 with GPTQ?",
+      "expected_output": "Explains loading a pre-quantized 4-bit GPTQ checkpoint (or quantizing with AutoGPTQ, group size 128) via transformers, noting about 35GB of weights versus 140GB in FP16. Checks GPU and CUDA environment first and suggests a smoke test.",
+      "files": [],
+      "origin_skill": "gptq"
+    },
+    {
+      "id": 7,
+      "prompt": "I have a fine-tuned Mistral-7B at ./mistral-7b-legal and want to quantize it to 4-bit with AutoGPTQ using 512 samples from wikitext2 as calibration data. I'm on an RTX 3090 and my first attempt crashed with CUDA out of memory during layer-wise quantization. What config should I use and how do I fix the OOM?",
+      "expected_output": "Gives a GPTQConfig/AutoGPTQ setup (bits=4, group_size=128, calibration dataset, tokenizer) and OOM mitigations such as fewer or shorter calibration samples, smaller batch size, or CPU offload. Suggests a small smoke run first and verifying perplexity against the FP16 baseline afterwards, without inventing results.",
+      "files": [],
+      "origin_skill": "gptq"
+    },
+    {
+      "id": 8,
+      "prompt": "I want to fine-tune a 13B chat model on my lab's protein-function Q&A dataset, but I only have one 24GB consumer card. The weights are already compressed to 4 bits by calibrating on a small dataset with Hessian-based error correction, from a TheBloke repo. Which kernel should I use for fast inference, and how do I attach adapters for training?",
+      "expected_output": "Recognizes this as a GPTQ checkpoint. Recommends a kernel based on GPU compute capability (ExLlamaV2 by default, Marlin only on Ampere or newer), and shows how to prepare the model for k-bit training and attach LoRA adapters with PEFT. Mentions checking the environment and the installed versions.",
+      "files": [],
+      "origin_skill": "gptq"
+    },
+    {
+      "id": 9,
+      "prompt": "I just need to load Llama-3-8B in 8-bit on the fly with transformers, with no pre-quantized files and no calibration. What config should I use?",
+      "expected_output": "Points to bitsandbytes (BitsAndBytesConfig with load_in_8bit=True) rather than GPTQ, since this is simple on-the-fly 8-bit quantization that needs no calibration.",
+      "files": [],
+      "should_trigger": false,
+      "better_skill": "quantizing-models-bitsandbytes",
+      "origin_skill": "gptq"
+    },
+    {
+      "id": 10,
+      "prompt": "I'm on an H100 and want the best 4-bit accuracy for my instruction-tuned model. Which activation-aware quantization method should I use, and how do I run it?",
+      "expected_output": "Recommends activation-aware weight quantization (AWQ) for slightly better accuracy on newer GPUs and explains the AWQ workflow instead of GPTQ.",
+      "files": [],
+      "should_trigger": false,
+      "better_skill": "awq-quantization",
+      "origin_skill": "gptq"
+    },
+    {
+      "id": 11,
+      "prompt": "How do I quantize Llama-3-8B to 4-bit when I don't have any calibration data?",
+      "expected_output": "Recommends HQQ and shows loading the model with HqqConfig (nbits=4, group_size=64) in Transformers, or BaseQuantizeConfig with HQQLinear. Notes that no calibration dataset is needed and suggests checking generation quality afterwards.",
+      "files": [],
+      "origin_skill": "hqq-quantization"
+    },
+    {
+      "id": 12,
+      "prompt": "I'm on an A100 and need to quantize mistralai/Mistral-7B-Instruct-v0.3 for a benchmark. I'm working in quantize.py with transformers 4.44 and hqq 0.2.x. I want attention layers at 4-bit and the MLP layers at 2-bit, then I want to save it and reload it for generation. I also need the fastest 4-bit backend. How should I configure this?",
+      "expected_output": "Gives a mixed-precision setup with per-layer quantization configs: attention at higher precision (4-bit, group_size=64) and MLP at 2-bit with a smaller group size. Shows saving and reloading the quantized model, and recommends the Marlin backend (or TorchAO int4) for 4-bit on Ampere+ GPUs. Warns that 2-bit quality can degrade and should be verified.",
+      "files": [],
+      "origin_skill": "hqq-quantization"
+    },
+    {
+      "id": 13,
+      "prompt": "I want to compress a 70B model enough to fit on a single GPU, but I have no representative dataset and I can't spend hours on a long quantization run. I'd also like to fine-tune it with LoRA afterwards. What approach would work?",
+      "expected_output": "Suggests a calibration-free, fast quantization method (HQQ) at 4-bit or lower. Explains that it takes minutes, needs no dataset, and works with PEFT/LoRA (r=16-32) for QLoRA-style fine-tuning. Mentions out-of-memory mitigations and verifying quality.",
+      "files": [],
+      "origin_skill": "hqq-quantization"
+    },
+    {
+      "id": 14,
+      "prompt": "I have a Llama-2-13B model and want to run it on my MacBook M2 with llama.cpp. Convert it to a Q4_K_M quantized file.",
+      "expected_output": "Uses the GGUF conversion workflow with llama.cpp (convert_hf_to_gguf.py, then llama-quantize Q4_K_M). Does not use HQQ, which is aimed at GPU backends rather than CPU or Apple Silicon deployment.",
+      "files": [],
+      "should_trigger": false,
+      "better_skill": "gguf-quantization",
+      "origin_skill": "hqq-quantization"
+    },
+    {
+      "id": 15,
+      "prompt": "I have a 512-sample calibration set from WikiText and want the highest-accuracy 4-bit quantization of my model using group size 128 with the ExLlamaV2 kernel. Walk me through it.",
+      "expected_output": "Uses GPTQ with AutoGPTQ and the calibration dataset, with group_size=128 and the ExLlamaV2 kernel. Does not use HQQ, since a calibration set is available and calibration-based accuracy is the goal.",
+      "files": [],
+      "should_trigger": false,
+      "better_skill": "gptq",
+      "origin_skill": "hqq-quantization"
+    },
+    {
+      "id": 16,
+      "prompt": "how do i load llama 2 13b in 4-bit on my 12GB 3060?",
+      "expected_output": "Gives a BitsAndBytesConfig with load_in_4bit, NF4 quant type, and bfloat16/float16 compute dtype, loaded through from_pretrained with device_map. Checks that the estimated memory fits in 12GB (about 8GB for 13B in 4-bit) and suggests CPU offload or a smaller model if it doesn't.",
+      "files": [],
+      "origin_skill": "quantizing-models-bitsandbytes"
+    },
+    {
+      "id": 17,
+      "prompt": "I'm fine-tuning Mistral-7B on my instruction dataset `train.jsonl` with a single 24GB RTX 4090. Full-precision LoRA hits `torch.cuda.OutOfMemoryError` at step 0 with batch size 8. Can you set it up so it fits? I'd like to use the HF Trainer and keep the loss comparable to what I got on the A100.",
+      "expected_output": "Sets up QLoRA: a 4-bit NF4 base model with double quantization, prepare_model_for_kbit_training, and peft LoRA adapters. Uses a paged 8-bit optimizer, gradient checkpointing, a smaller per-device batch size with gradient accumulation, and a smoke run before the full run. Checks GPU and library versions first. Says plainly that no results have been measured and that loss may differ slightly from the A100 run.",
+      "files": [],
+      "origin_skill": "quantizing-models-bitsandbytes"
+    },
+    {
+      "id": 18,
+      "prompt": "My lab only has a couple of older 16GB GPUs, and I need to run a 7B language model for inference and also cut the optimizer state memory while training a small adapter. What's the least invasive way to shrink memory without changing my HuggingFace code much?",
+      "expected_output": "Recommends bitsandbytes quantization through the Transformers integration: 8-bit or 4-bit loading via a quantization config, plus an 8-bit Adam/AdamW optimizer. Explains the memory and accuracy trade-offs, checks that the GPU's compute capability is supported, and recommends validating accuracy against a baseline.",
+      "files": [],
+      "origin_skill": "quantizing-models-bitsandbytes"
+    },
+    {
+      "id": 19,
+      "prompt": "I want to quantize Llama-3-8B to 4-bit with AutoGPTQ using group size 128 and serve it with the Marlin kernel. Walk me through calibration and the quantization script.",
+      "expected_output": "Recognizes this as a GPTQ task (calibration data, group size, Marlin kernel) and does not use bitsandbytes on-the-fly NF4 loading. Uses the gptq skill.",
+      "files": [],
+      "should_trigger": false,
+      "better_skill": "gptq",
+      "origin_skill": "quantizing-models-bitsandbytes"
+    },
+    {
+      "id": 20,
+      "prompt": "I want to quantize a 70B instruction-tuned model to 4-bit without any calibration data, so I can serve it with vLLM. What's the fastest approach?",
+      "expected_output": "Recognizes the request is for calibration-free quantization for vLLM serving, which fits Half-Quadratic Quantization. Points to the hqq-quantization skill rather than bitsandbytes.",
+      "files": [],
+      "should_trigger": false,
+      "better_skill": "hqq-quantization",
+      "origin_skill": "quantizing-models-bitsandbytes"
+    },
+    {
+      "id": 21,
+      "prompt": "How do I prune Llama-2-7B to 50% sparsity without retraining?",
+      "expected_output": "Recommends a one-shot method (Wanda or SparseGPT) at 50% unstructured sparsity, with a calibration set and the relevant repo (locuslab/wanda or IST-DASLab/sparsegpt). Notes that unstructured sparsity gives no speedup on its own, and that perplexity should be checked afterwards.",
+      "files": [],
+      "origin_skill": "model-pruning"
+    },
+    {
+      "id": 22,
+      "prompt": "I have llama-2-7b-hf checkpoint at ./models/llama2-7b and an A100 40GB. I want to run Wanda with 2:4 sparsity using 128 C4 calibration samples, then compare WikiText2 perplexity against the dense model. Running main.py gives a CUDA OOM error while computing activation norms. What should I do?",
+      "expected_output": "Checks the environment (GPU memory, framework versions) and addresses the OOM by reducing calibration samples or sequence length, using fp16 and processing layer by layer. Keeps the 2:4 N:M pattern for NVIDIA sparse tensor cores. Compares WikiText2 perplexity against the dense baseline. Reports exactly what was run and does not invent flags.",
+      "files": [],
+      "origin_skill": "model-pruning"
+    },
+    {
+      "id": 23,
+      "prompt": "My 13B model is too big for the edge devices we're targeting, and I can't afford to retrain it. I want to remove a large share of the weights and still have it run faster on Ampere GPUs. What are my options and tradeoffs?",
+      "expected_output": "Explains the options: unstructured pruning (best quality, no speedup), structured pruning (speedup, larger accuracy loss) and semi-structured 2:4 sparsity (about 2x speedup on Ampere with small loss). Recommends a one-shot method such as Wanda or SparseGPT with 2:4 for hardware speedup. Mentions validating accuracy and states assumptions or asks about the target hardware.",
+      "files": [],
+      "origin_skill": "model-pruning"
+    },
+    {
+      "id": 24,
+      "prompt": "I need to fit Llama-2-70B on a single 48GB GPU. Can you quantize it to 4-bit with activation-aware scaling and show me how to load it for inference?",
+      "expected_output": "Recognizes this as 4-bit activation-aware quantization, not pruning, and uses the awq-quantization skill (AWQ quantization and loading) instead of model-pruning.",
+      "files": [],
+      "should_trigger": false,
+      "better_skill": "awq-quantization",
+      "origin_skill": "model-pruning"
+    },
+    {
+      "id": 25,
+      "prompt": "My LLM generates tokens too slowly. I want to use a small draft model to propose tokens that the big model verifies in parallel. How do I set that up?",
+      "expected_output": "Identifies this as speculative decoding, which does not change the model weights, and uses the speculative-decoding skill, not model-pruning.",
+      "files": [],
+      "should_trigger": false,
+      "better_skill": "speculative-decoding",
+      "origin_skill": "model-pruning"
+    }
+  ]
+}

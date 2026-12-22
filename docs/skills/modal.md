@@ -1,18 +1,18 @@
 ---
 title: "modal — AI agent skill for data science and ml"
-description: "Modal is a serverless cloud platform for running Python on demand, including on-demand GPUs."
-keywords: ["serverless GPU", "cloud computing", "model deployment", "ML inference"]
+description: "Run Python and GPU workloads on Modal (serverless cloud) with the Modal SDK."
+keywords: ["serverless GPU", "cloud computing", "model deployment", "ML inference", "modal-serverless-gpu"]
 ---
 
 # `modal`
 
-**Category:** [data-science-and-ml](/skills#data-science-and-ml) · **License:** Apache-2.0 · **Version:** 1.3
+**Category:** [data-science-and-ml](/skills#data-science-and-ml) · **License:** Apache-2.0 · **Version:** 2.0
 
-**Tags:** serverless GPU, cloud computing, model deployment, ML inference
+**Tags:** serverless GPU, cloud computing, model deployment, ML inference, modal-serverless-gpu
 
 ## When to use it
 
-Modal is a serverless cloud platform for running Python on demand, including on-demand GPUs. Use when deploying or serving AI/ML models, running GPU-accelerated workloads (training, fine-tuning, inference), serving web endpoints, scheduling batch jobs, or scaling Python code to cloud containers with the Modal SDK.
+Run Python and GPU workloads on Modal (serverless cloud) with the Modal SDK. Use when deploying or serving ML models, running GPU training, fine-tuning or batch inference, building web endpoints, scheduling jobs, or fixing Modal errors (cold starts, CUDA OOM, image builds). Covers the former modal-serverless-gpu skill. Not for local-only GPU training (use pytorch-lightning) or renting raw GPU VMs (use cloud-gpu-orchestration when available).
 
 ## Example requests
 
@@ -36,9 +36,7 @@ In Claude Code you can also add the marketplace with `/plugin marketplace add Ka
 
 ## Related
 
-- [`modal-serverless-gpu`](/skills/modal-serverless-gpu)
-- [`serving-llms-vllm`](/skills/serving-llms-vllm)
-- [`tensorrt-llm`](/skills/tensorrt-llm)
+- [`pytorch-lightning`](/skills/pytorch-lightning)
 - [Skills for machine learning research](/fields/machine-learning)
 
 ## Full playbook

@@ -39,5 +39,8 @@
   },
   "devDependencies": {
     "cf": "^1.0.0-rc.0"
+  },
+  "overrides": {
+    "css-what": "^8.1.0"
   }
 }

@@ -12,7 +12,7 @@ keywords: ["hypothesis generation", "research questions", "preregistration", "st
 
 ## When to use it
 
-Formulate evidence-bounded scientific questions, candidate hypotheses, rival explanations, causal or associational claims, discriminating predictions, measurements, and preregistration-ready analysis plans. Use when turning observations or preliminary findings into transparent, testable research plans without treating hypotheses as facts.
+Formulate evidence-bounded scientific questions, candidate hypotheses, rival explanations, causal or associational claims, discriminating predictions, measurements, and preregistration-ready analysis plans. Use when turning observations or preliminary findings into transparent, testable research plans without treating hypotheses as facts. Also covers the former hypogenic skill: planning and auditing HypoGeniC/HypoRefine runs for LLM-assisted hypothesis generation from labeled text datasets (not for manual formulation).
 
 ## Example requests
 
@@ -38,7 +38,8 @@ In Claude Code you can also add the marketplace with `/plugin marketplace add Ka
 
 - [`arbor`](/skills/arbor)
 - [`pyvene-interventions`](/skills/pyvene-interventions)
-- [`scientific-brainstorming`](/skills/scientific-brainstorming)
+- [`research-ideation`](/skills/research-ideation)
+- [`registered-reports`](/skills/registered-reports)
 
 ## Full playbook
 

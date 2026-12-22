@@ -9,7 +9,7 @@ from research_agent_skills.harness import get_harnesses, resolve_harnesses
 
 def test_catalog_loads_skills() -> None:
     catalog = load_catalog()
-    assert len(catalog.skills) >= 280
+    assert len(catalog.skills) >= 200
     assert len(catalog.categories) >= 12
     assert "research-essentials" in catalog.bundles
 

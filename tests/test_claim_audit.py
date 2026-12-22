@@ -94,6 +94,39 @@ def test_ignore_list_suppresses_listed_findings(tmp_path, monkeypatch, capsys):
     assert claim_audit.main([str(d)]) == 1
 
 
+def test_flags_before_the_script_belong_to_the_launcher(tmp_path):
+    d = make(tmp_path)
+    md = d / "SKILL.md"
+    md.write_text(md.read_text(encoding="utf-8") + '\nuv run --with "pkg==1.0" python scripts/check.py --annotate\n',
+                  encoding="utf-8")
+    assert ("missing-flag", "--with") not in kinds(claim_audit.audit_skill(d))
+
+
+def test_dispatcher_flags_defined_by_sibling_scripts_count(tmp_path):
+    d = make(tmp_path)
+    (d / "scripts" / "sub.py").write_text('ap.add_argument("--config")\n', encoding="utf-8")
+    md = d / "SKILL.md"
+    md.write_text(md.read_text(encoding="utf-8") + "\npython scripts/check.py run --config c.yaml\n", encoding="utf-8")
+    assert ("missing-flag", "--config") not in kinds(claim_audit.audit_skill(d))
+
+
+def test_baseline_skips_reviewed_findings_and_fails_on_stale_entries(tmp_path, monkeypatch):
+    d = make(tmp_path)
+    monkeypatch.setattr(claim_audit, "IGNORE_FILE", tmp_path / "none.txt")
+    base = tmp_path / "baseline.txt"
+    keys = [f"demo:{k}:{t}" for k, t in kinds(claim_audit.audit_skill(d))]
+    base.write_text("\n".join(f"{k}  # reviewed" for k in keys), encoding="utf-8")
+    assert claim_audit.main([str(d), "--baseline", str(base)]) == 0
+    base.write_text("\n".join(keys[1:]), encoding="utf-8")
+    assert claim_audit.main([str(d), "--baseline", str(base)]) == 1  # a new finding
+    base.write_text("\n".join([*keys, "demo:missing-script:fixed.py"]), encoding="utf-8")
+    assert claim_audit.main([str(d), "--baseline", str(base)]) == 1  # a stale entry
+
+
+def test_every_skill_is_clean_against_the_reviewed_baseline():
+    assert claim_audit.main(["--all", "--baseline"]) == 0
+
+
 @pytest.mark.parametrize("name", ["citation-verification", "paper-corpus-rag", "paper-card", "fulltext-acquisition",
                                   "systematic-review-prisma", "unslop-academic-writing"])
 def test_shipped_skills_keep_their_promises(name):

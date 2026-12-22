@@ -36,6 +36,7 @@ In Claude Code you can also add the marketplace with `/plugin marketplace add Ka
 
 ## Related
 
+- [`optimizing-attention-flash`](/skills/optimizing-attention-flash)
 - [Skills for AI research](/fields/artificial-intelligence)
 
 ## Full playbook

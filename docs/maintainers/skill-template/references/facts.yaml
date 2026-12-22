@@ -1,0 +1,12 @@
+# Time-sensitive facts used by this skill. Never state one of these as bare prose in SKILL.md:
+# the agent re-checks `source` and treats anything past `expires` as unverified.
+# Schema: key, value, source, quote (exact sentence from the source), verified, expires (ISO dates).
+facts:
+  - key: nih.r01.research_strategy_pages
+    value: "12"
+    source: https://grants.nih.gov/grants-process/write-application/how-to-apply-application-guide/page-limits
+    quote: "For an R01, the Research Strategy is limited to 12 pages for the three main sections and the preliminary studies only."
+    quote_source: https://www.niaid.nih.gov/grants-contracts/write-research-plan
+    verified: 2026-12-18
+    verified_how: web search result snippets from both pages (direct fetch returned 403/transport errors)
+    expires: 2027-03-18

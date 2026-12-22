@@ -1,24 +1,26 @@
 ---
 title: "rebuttal-and-response-to-reviewers — AI agent skill for research writing"
-description: "Plan and write responses to peer review, including journal \"response to reviewers\" letters for revise-and-resubmit, conference rebuttals under strict length…"
-keywords: ["peer review", "rebuttal", "response to reviewers", "revise and resubmit", "OpenReview", "author response"]
+description: "Answer the criticisms an author received on their own submitted manuscript - point-by-point responses for a journal revise-and-resubmit, conference rebuttals…"
+keywords: ["rebuttal", "response to reviewers", "revise and resubmit", "OpenReview", "author response", "appeal"]
 ---
 
 # `rebuttal-and-response-to-reviewers`
 
-**Category:** [research-writing](/skills#research-writing) · **License:** MIT · **Version:** 1.0
+**Category:** [research-writing](/skills#research-writing) · **License:** MIT · **Version:** 2.0 · **Includes scripts**
 
-**Tags:** peer review, rebuttal, response to reviewers, revise and resubmit, OpenReview, author response
+**Tags:** rebuttal, response to reviewers, revise and resubmit, OpenReview, author response, appeal
 
 ## When to use it
 
-Plan and write responses to peer review, including journal "response to reviewers" letters for revise-and-resubmit, conference rebuttals under strict length limits (OpenReview/ICLR, NeurIPS, ICML, ACL ARR, CVPR), author responses to meta-reviews, and appeals. Use when a user receives reviews, must triage reviewer comments, draft point-by-point replies, decide what new experiments to run, disagree respectfully with a reviewer, or track manuscript changes for a revision. For authors answering reviews of their own manuscript; to write a review of someone else's paper, use peer-review instead.
+Answer the criticisms an author received on their own submitted manuscript - point-by-point responses for a journal revise-and-resubmit, conference rebuttals under a character limit (OpenReview, ICLR, NeurIPS, ICML, ACL ARR, CVPR), replies to a meta-review, and appeals after rejection. Use when a decision letter arrives with major or minor revisions, when triaging every comment (R1.1, R2.4 ...), drafting a reply with manuscript locations, deciding which new analyses or experiments to run, disagreeing politely when a reviewer misread the method, resolving conflicting reviewer requests, or handling a request to cite the critic's own work. Not for assessing someone else's manuscript (use peer-review) or the submission pitch to an editor (use cover-letter-to-editor).
 
 ## Example requests
 
 Ask your agent in plain language, for example:
 
 - *"We got major revisions with 3 reviewers. Help me write the response letter."*
+- *"Reviewer 1 says our n = 38 is too small and we can't collect more data. How do I answer honestly in the revision?"*
+- *"NeurIPS author rebuttal on OpenReview: four reviewers, scores 3/4/5/6. Which concerns should I prioritise in the limited space?"*
 
 ## Install
 
@@ -37,11 +39,11 @@ In Claude Code you can also add the marketplace with `/plugin marketplace add Ka
 - [`acm-sigconf`](/skills/acm-sigconf)
 - [`cover-letter-to-editor`](/skills/cover-letter-to-editor)
 - [`elsevier-cas`](/skills/elsevier-cas)
+- [`hci-paper-writing`](/skills/hci-paper-writing)
 - [`ieee-transactions`](/skills/ieee-transactions)
 - [`ml-paper-writing`](/skills/ml-paper-writing)
 - [`nature-portfolio`](/skills/nature-portfolio)
 - [`peer-review`](/skills/peer-review)
-- [`scientific-critical-thinking`](/skills/scientific-critical-thinking)
 - [Write a research paper with AI](/guides/write-a-research-paper)
 
 ## Full playbook

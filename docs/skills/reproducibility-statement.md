@@ -1,14 +1,14 @@
 ---
-title: "reproducibility-statement — AI agent skill for research writing"
+title: "reproducibility-statement — AI agent skill for reproducibility and research software"
 description: "Prepare the reproducibility, transparency and open-science parts of a paper, including data and code availability statements, reproducibility checklists…"
-keywords: ["reproducibility", "data availability", "code availability", "open science", "FAIR", "checklist", "CRediT", "Zenodo", "ethics statement"]
+keywords: ["CITATION.cff", "reproducibility", "data availability", "code availability", "open science", "FAIR", "checklist", "CRediT", "Zenodo", "ethics statement"]
 ---
 
 # `reproducibility-statement`
 
-**Category:** [research-writing](/skills#research-writing) · **License:** MIT · **Version:** 1.0
+**Category:** [reproducibility-and-research-software](/skills#reproducibility-and-research-software) · **License:** MIT · **Version:** 1.1 · **Includes scripts**
 
-**Tags:** reproducibility, data availability, code availability, open science, FAIR, checklist, CRediT, Zenodo, ethics statement
+**Tags:** CITATION.cff, reproducibility, data availability, code availability, open science, FAIR, checklist, CRediT, Zenodo, ethics statement
 
 ## When to use it
 
@@ -19,6 +19,8 @@ Prepare the reproducibility, transparency and open-science parts of a paper, inc
 Ask your agent in plain language, for example:
 
 - *"Fill in the NeurIPS checklist and write our data and code availability statements."*
+- *"Create a CITATION.cff for my repo. Authors: Jane Doe (ORCID 0000-0002-1825-0097) and Raj Patel, MIT license, version 1.2.0 released 2026-12-01."*
+- *"Validate the CITATION.cff in my repo."*
 
 ## Install
 
@@ -30,19 +32,18 @@ npx skills add KalarisLabs/research-agent-skills --skill reproducibility-stateme
 gh skill install KalarisLabs/research-agent-skills reproducibility-statement
 ```
 
-In Claude Code you can also add the marketplace with `/plugin marketplace add KalarisLabs/research-agent-skills` and install the whole `research-writing` category with `/plugin install research-writing@research-agent-skills`.
+In Claude Code you can also add the marketplace with `/plugin marketplace add KalarisLabs/research-agent-skills` and install the whole `reproducibility-and-research-software` category with `/plugin install reproducibility-and-research-software@research-agent-skills`.
 
 ## Related
 
 - [`arxiv-submission`](/skills/arxiv-submission)
 - [`cell-press`](/skills/cell-press)
 - [`cover-letter-to-editor`](/skills/cover-letter-to-editor)
+- [`data-and-software-papers`](/skills/data-and-software-papers)
+- [`dataset-deposit`](/skills/dataset-deposit)
 - [`elsevier-cas`](/skills/elsevier-cas)
+- [`environment-capture`](/skills/environment-capture)
 - [`ml-paper-writing`](/skills/ml-paper-writing)
-- [`nature-portfolio`](/skills/nature-portfolio)
-- [`peer-review`](/skills/peer-review)
-- [`plos`](/skills/plos)
-- [Write a research paper with AI](/guides/write-a-research-paper)
 
 ## Full playbook
 

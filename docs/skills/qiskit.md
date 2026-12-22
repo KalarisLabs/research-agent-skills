@@ -36,7 +36,6 @@ In Claude Code you can also add the marketplace with `/plugin marketplace add Ka
 
 ## Related
 
-- [`pi-agent`](/skills/pi-agent)
 - [Skills for physics and astronomy](/fields/physics)
 
 ## Full playbook

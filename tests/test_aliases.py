@@ -1,0 +1,139 @@
+"""Deprecation and alias support in the catalog build and the Python installer."""
+
+from __future__ import annotations
+
+import build_catalog
+import pytest
+from common import ROOT, Skill, load_yaml
+
+from research_agent_skills.catalog import Catalog
+
+
+def _skill(name: str, **md) -> Skill:
+    meta = {"name": name, "description": "d", "metadata": {"category": "x", **md}}
+    return Skill(path=ROOT / "skills" / name, meta=meta, body="")
+
+
+def _aliases_file(tmp_path, text: str):
+    p = tmp_path / "aliases.yaml"
+    p.write_text(text, encoding="utf-8")
+    return p
+
+
+def test_repo_alias_file_is_valid():
+    skills = build_catalog.load_skills()
+    build_catalog.load_aliases(skills)  # raises on a bad entry
+    assert isinstance(load_yaml(ROOT / "third_party" / "aliases.yaml")["aliases"], dict)
+
+
+def test_alias_to_live_skill_ok(tmp_path):
+    skills = [_skill("new")]
+    p = _aliases_file(tmp_path, "aliases:\n  old: new\n")
+    assert build_catalog.load_aliases(skills, p) == {"old": "new"}
+
+
+@pytest.mark.parametrize(
+    "text,msg",
+    [
+        ("aliases:\n  old: missing\n", "unknown skill"),
+        ("aliases:\n  new: new\n", "still a skill"),
+    ],
+)
+def test_bad_alias_rejected(tmp_path, text, msg):
+    with pytest.raises(ValueError, match=msg):
+        build_catalog.load_aliases([_skill("new")], _aliases_file(tmp_path, text))
+
+
+def test_alias_to_deprecated_rejected(tmp_path):
+    skills = [_skill("a", status="deprecated", **{"superseded-by": "b"}), _skill("b")]
+    with pytest.raises(ValueError, match="deprecated"):
+        build_catalog.load_aliases(skills, _aliases_file(tmp_path, "aliases:\n  old: a\n"))
+
+
+def test_lifecycle_fields():
+    a = _skill("a", status="deprecated", **{"superseded-by": "b"})
+    b = _skill("b")
+    known = {"a": a, "b": b}
+    assert build_catalog.lifecycle(a, known) == {"status": "deprecated", "superseded_by": "b"}
+    assert build_catalog.lifecycle(b, known) == {}
+
+
+@pytest.mark.parametrize(
+    "md",
+    [
+        {"status": "retired"},
+        {"superseded-by": "b"},  # target without deprecated status
+        {"status": "deprecated", "superseded-by": "nope"},  # unknown target
+        {"status": "deprecated", "superseded-by": "a"},  # points at itself (deprecated)
+    ],
+)
+def test_lifecycle_rejects_bad_metadata(md):
+    a, b = _skill("a", **md), _skill("b")
+    with pytest.raises(ValueError):
+        build_catalog.lifecycle(a, {"a": a, "b": b})
+
+
+def test_index_carries_status_and_aliases(monkeypatch):
+    monkeypatch.setattr(build_catalog, "bundle_definitions", lambda skills: {})
+    a = _skill("a", status="deprecated", **{"superseded-by": "b"})
+    b = _skill("b")
+    cats = {"categories": {"x": "desc"}}
+    idx = build_catalog.build_index([a, b], cats, {}, {"old": "b"})
+    by = {e["name"]: e for e in idx["skills"]}
+    assert by["a"]["status"] == "deprecated" and by["a"]["superseded_by"] == "b"
+    assert "status" not in by["b"]
+    assert idx["aliases"] == {"old": "b"}
+    assert "aliases" not in build_catalog.build_index([b], cats, {}, {})
+
+
+def _catalog() -> Catalog:
+    sk = lambda n, **kw: {"name": n, "category": "x", **kw}  # noqa: E731
+    return Catalog(
+        {
+            "categories": [{"id": "x", "count": 3}],
+            "aliases": {"gone": "new"},
+            "skills": [sk("new"), sk("old", status="deprecated", superseded_by="new"), sk("other")],
+        }
+    )
+
+
+def test_install_resolves_alias_and_deprecated():
+    c = _catalog()
+    assert [s.name for s in c.select(names=["gone"])] == ["new"]
+    assert [s.name for s in c.select(names=["old"])] == ["new"]
+    assert len(c.notices) == 2 and "'gone'" in c.notices[0]
+
+
+def test_bulk_install_and_search_skip_deprecated():
+    c = _catalog()
+    assert [s.name for s in c.select(all_skills=True)] == ["new", "other"]
+    assert [s.name for s in c.select(categories=["x"])] == ["new", "other"]
+    assert [s.name for s in c.search("old")] == []
+
+
+def test_removed_name_explains_why_it_was_removed():
+    c = Catalog({"categories": [], "removed": {"vaex": "covered by polars"}, "skills": [{"name": "polars", "category": "x"}]})
+    with pytest.raises(ValueError, match="'vaex' was removed: covered by polars"):
+        c.select(names=["vaex"])
+
+
+def test_index_publishes_removed_reasons(monkeypatch):
+    monkeypatch.setattr(build_catalog, "bundle_definitions", lambda skills: {})
+    b = _skill("b")
+    cats = {"categories": {"x": "desc"}}
+    idx = build_catalog.build_index([b], cats, {}, None, {"vaex": "covered by polars"})
+    assert idx["removed"] == {"vaex": "covered by polars"}
+    assert "removed" not in build_catalog.build_index([b], cats, {})
+
+
+def test_repo_catalog_publishes_every_removed_name():
+    import json
+
+    names = set(load_yaml(ROOT / "third_party" / "aliases.yaml").get("deprecated") or {})
+    published = json.loads((ROOT / "catalog" / "skills.json").read_text(encoding="utf-8")).get("removed", {})
+    assert names == set(published)
+
+
+def test_unknown_name_still_errors():
+    with pytest.raises(ValueError, match="unknown skill"):
+        _catalog().select(names=["nope"])
