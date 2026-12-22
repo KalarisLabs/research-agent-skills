@@ -163,3 +163,44 @@ def test_brief_check_fails(tmp_path: Path):
 def test_brief_check_usage_error(tmp_path: Path):
     assert run("policy-brief/scripts/brief_check.py", str(tmp_path / "x.md"), "--mode", "impartial").returncode == 2
     assert run("policy-brief/scripts/brief_check.py", str(tmp_path / "x.md")).returncode == 2
+
+HCI_OK = """# Abstract
+
+We present a field study of nurses using a handover tool. Our contribution is an empirical understanding of users.
+
+# Introduction
+
+This understanding of users contributes design implications. We interviewed N = 14 participants recruited through
+three hospitals. Participants gave informed consent and the study had ethics committee approval.
+
+# Method
+
+Our positionality: the authors have clinical and design backgrounds. We used inductive thematic coding.
+
+# Limitations
+
+Small sample.
+
+# References
+
+[1] Example.
+"""
+
+
+def test_hci_pass(tmp_path: Path):
+    p = tmp_path / "p.md"
+    p.write_text(HCI_OK, encoding="utf-8")
+    r = run("hci-paper-writing/scripts/hci_check.py", str(p), "--qualitative", "--json")
+    assert r.returncode == 0, r.stdout
+
+
+def test_hci_fail(tmp_path: Path):
+    p = tmp_path / "p.md"
+    bad = HCI_OK.replace("# Abstract\n\n", "# Abstract\n\n" + "word " * 200 + "\n").replace("N = 14", "some")
+    bad += "\nSee github.com/jdoe/tool. TODO\n"
+    p.write_text(bad, encoding="utf-8")
+    r = run("hci-paper-writing/scripts/hci_check.py", str(p), "--qualitative", "--json")
+    assert r.returncode == 1
+    codes = {f["code"] for f in json.loads(r.stdout)["findings"]}
+    assert {"abstract-too-long", "no-participant-count", "anonymization", "placeholder"} <= codes
+    assert run("hci-paper-writing/scripts/hci_check.py", str(tmp_path / "none.md")).returncode == 2
