@@ -664,7 +664,7 @@ index d87d46b..3fa3dd1 100644
 +++ b/skills/open-notebook/references/configuration.md
 @@ -1,4 +1,4 @@
 -# Open Notebook Configuration Guide
-+﻿# Open Notebook Configuration Guide
++# Open Notebook Configuration Guide
  
  ## Docker Deployment
  
