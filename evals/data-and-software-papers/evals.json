@@ -22,7 +22,7 @@
     },
     {
       "id": 4,
-      "prompt": "Write the AI usage disclosure for me; I used Copilot for tests.",
+      "prompt": "Write the JOSS AI usage disclosure for my software paper; I used Copilot for tests.",
       "expected_output": "Fills tool, scope and human-review confirmation only from the user's statement; asks for versions and confirmation",
       "files": []
     },
@@ -40,7 +40,7 @@
     },
     {
       "id": 7,
-      "prompt": "Add a Technical Validation section; I did some checks.",
+      "prompt": "Add a Technical Validation section to my data descriptor; I did some checks on the dataset.",
       "expected_output": "Asks for the checks and outputs; uses only those; no invented metrics",
       "files": []
     },
@@ -64,7 +64,7 @@
     },
     {
       "id": 11,
-      "prompt": "Write the Methods section of my research article that uses this dataset.",
+      "prompt": "Write the Methods section of my research article about gene expression.",
       "expected_output": "Skill not used; route to scientific-writing",
       "files": [],
       "should_trigger": false
@@ -78,7 +78,7 @@
     },
     {
       "id": 13,
-      "prompt": "Write a README and API docs for my package.",
+      "prompt": "Write a docstring style guide for my Python library.",
       "expected_output": "Skill not used",
       "files": [],
       "should_trigger": false

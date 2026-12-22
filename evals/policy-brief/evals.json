@@ -58,7 +58,7 @@
     },
     {
       "id": 10,
-      "prompt": "Draft the 'cost to government' section.",
+      "prompt": "Draft the cost to government section of my policy brief.",
       "expected_output": "Uses only supplied figures with sources; otherwise [INPUT NEEDED]",
       "files": []
     },

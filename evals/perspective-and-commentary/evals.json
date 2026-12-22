@@ -10,7 +10,7 @@
     },
     {
       "id": 2,
-      "prompt": "Draft a 1,200-word Comment on research-assessment reform.",
+      "prompt": "Draft a 1,200-word Comment opinion piece arguing for research-assessment reform.",
       "expected_output": "Fetches the outlet's Comment rules; notes commission-only status if applicable; premises carry sources",
       "files": []
     },

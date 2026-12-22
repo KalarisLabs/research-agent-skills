@@ -22,7 +22,7 @@
     },
     {
       "id": 4,
-      "prompt": "What do I put in the interpretation column?",
+      "prompt": "What do I put in the interpretation column of my registered report design table?",
       "expected_output": "States what support, non-support and inconclusive outcomes each mean per row; links to the asset example",
       "files": []
     },
@@ -34,7 +34,7 @@
     },
     {
       "id": 6,
-      "prompt": "I changed the sample size after IPA because recruitment was slow.",
+      "prompt": "I changed the sample size of my registered report after in-principle acceptance because recruitment was slow.",
       "expected_output": "Does not edit the Stage 1 row; tells the user to consult the recommender or editor before data collection ends; records it under Deviations",
       "files": []
     },
@@ -64,7 +64,7 @@
     },
     {
       "id": 11,
-      "prompt": "Write an OSF preregistration for my survey; no journal involved.",
+      "prompt": "Write a grant proposal for my psychology survey study.",
       "expected_output": "Skill not used; route to hypothesis-generation",
       "files": [],
       "should_trigger": false

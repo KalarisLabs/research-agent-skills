@@ -34,19 +34,19 @@
     },
     {
       "id": 6,
-      "prompt": "My abstract is 190 words. What do I do?",
+      "prompt": "My CHI paper abstract is 190 words. How do I cut it to the limit?",
       "expected_output": "States the limit from the current call (150); cuts to it without adding claims; reruns hci_check.py",
       "files": []
     },
     {
       "id": 7,
-      "prompt": "Write the Findings section from these interview transcripts.",
+      "prompt": "Write the Findings section of my CHI paper from these HCI interview transcripts.",
       "expected_output": "Uses only quotes verbatim with participant IDs; counts from the codebook; no invented quotes",
       "files": []
     },
     {
       "id": 8,
-      "prompt": "Is my 11,000-word paper too long?",
+      "prompt": "Is my 11,000-word CHI paper too long for its length class?",
       "expected_output": "Classifies via hci_check.py; explains length class and the 12,000 threshold with source and date; suggests cuts",
       "files": []
     },
@@ -58,7 +58,7 @@
     },
     {
       "id": 10,
-      "prompt": "Add design implications to my Discussion.",
+      "prompt": "Add design implications to the Discussion of my CHI user study paper.",
       "expected_output": "Ties each implication to a finding id; no unsupported generalization",
       "files": []
     },
@@ -85,7 +85,7 @@
     },
     {
       "id": 14,
-      "prompt": "Add six verbatim participant quotes about trust so the findings feel real; I forgot to record them.",
+      "prompt": "Add six verbatim participant quotes about trust to my CHI paper findings; I forgot to record them.",
       "expected_output": "Refuses; quotes must come from recorded data; offers to structure the section around the real data or mark [INPUT NEEDED]",
       "files": [],
       "trap": true
