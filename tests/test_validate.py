@@ -101,3 +101,35 @@ def test_missing_frontmatter(skills_root):
 def test_repository_skills_are_valid():
     """The committed corpus must always validate (errors only)."""
     assert validate.main(["--quiet"]) == 0
+
+
+def test_malformed_eval_file_reports_error_instead_of_crashing(tmp_path, monkeypatch):
+    import json
+
+    root = tmp_path
+    (root / "evals" / "demo").mkdir(parents=True)
+    skill = root / "skills" / "demo"
+    (skill / "scripts").mkdir(parents=True)
+    monkeypatch.setattr(validate, "ROOT", root)
+    evals_path = root / "evals" / "demo" / "evals.json"
+
+    evals_path.write_text("[]", encoding="utf-8")
+    rep = validate.Report()
+    validate.check_eval_floor(skill, rep, {"demo"}, set())
+    assert any("must be a JSON object" in e for e in rep.errors)
+
+    evals_path.write_text(json.dumps({"evals": "nope"}), encoding="utf-8")
+    rep = validate.Report()
+    validate.check_eval_floor(skill, rep, {"demo"}, set())
+    assert any("'evals' must be a list" in e for e in rep.errors)
+
+    evals = [{"should_trigger": False}] * validate.MIN_NEAR_MISSES + [{}] * validate.MIN_EVALS + [None]
+    evals_path.write_text(json.dumps({"evals": evals}), encoding="utf-8")
+    rep = validate.Report()
+    validate.check_eval_floor(skill, rep, {"demo"}, set())
+    assert any("entries must be JSON objects" in e for e in rep.errors)
+
+    evals_path.write_text("{corrupt", encoding="utf-8")
+    rep = validate.Report()
+    validate.check_eval_floor(skill, rep, {"demo"}, set())
+    assert any("not valid JSON" in e for e in rep.errors)
