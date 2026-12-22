@@ -45,10 +45,10 @@ assign:
     13c-metabolic-flux, pyopenms, matchms, flowio, neurokit2, neuropixels-analysis, waypoint-bio]
   chemistry-and-drug-discovery: [rdkit, datamol, deepchem, medchem, molfeat, diffdock, torchdrug, molecular-dynamics,
     pkpd-modeling, rowan, tamarind, adaptyv]
-  clinical-and-health: [clinical-decision-support, clinical-reports, treatment-plans, pyhealth, pydicom, histolab, pathml]
+  clinical-and-health: [clinical-decision-support, clinical-reports, pyhealth, pydicom, histolab, pathml]
   physical-sciences: [astropy, qiskit, cirq, pennylane, qutip, pymatgen, fluidsim, openpiv, geomaster]
   lab-automation: [benchling-integration, dnanexus-integration, labarchive-integration, latchbio-integration,
-    omero-integration, opentrons-integration, protocolsio-integration, pylabrobot, ginkgo-cloud-lab, fictiv,
+    omero-integration, opentrons-integration, protocolsio-integration, pylabrobot, ginkgo-cloud-lab, 
     lab-hardware-cad]
   research-automation: [autoskill, arbor, autoresearch, ara-compiler, ara-research-manager, ara-rigor-reviewer]
 

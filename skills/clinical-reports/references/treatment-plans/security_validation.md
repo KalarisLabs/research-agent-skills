@@ -47,7 +47,7 @@ The first direct scan reported a CRITICAL test-only false positive because the s
 The LLM-assisted pull-request scan reported:
 
 1. **Missing `allowed-tools` declaration** — informational. The field is optional. The compatibility statement and body explicitly limit bundled tools to local standard-library JSON processing, and the direct behavioral scan confirms no network, credential, process, model, or image behavior.
-2. **Invented missing-file variants** — scanner false positive. It claimed files under `templates/` and swapped `assets/` and `references/` paths that do not appear in the skill. The deterministic documented-local-path test resolves every actual local path and passes.
+2. **Invented missing-file variants** — scanner false positive. It claimed files under `templates/treatment-plans/` and swapped `assets/treatment-plans/` and `references/treatment-plans/` paths that do not appear in the skill. The deterministic documented-local-path test resolves every actual local path and passes.
 
 Neither LOW finding permits data transmission or clinical decision-making. No actual CRITICAL or HIGH finding remains. The repository-level `SECURITY.md` is intentionally not edited in this scoped refresh; its generated snapshot will update through the repository's normal process.
 

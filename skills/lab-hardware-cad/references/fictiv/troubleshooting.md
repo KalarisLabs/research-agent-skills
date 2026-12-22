@@ -25,7 +25,7 @@ Find the symptom, then apply the fix. The entries marked "(seen live)" were repr
 
 ## 2. Upload problems
 
-Run `scripts/check_cad_file.py` first. It catches most of these.
+Run `scripts/fictiv/check_cad_file.py` first. It catches most of these.
 
 | Symptom | Cause | Fix |
 |---|---|---|

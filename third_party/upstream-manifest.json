@@ -262,8 +262,8 @@
       "source": "upstream-a",
       "path": "skills/clinical-reports",
       "category": "clinical-and-health",
-      "rewrite_status": "imported",
-      "license": "MIT"
+      "rewrite_status": "original",
+      "retains_upstream_content": true
     },
     {
       "name": "clip",
@@ -501,9 +501,8 @@
       "name": "fictiv",
       "source": "upstream-a",
       "path": "skills/fictiv",
-      "category": "lab-automation",
-      "rewrite_status": "imported",
-      "license": "MIT"
+      "rewrite_status": "merged",
+      "merged_into": "lab-hardware-cad"
     },
     {
       "name": "fine-tuning-openvla-oft",
@@ -770,8 +769,8 @@
       "source": "upstream-a",
       "path": "skills/lab-hardware-cad",
       "category": "lab-automation",
-      "rewrite_status": "imported",
-      "license": "MIT"
+      "rewrite_status": "original",
+      "retains_upstream_content": true
     },
     {
       "name": "labarchive-integration",
@@ -1923,9 +1922,8 @@
       "name": "treatment-plans",
       "source": "upstream-a",
       "path": "skills/treatment-plans",
-      "category": "clinical-and-health",
-      "rewrite_status": "imported",
-      "license": "MIT"
+      "rewrite_status": "merged",
+      "merged_into": "clinical-reports"
     },
     {
       "name": "umap-learn",

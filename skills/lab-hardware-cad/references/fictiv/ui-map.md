@@ -63,7 +63,7 @@ After an upload the app **creates the quote automatically** and redirects to `/p
 Top to bottom:
 
 1. **Header:** "Save and back", the quote name with a ✏️ rename icon, "Last modified", **View activity log** (a timestamped list of who configured, classified or created what), **Share** and **Delete**.
-2. **Banner.** It changes with the quote's state (the `banner` field in `scripts/quote_state.js`):
+2. **Banner.** It changes with the quote's state (the `banner` field in `scripts/fictiv/quote_state.js`):
    - `Required: Are these parts for prototype or commercial use?` shows two cards, **Prototype** and **Commercial**. **Pricing and lead times stay hidden until one is chosen.**
    - `Configure parts to receive lead times` means at least one part is unconfigured.
    - `Determining available lead times` is a transient loading state.
@@ -175,9 +175,9 @@ Select rows, then click **Bulk configure parts**. This opens "Current configurat
 ## 8. Automation techniques
 
 **What works well:**
-- **Read state with `scripts/quote_state.js`** in the javascript tool on the quote or checkout page. It returns a compact line-per-item digest (full object on `window.__fictivState`) with parts, configs, prices, tiers, summary, button states and open dialogs, which is cheaper and more reliable than screenshots.
+- **Read state with `scripts/fictiv/quote_state.js`** in the javascript tool on the quote or checkout page. It returns a compact line-per-item digest (full object on `window.__fictivState`) with parts, configs, prices, tiers, summary, button states and open dialogs, which is cheaper and more reliable than screenshots.
 - **`find` + `ref` clicks** for buttons, links and tabs. Coordinate clicks are fragile because the viewport can be very wide and panels shift after every save.
-- **Searchable selects** (Process, Material, Color, thread size): click the field, **type part of the option text** (e.g. `6061`, `Black`, `3D Printing`), wait about 1 s, then press **Enter**. Then confirm the field shows what you wanted. To see all options, open the field and run `scripts/list_dropdown_options.js`, because the list is virtualized.
+- **Searchable selects** (Process, Material, Color, thread size): click the field, **type part of the option text** (e.g. `6061`, `Black`, `3D Printing`), wait about 1 s, then press **Enter**. Then confirm the field shows what you wanted. To see all options, open the field and run `scripts/fictiv/list_dropdown_options.js`, because the list is virtualized.
 - **Reading modal text:** `document.querySelectorAll('.ant-modal-content')`. Part-modal content is also in `document.body.innerText` after the main page text, so slice from a known heading such as "Technical drawing (optional)" or "Process and material".
 - **"Show more" in DFM cards:** clicking them via JS (`[...document.querySelectorAll('a,button,span')].filter(e=>e.innerText.trim()==='Show more').forEach(e=>e.click())`) expands the full text. Some cards collapse again, so read immediately.
 - **Waiting:** geometry analysis takes about 10–30 s per part ("Analyzing parts (1/2) 62%", "Analyzing geometry…", "Configuring part…"). Poll the page text or `quote_state.js` → `analyzing:false` every 5–10 s rather than sleeping blindly.

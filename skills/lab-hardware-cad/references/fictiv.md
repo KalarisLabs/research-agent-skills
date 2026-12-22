@@ -1,14 +1,4 @@
----
-name: fictiv
-description: Drives the Fictiv on-demand manufacturing web app (app.fictiv.com) in the user's browser, since there is no public API. Covers uploading CAD files (STEP, SLDPRT, STL), configuring process, material, finish, threads and tolerances, reading DFM feedback, instant or manual quotes, lead-time tiers, checkout by card or PO, order tracking and reorders. Use when the user mentions Fictiv. Use when they want a part CNC machined, 3D printed, sheet-metal fabricated, cast, or molded online. Use when they ask to get a quote or order parts from a STEP or STL file. Use when they need to check a Fictiv quote or order status. Use when a Fictiv upload, DFM warning, price or checkout fails. Not for ITAR-controlled parts, which Fictiv does not accept.
-license: MIT
-compatibility: Needs a browser-automation tool with JavaScript execution (e.g. Claude in Chrome) and the user's logged-in Fictiv account at app.fictiv.com; there is no public API. The CAD pre-flight script needs Python 3.10+ (standard library only). UI mapped live in September 2026.
-metadata:
-  version: '1.0'
-  category: lab-automation
-  maintainer: Kalaris Labs
-  tags: manufacturing, CAD, prototyping, lab hardware
----
+<!-- Folded from the former `fictiv` skill. Paths below are relative to the skill root. -->
 
 # Fictiv: quote, order and troubleshoot custom parts
 
@@ -18,15 +8,15 @@ Fictiv is a web-only manufacturing marketplace. There is **no public API**, so a
 
 | File | Read it when |
 |---|---|
-| `references/ui-map.md` | Before the first browser action. Covers URLs, page anatomy, exact labels, and automation tricks and pitfalls. |
-| `references/quoting.md` | Uploading, configuring, DFM, lead times, manual quotes, sharing (the core flow) |
-| `references/checkout-and-payment.md` | Anything involving address, shipping, tax, card, PO or **placing the order** |
-| `references/orders-library-teams.md` | Tracking, documents, cancel or change, returns, reorders, Library, Teams, account |
-| `references/capabilities.md` | Choosing process, material or finish; tolerances, file formats, size limits, design rules, compliance |
-| `references/troubleshooting.md` | Anything that isn't working: upload, DFM, pricing, checkout, automation |
-| `scripts/check_cad_file.py` | Before every upload. It pre-flights files (format, single solid, units, size, watertight, ITAR marks). |
-| `scripts/quote_state.js` | Whenever you need the state of a quote or checkout page as a compact digest. Paste it into the browser's JS tool. |
-| `scripts/list_dropdown_options.js` | To list every option in an open (virtualized) dropdown, such as materials, finish colors or threads |
+| `references/fictiv/ui-map.md` | Before the first browser action. Covers URLs, page anatomy, exact labels, and automation tricks and pitfalls. |
+| `references/fictiv/quoting.md` | Uploading, configuring, DFM, lead times, manual quotes, sharing (the core flow) |
+| `references/fictiv/checkout-and-payment.md` | Anything involving address, shipping, tax, card, PO or **placing the order** |
+| `references/fictiv/orders-library-teams.md` | Tracking, documents, cancel or change, returns, reorders, Library, Teams, account |
+| `references/fictiv/capabilities.md` | Choosing process, material or finish; tolerances, file formats, size limits, design rules, compliance |
+| `references/fictiv/troubleshooting.md` | Anything that isn't working: upload, DFM, pricing, checkout, automation |
+| `scripts/fictiv/check_cad_file.py` | Before every upload. It pre-flights files (format, single solid, units, size, watertight, ITAR marks). |
+| `scripts/fictiv/quote_state.js` | Whenever you need the state of a quote or checkout page as a compact digest. Paste it into the browser's JS tool. |
+| `scripts/fictiv/list_dropdown_options.js` | To list every option in an open (virtualized) dropdown, such as materials, finish colors or threads |
 
 ## Ground rules
 
@@ -128,7 +118,7 @@ Resolve blocking items before uploading:
 ## Reading state cheaply
 
 Screenshots are expensive and hard to parse on Fictiv's wide layout. Prefer:
-- `scripts/quote_state.js`. Paste the file's contents into the JS tool on a quote or checkout page. It returns a terse digest (full object on `window.__fictivState`, incl. part IDs): page type, quote ID and name, banner (stage), use classification, lead-time tiers with prices and selection, a per-part summary (file, config, DFM count, price, manual-quote flag), summary totals, button enabled states, and any open dialogs.
+- `scripts/fictiv/quote_state.js`. Paste the file's contents into the JS tool on a quote or checkout page. It returns a terse digest (full object on `window.__fictivState`, incl. part IDs): page type, quote ID and name, banner (stage), use classification, lead-time tiers with prices and selection, a per-part summary (file, config, DFM count, price, manual-quote flag), summary totals, button enabled states, and any open dialogs.
 - `get_page_text` for simple pages (Orders, Account, the Home account-manager card).
 - `find` with the visible label to get a `ref` for clicking.
 - A screenshot only to understand an unfamiliar layout, or to show the user something.

@@ -37,7 +37,6 @@ tags:
   exa-search: web search, research search, scientific content, URL extraction
   experimental-design: experimental design, randomization, blocking, study design, statistics
   exploratory-data-analysis: exploratory data analysis, data profiling, data quality, scientific data
-  fictiv: manufacturing, CAD, prototyping, lab hardware
   flowio: flow cytometry, FCS files, cytometry, immunology, bioinformatics
   fluidsim: computational fluid dynamics, CFD, simulation, HPC, physics
   folklore-variant-evidence: clinical genomics, variant interpretation, ClinGen, germline variants, genetics
@@ -141,7 +140,6 @@ tags:
   torch-geometric: graph neural networks, PyTorch Geometric, GNN, deep learning
   torchdrug: drug discovery, molecular graphs, molecule generation, retrosynthesis, deep learning
   transformers: Hugging Face Transformers, LLMs, NLP, fine-tuning, deep learning
-  treatment-plans: treatment plans, clinical documentation, medicine, healthcare
   umap-learn: UMAP, dimensionality reduction, embeddings, data visualization
   uncertainty-and-units: measurement uncertainty, units, GUM, metrology, physics
   usfiscaldata: US Treasury, fiscal data, economics, public finance, open data

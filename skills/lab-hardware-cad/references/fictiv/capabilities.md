@@ -1,6 +1,6 @@
 # Fictiv capabilities reference
 
-Material lists marked **(live)** were read from the app's configurator in Sep 2026. Everything else comes from Fictiv's Help Center, spec pages and marketing pages, which sometimes disagree with each other. **The live configurator wins.** Re-check with `scripts/list_dropdown_options.js` if a choice matters.
+Material lists marked **(live)** were read from the app's configurator in Sep 2026. Everything else comes from Fictiv's Help Center, spec pages and marketing pages, which sometimes disagree with each other. **The live configurator wins.** Re-check with `scripts/fictiv/list_dropdown_options.js` if a choice matters.
 
 ## Contents
 1. Processes at a glance

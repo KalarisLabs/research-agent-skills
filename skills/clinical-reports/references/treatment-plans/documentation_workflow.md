@@ -102,12 +102,12 @@ Record:
 Run in this order:
 
 ```bash
-python3 scripts/validate_treatment_plan.py PACKAGE_DIRECTORY
-python3 scripts/validate_traceability.py PACKAGE_DIRECTORY
-python3 scripts/check_completeness.py PACKAGE_DIRECTORY
-python3 scripts/privacy_process_check.py PACKAGE_DIRECTORY
-python3 scripts/check_consistency.py PACKAGE_DIRECTORY
-python3 scripts/timeline_generator.py PACKAGE_DIRECTORY --output SCHEDULE.json
+python3 scripts/treatment-plans/validate_treatment_plan.py PACKAGE_DIRECTORY
+python3 scripts/treatment-plans/validate_traceability.py PACKAGE_DIRECTORY
+python3 scripts/treatment-plans/check_completeness.py PACKAGE_DIRECTORY
+python3 scripts/treatment-plans/privacy_process_check.py PACKAGE_DIRECTORY
+python3 scripts/treatment-plans/check_consistency.py PACKAGE_DIRECTORY
+python3 scripts/treatment-plans/timeline_generator.py PACKAGE_DIRECTORY --output SCHEDULE.json
 ```
 
 The checks answer different questions:

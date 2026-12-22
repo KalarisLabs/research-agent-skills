@@ -1,14 +1,4 @@
----
-name: treatment-plans
-description: Format and structurally validate local treatment-plan documentation after clinical decisions have already been supplied and verified by authorized licensed professionals. Use for source traceability, clinician-authored intervention records, goals and checkpoints, shared-decision records, reconciliation handoffs, and release gates—not for clinical decision-making.
-license: MIT
-compatibility: Python 3.11+ standard library; local JSON files only. Bundled CLIs require no network, external services, models, images, credentials, environment variables, or third-party packages.
-metadata:
-  version: '2.2'
-  category: clinical-and-health
-  maintainer: Kalaris Labs
-  tags: treatment plans, clinical documentation, medicine, healthcare
----
+<!-- Folded from the former `treatment-plans` skill. Paths below are relative to the skill root. -->
 
 # Treatment-Plan Documentation
 
@@ -60,12 +50,12 @@ If these conditions are not documented, do not read or process the content. Use 
 
 Accept only bounded UTF-8 JSON objects built from these generic templates:
 
-- `assets/source_fact_manifest_template.json`
-- `assets/clinician_authored_intervention_template.json`
-- `assets/goals_monitoring_checkpoint_template.json`
-- `assets/informed_preference_shared_decision_template.json`
-- `assets/transition_reconciliation_template.json`
-- `assets/intended_use_handoff_template.json`
+- `assets/treatment-plans/source_fact_manifest_template.json`
+- `assets/treatment-plans/clinician_authored_intervention_template.json`
+- `assets/treatment-plans/goals_monitoring_checkpoint_template.json`
+- `assets/treatment-plans/informed_preference_shared_decision_template.json`
+- `assets/treatment-plans/transition_reconciliation_template.json`
+- `assets/treatment-plans/intended_use_handoff_template.json`
 
 The templates contain no disease-specific recommendations, example patients, clinical intervals, doses, targets, thresholds, or inferred care pathways. Empty template arrays and pending attestations are intentional release blockers.
 
@@ -79,12 +69,12 @@ The templates contain no disease-specific recommendations, example patients, cli
 - Record whether the package is synthetic, qualified de-identified, or real-patient minimum-necessary data.
 - Keep the release gate `blocked` until every required review is complete.
 
-Read `references/safety_scope.md` and `references/privacy_governance.md` before processing patient-derived material.
+Read `references/treatment-plans/safety_scope.md` and `references/treatment-plans/privacy_governance.md` before processing patient-derived material.
 
 ### 2. Generate a generic package
 
 ```bash
-python3 scripts/generate_template.py \
+python3 scripts/treatment-plans/generate_template.py \
   --output-dir ./local-plan-package \
   --subject-ref SYNTHETIC-CASE-001 \
   --classification synthetic
@@ -101,19 +91,19 @@ The generator copies all six templates. It does not create clinical content and 
 - Leave missing fields unresolved. Never fill them from general knowledge.
 - For medication content, record the clinician-authored text and current local source references; do not interpret or validate it.
 
-See `references/documentation_workflow.md`, `references/source_boundaries.md`, and `references/shared_decision_handoff.md`.
+See `references/treatment-plans/documentation_workflow.md`, `references/treatment-plans/source_boundaries.md`, and `references/treatment-plans/shared_decision_handoff.md`.
 
 ### 4. Run deterministic local checks
 
 From the skill directory:
 
 ```bash
-python3 scripts/validate_treatment_plan.py ./local-plan-package
-python3 scripts/validate_traceability.py ./local-plan-package
-python3 scripts/check_completeness.py ./local-plan-package
-python3 scripts/privacy_process_check.py ./local-plan-package
-python3 scripts/check_consistency.py ./local-plan-package
-python3 scripts/timeline_generator.py ./local-plan-package \
+python3 scripts/treatment-plans/validate_treatment_plan.py ./local-plan-package
+python3 scripts/treatment-plans/validate_traceability.py ./local-plan-package
+python3 scripts/treatment-plans/check_completeness.py ./local-plan-package
+python3 scripts/treatment-plans/privacy_process_check.py ./local-plan-package
+python3 scripts/treatment-plans/check_consistency.py ./local-plan-package
+python3 scripts/treatment-plans/timeline_generator.py ./local-plan-package \
   --output ./local-plan-package/explicit-date-schedule.json
 ```
 
@@ -148,7 +138,7 @@ The final handoff must retain provenance and unresolved-item routing. A script p
 - Apply CMS documentation requirements only when the exact program, provider type, jurisdiction, and current local policy are confirmed.
 - Route safety events, product reports, privacy incidents, and other reportable matters through current local governance. This skill records a route; it does not submit reports.
 
-See `references/source_ledger.md` for the dated official-source ledger.
+See `references/treatment-plans/source_ledger.md` for the dated official-source ledger.
 
 ## Verification
 
@@ -166,14 +156,14 @@ PYTHONDONTWRITEBYTECODE=1 python3 -c \
 
 ## Reference map
 
-- `references/README.md` — scope and navigation
-- `references/safety_scope.md` — refusal, routing, and release boundaries
-- `references/privacy_governance.md` — local handling and de-identification limits
-- `references/documentation_workflow.md` — package lifecycle and review gates
-- `references/source_boundaries.md` — FDA labeling, REMS, and governance boundaries
-- `references/shared_decision_handoff.md` — informed preferences, reconciliation, and transitions
-- `references/source_ledger.md` — dated authoritative sources
-- `references/security_validation.md` — baseline findings and validation record
+- `references/treatment-plans/README.md` — scope and navigation
+- `references/treatment-plans/safety_scope.md` — refusal, routing, and release boundaries
+- `references/treatment-plans/privacy_governance.md` — local handling and de-identification limits
+- `references/treatment-plans/documentation_workflow.md` — package lifecycle and review gates
+- `references/treatment-plans/source_boundaries.md` — FDA labeling, REMS, and governance boundaries
+- `references/treatment-plans/shared_decision_handoff.md` — informed preferences, reconciliation, and transitions
+- `references/treatment-plans/source_ledger.md` — dated authoritative sources
+- `references/treatment-plans/security_validation.md` — baseline findings and validation record
 
 ## Agent operating procedure
 

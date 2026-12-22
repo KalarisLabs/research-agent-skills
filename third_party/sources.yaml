@@ -30,6 +30,8 @@ sources:
     renames: {}
     # Folded into another skill (final name -> host); see third_party/aliases.yaml.
     merges:
+      treatment-plans: clinical-reports
+      fictiv: lab-hardware-cad
       geniml: gtars
       scholar-evaluation: peer-review
       hypogenic: hypothesis-generation

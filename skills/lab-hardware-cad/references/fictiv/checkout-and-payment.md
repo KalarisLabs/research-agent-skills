@@ -17,7 +17,7 @@ Placing a Fictiv order commits the user's money, usually to a **non-cancellable*
 
 ## 1. Preconditions
 
-Before opening checkout, run `scripts/quote_state.js` on the quote page and confirm:
+Before opening checkout, run `scripts/fictiv/quote_state.js` on the quote page and confirm:
 - every part is configured and priced (no `needsManualQuote`, no `Configure` rows)
 - the use classification is set
 - the lead-time tier is the one the user chose

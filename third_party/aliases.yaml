@@ -16,6 +16,8 @@ renamed:
   hypogenic: hypothesis-generation
   scholar-evaluation: peer-review
   geniml: gtars
+  fictiv: lab-hardware-cad
+  treatment-plans: clinical-reports
 
 deprecated:
   audiocraft-audio-generation: music and sound generation has negligible academic research demand; last upstream release 2024-06
