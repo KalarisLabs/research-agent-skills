@@ -204,3 +204,29 @@ def test_hci_fail(tmp_path: Path):
     codes = {f["code"] for f in json.loads(r.stdout)["findings"]}
     assert {"abstract-too-long", "no-participant-count", "anonymization", "placeholder"} <= codes
     assert run("hci-paper-writing/scripts/hci_check.py", str(tmp_path / "none.md")).returncode == 2
+
+
+def test_search_log_roundtrip(tmp_path: Path):
+    log = tmp_path / "log.jsonl"
+    (tmp_path / "sources").mkdir()
+    (tmp_path / "sources" / "a.json").write_text("{}", encoding="utf-8")
+    base = ["literature-review/scripts/search_log.py"]
+    r = run(*base, "add", str(log), "--database", "PubMed", "--query", '"x" AND "y"', "--date", "2026-12-01",
+            "--n-results", "10", "--raw-file", "sources/a.json")
+    assert r.returncode == 0, r.stderr
+    r = run(*base, "check", str(log), "--min-databases", "2", "--json")
+    assert r.returncode == 1
+    assert "too-few-databases" in {f["code"] for f in json.loads(r.stdout)["findings"]}
+    run(*base, "add", str(log), "--database", "arXiv", "--query", "q", "--date", "2026-12-02", "--n-results", "5",
+        "--raw-file", "sources/missing.json")
+    r = run(*base, "check", str(log), "--min-databases", "2", "--json")
+    assert "raw-file-missing" in {f["code"] for f in json.loads(r.stdout)["findings"]}
+    (tmp_path / "sources" / "missing.json").write_text("{}", encoding="utf-8")
+    assert run(*base, "check", str(log), "--min-databases", "2").returncode == 0
+    assert "| PubMed |" in run(*base, "table", str(log)).stdout
+
+
+def test_search_log_usage_errors(tmp_path: Path):
+    assert run("literature-review/scripts/search_log.py", "check", str(tmp_path / "none.jsonl")).returncode == 2
+    assert run("literature-review/scripts/search_log.py", "add", str(tmp_path / "l"), "--database", "x", "--query", "q",
+               "--date", "yesterday", "--n-results", "1").returncode == 2
