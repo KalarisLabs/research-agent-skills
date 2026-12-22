@@ -32,11 +32,30 @@ Router for five compression methods. Pick one with the table, read its reference
 
 Default when the user has no preference: bitsandbytes for a first fit-in-memory test, then GPTQ or AWQ if a deployable 4-bit checkpoint is needed.
 
+## Intake
+
+| Input | Why | If missing |
+|---|---|---|
+| Model id and licence | Derivatives may be restricted | Ask |
+| GPU and VRAM | Decides which kernels and bit-widths work | Run `nvidia-smi`; stop if unsupported |
+| Task, metric and accepted metric drop | Defines the before/after gate | Ask; do not invent a tolerance |
+| Calibration data allowed? (source, privacy) | GPTQ and AWQ need it | Ask; default to a no-calibration method |
+
 ## Rules
 - MUST evaluate before and after on the user's own task or a stated benchmark (same prompts, same decoding settings), and report both numbers. Do not claim "minimal accuracy loss" from a reference.
 - MUST check package maintenance before installing: read `references/facts.yaml` and re-check at the PyPI link. As verified 2026-12-22, `auto-gptq` last released 2024-03-01 while `gptqmodel` is current; `autoawq` last released 2025-05-11. Say which package you used and its version.
 - NEVER quote speedups, memory-saving percentages or leaderboard awards from the references as measured results; label them `unverified` or measure (`nvidia-smi`, tokens/s).
 - Do not write method APIs from memory; read the reference and run `python -c "import <pkg>; help(<pkg>)"` when unsure. If a lookup fails, write `[UNVERIFIED: reason]` and keep going.
+
+## Verify first
+
+| Fact | Where to check | How | facts.yaml key |
+|---|---|---|---|
+| Installed package version and maintenance status | PyPI and `references/facts.yaml` | `uv pip index versions <pkg>` | - |
+| auto gptq: latest release | https://pypi.org/pypi/auto-gptq/json | re-open the source; recorded value `0.7.1, uploaded 2024-03-01` (verified 2026-12-22) | `compression.auto_gptq.latest_release` |
+| gptqmodel: latest release | https://pypi.org/pypi/gptqmodel/json | re-open the source; recorded value `7.15.0, uploaded 2026-12-16` (verified 2026-12-22) | `compression.gptqmodel.latest_release` |
+| autoawq: latest release | https://pypi.org/pypi/autoawq/json | re-open the source; recorded value `0.2.9, uploaded 2025-05-11` (verified 2026-12-22) | `compression.autoawq.latest_release` |
+| llmcompressor: latest release | https://pypi.org/pypi/llmcompressor/json | re-open the source; recorded value `0.16.0, uploaded 2026-12-17` (verified 2026-12-22) | `compression.llmcompressor.latest_release` |
 
 ## Procedure
 1. Ask: model id, GPU and VRAM, task and metric, whether calibration data is allowed, target (fit, speed, deploy format).

@@ -28,11 +28,27 @@ Router for two tokenizer libraries. Choose one with the table, read its referenc
 | Raw-text training without pre-tokenization, CJK/multilingual, T5/ALBERT/mBART-compatible vocab, `spm_train` | SentencePiece | `references/sentencepiece.md` (+ `sentencepiece/training.md`, `algorithms.md`) |
 | Need to match an existing model's tokenizer | neither; load that model's own tokenizer files | `references/huggingface-tokenizers/integration.md` |
 
+## Intake
+
+| Input | Why | If missing |
+|---|---|---|
+| Corpus path and licence | Training text must be allowed | Stop and ask |
+| Language(s) and target vocabulary size | Drives algorithm and tool | Ask; no default for vocabulary size |
+| Must it match an existing model? | Then do not train: load that model's tokenizer | Ask |
+| Special tokens needed | Fixed before training | Ask; default to the reference's standard set and say so |
+
 ## Rules
 - MUST decide vocabulary size, algorithm and special tokens before training and write them down; do not change them after the model is trained on the vocabulary.
 - MUST train only on data the user is allowed to use, and hold out a sample for the gate.
 - NEVER state speed, memory or model-usage claims from memory; if the reference quotes a benchmark, label it `unverified` unless you re-ran it.
 - Do not state package versions or API arguments from memory; read the reference, and check `python -c "import tokenizers; help(tokenizers.Tokenizer)"` (or `sentencepiece`) when unsure. If a lookup fails, write `[UNVERIFIED: reason]` and keep going.
+
+## Verify first
+
+| Fact | Where to check | How | facts.yaml key |
+|---|---|---|---|
+| Installed library version and API | the installed package | `python -c "import tokenizers; print(tokenizers.__version__)"`; `python -c "import sentencepiece; print(sentencepiece.__version__)"` | - |
+| Pinned versions in the references | PyPI or the project's release page | `uv pip index versions <pkg>`; no volatile fact is stored here | - |
 
 ## Procedure
 1. Ask for corpus path, language(s), target vocabulary size, and whether it must match an existing model.

@@ -27,12 +27,29 @@ Pretraining is rarely the right tool for a research question. Confirm that fine-
 | NVIDIA stack, very large models, MoE, FP8 on H100, mature parallelism recipes | Megatron-Core | `references/training-llms-megatron.md` (+ `training-llms-megatron/parallelism-guide.md`, `training-recipes.md`, `production-examples.md`, `benchmarks.md`) |
 | PyTorch-native stack, Llama-style or custom models, 8 to many GPUs, compile and Float8 | torchtitan | `references/distributed-llm-pretraining-torchtitan.md` (+ `distributed-llm-pretraining-torchtitan/fsdp.md`, `float8.md`, `checkpoint.md`, `custom-models.md`) |
 
+## Intake
+
+| Input | Why | If missing |
+|---|---|---|
+| Model size and token budget | Sets the parallelism arithmetic | Stop and ask |
+| Cluster: GPU model, count, interconnect, scheduler | Layout must divide the GPU count | Stop and ask |
+| Data location and licence | Pretraining data must be usable | Stop and ask |
+| Deadline and GPU-hour budget | Approval for the full run | Stop and ask; no launch without it |
+
 ## Rules
 - MUST first state the token budget, model size, cluster (GPU model, count, interconnect) and wall-clock limit; refuse to proceed with any unknown.
 - MUST compute the parallelism layout with arithmetic (TP × PP × DP × CP = number of GPUs; each factor must divide model dimensions per the reference) and show it before launching.
 - MUST smoke-test on 1 node for a few steps, check loss decreases and throughput is stable, and report an estimate of total GPU-hours (labelled estimate) for approval.
 - NEVER quote throughput/MFU numbers from the references as results; measure.
 - Versions per `references/facts.yaml` (verified 2026-12-22); flags change often, so check `--help` for the installed version. If a lookup fails, write `[UNVERIFIED: reason]` and keep going.
+
+## Verify first
+
+| Fact | Where to check | How | facts.yaml key |
+|---|---|---|---|
+| Launcher flags for the installed version | the installed tool | `<launcher> --help` per the reference | - |
+| megatron core: latest | https://pypi.org/pypi/megatron-core/json | re-open the source; recorded value `0.21.0 (2026-12-17)` (verified 2026-12-22) | `llm_pretraining_at_scale.megatron_core.latest` |
+| torchtitan: latest | https://pypi.org/pypi/torchtitan/json | re-open the source; recorded value `0.4.0 (2026-10-28)` (verified 2026-12-22) | `llm_pretraining_at_scale.torchtitan.latest` |
 
 ## Procedure
 1. Ask: model, tokens, data location and license, cluster, scheduler, deadline, budget.

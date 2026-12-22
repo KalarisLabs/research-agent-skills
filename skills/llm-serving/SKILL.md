@@ -28,11 +28,27 @@ Router for three serving engines. Default to vLLM. Switch only for a reason in t
 | JSON/regex-constrained decoding, shared-prefix agent workloads, tool calls | SGLang | `references/sglang.md`, `sglang/structured-generation.md`, `radix-attention.md`, `deployment.md` |
 | Lowest latency on NVIDIA A100/H100 and willing to compile engines | TensorRT-LLM | `references/tensorrt-llm.md`, `tensorrt-llm/serving.md`, `optimization.md`, `multi-gpu.md` |
 
+## Intake
+
+| Input | Why | If missing |
+|---|---|---|
+| Model id and licence | Gated or restricted weights must not be downloaded unasked | Ask |
+| GPU model and VRAM (`nvidia-smi`) | Decides whether the model fits | Run `nvidia-smi`; stop if no NVIDIA GPU |
+| Batch job or online server | Chooses offline batch vs `serve` | Ask; default to a localhost server |
+| Max context and constrained-output need | Sets `--max-model-len` and engine choice | Ask; default to the smallest context that tests the path |
+
 ## Rules
 - MUST confirm GPU and VRAM first (`nvidia-smi`); do not pick a model that cannot fit (weights ≈ parameters × bytes per parameter, plus KV cache) without quantization or tensor parallelism.
 - MUST NOT quote speedups ("N× faster"), GPU-install counts or throughput from the references as results; measure on the user's prompts or label `unverified`.
 - MUST NOT expose the server on a public interface without an API key; bind to localhost by default.
 - Do not write engine flags or versions from memory; read the reference and run `<engine> --help` (for example `vllm serve --help`). If a lookup fails, write `[UNVERIFIED: reason]` and keep going.
+
+## Verify first
+
+| Fact | Where to check | How | facts.yaml key |
+|---|---|---|---|
+| Engine flags and installed version | the installed engine | `vllm serve --help`; `python -c "import vllm; print(vllm.__version__)"` | - |
+| Pinned versions in the references | PyPI or the project's release page | `uv pip index versions <pkg>`; no volatile fact is stored here | - |
 
 ## Procedure
 1. Collect: model id, GPU(s) and VRAM, batch or online, max context, need for constrained output.

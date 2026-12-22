@@ -31,11 +31,27 @@ Router for two document converters. Pick one tool from the table, read its refer
 | Unsure which parser | decision guide | `references/liteparse/choosing_a_parser.md` |
 | Both Markdown and coordinates | run each tool separately and keep both files | both references |
 
+## Intake
+
+| Input | Why | If missing |
+|---|---|---|
+| Files or folder to convert | Chooses tool and output paths | Ask |
+| Need for coordinates, Markdown or both | Decides LiteParse vs MarkItDown | Ask; default to MarkItDown for reading and RAG |
+| Scanned pages or non-English OCR expected? | OCR text is unverified and may need a network path | Ask; default to local-only |
+| May content leave the machine (cloud OCR, URL, YouTube)? | Papers or participant data may be confidential | Stop and ask; default to local |
+
 ## Rules
 - MUST pick one tool per file type and state why in one sentence.
 - MUST keep the source file untouched; write output under a different name.
 - NEVER call OCR text correct; it is `unverified` until you compare 3 passages with the page image.
 - Do not state package versions or install pins from memory; use the pins in the references and confirm with `uv pip index versions <pkg>`. If a lookup fails, write `[UNVERIFIED: reason]` and keep going.
+
+## Verify first
+
+| Fact | Where to check | How | facts.yaml key |
+|---|---|---|---|
+| Installed converter version | the CLI itself | `lit --version`; `markitdown --version` | - |
+| Pinned versions in the references | PyPI or the project's release page | `uv pip index versions <pkg>`; no volatile fact is stored here | - |
 
 ## Procedure
 1. List inputs: `ls -la <path>`; note extensions.

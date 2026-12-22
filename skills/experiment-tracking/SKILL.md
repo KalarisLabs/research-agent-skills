@@ -30,11 +30,27 @@ Router for four trackers. Choose one, read its reference, instrument the trainin
 | Open-source, cloud or local or self-hosted, media logging | SwanLab | `references/experiment-tracking-swanlab.md` (+ `experiment-tracking-swanlab/integrations.md`) |
 | User has no preference and data is sensitive or offline | TensorBoard or MLflow local | read both references' install sections |
 
+## Intake
+
+| Input | Why | If missing |
+|---|---|---|
+| Offline or hosted tracking | Run data may contain paths or identifiers | Stop and ask before any hosted service |
+| Solo or team; sweeps or registry needed | Chooses the tracker | Ask |
+| Training script and entry point | Where logging is added | Ask for the path |
+| Seed, package versions, git commit | Logged with each run for reproduction | Collect with `git rev-parse HEAD` and `uv pip freeze` |
+
 ## Rules
 - MUST ask where data may be stored; never send run data, configs or code to a hosted service without the user's agreement (configs can contain paths, keys, patient or participant identifiers).
 - MUST NOT log secrets, API keys or raw personal data; log config values by an allow-list.
 - MUST log the random seed, package versions and git commit with each run so it can be reproduced.
 - Do not write tracker API calls from memory; read the reference and check with `python -c "import <pkg>; help(<pkg>.<fn>)"`. Pricing and quotas in the references are unverified; say so. If a lookup fails, write `[UNVERIFIED: reason]` and keep going.
+
+## Verify first
+
+| Fact | Where to check | How | facts.yaml key |
+|---|---|---|---|
+| Installed tracker API | the installed package | `python -c "import <pkg>; print(<pkg>.__version__)"` | - |
+| Pinned versions in the references | PyPI or the project's release page | `uv pip index versions <pkg>`; no volatile fact is stored here | - |
 
 ## Procedure
 1. Ask: offline or hosted, team or solo, need sweeps or registry.

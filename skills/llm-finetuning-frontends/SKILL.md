@@ -31,11 +31,30 @@ Four wrappers over the same PEFT/TRL-style stack. Pick one, run a tiny smoke fin
 
 Default: Unsloth on a single GPU; Axolotl for multi-GPU or preference tuning.
 
+## Intake
+
+| Input | Why | If missing |
+|---|---|---|
+| Base model and licence | Fine-tunes may be restricted | Ask |
+| Dataset: format, size, licence | Must be converted and validated | Stop and ask if the licence is unclear |
+| GPU and VRAM | Decides LoRA/QLoRA and batch size | Run `nvidia-smi` |
+| Eval metric and held-out data | Needed for the before/after gate | Ask; do not invent |
+
 ## Rules
 - MUST define the evaluation first (held-out set and metric, or task prompts) and score the base model before training.
 - MUST check the license of the base model and the dataset; do not train on data the user cannot use.
 - MUST NOT use patient/participant data or private text on a hosted notebook without consent.
 - Config keys change by version: check `references/facts.yaml` for current versions (verified 2026-12-22) and the tool's `--help` or schema before writing a config. Do not quote speed or memory claims from the references as measured. If a lookup fails, write `[UNVERIFIED: reason]` and keep going.
+
+## Verify first
+
+| Fact | Where to check | How | facts.yaml key |
+|---|---|---|---|
+| Installed trainer version and config keys | the installed package | `<tool> --help` and the version command in the reference | - |
+| axolotl: latest | https://pypi.org/pypi/axolotl/json | re-open the source; recorded value `0.22.0 (2026-12-14)` (verified 2026-12-22) | `llm_finetuning_frontends.axolotl.latest` |
+| llamafactory: latest | https://pypi.org/pypi/llamafactory/json | re-open the source; recorded value `0.9.5 (2026-05-30)` (verified 2026-12-22) | `llm_finetuning_frontends.llamafactory.latest` |
+| unsloth: latest | https://pypi.org/pypi/unsloth/json | re-open the source; recorded value `2026.12.14 (2026-12-21)` (verified 2026-12-22) | `llm_finetuning_frontends.unsloth.latest` |
+| litgpt: latest | https://pypi.org/pypi/litgpt/json | re-open the source; recorded value `0.5.13 (2026-07-03)` (verified 2026-12-22) | `llm_finetuning_frontends.litgpt.latest` |
 
 ## Procedure
 1. Ask: base model, task, dataset (format, size, license), GPU and VRAM, eval metric.

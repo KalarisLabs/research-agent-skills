@@ -30,11 +30,27 @@ Zero-shot labels are hypotheses. Check them against a human-labelled sample befo
 
 Default for labelling: CLIP. Default for open-ended questions about an image: LLaVA.
 
+## Intake
+
+| Input | Why | If missing |
+|---|---|---|
+| Images: count, source, licence | Licence and privacy | Stop and ask if unclear |
+| Task and label set or questions | Defines the gate metric | Ask |
+| Hardware | Model size must fit | Ask; run `nvidia-smi` |
+| Labelled sample | Accuracy needs ground truth | Ask; default to 20 hand-labelled images |
+
 ## Rules
 - MUST evaluate on a human-labelled sample from the user's images (at least 50 items, or all if fewer) and report accuracy per class; never present zero-shot output as ground truth.
 - MUST write the label list and prompt templates down before running; do not tune them on the evaluation sample.
 - MUST NOT process patient, participant or restricted images with hosted services; run locally.
 - Do not quote benchmark numbers or training-set sizes from the references as results. Check model ids and current packages in `references/facts.yaml` (open_clip verified 2026-12-22) and on the Hugging Face model page; if a lookup fails, write `[UNVERIFIED: reason]` and keep going.
+
+## Verify first
+
+| Fact | Where to check | How | facts.yaml key |
+|---|---|---|---|
+| Installed library version | the installed package | `python -c "import torch; print(torch.__version__)"` | - |
+| open clip torch: latest | https://pypi.org/pypi/open-clip-torch/json | re-open the source; recorded value `4.3.0 (2026-12-09)` (verified 2026-12-22) | `vision_language_models.open_clip_torch.latest` |
 
 ## Procedure
 1. Ask: images (n, source, licence), task, label set or questions, hardware, privacy.

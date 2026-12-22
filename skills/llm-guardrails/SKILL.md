@@ -28,11 +28,29 @@ Guardrails reduce risk; they do not eliminate it. Always measure false positives
 | Detect prompt injection or jailbreak text, including in retrieved (RAG) documents | Prompt Guard | `references/prompt-guard.md` |
 | Programmable runtime rails (Colang flows, self-check, fact-check, PII, moderation) around an LLM app | NeMo Guardrails | `references/nemo-guardrails.md` |
 
+## Intake
+
+| Input | Why | If missing |
+|---|---|---|
+| What is guarded: input, retrieved text or output | Chooses the tool | Ask |
+| Threat model and latency budget | Sets thresholds | Ask |
+| Labelled sample of safe and unsafe items | Thresholds come from measured rates | Ask; default to 10 hand-written examples per class |
+| Hugging Face token and licence acceptance | Some models are gated | Ask the user to accept and set the token |
+
 ## Rules
 - MUST check model versions in `references/facts.yaml`: as verified 2026-12-22 on Hugging Face, `meta-llama/Llama-Guard-4-12B` (2025-04-23) and `meta-llama/Llama-Prompt-Guard-2-86M` (2025-04-28) exist and are gated; the references describe earlier versions (LlamaGuard 7B v1/8B v2/v3, Prompt Guard 86M). Say which version you used.
 - MUST measure on a labelled sample from the user's setting (at least 50 benign and 50 unsafe/injection items if available) and report false-positive and false-negative rates; never claim a guardrail "blocks" attacks without that.
 - MUST NOT log or send user prompts to third parties without consent.
 - Do not write model ids, thresholds or Colang syntax from memory; read the reference. If a lookup fails, write `[UNVERIFIED: reason]` and keep going.
+
+## Verify first
+
+| Fact | Where to check | How | facts.yaml key |
+|---|---|---|---|
+| Model licence and gating | the model card on Hugging Face | open the model page; ask the user to accept it | - |
+| nemoguardrails: latest | https://pypi.org/pypi/nemoguardrails/json | re-open the source; recorded value `0.25.0 (2026-11-19)` (verified 2026-12-22) | `llm_guardrails.nemoguardrails.latest` |
+| llama guard 4 12b: exists | https://huggingface.co/api/models/meta-llama/Llama-Guard-4-12B | re-open the source; recorded value `published 2025-04-23, gated (manual appr` (verified 2026-12-22) | `llm_guardrails.llama_guard_4_12b.exists` |
+| llama prompt guard 2 86m: exists | https://huggingface.co/api/models/meta-llama/Llama-Prompt-Guard-2-86M | re-open the source; recorded value `published 2025-04-28, gated (manual appr` (verified 2026-12-22) | `llm_guardrails.llama_prompt_guard_2_86m.exists` |
 
 ## Procedure
 1. Ask: what is guarded (user input, retrieved text, output), threat model, latency budget, data sensitivity, hosting.

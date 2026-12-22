@@ -30,11 +30,29 @@ Valid JSON is not correct JSON. Schema tools guarantee shape only; you still nee
 
 Default for API models: Instructor. Default for local models: Outlines.
 
+## Intake
+
+| Input | Why | If missing |
+|---|---|---|
+| Source texts and privacy | Text may be confidential | Ask; default to local models if sensitive |
+| Fields, types and which may be missing | Becomes the schema | Ask; mark missing fields optional |
+| Model and backend | Decides the library | Ask |
+| Need for supporting quotes | Quote check is part of the gate | Default to required |
+
 ## Rules
 - MUST keep a human-checked sample: extract, then compare at least 20 items (or all if fewer) against the source text and report the match rate. Schema validity is not accuracy.
 - MUST add an explicit `null`/`not_reported` option to every field that may be absent; NEVER let a schema force a value the text does not contain.
 - MUST store each extracted value with the source span or quote it came from.
 - Library APIs changed a lot between major versions (see `references/facts.yaml` for current versions verified 2026-12-22); the references' code may use older APIs. Read the reference, then `python -c "import <pkg>; help(<pkg>)"` before writing calls. If a lookup fails, write `[UNVERIFIED: reason]` and keep going.
+
+## Verify first
+
+| Fact | Where to check | How | facts.yaml key |
+|---|---|---|---|
+| Installed library API | the installed package | `python -c "import <pkg>; print(<pkg>.__version__)"` | - |
+| outlines: latest | https://pypi.org/pypi/outlines/json | re-open the source; recorded value `1.3.3 (2026-08-06)` (verified 2026-12-22) | `structured.outlines.latest` |
+| instructor: latest | https://pypi.org/pypi/instructor/json | re-open the source; recorded value `1.18.0 (2026-11-26)` (verified 2026-12-22) | `structured.instructor.latest` |
+| guidance: latest | https://pypi.org/pypi/guidance/json | re-open the source; recorded value `0.3.1 (2026-02-03)` (verified 2026-12-22) | `structured.guidance.latest` |
 
 ## Procedure
 1. Ask: source texts, fields and types, which fields may be missing, model and backend, privacy of the text.

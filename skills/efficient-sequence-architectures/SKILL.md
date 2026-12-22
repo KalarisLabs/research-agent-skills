@@ -27,11 +27,28 @@ Two model families. Read the matching reference, run a small test, and compare a
 | Selective SSM, building a Mamba block or `MambaLMHeadModel`, loading pretrained Mamba checkpoints | Mamba | `references/mamba-architecture.md` (+ `mamba-architecture/architecture-details.md`, `training-guide.md`, `benchmarks.md`) |
 | RNN-mode inference with no KV cache, RWKV-7, state passing, DeepSpeed fine-tuning | RWKV | `references/rwkv-architecture.md` (+ `rwkv-architecture/rwkv7.md`, `architecture-details.md`, `state-management.md`) |
 
+## Intake
+
+| Input | Why | If missing |
+|---|---|---|
+| Task and sequence length | Sub-quadratic models pay off only at some lengths | Ask |
+| Hardware (GPU, CUDA version) | Kernel builds depend on it | Ask; run `nvidia-smi` |
+| Train or inference | Different references | Ask; default to inference smoke test |
+| Transformer baseline of similar size | Required for the comparison table | Ask; default to the smallest public checkpoint of similar size |
+
 ## Rules
 - MUST measure, on the user's hardware and sequence lengths, memory and tokens/s for the model and a Transformer baseline of similar size; report both.
 - NEVER cite benchmark tables or "O(n)" speedup claims from the references as results for the user's task.
 - MUST state which kernel path is used (CUDA kernels vs fallback), because speed and numerics differ.
 - Versions per `references/facts.yaml` (verified 2026-12-22); CUDA kernel builds are fragile, so check the install message. If a lookup fails, write `[UNVERIFIED: reason]` and keep going.
+
+## Verify first
+
+| Fact | Where to check | How | facts.yaml key |
+|---|---|---|---|
+| CUDA kernels actually loaded | install output | `python -c "import mamba_ssm"` (or the reference's import) and read warnings | - |
+| mamba ssm: latest | https://pypi.org/pypi/mamba-ssm/json | re-open the source; recorded value `2.3.2.post1 (2026-05-09)` (verified 2026-12-22) | `efficient_sequence_architectures.mamba_ssm.latest` |
+| rwkv: latest | https://pypi.org/pypi/rwkv/json | re-open the source; recorded value `0.8.32 (2026-02-11)` (verified 2026-12-22) | `efficient_sequence_architectures.rwkv.latest` |
 
 ## Procedure
 1. Ask: task, sequence length, hardware, train or inference, baseline.

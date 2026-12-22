@@ -30,11 +30,29 @@ Use a framework only if plain API calls plus a few functions are not enough. Fra
 
 Default for RAG over local documents: LlamaIndex. Default for a tool-using agent: LangChain.
 
+## Intake
+
+| Input | Why | If missing |
+|---|---|---|
+| Task and data | Decides RAG, agent or pipeline | Ask |
+| Model provider and cost limit | API calls cost money | Stop and ask; default to a local model |
+| Tools the agent may use | Limits side effects | Ask; default to read-only tools |
+| Hosting | Data leaves the machine | Ask |
+
 ## Rules
 - MUST check installed versions against `references/facts.yaml` (verified 2026-12-22 from PyPI) because the references' code may predate current major versions; read `python -c "import <pkg>; help(<pkg>)"` or the package's docs before writing calls.
 - MUST NOT send private documents to a hosted model without consent; MUST NOT put API keys in code or notebooks.
 - MUST bound agent loops (max iterations, max tokens) and log tool calls; do not run agents with shell or file-write tools on the user's machine without confirmation.
 - Do not state benchmark claims ("N× faster", "500+ integrations") from the references as facts; label `unverified`. If a lookup fails, write `[UNVERIFIED: reason]` and keep going.
+
+## Verify first
+
+| Fact | Where to check | How | facts.yaml key |
+|---|---|---|---|
+| Installed framework version | the installed package | `python -c "import <pkg>; print(<pkg>.__version__)"` | - |
+| langchain: latest | https://pypi.org/pypi/langchain/json | re-open the source; recorded value `1.7.1 (2026-12-21)` (verified 2026-12-22) | `llmapp.langchain.latest` |
+| llama index: latest | https://pypi.org/pypi/llama-index/json | re-open the source; recorded value `0.14.26 (2026-11-13)` (verified 2026-12-22) | `llmapp.llama_index.latest` |
+| crewai: latest | https://pypi.org/pypi/crewai/json | re-open the source; recorded value `1.15.54 (2026-12-19)` (verified 2026-12-22) | `llmapp.crewai.latest` |
 
 ## Procedure
 1. Ask: task, data, model provider, hosting, tools the agent may use, cost limit.

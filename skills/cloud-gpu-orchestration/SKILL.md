@@ -27,11 +27,27 @@ Every command here can spend money. Estimate, confirm, launch small, and tear do
 | One dedicated GPU or cluster with SSH, persistent filesystem, simple setup | Lambda Labs | `references/lambda-labs-gpu-cloud.md` (+ `lambda-labs-gpu-cloud/python-api.md`, `advanced-usage.md`, `troubleshooting.md`) |
 | Run the same job on any cloud, spot instances with auto-recovery, managed jobs, serving | SkyPilot | `references/skypilot-multi-cloud-orchestration.md` (+ `skypilot-multi-cloud-orchestration/advanced-usage.md`, `sky-serve-model-serving.md`, `troubleshooting.md`) |
 
+## Intake
+
+| Input | Why | If missing |
+|---|---|---|
+| GPU type, count and memory | Decides the instance or SkyPilot resources | Ask |
+| Duration and upper cost bound | Approval before any launch | Stop and ask; never launch without a bound |
+| Data location and sensitivity | Data leaves the machine | Ask; default to no sensitive data |
+| Spot acceptable? | Spot instances can be preempted | Ask; default to on-demand |
+
 ## Rules
 - MUST get explicit user approval of: GPU type and count, expected hours, and an upper cost bound BEFORE any launch. Prices in the references are `unverified`; take current prices from the provider's page or `sky show-gpus` (verify with `sky --help`).
 - MUST NOT put API keys in files, commands shown to the user, or logs; read them from environment variables the user has set.
 - MUST set an auto-stop or teardown step, and list running instances at the end. NEVER leave instances running.
 - Check the SkyPilot version in `references/facts.yaml` (verified 2026-12-22) against the installed one; commands in the references may differ. If a lookup fails, write `[UNVERIFIED: reason]` and keep going.
+
+## Verify first
+
+| Fact | Where to check | How | facts.yaml key |
+|---|---|---|---|
+| Current GPU price and availability | the provider's page or CLI | `sky show-gpus` (SkyPilot) or the provider API | - |
+| skypilot: latest | https://pypi.org/pypi/skypilot/json | re-open the source; recorded value `0.15.0 (2026-12-16)` (verified 2026-12-22) | `cloudgpu.skypilot.latest` |
 
 ## Procedure
 1. Ask: GPU requirement (memory, count), duration, budget, data location and sensitivity, spot acceptable?

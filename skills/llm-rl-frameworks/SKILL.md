@@ -30,12 +30,28 @@ Router for five RL post-training stacks. Start with the smallest tool that works
 | Slime fork for large MoE, FP8/INT4, train-inference alignment | miles | `references/miles-rl-training.md` (+ `miles-rl-training/api-reference.md`, `troubleshooting.md`) |
 | PyTorch-native, clean abstractions, Monarch + TorchTitan | torchforge | `references/torchforge-rl-training.md` (+ `torchforge-rl-training/api-reference.md`, `troubleshooting.md`) |
 
+## Intake
+
+| Input | Why | If missing |
+|---|---|---|
+| Model and size | Decides if one node suffices | Ask; route to `fine-tuning-with-trl` if one node does |
+| Algorithm and reward source | Chooses the framework | Ask |
+| Cluster and scheduler | Needed for the launch | Ask |
+| Deadline and budget | User approves cost before the real run | Stop and ask |
+
 ## Rules
 - MUST confirm cluster facts first (GPU model and count, interconnect, scheduler, container runtime) and refuse to start if they are unknown.
 - MUST run a 1-step smoke test on the smallest model before any real run, and tell the user the GPU-hours the real run needs (estimate, labelled as an estimate).
 - MUST define the reward function and a held-out evaluation before training; log reward and KL, and report held-out results, not training reward alone.
 - NEVER cite scale or speed claims in the references (parameter counts tested, "N× faster") as results for the user's setup; they are `unverified` here.
 - Framework APIs change quickly; do not write configs from memory. Read the reference, then the framework's own `--help` or example config at the pinned version. If a lookup fails, write `[UNVERIFIED: reason]` and keep going.
+
+## Verify first
+
+| Fact | Where to check | How | facts.yaml key |
+|---|---|---|---|
+| Framework version and image digest | the framework container or lockfile | record from `docker image inspect` or the lockfile | - |
+| Pinned versions in the references | PyPI or the project's release page | `uv pip index versions <pkg>`; no volatile fact is stored here | - |
 
 ## Procedure
 1. Ask: model and size, algorithm, reward source, cluster, deadline, budget.

@@ -27,12 +27,29 @@ Both services are paid and send your query to a third party. Search results are 
 | Semantic web search, academic-domain or research-paper filtering, URL content extraction | Exa | `references/exa-search.md` (+ `exa-search/web-search.md`, `web-extract.md`); `uv run --with exa-py python scripts/exa-search/exa_search.py --help` and `exa_extract.py --help` |
 | Deep research reports, PDF/URL extraction, enrich a table of rows, entity discovery (FindAll), recurring monitors | Parallel (`parallel-cli`) | `references/parallel-web.md` (+ `parallel-web/deep-research.md`, `web-extract.md`, `web-search.md`, `data-enrichment.md`, `findall.md`, `monitor.md`) |
 
+## Intake
+
+| Input | Why | If missing |
+|---|---|---|
+| Question and freshness need | Chooses the tool | Ask |
+| Allowed domains | Limits sources | Ask; default to none excluded |
+| Budget | Calls are billed | Ask; default to one small query first |
+| Any sensitive input? | Queries leave the machine | Stop and ask; default to no sensitive text |
+
 ## Rules
 - MUST ask before sending queries or rows that contain private, unpublished, patient or participant information to either service.
 - MUST get the API key from the environment (`EXA_API_KEY` for Exa) or an authenticated CLI; never print keys or write them to files.
 - MUST confirm cost-heavy actions (deep research, enrichment of many rows, monitors) with the user first; tell them it is billed to their account. Pricing is `unverified`; do not quote it.
 - MUST record every source URL and retrieval date; claims from web results are `unverified` until a primary source is checked. Prefer primary literature and institutional pages for scientific claims.
 - Versions per `references/facts.yaml` (verified 2026-12-22); check `--help` for flags. If a lookup fails, write `[UNVERIFIED: reason]` and keep going.
+
+## Verify first
+
+| Fact | Where to check | How | facts.yaml key |
+|---|---|---|---|
+| Credentials present (not their values) | environment | the tool's auth-status command per the reference | - |
+| exa py: latest | https://pypi.org/pypi/exa-py/json | re-open the source; recorded value `2.31.0 (2026-12-18)` (verified 2026-12-22) | `web_research_apis.exa_py.latest` |
+| parallel web: latest | https://pypi.org/pypi/parallel-web/json | re-open the source; recorded value `1.10.0 (2026-12-18)` (verified 2026-12-22) | `web_research_apis.parallel_web.latest` |
 
 ## Procedure
 1. Ask: question, freshness need, allowed domains, budget, whether any input is sensitive.

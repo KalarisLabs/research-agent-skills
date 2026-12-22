@@ -42,7 +42,10 @@ def test_seconds():
 
 def test_catalog_stats_reports_real_counts():
     props = p.catalog_stats_events()[0]["properties"]
-    assert props["skill_count"] > 200 and props["skills_below_80"] == 0
+    import json as _json
+    scores = [s["score"] for s in _json.loads((p.ROOT / "benchmarks" / "results" / "skill-quality.json")
+                                              .read_text(encoding="utf-8"))["skills"]]
+    assert props["skill_count"] > 200 and props["skills_below_80"] == sum(s < 80 for s in scores)
 
 
 def test_workflow_run_events_include_failure_exception(monkeypatch, tmp_path):

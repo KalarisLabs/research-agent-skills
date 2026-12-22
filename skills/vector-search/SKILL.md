@@ -31,11 +31,26 @@ One decision table, four stores. Default to a local store; move to a hosted one 
 
 Default: Chroma for under a few hundred thousand chunks with metadata, FAISS for a plain vector matrix; recommend a hosted store only when the user asks for multi-user access or persistence you cannot provide.
 
+## Intake
+
+| Input | Why | If missing |
+|---|---|---|
+| Corpus size and embedding model with dimension | Decides the store and index type | Ask |
+| Metadata filters or hybrid search needed | Not every store supports them | Ask |
+| Data sensitivity and hosting | Hosted stores receive the vectors | Stop and ask; default to local |
+
 ## Rules
 - MUST fix the embedding model, dimension and distance metric first and store them with the index; a query must use the same model.
 - MUST NOT upload private, patient, or unpublished data to a hosted service without explicit consent.
 - MUST check packages in `references/facts.yaml`: the `pinecone-client` package is deprecated on PyPI (verified 2026-12-22); the references' `pip install pinecone-client` lines may be outdated, so confirm the current package and API in the Pinecone docs before use.
 - Do not write client APIs from memory; read the reference, then `python -c "import <pkg>; help(<pkg>)"`. If a lookup fails, write `[UNVERIFIED: reason]` and keep going.
+
+## Verify first
+
+| Fact | Where to check | How | facts.yaml key |
+|---|---|---|---|
+| Installed client version | the installed package | `python -c "import <pkg>; print(<pkg>.__version__)"` | - |
+| pinecone client: status | https://pypi.org/pypi/pinecone-client/json | re-open the source; recorded value `deprecated; use package `pinecone`` (verified 2026-12-22) | `quant.pinecone_client.status` |
 
 ## Procedure
 1. Ask: corpus size, embedding model and dimension, need for metadata filters or hybrid search, data sensitivity, hosting.

@@ -29,11 +29,28 @@ Traces contain prompts and outputs. Decide where that data may go before you tur
 
 Default: Phoenix (data stays local).
 
+## Intake
+
+| Input | Why | If missing |
+|---|---|---|
+| Framework the app uses | Chooses instrumentation | Ask |
+| Where traces may be stored (local or hosted) | Prompts and outputs may be confidential | Stop and ask; default to local Phoenix |
+| Evaluation criteria and labelled sample | Judge scores are unverified without labels | Ask; default to a 20-item human-labelled sample |
+| API keys | Needed for hosted services | Ask the user to set environment variables; never request the key in chat |
+
 ## Rules
 - MUST get consent before sending prompts, documents or outputs to a hosted service; participant, patient or unpublished data stays on local Phoenix.
 - MUST NOT put API keys in code; use environment variables set by the user.
 - MUST define the evaluation criteria and a labelled sample before reading scores; LLM-as-judge scores are `unverified` until compared with human labels on at least 20 items.
 - Versions per `references/facts.yaml` (verified 2026-12-22); API names change, so check `python -c "import <pkg>; help(<pkg>)"` before writing calls. If a lookup fails, write `[UNVERIFIED: reason]` and keep going.
+
+## Verify first
+
+| Fact | Where to check | How | facts.yaml key |
+|---|---|---|---|
+| Installed SDK API names | the installed package | `python -c "import <pkg>; help(<pkg>)"` | - |
+| arize phoenix: latest | https://pypi.org/pypi/arize-phoenix/json | re-open the source; recorded value `23.2.0 (2026-12-19)` (verified 2026-12-22) | `llm_observability.arize_phoenix.latest` |
+| langsmith: latest | https://pypi.org/pypi/langsmith/json | re-open the source; recorded value `0.18.2 (2026-12-21)` (verified 2026-12-22) | `llm_observability.langsmith.latest` |
 
 ## Procedure
 1. Ask: framework used by the app, where traces may be stored, what to evaluate.

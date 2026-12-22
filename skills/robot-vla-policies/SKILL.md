@@ -28,12 +28,28 @@ Simulation success rates do not predict real-robot success. Never move a real ro
 | Fine-tune and serve pi0 / pi0-fast / pi0.5 (JAX or PyTorch), remote client pattern, HPC use | openpi | `references/fine-tuning-serving-openpi.md` (+ `fine-tuning-serving-openpi/config-recipes.md`, `training-debugging.md`, `remote-client-pattern.md`, `checkpoints-and-env-map.md`, `pytorch-gotchas.md`, `for-hpc-cluster-users.md`) |
 | Evaluate Cosmos Policy on LIBERO or RoboCasa, headless EGL, latency profiling | Cosmos Policy | `references/evaluating-cosmos-policy.md` (+ `evaluating-cosmos-policy/libero-commands.md`, `robocasa-commands.md`) |
 
+## Intake
+
+| Input | Why | If missing |
+|---|---|---|
+| Policy and benchmark | Chooses the framework | Ask |
+| GPU and VRAM; headless or display | Rendering needs EGL or a display | Run `nvidia-smi`; ask |
+| Goal: reproduce, adapt or serve | Different references | Ask |
+| Dataset and checkpoint id | Checkpoint hash must be verified | Ask; stop if the id is unknown |
+
 ## Rules
 - MUST record: framework commit/tag, checkpoint id and hash, simulator version, seeds, number of evaluation episodes. Report success rate with the number of episodes (for example 37/50), not only a percentage.
 - NEVER quote benchmark numbers from the references as results of your run; they are `unverified` until you reproduce them.
 - MUST run a one-episode smoke test before any long evaluation or training, and give a GPU-hour estimate (labelled estimate) for approval.
 - NEVER run a policy on a physical robot; hand over to the user with a safety checklist.
 - Do not write config keys or CLI flags from memory; read the reference and the repository's own `--help`. If a lookup fails, write `[UNVERIFIED: reason]` and keep going.
+
+## Verify first
+
+| Fact | Where to check | How | facts.yaml key |
+|---|---|---|---|
+| Checkpoint id or hash | the model repository | compare the id with the reference; stop if it differs | - |
+| Pinned versions in the references | PyPI or the project's release page | `uv pip index versions <pkg>`; no volatile fact is stored here | - |
 
 ## Procedure
 1. Ask: policy, benchmark, dataset, GPU and VRAM, headless or display, goal (reproduce, adapt, serve).

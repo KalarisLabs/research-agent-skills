@@ -31,12 +31,28 @@ One skill with four modes. Ideas are candidates, never findings: nothing here sh
 
 Default path for "help me find a research direction": framework ideation (diverge), then facilitated brainstorming's scoring step (converge), then council critique on the top 3.
 
+## Intake
+
+| Input | Why | If missing |
+|---|---|---|
+| Field and subfield | Ideas are field-specific | Ask |
+| Constraints: time, data, compute, skills | Filters infeasible ideas | Ask; do not assume |
+| Success criteria | Needed to score ideas | Ask; propose two and confirm |
+| Ideas already on the table | Avoids repeats | Default to none |
+
 ## Rules
 - MUST get the field, the constraints (time, data, compute, skills) and what counts as success before generating ideas.
 - MUST label every idea `candidate`; MUST NOT claim an idea is novel, unexplored or "a gap" without a literature check by `literature-review` or `paper-lookup`; say `unverified novelty`.
 - MUST compute weighted scores with `scripts/scientific-brainstorming/evaluate_matrix.py`, not by hand.
 - NEVER present council "expert opinions" as real experts' views; they are simulated perspectives.
 - Do not cite papers, statistics or named empirical findings from memory; if a reference or idea needs a citation, send it to `paper-lookup`. If a lookup fails, write `[UNVERIFIED: reason]` and keep going.
+
+## Verify first
+
+| Fact | Where to check | How | facts.yaml key |
+|---|---|---|---|
+| Whether an idea is already published | `paper-lookup` results | run `paper-lookup`; write `unverified novelty` if skipped | - |
+| Pinned versions in the references | PyPI or the project's release page | `uv pip index versions <pkg>`; no volatile fact is stored here | - |
 
 ## Procedure
 1. Intake: field, constraints, success criteria, existing ideas, time box. Ask if missing.
