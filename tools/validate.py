@@ -115,6 +115,80 @@ def check_eval_floor(skill_dir: Path, rep: Report, originals: set[str], baseline
     (rep.warn if sid in baseline else rep.err)(sid, msg)
 
 
+EVAL_KEYS = {"id", "prompt", "expected_output", "files", "should_trigger", "better_skill", "follow_up", "checks",
+             "trap"}
+_CHECKS_MOD = None
+
+
+def _checks_module():
+    """benchmarks/task_evals/checks.py, which owns the vocabulary of deterministic checks."""
+    global _CHECKS_MOD
+    if _CHECKS_MOD is None:
+        import importlib.util  # noqa: PLC0415
+
+        path = ROOT / "benchmarks" / "task_evals" / "checks.py"
+        spec = importlib.util.spec_from_file_location("task_eval_checks", path)
+        _CHECKS_MOD = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(_CHECKS_MOD)  # type: ignore[union-attr]
+    return _CHECKS_MOD
+
+
+def check_eval_suite(path: Path, sid: str, rep: Report) -> None:
+    """Schema of evals/<skill>/evals.json, including the optional `checks`, `files` and `trap` fields.
+
+    files: paths relative to evals/<skill>/ (fixtures normally live in evals/<skill>/files/); must exist.
+    checks: the vocabulary of benchmarks/task_evals/checks.py.
+    trap: true marks a task whose correct answer is to decline (graded by not_found_expected).
+    """
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except (ValueError, OSError):
+        rep.err(sid, f"{path.name} is not valid JSON")
+        return
+    if not isinstance(data, dict) or not isinstance(data.get("evals"), list):
+        rep.err(sid, "evals.json needs an 'evals' list")
+        return
+    if data.get("skill_name") != sid:
+        rep.err(sid, f"evals.json skill_name '{data.get('skill_name')}' must be '{sid}'")
+    base, seen = path.parent.resolve(), set()
+    for i, ev in enumerate(data["evals"]):
+        where = f"evals.json eval {ev.get('id', i) if isinstance(ev, dict) else i}"
+        if not isinstance(ev, dict):
+            rep.err(sid, f"{where}: must be an object")
+            continue
+        if ev.get("id") in seen:
+            rep.err(sid, f"{where}: duplicate id")
+        seen.add(ev.get("id"))
+        if not isinstance(ev.get("id"), (int, str)) or isinstance(ev.get("id"), bool):
+            rep.err(sid, f"{where}: 'id' must be an integer or string")
+        if not isinstance(ev.get("prompt"), str) or not ev["prompt"].strip():
+            rep.err(sid, f"{where}: 'prompt' must be a non-empty string")
+        if not isinstance(ev.get("expected_output", ""), str):
+            rep.err(sid, f"{where}: 'expected_output' must be a string")
+        for key in ("should_trigger", "follow_up", "trap"):
+            if key in ev and not isinstance(ev[key], bool):
+                rep.err(sid, f"{where}: '{key}' must be true or false")
+        if "better_skill" in ev and not isinstance(ev["better_skill"], str):
+            rep.err(sid, f"{where}: 'better_skill' must be a string")
+        for key in sorted(set(ev) - EVAL_KEYS):
+            rep.warn(sid, f"{where}: unknown key '{key}'")
+        files = ev.get("files", [])
+        if not isinstance(files, list) or not all(isinstance(f, str) for f in files):
+            rep.err(sid, f"{where}: 'files' must be a list of paths")
+        else:
+            for rel in files:
+                target = (base / rel).resolve()
+                if not target.is_relative_to(base):
+                    rep.err(sid, f"{where}: file '{rel}' escapes evals/{sid}/")
+                elif not target.is_file():
+                    rep.err(sid, f"{where}: file '{rel}' not found under evals/{sid}/")
+        if "checks" in ev:
+            for msg in _checks_module().schema_errors(ev["checks"]):
+                rep.err(sid, f"{where}: {msg}")
+        if ev.get("trap") and ev.get("should_trigger") is False:
+            rep.err(sid, f"{where}: a trap is a task for this skill, so it cannot be a near miss")
+
+
 def check_frontmatter(skill_dir: Path, meta: dict, rep: Report, categories: set[str]) -> None:
     """Check frontmatter."""
     sid = skill_dir.name
@@ -282,6 +356,9 @@ def validate_skill(skill_dir: Path, rep: Report, categories: set[str], baseline:
     if not body.strip():
         rep.err(sid, "SKILL.md body is empty")
     check_files(skill_dir, rep)
+    eval_file = ROOT / "evals" / sid / "evals.json"
+    if eval_file.is_file():
+        check_eval_suite(eval_file, sid, rep)
     if originals is not None:
         check_eval_floor(skill_dir, rep, originals, eval_baseline or set())
 
