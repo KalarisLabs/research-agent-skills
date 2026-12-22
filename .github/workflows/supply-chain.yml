@@ -87,6 +87,6 @@ jobs:
           curl -fsSLo osv-scanner https://github.com/google/osv-scanner/releases/download/v2.6.0/osv-scanner_linux_amd64
           echo "$(curl -fsSL https://github.com/google/osv-scanner/releases/download/v2.6.0/osv-scanner_SHA256SUMS | grep ' osv-scanner_linux_amd64$' | cut -d' ' -f1)  osv-scanner" | sha256sum -c -
           chmod +x osv-scanner
-          ./osv-scanner scan source --lockfile uv.lock --lockfile cli/package-lock.json
+          ./osv-scanner scan source --config osv-scanner.toml --lockfile uv.lock --lockfile cli/package-lock.json
           # Skill requirement files are advisory (user-installed, often unpinned): report, don't fail.
           ./osv-scanner scan source -r skills || echo "::warning::OSV findings in skill requirement files (see log)"

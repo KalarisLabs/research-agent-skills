@@ -1,0 +1,9 @@
+# OSV-Scanner configuration (used by .github/workflows/supply-chain.yml).
+# Time-boxed ignore: Pillow 13.0.0 is the newest release and is itself the last affected version of this advisory
+# (ImageMath INT32_MIN / -1 crash), so no fixed version exists to upgrade to. Pillow is only a transitive dev
+# dependency of matplotlib and this repository never calls ImageMath. Remove this entry and bump Pillow as soon as a
+# fixed release ships; the ignore lapses on its own on the date below.
+[[IgnoredVulns]]
+id = "GHSA-rr9w-vmjp-9cg9"
+ignoreUntil = 2027-03-01T00:00:00Z
+reason = "No fixed Pillow release exists; transitive dev-only dependency; ImageMath is never used"
