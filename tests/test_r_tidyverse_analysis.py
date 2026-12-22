@@ -74,7 +74,7 @@ def test_run_r_missing_rscript_exit_2(tmp_path: Path):
     res = json.loads(r.stdout)
     assert res["status"] == "rscript_missing"
     hosts = {urlparse(u).hostname for u in re.findall(r"https?://[^\s)]+", res["message"])}
-    assert "cran.r-project.org" in hosts
+    assert any(h == "cran.r-project.org" for h in hosts)
 
 
 def test_run_r_missing_script_exit_2(tmp_path: Path):
