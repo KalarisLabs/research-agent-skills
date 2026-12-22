@@ -19,15 +19,42 @@ export interface Selection {
   all?: boolean;
 }
 
-export function selectSkills(catalog: Catalog & { bundles?: Record<string, { categories: string[]; skills?: string[] }> },
-  sel: Selection): SkillEntry[] {
+type SelectableCatalog = Catalog & { bundles?: Record<string, { categories: string[]; skills?: string[] }> };
+
+const isDeprecated = (s: SkillEntry): boolean => s.status === "deprecated";
+
+/**
+ * Resolve a skill name that may be an alias (a merged or renamed skill) or a deprecated skill.
+ * @param catalog - Catalog with optional `aliases` map and per-skill `status`/`superseded_by`.
+ * @param name - Name the user asked for.
+ * @returns The entry to install and a notice when the name was redirected; undefined entry if unknown.
+ */
+export function resolveSkillName(catalog: SelectableCatalog, name: string): { entry?: SkillEntry; notice?: string } {
   const byName = new Map(catalog.skills.map((s) => [s.name, s]));
-  if (sel.all) return catalog.skills;
+  let entry = byName.get(name);
+  let target: string | undefined;
+  if (!entry) target = catalog.aliases?.[name];
+  else if (isDeprecated(entry)) target = entry.superseded_by;
+  if (target) {
+    const next = byName.get(target);
+    if (next && !isDeprecated(next)) {
+      return { entry: next, notice: `'${name}' was ${entry ? "deprecated" : "merged or renamed"}; installing '${target}' instead` };
+    }
+  }
+  return { entry };
+}
+
+export function selectSkills(catalog: SelectableCatalog, sel: Selection,
+  notify: (msg: string) => void = (m) => console.error(`note: ${m}`)): SkillEntry[] {
+  const byName = new Map(catalog.skills.map((s) => [s.name, s]));
+  const active = catalog.skills.filter((s) => !isDeprecated(s));
+  if (sel.all) return active;
   const chosen = new Map<string, SkillEntry>();
   for (const n of sel.names ?? []) {
-    const s = byName.get(n);
+    const { entry: s, notice } = resolveSkillName(catalog, n);
     if (!s) throw new Error(`unknown skill '${n}' (try: research-agent-skills search ${n})`);
-    chosen.set(n, s);
+    if (notice) notify(notice);
+    chosen.set(s.name, s);
   }
   const cats = new Set(sel.categories ?? []);
   for (const b of sel.bundles ?? []) {
@@ -44,7 +71,7 @@ export function selectSkills(catalog: Catalog & { bundles?: Record<string, { cat
     if (!catalog.categories.some((x) => x.id === c)) {
       throw new Error(`unknown category '${c}'. Known: ${catalog.categories.map((x) => x.id).join(", ")}`);
     }
-    catalog.skills.filter((s) => s.category === c).forEach((s) => chosen.set(s.name, s));
+    active.filter((s) => s.category === c).forEach((s) => chosen.set(s.name, s));
   }
   return [...chosen.values()].sort((a, b) => a.name.localeCompare(b.name));
 }

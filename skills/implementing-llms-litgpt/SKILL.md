@@ -221,14 +221,15 @@ Pretraining:
 
 **Step 1: Prepare pretraining dataset**
 
-LitGPT expects tokenized data. Use `prepare_dataset.py`:
+For plain-text files use the `TextFiles` data module (`tutorials/pretrain.md`, checked 2026-12-18); preprocess
+larger corpora with LitData (`--data LitData`). `litgpt pretrain --data.help TextFiles` lists your version's options:
 
 ```bash
-python scripts/prepare_dataset.py \
-  --source_path data/my_corpus.txt \
-  --checkpoint_dir checkpoints/tokenizer \
-  --destination_path data/pretrain \
-  --split train,val
+litgpt download EleutherAI/pythia-14m --tokenizer_only true
+litgpt pretrain pythia-14m \
+  --tokenizer_dir EleutherAI/pythia-14m \
+  --data TextFiles \
+  --data.train_data_path data/my_corpus/
 ```
 
 **Step 2: Configure model architecture**
@@ -334,11 +335,13 @@ litgpt convert_lit_checkpoint \
 
 **Step 3: Convert to GGUF** (for llama.cpp)
 
+LitGPT has no GGUF exporter (checked 2026-12-18): merge LoRA, convert to Hugging Face format, copy `config.json` and the tokenizer
+files from the original checkpoint into the output folder, then run llama.cpp's `convert_hf_to_gguf.py`:
+
 ```bash
-python scripts/convert_lit_checkpoint.py \
-  --checkpoint_path out/phi2-lora/final \
-  --output_path models/phi2.gguf \
-  --model_name microsoft/phi-2
+litgpt merge_lora out/phi2-lora/final
+litgpt convert_from_litgpt out/phi2-lora/final out/phi2-hf
+python convert_hf_to_gguf.py /path/to/out/phi2-hf --outfile phi2.gguf
 ```
 
 **Step 4: Deploy with API**

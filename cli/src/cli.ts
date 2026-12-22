@@ -5,7 +5,7 @@ import { createInterface } from "node:readline/promises";
 import { fileURLToPath } from "node:url";
 import { autoConfigureAll } from "./configure.js";
 import { detectHarnesses, harnesses, resolveHarnesses, targetDirs, type Harness } from "./harness.js";
-import { readLock, selectSkills, installSkills, uninstallSkills, verifyInstall, type Selection } from "./install.js";
+import { readLock, resolveSkillName, selectSkills, installSkills, uninstallSkills, verifyInstall, type Selection } from "./install.js";
 import { runMcpServer } from "./mcp.js";
 import { resolveSource, REPO_SLUG, type Catalog, type Source } from "./source.js";
 
@@ -246,7 +246,8 @@ async function cmdUpdate(a: Args): Promise<number> {
   for (const dir of allTargetDirs(a)) {
     const lock = readLock(dir);
     if (!lock) continue;
-    const names = Object.keys(lock.skills).filter((n) => src.catalog.skills.some((s) => s.name === n));
+    // A locked name that was merged or deprecated updates to its replacement.
+    const names = Object.keys(lock.skills).filter((n) => resolveSkillName(src.catalog, n).entry !== undefined);
     const skills = selectSkills(src.catalog, { names });
     const mode = Object.values(lock.skills)[0]?.mode ?? "copy";
     const r = installSkills(src, skills, dir, { mode, force: false, dryRun: Boolean(a.flags["dry-run"]), log });

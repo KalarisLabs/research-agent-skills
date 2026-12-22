@@ -33,10 +33,12 @@ jobs:
         run: uv sync --locked
       - name: Repository skill policy (tools/validate.py)
         run: uv run tools/validate.py --quiet
-      - name: Claim audit (SKILL.md promises match script code)
+      - name: Claim audit (SKILL.md promises match script code; imported skills against the reviewed baseline)
         run: |
-          uv run tools/claim_audit.py
+          uv run tools/claim_audit.py --all --baseline
           uv run tools/check_skill_count.py
+      - name: Volatile facts are well formed and unexpired (offline)
+        run: uv run tools/check_volatile_facts.py
       - name: Agent Skills reference validator (skills-ref)
         run: |
           uv tool install skills-ref==0.1.1
