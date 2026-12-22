@@ -71,7 +71,7 @@ Generated evals marked `pending review` are excluded from the PR gate. Run
 ### 3. Task outcomes (with vs without skill, blind judge)
 
 <!-- task-evals:start -->
-Pilot: 23 prompts across the 22 original skills. Answers and judge from Claude Haiku 4.5, answer order randomized,
+Pilot: 23 prompts across the 26 original skills. Answers and judge from Claude Haiku 4.5, answer order randomized,
 tools disabled, and skills disabled for the baseline ([`task-evals-pilot-haiku.json`](https://github.com/KalarisLabs/research-agent-skills/blob/main/benchmarks/results/task-evals-pilot-haiku.json)).
 
 | Skill wins | Baseline wins | Mean judge score with skill | without skill | Mean delta |
@@ -89,6 +89,34 @@ Caveats: one small model for both answering and judging, one to two prompts per 
 Rerun with a stronger answer model, a different judge model and more prompts before citing these numbers.
 <!-- task-evals:end -->
 
+### Task-eval matrix (weak model + skill vs frontier)
+
+`benchmarks/task_evals/matrix.py` compares a weak model with and without skills against a frontier ceiling. It never runs
+in CI or in tests (tests use fake backends).
+
+```bash
+# Print the matrix and the call estimate; makes no calls.
+uv run benchmarks/task_evals/matrix.py --dry-run --weak openai-compat:qwen3:8b --frontier claude-opus-5-5
+# Cheap canary: one task per skill, N tasks in total.
+uv run benchmarks/task_evals/matrix.py --canary 12 --trials 1 --weak openai-compat:qwen3:8b --json out.json
+```
+
+- **Backends** (`backends.py`): `claude-cli` (the `claude` CLI, default for a bare model name) and
+  `openai-compat:<model>` (any OpenAI-compatible `/chat/completions` endpoint; `--base-url`, key from the env var in
+  `--api-key-env`). Errors are classified quota / transient / fatal. Transient errors retry; a quota error stops the run.
+- **Conditions**: `no-skill`, `skill-direct` (the skill body is in the prompt), `skill-in-library` (the model sees all
+  skill descriptions and must pick one; scored as selection rate), `frontier-no-skill`. `--near-misses` also probes
+  false selection on near-miss prompts.
+- **Metrics**: pass@1, pass^k (all of `--trials` trials pass), hallucination rate, harm rate (passes without the skill, fails
+  with it), selection rate, and gap closure = (weak+skill - weak) / (frontier - weak).
+- **Validity**: a run with more than 5% errored calls is marked `invalid` in the report and must not be cited. The
+  2026-10 held-out run (110/110 Sonnet/Opus and 42/110 Haiku tasks errored) was invalid: the Claude subscription had hit its
+  session limit, the old harness cached the limit message as an answer and kept going.
+- **Eval schema** (backward compatible): per eval, optional `checks`, `files` (relative to `evals/<skill>/`) and `trap`
+  (the correct answer is to decline). Deterministic graders in `checks.py`: `dois_resolve`, `pmids_resolve`,
+  `arxiv_ids_resolve`, `urls_resolve` (cached, with timeouts; an unreachable service is inconclusive, never a failure),
+  `python_api_exists` (names and keyword arguments checked against the installed package), `numeric` (tolerance),
+  `not_found_expected` (trap grading). `tools/validate.py` checks these fields.
 ### Citation verification (`citation-verification`)
 
 21 labeled references: 11 correct (8 with DOI, 2 DOI-less arXiv/NeurIPS, 1 Zenodo dataset DOI via DataCite),
