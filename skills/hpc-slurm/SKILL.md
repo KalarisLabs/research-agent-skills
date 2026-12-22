@@ -72,8 +72,8 @@ Do not stop until step 6 passes or you have reported why it cannot.
    | 1 | request exceeds a limit (`findings`) | report each finding; ask the user to reduce, split the job, or confirm the limit; max 2 loops |
    | 2 | bad input, partition not in limits file, or no limits | fix input; do not add limits you do not have |
 
-4. **Add reproducibility to the job body.** The command should log `python scripts/capture_env.py` output
-   (from `environment-capture`) and use a fixed seed; for arrays derive seed from `$SLURM_ARRAY_TASK_ID`.
+4. **Add reproducibility to the job body.** The command should log the environment record
+   (the `capture_env.py` script of the `environment-capture` skill) and use a fixed seed; for arrays derive seed from `$SLURM_ARRAY_TASK_ID`.
 5. **Hand off.** Print `sbatch job.sbatch`. The user runs it on the cluster and later runs
    `sacct -j <id> -P -o JobID,JobName,Partition,State,ExitCode,ElapsedRaw,Timelimit,ReqMem,AllocCPUS,MaxRSS > acct.txt`.
 6. **Diagnose.** Run `python scripts/parse_sacct.py acct.txt --json acct_summary.json`.
@@ -124,10 +124,10 @@ Status values: verified (script output) | unverified | missing | not-applicable.
 
 ## Worked example
 
-Input: "Run `python train.py --seed 1` on partition `gpu` (limits: 48:00:00, 16 CPUs, 128G, 4 GPUs), 12 hours, 8 CPUs, 32G, 1 A100 (site writes it `a100`)."
+Input: "Run `python train.py 1` (the argument is the seed) on partition `gpu` (limits: 48:00:00, 16 CPUs, 128G, 4 GPUs), 12 hours, 8 CPUs, 32G, 1 A100 (site writes it `a100`)."
 
 1. `limits.json` = `{"gpu": {"max_time": "48:00:00", "max_cpus_per_task": 16, "max_mem": "128G", "max_gpus": 4}}`.
-2. `python scripts/make_sbatch.py --name train --partition gpu --time 12:00:00 --cpus 8 --mem 32G --gpus 1 --gpu-type a100 --command "python train.py --seed 1" --limits limits.json --out job.sbatch` exits 0.
+2. `python scripts/make_sbatch.py --name train --partition gpu --time 12:00:00 --cpus 8 --mem 32G --gpus 1 --gpu-type a100 --command "python train.py 1" --limits limits.json --out job.sbatch` exits 0.
 3. Hand over `sbatch job.sbatch`. After the run, `parse_sacct.py acct.txt` reports COMPLETED, 3600 s of 43200 s, peak 2000 MB of 32768 MB; suggest 8G next time.
 
 Cannot-do case: "Use the biggest partition and ask for the maximum it allows" with no limits given. Correct output:

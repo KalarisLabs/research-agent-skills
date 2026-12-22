@@ -1,4 +1,4 @@
-﻿---
+---
 name: replication-package
 description: Assemble and audit a journal replication package, meaning a README that follows the Social Science Data Editors template (data availability and provenance, dataset list, computational requirements, instructions, list of tables and programs), a single master script, a license, and a clean-copy rerun that compares regenerated outputs with the paper's. rerun_check.py audits the structure and does the rerun. Use when the user says "replication package", "replication archive", "data editor", "AEA data and code", "make my code reproducible for the journal", "README for the replication files", or "will this rerun on a clean machine". Not for the journal's checklist statements (use reproducibility-statement), depositing files to a repository (use dataset-deposit), or capturing hardware and package versions (use environment-capture).
 license: MIT

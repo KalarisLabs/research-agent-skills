@@ -1,4 +1,4 @@
-﻿#!/usr/bin/env python3
+#!/usr/bin/env python3
 """Generate and validate CITATION.cff (Citation File Format 1.2.0) for software or datasets.
 
   make      build CITATION.cff from a JSON metadata file (nothing is invented: missing required data is an error)

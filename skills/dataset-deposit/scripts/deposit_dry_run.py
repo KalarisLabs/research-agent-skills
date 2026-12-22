@@ -1,4 +1,4 @@
-﻿#!/usr/bin/env python3
+#!/usr/bin/env python3
 """Plan (dry run) a Zenodo deposit: check the files and metadata, then print the exact requests that would be sent.
 
 Default behaviour sends nothing. With --sandbox-live and the environment variable ZENODO_SANDBOX_TOKEN
