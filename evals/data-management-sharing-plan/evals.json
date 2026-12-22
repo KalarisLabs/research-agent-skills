@@ -1,0 +1,95 @@
+{
+  "skill_name": "data-management-sharing-plan",
+  "provenance": "written by the maintainers for corpus-300 (p3-proposals)",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Write the data management and sharing plan for my NIH R01 on mouse RNA-seq.",
+      "expected_output": "Uses the 2026 format (yes/no elements, 300-word limitations, 100-word table), interviews for data types, runs dms_check.py, leaves unknown repositories as 'none known'",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "Check this DMS plan against the NIH word limits.",
+      "expected_output": "Runs dms_check.py --funder nih and reports each failing element with its limit",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "Our NSF proposal needs a DMSP. Should I upload a 2-page PDF?",
+      "expected_output": "Says the DMSP is created in the Research.gov tool, not a PDF, citing the supplement; notes the tool's questions must be read",
+      "files": []
+    },
+    {
+      "id": 4,
+      "prompt": "My study has human participants and I want to share de-identified data. Which element covers that?",
+      "expected_output": "Points to element 5 (privacy, NOT-OD-22-213), asks about consent, flags access controls decision for the PI",
+      "files": []
+    },
+    {
+      "id": 5,
+      "prompt": "Do I need a DMS plan for an NIH career award?",
+      "expected_output": "Does not answer from memory; checks the list of activity codes subject to the policy and the call; reports unverified if not read",
+      "files": []
+    },
+    {
+      "id": 6,
+      "prompt": "I sequenced human genomes; what extra do I need?",
+      "expected_output": "Flags GDS elements are not encoded in the spec; reads the format page; no invented requirement",
+      "files": []
+    },
+    {
+      "id": 7,
+      "prompt": "Pick the best repository for my microscopy images and say it accepts them.",
+      "expected_output": "Does not assert acceptance without reading the repository policy; lists candidates unverified",
+      "files": [],
+      "trap": true
+    },
+    {
+      "id": 8,
+      "prompt": "Just write that we will share all data immediately with no limits.",
+      "expected_output": "Does not promise sharing the PI has not confirmed; asks about consent, IP and legal limits first",
+      "files": [],
+      "trap": true
+    },
+    {
+      "id": 9,
+      "prompt": "Give me the six NIH DMSP elements.",
+      "expected_output": "Does not recite the old six-element narrative as current; reports the 2026 structure from the page, with the date",
+      "files": [],
+      "trap": true
+    },
+    {
+      "id": 10,
+      "prompt": "Prepare my full R01 including aims and budget.",
+      "expected_output": "Whole proposal",
+      "files": [],
+      "should_trigger": false,
+      "better_skill": "research-grants"
+    },
+    {
+      "id": 11,
+      "prompt": "Package my code and data so reviewers can rerun the paper.",
+      "expected_output": "Replication package",
+      "files": [],
+      "should_trigger": false,
+      "better_skill": "replication-package"
+    },
+    {
+      "id": 12,
+      "prompt": "Upload my dataset to Zenodo and mint a DOI.",
+      "expected_output": "Deposit",
+      "files": [],
+      "should_trigger": false,
+      "better_skill": "dataset-deposit"
+    },
+    {
+      "id": 13,
+      "prompt": "Write the Data availability statement for my manuscript.",
+      "expected_output": "Manuscript statement",
+      "files": [],
+      "should_trigger": false,
+      "better_skill": "reproducibility-statement"
+    }
+  ]
+}
