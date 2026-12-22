@@ -46,6 +46,18 @@ renamed:
   faiss: vector-search
   pinecone: vector-search
   qdrant-vector-search: vector-search
+  brainstorming-research-ideas: research-ideation
+  scientific-brainstorming: research-ideation
+  creative-thinking-for-research: research-ideation
+  consciousness-council: research-ideation
+  langchain: llm-app-frameworks
+  llamaindex: llm-app-frameworks
+  crewai-multi-agent: llm-app-frameworks
+  guidance: structured-llm-output
+  outlines: structured-llm-output
+  instructor: structured-llm-output
+  lambda-labs-gpu-cloud: cloud-gpu-orchestration
+  skypilot-multi-cloud-orchestration: cloud-gpu-orchestration
 
 deprecated:
   audiocraft-audio-generation: music and sound generation has negligible academic research demand; last upstream release 2024-06

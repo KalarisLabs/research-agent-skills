@@ -30,6 +30,8 @@ sources:
     renames: {}
     # Folded into another skill (final name -> host); see third_party/aliases.yaml.
     merges:
+      consciousness-council: research-ideation
+      scientific-brainstorming: research-ideation
       infographics: generate-image
       treatment-plans: clinical-reports
       fictiv: lab-hardware-cad
@@ -63,6 +65,16 @@ sources:
       0-autoresearch-skill: autoresearch
     # Folded into another skill (final name -> host); see third_party/aliases.yaml.
     merges:
+      skypilot-multi-cloud-orchestration: cloud-gpu-orchestration
+      lambda-labs-gpu-cloud: cloud-gpu-orchestration
+      instructor: structured-llm-output
+      outlines: structured-llm-output
+      guidance: structured-llm-output
+      crewai-multi-agent: llm-app-frameworks
+      llamaindex: llm-app-frameworks
+      langchain: llm-app-frameworks
+      creative-thinking-for-research: research-ideation
+      brainstorming-research-ideas: research-ideation
       qdrant-vector-search: vector-search
       pinecone: vector-search
       faiss: vector-search

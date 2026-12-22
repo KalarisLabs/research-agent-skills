@@ -204,9 +204,8 @@
       "name": "brainstorming-research-ideas",
       "source": "upstream-b",
       "path": "21-research-ideation/brainstorming-research-ideas",
-      "category": "ideation-and-design",
-      "rewrite_status": "imported",
-      "license": "MIT"
+      "rewrite_status": "merged",
+      "merged_into": "research-ideation"
     },
     {
       "name": "bulk-rnaseq",
@@ -283,9 +282,8 @@
       "name": "consciousness-council",
       "source": "upstream-a",
       "path": "skills/consciousness-council",
-      "category": "ideation-and-design",
-      "rewrite_status": "imported",
-      "license": "MIT"
+      "rewrite_status": "merged",
+      "merged_into": "research-ideation"
     },
     {
       "name": "constitutional-ai",
@@ -299,17 +297,15 @@
       "name": "creative-thinking-for-research",
       "source": "upstream-b",
       "path": "21-research-ideation/creative-thinking-for-research",
-      "category": "ideation-and-design",
-      "rewrite_status": "imported",
-      "license": "MIT"
+      "rewrite_status": "merged",
+      "merged_into": "research-ideation"
     },
     {
       "name": "crewai-multi-agent",
       "source": "upstream-b",
       "path": "14-agents/crewai",
-      "category": "llm-applications",
-      "rewrite_status": "imported",
-      "license": "MIT"
+      "rewrite_status": "merged",
+      "merged_into": "llm-app-frameworks"
     },
     {
       "name": "dask",
@@ -651,9 +647,8 @@
       "name": "guidance",
       "source": "upstream-b",
       "path": "16-prompt-engineering/guidance",
-      "category": "llm-applications",
-      "rewrite_status": "imported",
-      "license": "MIT"
+      "rewrite_status": "merged",
+      "merged_into": "structured-llm-output"
     },
     {
       "name": "histolab",
@@ -735,9 +730,8 @@
       "name": "instructor",
       "source": "upstream-b",
       "path": "16-prompt-engineering/instructor",
-      "category": "llm-applications",
-      "rewrite_status": "imported",
-      "license": "MIT"
+      "rewrite_status": "merged",
+      "merged_into": "structured-llm-output"
     },
     {
       "name": "iso-standards-readiness",
@@ -775,9 +769,8 @@
       "name": "lambda-labs-gpu-cloud",
       "source": "upstream-b",
       "path": "09-infrastructure/lambda-labs",
-      "category": "ml-inference-and-ops",
-      "rewrite_status": "imported",
-      "license": "MIT"
+      "rewrite_status": "merged",
+      "merged_into": "cloud-gpu-orchestration"
     },
     {
       "name": "lamindb",
@@ -791,9 +784,8 @@
       "name": "langchain",
       "source": "upstream-b",
       "path": "14-agents/langchain",
-      "category": "llm-applications",
-      "rewrite_status": "imported",
-      "license": "MIT"
+      "rewrite_status": "merged",
+      "merged_into": "llm-app-frameworks"
     },
     {
       "name": "langsmith-observability",
@@ -862,9 +854,8 @@
       "name": "llamaindex",
       "source": "upstream-b",
       "path": "14-agents/llamaindex",
-      "category": "llm-applications",
-      "rewrite_status": "imported",
-      "license": "MIT"
+      "rewrite_status": "merged",
+      "merged_into": "llm-app-frameworks"
     },
     {
       "name": "llava",
@@ -1175,9 +1166,8 @@
       "name": "outlines",
       "source": "upstream-b",
       "path": "16-prompt-engineering/outlines",
-      "category": "llm-applications",
-      "rewrite_status": "imported",
-      "license": "MIT"
+      "rewrite_status": "merged",
+      "merged_into": "structured-llm-output"
     },
     {
       "name": "pacsomatic",
@@ -1569,9 +1559,8 @@
       "name": "scientific-brainstorming",
       "source": "upstream-a",
       "path": "skills/scientific-brainstorming",
-      "category": "ideation-and-design",
-      "rewrite_status": "imported",
-      "license": "MIT"
+      "rewrite_status": "merged",
+      "merged_into": "research-ideation"
     },
     {
       "name": "scientific-critical-thinking",
@@ -1725,9 +1714,8 @@
       "name": "skypilot-multi-cloud-orchestration",
       "source": "upstream-b",
       "path": "09-infrastructure/skypilot",
-      "category": "ml-inference-and-ops",
-      "rewrite_status": "imported",
-      "license": "MIT"
+      "rewrite_status": "merged",
+      "merged_into": "cloud-gpu-orchestration"
     },
     {
       "name": "slime-rl-training",

@@ -22,7 +22,6 @@ tags:
   clinical-decision-support: clinical research, decision support, evidence profiles, survival analysis, medicine
   clinical-reports: clinical reports, CONSORT, case reports, clinical trials, medical writing
   cobrapy: metabolic modeling, flux balance analysis, systems biology, genome-scale models
-  consciousness-council: brainstorming, decision making, multi-perspective analysis, ideation
   dask: parallel computing, big data, pandas, distributed computing, data science
   database-lookup: scientific databases, APIs, data retrieval, reproducibility, provenance
   datalad: research data management, data versioning, provenance, reproducibility, open science
@@ -114,7 +113,6 @@ tags:
   research-lookup: literature search, scholarly evidence, research briefs, references
   rowan: molecular modeling, pKa prediction, docking, computational chemistry, drug discovery
   scanpy: single-cell RNA-seq, scRNA-seq, clustering, UMAP, bioinformatics
-  scientific-brainstorming: brainstorming, research ideation, research directions, scientific method
   scientific-critical-thinking: critical thinking, evidence quality, bias, GRADE, research methods
   scientific-schematics: scientific diagrams, schematics, figures, illustrations
   scientific-slides: presentations, slides, conference talks, thesis defense, academic presentations

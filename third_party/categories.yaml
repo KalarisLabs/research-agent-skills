@@ -28,9 +28,9 @@ assign:
   journal-formats: [venue-templates]
   literature-review: [literature-review, citation-management, pyzotero, paper-lookup, research-lookup, bgpt-paper-search,
     paperclip, exa-search, parallel-web, open-notebook]
-  ideation-and-design: [scientific-brainstorming, hypothesis-generation, experimental-design, statistical-power,
-    consciousness-council, analytical-method-validation, uncertainty-and-units, iso-standards-readiness,
-    relsa-severity-assessment, brainstorming-research-ideas, creative-thinking-for-research]
+  ideation-and-design: [hypothesis-generation, experimental-design, statistical-power,
+    analytical-method-validation, uncertainty-and-units, iso-standards-readiness,
+    relsa-severity-assessment]
   data-science-and-ml: [scikit-learn, scikit-survival, shap, umap-learn, statsmodels, statistical-analysis,
     exploratory-data-analysis, pymc, polars, dask, zarr-python, networkx, sympy, matlab, transformers,
     pytorch-lightning, torch-geometric, stable-baselines3, pufferlib, timesfm-forecasting, aeon, simpy, pymoo,
