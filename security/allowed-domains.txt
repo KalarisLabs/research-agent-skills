@@ -1,4 +1,4 @@
-# Domains that scripts inside skills/ may contact. Suffix match: "example.org"
+﻿# Domains that scripts inside skills/ may contact. Suffix match: "example.org"
 # also allows "api.example.org". Adding a domain requires maintainer review
 # (CODEOWNERS) - note the skill that needs it.
 
@@ -84,3 +84,5 @@ graphml.graphdrawing.org
 r-project.org
 sandbox.zenodo.org
 orcid.org
+# preregistration-osf: read-only registration fetch
+osf.io
