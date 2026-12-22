@@ -12,28 +12,31 @@ https://github.com/KalarisLabs/research-agent-skills/security/advisories.
 
 ## [2.0.0] - 2026-12-22
 
-Major release: the library is consolidated from 283 to 250 skills. 80 skills were renamed, folded into a
-successor or deprecated, so installing or referencing an old name can behave differently. See **Breaking changes**.
+Major release: the library goes from 283 to 250 skills. 80 skills were renamed, folded into a successor or removed, so
+installing or referencing an old name can behave differently. See **Breaking changes / migration**.
+Detailed notes: [RELEASE_NOTES/v2.0.0.md](RELEASE_NOTES/v2.0.0.md).
 
 ### Added
-47 new skills (the library now has 250):
-- **Statistics and data science:** bayesian-workflow-stan, causal-inference-panel, mixed-effects-models, meta-analysis, r-tidyverse-analysis
-- **Research writing and funding:** data-and-software-papers, data-management-sharing-plan, fellowship-applications, funder-opportunity-search, hci-paper-writing, perspective-and-commentary, policy-brief, qualitative-coding, registered-reports, resource-allocation-proposals, statistical-consistency-check, thesis-proposal
-- **Clinical, ethics and open science:** deidentification-anonymization, irb-ethics-application, reporting-guidelines-checker, preregistration-osf, 
-ovelty-prior-art-check
-- **Reproducibility and research software:** dataset-deposit, environment-capture, hpc-slurm, replication-package; maths: lean4-formalization
-- **Router skills replacing tool families:** document-to-text, tokenizers, llm-serving, experiment-tracking, llm-compression, llm-rl-frameworks, vector-search, research-ideation, llm-app-frameworks, structured-llm-output, cloud-gpu-orchestration, llm-finetuning-frontends, llm-pretraining-at-scale, efficient-sequence-architectures, llm-guardrails, llm-observability, web-research-apis, vision-language-models, robot-vla-policies
-- **Other:** interview-transcription-diarization
-- Quality baseline entries for all 47 new skills (`tools/quality_baseline.json`); no existing entry was lowered.
+47 new skills (the library now has 250). Each scores 80 or more on the static quality rubric v2.
+- **Funding and proposals:** funder-opportunity-search, fellowship-applications, data-management-sharing-plan, resource-allocation-proposals
+- **Ethics and compliance:** irb-ethics-application, deidentification-anonymization
+- **Study design and statistics:** preregistration-osf, registered-reports, novelty-prior-art-check, bayesian-workflow-stan, causal-inference-panel, mixed-effects-models, meta-analysis, qualitative-coding
+- **Data and reproducibility:** r-tidyverse-analysis, environment-capture, hpc-slurm, replication-package, dataset-deposit, interview-transcription-diarization
+- **Writing by paper type:** data-and-software-papers, hci-paper-writing, perspective-and-commentary, policy-brief, thesis-proposal
+- **Review and integrity:** reporting-guidelines-checker, statistical-consistency-check
+- **Formal maths:** lean4-formalization
+- **Router skills replacing tool families (19):** document-to-text, tokenizers, llm-serving, experiment-tracking, llm-compression, llm-rl-frameworks, vector-search, research-ideation, llm-app-frameworks, structured-llm-output, cloud-gpu-orchestration, llm-finetuning-frontends, llm-pretraining-at-scale, efficient-sequence-architectures, llm-guardrails, llm-observability, web-research-apis, vision-language-models, robot-vla-policies
+- Two categories: `mathematics-and-formal-methods` and `reproducibility-and-research-software`.
+- Skill standard v2 (`docs/maintainers/skill-standard.md`), `references/facts.yaml` for time-sensitive facts, and the checks `tools/check_volatile_facts.py` (weekly source check), `tools/staleness_scan.py` (report only) and `tools/claim_audit.py`.
+- Task-eval matrix (`benchmarks/task_evals/matrix.py`) to compare a weak model with and without skills against a stronger model. It is not run in CI.
 
 ### Changed
-- Added two categories, `mathematics-and-formal-methods` (`lean4-formalization`) and `reproducibility-and-research-software` (`environment-capture`, `hpc-slurm`, `replication-package`, `dataset-deposit`, `reproducibility-statement`).
-- Static quality now uses rubric v2 (`docs/maintainers/skill-standard.md`) with a ratchet baseline (`tools/quality_baseline.json`); results and the README chart were regenerated (mean 47.1 over 250 skills; the older 95.x figures used rubric v1).
-- Consolidated the library from 283 entries down to 222 (wave 0); the new skills of waves 1 and 3 then bring the library to 250. Merged skills keep their content as `references/<former-skill>.md` (scripts under `scripts/<former-skill>/`). Thirteen existing skills absorbed duplicates and narrow neighbours (`modal`, `pytorch-lightning`, `geomaster`, `hypothesis-generation`, `peer-review`, `gtars`, `lab-hardware-cad`, `clinical-reports`, `llama-cpp`, `fine-tuning-with-trl`, `evaluating-llms-harness`, `generate-image`, `scientific-slides`), and 19 router skills replace tool families (`document-to-text`, `tokenizers`, `llm-serving`, `experiment-tracking`, `llm-compression`, `llm-rl-frameworks`, `vector-search`, `research-ideation`, `llm-app-frameworks`, `structured-llm-output`, `cloud-gpu-orchestration`, `llm-finetuning-frontends`, `llm-pretraining-at-scale`, `efficient-sequence-architectures`, `llm-guardrails`, `llm-observability`, `web-research-apis`, `vision-language-models`, `robot-vla-policies`). Old install names resolve through `third_party/aliases.yaml`.
-- Deprecated `market-research-reports`, `dhdna-profiler`, `autogpt-agents`, `pi-agent`, `paperzilla`, `vaex` and `audiocraft-audio-generation`.
+- Consolidated the library: 73 skills were folded into 32 successors (13 existing skills and the 19 router skills above). Folded content is kept as `references/<former-skill>.md`, and scripts under `scripts/<former-skill>/`. Old install names resolve through `third_party/aliases.yaml`.
+- Rewrote ten skills to the v2 standard: abstract-and-title, arxiv-submission, literature-review, ml-paper-writing, paper-corpus-rag, rebuttal-and-response-to-reviewers, reference-manager-interop, research-grants, scientific-writing, systems-paper-writing. Extended citation-verification with a verification section, an output contract and `facts.yaml`.
+- Static quality now uses rubric v2 with a ratchet baseline (`tools/quality_baseline.json`): no skill may score below its entry, and new skills must reach 80. Results and the README chart were regenerated (mean 47.1 over 250 skills). The older 95.x figures used rubric v1 and are not comparable.
 
-### Removed / deprecated
-- 73 skills were folded into a successor and 7 were deprecated without one (see the table below).
+### Removed
+- 7 skills were removed without a successor: market-research-reports, dhdna-profiler, autogpt-agents, pi-agent, paperzilla, vaex, audiocraft-audio-generation (reasons in the table below).
 
 ### Security
 - Hardened the eight skills that failed their skills.sh partner audits: `autoresearch`, `literature-review`,
@@ -43,6 +46,12 @@ ovelty-prior-art-check
   fixed unlogged ligature repairs in `paper-corpus-rag`. Imported-skill fixes are captured in
   `third_party/patches/post-0101-security-audit-hardening.patch`; the review is in
   `security/skills-sh-audit-review-2026-12-17.md`.
+- Pillow advisory GHSA-rr9w-vmjp-9cg9 has no fixed release (13.0.0 is the newest and the last affected version).
+  It is a transitive dev dependency and the affected `ImageMath` module is never used. A time-boxed ignore is set in
+  `pip-audit` and in `osv-scanner.toml` (lapses 2027-03-01). Upgrade when a fix ships.
+
+### Dependency updates
+<!-- TODO(integrator): list the Python and npm dependency updates from the dependency worktree. -->
 
 ### Breaking changes / migration
 - Skill names listed below no longer exist as folders under skills/. Their content lives in the successor skill.
@@ -133,9 +142,11 @@ ovelty-prior-art-check
 | `vaex` | none | removed, no successor: out-of-core DataFrames are covered by polars and dask |
 
 ### Known limitations
-- The 47 new skills have **not yet been measured on the cross-model eval matrix**. Their static quality scores (rubric v2, all at or above 80) and trigger routing are checked, but task outcomes are not.
+- The 47 new skills have **not yet been measured on the cross-model eval matrix**. Their static quality scores and trigger routing are checked, but task outcomes are not.
 - Some facts inside skills are marked [UNVERIFIED] where no primary source could be checked; treat them as leads, not facts.
 - The R, CmdStan, Lean and WhisperX code paths have not been run locally. Their scripts are tested only as far as the available tooling allows.
+- Most of the 203 older skills are below the new quality bar of 80 (193 on the current scoring).
+
 ## [1.2.0] - 2026-11-16
 
 This release makes the skills do what their descriptions say. Every claim a `SKILL.md` makes about a script is
