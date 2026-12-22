@@ -119,3 +119,21 @@ def test_documented_script_commands_resolve_inside_their_skill() -> None:
                         f"{doc.relative_to(ROOT).as_posix()}: {rel} -> {moved[0].relative_to(skill).as_posix()}"
                     )
     assert not missing, "documented commands point at pre-fold script paths:\n" + "\n".join(missing[:40])
+
+
+def test_event_study_template_has_cli_and_exit_codes(tmp_path):
+    import subprocess
+    import sys
+
+    script = SKILLS_DIR / "causal-inference-panel" / "assets" / "event_study.py"
+    helped = subprocess.run([sys.executable, str(script), "--help"], capture_output=True, text=True, encoding="utf-8")
+    assert helped.returncode == 0 and "--out" in helped.stdout
+    missing = subprocess.run([sys.executable, str(script), str(tmp_path / "none.csv")], capture_output=True, text=True,
+                             encoding="utf-8")
+    assert missing.returncode == 2
+
+
+def test_did_template_assignments_are_not_swallowed_by_comments():
+    r = (SKILLS_DIR / "causal-inference-panel" / "assets" / "did_template.R").read_text(encoding="utf-8")
+    assert "\\n" not in r
+    assert any(line.startswith("es <- aggte(") for line in r.splitlines())
