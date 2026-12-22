@@ -57,7 +57,7 @@ dropping them silently.
 Run:
 
 ```bash
-python skills/geniml/scripts/bed_validator.py \
+python skills/gtars/scripts/geniml/bed_validator.py \
   --input data/peaks.bed \
   --assembly GRCh38 \
   --chrom-sizes refs/GRCh38.chrom.sizes
@@ -136,7 +136,7 @@ seven special tokens are included. Preserve:
 Run the local compatibility planner:
 
 ```bash
-python skills/geniml/scripts/geniml/tokenizer_compatibility.py \
+python skills/gtars/scripts/geniml/tokenizer_compatibility.py \
   --model-dir models/region2vec \
   --universe refs/universe.bed \
   --assembly GRCh38
@@ -245,7 +245,7 @@ binaries require even stronger distrust.
 Inspect without importing Torch or deserializing:
 
 ```bash
-python skills/geniml/scripts/geniml/model_artifact_inspector.py \
+python skills/gtars/scripts/geniml/model_artifact_inspector.py \
   --model-dir models/region2vec \
   --verify-manifest models/region2vec/SHA256SUMS
 ```

@@ -57,12 +57,12 @@ Neither LOW finding permits data transmission or clinical decision-making. No ac
 PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover \
   -s tests/treatment-plans -p 'test_*.py' -v
 
-uv run skills-ref validate skills/treatment-plans
+uv run skills-ref validate skills/clinical-reports
 
-uv run skill-scanner scan skills/treatment-plans --use-behavioral
+uv run skill-scanner scan skills/clinical-reports --use-behavioral
 
 uv run python scan_pr_skills.py \
   --fail-on HIGH \
   --output /tmp/treatment-plans-pr-scan.md \
-  skills/treatment-plans
+  skills/clinical-reports
 ```

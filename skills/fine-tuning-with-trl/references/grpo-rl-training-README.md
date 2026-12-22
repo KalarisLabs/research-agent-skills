@@ -17,8 +17,8 @@ grpo-rl-training/
 ## 🚀 Quick Start
 
 1. **Read SKILL.md** - Comprehensive guide with all concepts and patterns
-2. **Copy `templates/basic_grpo_training.py`** - Start with working code
-3. **Browse `examples/reward_functions_library.py`** - Pick reward functions for your task
+2. **Copy `templates/grpo-rl-training/basic_grpo_training.py`** - Start with working code
+3. **Browse `examples/grpo-rl-training/reward_functions_library.py`** - Pick reward functions for your task
 4. **Modify for your use case** - Adapt dataset, rewards, and config
 
 ## 💡 What's Inside

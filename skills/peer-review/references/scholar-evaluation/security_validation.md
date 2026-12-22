@@ -80,16 +80,16 @@ transmission nor create a missing-file fallback. The generated root
 PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover \
   -s tests/scholar-evaluation -p 'test_*.py' -v
 
-for script in skills/scholar-evaluation/scripts/*.py; do
+for script in skills/peer-review/scripts/scholar-evaluation/*.py; do
   PYTHONDONTWRITEBYTECODE=1 python3 "$script" --help >/dev/null || exit 1
 done
 
-uv run skills-ref validate skills/scholar-evaluation
+uv run skills-ref validate skills/peer-review
 
-uv run skill-scanner scan skills/scholar-evaluation --use-behavioral
+uv run skill-scanner scan skills/peer-review --use-behavioral
 
 uv run python scan_pr_skills.py \
   --fail-on HIGH \
   --output /tmp/scholar-evaluation-pr-scan.md \
-  skills/scholar-evaluation
+  skills/peer-review
 ```
