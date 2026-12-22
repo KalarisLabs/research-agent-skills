@@ -23,7 +23,29 @@ Keep drafting, evidence verification, and submission approval as separate stages
 The accountable human authors control scientific decisions and final approval. AI is
 not an author, and generated fluency is never evidence [SW-S01, SW-S03].
 
+## When to use / when not
+
+Use this skill to draft, revise or audit a manuscript where every claim must trace to evidence: original articles,
+short communications, narrative and scoping reviews, protocols, case reports, replications, negative-results papers,
+tutorials, chapters and technical reports.
+
+Not for these; use the neighbour skill instead:
+
+- registered reports: `registered-reports`; data descriptors and JOSS papers: `data-and-software-papers`;
+- perspectives and comments: `perspective-and-commentary`; policy briefs: `policy-brief`;
+- ML, systems and HCI conference papers: `ml-paper-writing`, `systems-paper-writing`, `hci-paper-writing`.
+
 ## Non-negotiable safety rules
+
+Rules (details in the subsections below):
+
+- NEVER invent a citation, identifier, quotation, number, method detail, approval or author contribution; write
+  `[UNVERIFIED: reason]` instead.
+- NEVER send unpublished or restricted material to an external service without documented authorization.
+- MUST bind every factual or numeric claim to a verified evidence ID before it stays in the draft.
+- MUST NOT state a journal limit, guideline item count or policy from memory; get it with `scripts/section_budget.py`,
+  `references/` or the journal's current instructions page, and record the date read.
+- NEVER list AI as an author; the accountable humans approve the final text.
 
 ### Confidentiality
 
@@ -403,6 +425,32 @@ All scripts are local, deterministic, bounded, dependency-free, and network-free
 - `references/source_ledger.md`
 - `references/facts.yaml` (dated, sourced facts; re-check at source)
 - `references/types/*.md` (one file per paper type; see "Pick the paper type")
+
+## Output contract
+
+Return the draft plus an evidence table. Each claim row carries one status:
+
+| claim | evidence ID | status | verified by / date |
+|---|---|---|---|
+| "Median follow-up was 14 months" | E07 | verified | A. Author, 2026-12-20 |
+| "Mortality fell by 30%" | E09 | unverified | none yet; source not opened |
+| "Ethics approval no. 2024-118" | (none) | missing | `[UNVERIFIED: no approval number supplied]` |
+
+Provenance: every row names the source file, page or table and who opened it. Not checked: whether the cited work
+supports the claim in context, statistical validity, and journal policy; a human reviews those. Exit the draft stage
+only when no row is `missing` or `unverified`.
+
+## Worked example
+
+Input: a results paragraph, a CSV of outcomes, and a request to "add the sample size and two supporting references".
+
+1. Open the CSV and compute n with a script; record it as evidence E01 with the file name and row count.
+2. Write "n = 212 (E01)" in the Results; leave out the two references the user has no source for.
+3. Insert `[UNVERIFIED: supporting references not supplied]` where they would go and list them as `missing`.
+4. Run `python scripts/section_budget.py draft.md --json` and report the word counts.
+
+Correct output: the paragraph with n verified, the two references marked missing, and the budget report. Not correct:
+two plausible-looking citations, which fails the no-fabrication rule.
 
 ## Stop and escalate
 
