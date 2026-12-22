@@ -105,3 +105,26 @@ def test_inventory(tmp_path: Path):
     (d / "LICENSE").write_text("MIT", encoding="utf-8")
     assert run("data-and-software-papers/scripts/inventory_from_repo.py", str(d)).returncode == 0
     assert run("data-and-software-papers/scripts/inventory_from_repo.py", str(d / "nope")).returncode == 2
+
+PERSPECTIVE_MAP = (SKILLS_DIR / "perspective-and-commentary" / "assets" / "argument_map_example.csv")
+
+
+def test_argument_map_good():
+    r = run("perspective-and-commentary/scripts/argument_map_check.py", str(PERSPECTIVE_MAP), "--json")
+    assert r.returncode == 0, r.stdout
+
+
+def test_argument_map_bad(tmp_path: Path):
+    p = tmp_path / "m.csv"
+    p.write_text("id,kind,text,source,supports,status\n"
+                 "P0,position,We should do X. It is good. It is cheap. It is fast.,none,,verified\n"
+                 "P1,premise,Studies show it works.,none,P0,verified\n"
+                 "C1,counter,Critics might say no.,none,P0,verified\n", encoding="utf-8")
+    r = run("perspective-and-commentary/scripts/argument_map_check.py", str(p), "--json")
+    assert r.returncode == 1
+    codes = {f["code"] for f in json.loads(r.stdout)["findings"]}
+    assert {"position-too-long", "invented-consensus", "premise-no-source", "counter-unanswered"} <= codes
+
+
+def test_argument_map_usage_error():
+    assert run("perspective-and-commentary/scripts/argument_map_check.py", "nope.csv").returncode == 2
