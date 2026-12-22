@@ -60,8 +60,8 @@ positive integer, `status` one of `active` or `deprecated`, and `superseded-by` 
 
 1. `## When to use / when not`: 3-6 bullets naming neighbour skills.
 2. `## Intake`: required inputs as a table (input | why | if missing: ask / stop / safe default).
-3. `## Rules`: MUST/NEVER list first. Always includes: "Do not state <facts of type X> from memory; get them with
-   <script/source>. If a lookup fails, write `[UNVERIFIED: reason]` and keep going; never fill the gap."
+3. `## Rules`: MUST/NEVER list first. Always includes: "Do not state `<facts of type X>` from memory; get them with
+   `<script/source>`. If a lookup fails, write `[UNVERIFIED: reason]` and keep going; never fill the gap."
 4. `## Verify first`: table of fact | where to check | how (script/URL) | the `facts.yaml` key.
 5. `## Procedure`: numbered steps. Each step has an action, the exact command, the expected output, and when it is
    done. Use decision tables instead of "consider". Steps cannot be skipped; state "do not stop until step N passes".
