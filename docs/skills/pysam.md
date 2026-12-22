@@ -36,6 +36,7 @@ In Claude Code you can also add the marketplace with `/plugin marketplace add Ka
 
 ## Related
 
+- [`genomic-coordinates`](/skills/genomic-coordinates)
 - [`polars-bio`](/skills/polars-bio)
 - [Skills for biology and bioinformatics](/fields/biology)
 

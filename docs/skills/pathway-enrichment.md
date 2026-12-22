@@ -38,7 +38,6 @@ In Claude Code you can also add the marketplace with `/plugin marketplace add Ka
 
 - [`bioservices`](/skills/bioservices)
 - [`bulk-rnaseq`](/skills/bulk-rnaseq)
-- [`gget`](/skills/gget)
 - [`database-lookup`](/skills/database-lookup)
 - [`literature-review`](/skills/literature-review)
 - [`scientific-visualization`](/skills/scientific-visualization)

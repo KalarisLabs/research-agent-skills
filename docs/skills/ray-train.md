@@ -39,7 +39,7 @@ In Claude Code you can also add the marketplace with `/plugin marketplace add Ka
 - [`dask`](/skills/dask)
 - [`ray-data`](/skills/ray-data)
 - [`experiment-tracking`](/skills/experiment-tracking)
-- [`pytorch-lightning`](/skills/pytorch-lightning)
+- [`huggingface-accelerate`](/skills/huggingface-accelerate)
 - [Skills for machine learning research](/fields/machine-learning)
 
 ## Full playbook

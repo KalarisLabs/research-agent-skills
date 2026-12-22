@@ -36,11 +36,7 @@ In Claude Code you can also add the marketplace with `/plugin marketplace add Ka
 
 ## Related
 
-- [`lamindb`](/skills/lamindb)
-- [`matchms`](/skills/matchms)
-- [`open-notebook`](/skills/open-notebook)
 - [`sentence-transformers`](/skills/sentence-transformers)
-- [`tiledbvcf`](/skills/tiledbvcf)
 - [`paper-corpus-rag`](/skills/paper-corpus-rag)
 
 ## Full playbook

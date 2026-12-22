@@ -39,6 +39,7 @@ In Claude Code you can also add the marketplace with `/plugin marketplace add Ka
 - [`experimental-design`](/skills/experimental-design)
 - [`mixed-effects-models`](/skills/mixed-effects-models)
 - [`statistical-power`](/skills/statistical-power)
+- [`pymc`](/skills/pymc)
 - [`r-tidyverse-analysis`](/skills/r-tidyverse-analysis)
 - [Skills for machine learning research](/fields/machine-learning)
 

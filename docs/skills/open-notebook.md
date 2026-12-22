@@ -36,8 +36,6 @@ In Claude Code you can also add the marketplace with `/plugin marketplace add Ka
 
 ## Related
 
-- [`llm-app-frameworks`](/skills/llm-app-frameworks)
-- [`vector-search`](/skills/vector-search)
 - [`web-research-apis`](/skills/web-research-apis)
 - [Write a research paper with AI](/guides/write-a-research-paper)
 

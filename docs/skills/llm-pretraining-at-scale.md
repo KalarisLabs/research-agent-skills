@@ -39,7 +39,6 @@ In Claude Code you can also add the marketplace with `/plugin marketplace add Ka
 - [`deepspeed`](/skills/deepspeed)
 - [`llm-finetuning-frontends`](/skills/llm-finetuning-frontends)
 - [`pytorch-fsdp2`](/skills/pytorch-fsdp2)
-- [`waypoint-bio`](/skills/waypoint-bio)
 - [Skills for machine learning research](/fields/machine-learning)
 
 ## Full playbook

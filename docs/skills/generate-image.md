@@ -36,12 +36,10 @@ In Claude Code you can also add the marketplace with `/plugin marketplace add Ka
 
 ## Related
 
-- [`academic-plotting`](/skills/academic-plotting)
 - [`autoskill`](/skills/autoskill)
 - [`latex-posters`](/skills/latex-posters)
 - [`scientific-schematics`](/skills/scientific-schematics)
 - [`scientific-slides`](/skills/scientific-slides)
-- [`peft-fine-tuning`](/skills/peft-fine-tuning)
 - [`segment-anything-model`](/skills/segment-anything-model)
 
 ## Full playbook

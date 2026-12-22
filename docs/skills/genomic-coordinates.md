@@ -40,6 +40,7 @@ In Claude Code you can also add the marketplace with `/plugin marketplace add Ka
 - [`folklore-variant-evidence`](/skills/folklore-variant-evidence)
 - [`polars-bio`](/skills/polars-bio)
 - [`gtars`](/skills/gtars)
+- [`pysam`](/skills/pysam)
 
 ## Full playbook
 

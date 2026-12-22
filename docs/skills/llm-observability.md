@@ -38,7 +38,6 @@ In Claude Code you can also add the marketplace with `/plugin marketplace add Ka
 
 - [`experiment-tracking`](/skills/experiment-tracking)
 - [`llm-guardrails`](/skills/llm-guardrails)
-- [`pyvene-interventions`](/skills/pyvene-interventions)
 - [Skills for machine learning research](/fields/machine-learning)
 
 ## Full playbook

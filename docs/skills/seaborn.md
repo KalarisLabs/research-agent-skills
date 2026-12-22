@@ -34,10 +34,6 @@ gh skill install KalarisLabs/research-agent-skills seaborn
 
 In Claude Code you can also add the marketplace with `/plugin marketplace add KalarisLabs/research-agent-skills` and install the whole `visualization-and-presentation` category with `/plugin install visualization-and-presentation@research-agent-skills`.
 
-## Related
-
-- [`scientific-visualization`](/skills/scientific-visualization)
-
 ## Full playbook
 
 Read [SKILL.md](https://github.com/KalarisLabs/research-agent-skills/blob/main/skills/seaborn/SKILL.md) for the complete workflow, references and any scripts. The agent installer copies the full skill folder.

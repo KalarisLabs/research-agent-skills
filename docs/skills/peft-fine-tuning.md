@@ -37,8 +37,8 @@ In Claude Code you can also add the marketplace with `/plugin marketplace add Ka
 ## Related
 
 - [`ml-training-recipes`](/skills/ml-training-recipes)
-- [`generate-image`](/skills/generate-image)
 - [`llm-finetuning-frontends`](/skills/llm-finetuning-frontends)
+- [`transformers`](/skills/transformers)
 - [Skills for machine learning research](/fields/machine-learning)
 
 ## Full playbook

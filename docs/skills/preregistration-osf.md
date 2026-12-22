@@ -34,6 +34,10 @@ gh skill install KalarisLabs/research-agent-skills preregistration-osf
 
 In Claude Code you can also add the marketplace with `/plugin marketplace add KalarisLabs/research-agent-skills` and install the whole `ideation-and-design` category with `/plugin install ideation-and-design@research-agent-skills`.
 
+## Related
+
+- [`paperclip`](/skills/paperclip)
+
 ## Full playbook
 
 Read [SKILL.md](https://github.com/KalarisLabs/research-agent-skills/blob/main/skills/preregistration-osf/SKILL.md) for the complete workflow, references and any scripts. The agent installer copies the full skill folder.

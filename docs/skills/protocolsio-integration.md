@@ -38,8 +38,10 @@ In Claude Code you can also add the marketplace with `/plugin marketplace add Ka
 
 - [`cell-press`](/skills/cell-press)
 - [`database-lookup`](/skills/database-lookup)
-- [`opentrons-integration`](/skills/opentrons-integration)
+- [`dataset-deposit`](/skills/dataset-deposit)
+- [`pylabrobot`](/skills/pylabrobot)
 - [`pymatgen`](/skills/pymatgen)
+- [`pyzotero`](/skills/pyzotero)
 - [Skills for biology and bioinformatics](/fields/biology)
 
 ## Full playbook

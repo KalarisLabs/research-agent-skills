@@ -39,7 +39,6 @@ In Claude Code you can also add the marketplace with `/plugin marketplace add Ka
 - [`abstract-and-title`](/skills/abstract-and-title)
 - [`autoskill`](/skills/autoskill)
 - [`generate-image`](/skills/generate-image)
-- [`histolab`](/skills/histolab)
 - [`latex-posters`](/skills/latex-posters)
 - [`pptx-posters`](/skills/pptx-posters)
 

@@ -36,6 +36,8 @@ In Claude Code you can also add the marketplace with `/plugin marketplace add Ka
 
 ## Related
 
+- [`interview-transcription-diarization`](/skills/interview-transcription-diarization)
+- [`nemo-curator`](/skills/nemo-curator)
 - [Skills for AI research](/fields/artificial-intelligence)
 
 ## Full playbook

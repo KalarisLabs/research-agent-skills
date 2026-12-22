@@ -36,6 +36,8 @@ In Claude Code you can also add the marketplace with `/plugin marketplace add Ka
 
 ## Related
 
+- [`bayesian-workflow-stan`](/skills/bayesian-workflow-stan)
+- [`mixed-effects-models`](/skills/mixed-effects-models)
 - [`statistical-analysis`](/skills/statistical-analysis)
 - [Skills for machine learning research](/fields/machine-learning)
 

@@ -42,6 +42,7 @@ In Claude Code you can also add the marketplace with `/plugin marketplace add Ka
 - [`r-tidyverse-analysis`](/skills/r-tidyverse-analysis)
 - [`statistical-analysis`](/skills/statistical-analysis)
 - [`statistical-power`](/skills/statistical-power)
+- [`pymc`](/skills/pymc)
 - [Skills for machine learning research](/fields/machine-learning)
 
 ## Full playbook

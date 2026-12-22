@@ -34,10 +34,6 @@ gh skill install KalarisLabs/research-agent-skills gget
 
 In Claude Code you can also add the marketplace with `/plugin marketplace add KalarisLabs/research-agent-skills` and install the whole `scientific-databases` category with `/plugin install scientific-databases@research-agent-skills`.
 
-## Related
-
-- [`pathway-enrichment`](/skills/pathway-enrichment)
-
 ## Full playbook
 
 Read [SKILL.md](https://github.com/KalarisLabs/research-agent-skills/blob/main/skills/gget/SKILL.md) for the complete workflow, references and any scripts. The agent installer copies the full skill folder.

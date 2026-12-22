@@ -36,7 +36,6 @@ In Claude Code you can also add the marketplace with `/plugin marketplace add Ka
 
 ## Related
 
-- [`experiment-tracking`](/skills/experiment-tracking)
 - [`sentence-transformers`](/skills/sentence-transformers)
 - [Skills for machine learning research](/fields/machine-learning)
 

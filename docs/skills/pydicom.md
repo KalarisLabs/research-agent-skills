@@ -36,6 +36,7 @@ In Claude Code you can also add the marketplace with `/plugin marketplace add Ka
 
 ## Related
 
+- [`deidentification-anonymization`](/skills/deidentification-anonymization)
 - [Skills for medicine and clinical research](/fields/medicine)
 
 ## Full playbook

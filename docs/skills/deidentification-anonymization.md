@@ -38,6 +38,7 @@ In Claude Code you can also add the marketplace with `/plugin marketplace add Ka
 
 - [`data-management-sharing-plan`](/skills/data-management-sharing-plan)
 - [`dataset-deposit`](/skills/dataset-deposit)
+- [`pydicom`](/skills/pydicom)
 - [`r-tidyverse-analysis`](/skills/r-tidyverse-analysis)
 - [Skills for medicine and clinical research](/fields/medicine)
 

@@ -41,9 +41,8 @@ In Claude Code you can also add the marketplace with `/plugin marketplace add Ka
 - [`llm-compression`](/skills/llm-compression)
 - [`llm-pretraining-at-scale`](/skills/llm-pretraining-at-scale)
 - [`llm-rl-frameworks`](/skills/llm-rl-frameworks)
-- [`ml-training-recipes`](/skills/ml-training-recipes)
 - [`peft-fine-tuning`](/skills/peft-fine-tuning)
-- [`sparse-autoencoder-training`](/skills/sparse-autoencoder-training)
+- [`tokenizers`](/skills/tokenizers)
 - [Skills for machine learning research](/fields/machine-learning)
 
 ## Full playbook

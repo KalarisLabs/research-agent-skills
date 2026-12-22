@@ -42,8 +42,6 @@ In Claude Code you can also add the marketplace with `/plugin marketplace add Ka
 - [`llm-compression`](/skills/llm-compression)
 - [`cloud-gpu-orchestration`](/skills/cloud-gpu-orchestration)
 - [`structured-llm-output`](/skills/structured-llm-output)
-- [`ml-training-recipes`](/skills/ml-training-recipes)
-- [`optimizing-attention-flash`](/skills/optimizing-attention-flash)
 - [Skills for machine learning research](/fields/machine-learning)
 
 ## Full playbook

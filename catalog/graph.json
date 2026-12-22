@@ -2177,11 +2177,6 @@
     },
     {
       "source": "skill:academic-plotting",
-      "target": "skill:generate-image",
-      "type": "references"
-    },
-    {
-      "source": "skill:academic-plotting",
       "target": "skill:latex-posters",
       "type": "references"
     },
@@ -2249,11 +2244,6 @@
       "source": "skill:aeon",
       "target": "category:data-science-and-ml",
       "type": "in_category"
-    },
-    {
-      "source": "skill:aeon",
-      "target": "skill:llm-app-frameworks",
-      "type": "references"
     },
     {
       "source": "skill:aeon",
@@ -2373,11 +2363,6 @@
     {
       "source": "skill:ara-research-manager",
       "target": "skill:ara-rigor-reviewer",
-      "type": "references"
-    },
-    {
-      "source": "skill:ara-research-manager",
-      "target": "skill:clinical-reports",
       "type": "references"
     },
     {
@@ -2752,7 +2737,7 @@
     },
     {
       "source": "skill:citation-management",
-      "target": "skill:literature-review",
+      "target": "skill:paper-lookup",
       "type": "references"
     },
     {
@@ -3197,6 +3182,11 @@
     },
     {
       "source": "skill:evolving-ai-agents",
+      "target": "skill:llm-app-frameworks",
+      "type": "references"
+    },
+    {
+      "source": "skill:evolving-ai-agents",
       "target": "skill:research-skill-creator",
       "type": "references"
     },
@@ -3316,6 +3306,11 @@
       "type": "references"
     },
     {
+      "source": "skill:folklore-variant-evidence",
+      "target": "skill:literature-review",
+      "type": "references"
+    },
+    {
       "source": "skill:fulltext-acquisition",
       "target": "category:literature-review",
       "type": "in_category"
@@ -3426,11 +3421,6 @@
       "type": "in_category"
     },
     {
-      "source": "skill:gget",
-      "target": "skill:pathway-enrichment",
-      "type": "references"
-    },
-    {
       "source": "skill:ginkgo-cloud-lab",
       "target": "category:lab-automation",
       "type": "in_category"
@@ -3492,11 +3482,6 @@
     },
     {
       "source": "skill:histolab",
-      "target": "skill:scientific-slides",
-      "type": "references"
-    },
-    {
-      "source": "skill:histolab",
       "target": "skill:segment-anything-model",
       "type": "references"
     },
@@ -3527,11 +3512,6 @@
     },
     {
       "source": "skill:hugging-science",
-      "target": "skill:research-ideation",
-      "type": "references"
-    },
-    {
-      "source": "skill:hugging-science",
       "target": "skill:science-aaas",
       "type": "references"
     },
@@ -3539,6 +3519,11 @@
       "source": "skill:huggingface-accelerate",
       "target": "category:ml-training",
       "type": "in_category"
+    },
+    {
+      "source": "skill:huggingface-accelerate",
+      "target": "skill:pytorch-fsdp2",
+      "type": "references"
     },
     {
       "source": "skill:huggingface-accelerate",
@@ -3651,19 +3636,9 @@
       "type": "references"
     },
     {
-      "source": "skill:labarchive-integration",
-      "target": "skill:omero-integration",
-      "type": "references"
-    },
-    {
       "source": "skill:lamindb",
       "target": "category:data-science-and-ml",
       "type": "in_category"
-    },
-    {
-      "source": "skill:lamindb",
-      "target": "skill:vector-search",
-      "type": "references"
     },
     {
       "source": "skill:latchbio-integration",
@@ -3911,11 +3886,6 @@
       "type": "in_category"
     },
     {
-      "source": "skill:matchms",
-      "target": "skill:vector-search",
-      "type": "references"
-    },
-    {
       "source": "skill:matlab",
       "target": "category:data-science-and-ml",
       "type": "in_category"
@@ -4062,12 +4032,7 @@
     },
     {
       "source": "skill:ml-training-recipes",
-      "target": "skill:llm-finetuning-frontends",
-      "type": "references"
-    },
-    {
-      "source": "skill:ml-training-recipes",
-      "target": "skill:llm-serving",
+      "target": "skill:huggingface-accelerate",
       "type": "references"
     },
     {
@@ -4121,11 +4086,6 @@
       "type": "references"
     },
     {
-      "source": "skill:nanogpt",
-      "target": "skill:ray-data",
-      "type": "references"
-    },
-    {
       "source": "skill:nature-portfolio",
       "target": "category:journal-formats",
       "type": "in_category"
@@ -4176,16 +4136,6 @@
       "type": "in_category"
     },
     {
-      "source": "skill:nemo-curator",
-      "target": "skill:llm-guardrails",
-      "type": "references"
-    },
-    {
-      "source": "skill:nemo-curator",
-      "target": "skill:web-research-apis",
-      "type": "references"
-    },
-    {
       "source": "skill:networkx",
       "target": "category:data-science-and-ml",
       "type": "in_category"
@@ -4232,11 +4182,6 @@
     },
     {
       "source": "skill:nnsight-remote-interpretability",
-      "target": "skill:llm-rl-frameworks",
-      "type": "references"
-    },
-    {
-      "source": "skill:nnsight-remote-interpretability",
       "target": "skill:sparse-autoencoder-training",
       "type": "references"
     },
@@ -4256,11 +4201,6 @@
       "type": "in_category"
     },
     {
-      "source": "skill:omero-integration",
-      "target": "skill:labarchive-integration",
-      "type": "references"
-    },
-    {
       "source": "skill:onekgpd",
       "target": "category:scientific-databases",
       "type": "in_category"
@@ -4274,16 +4214,6 @@
       "source": "skill:open-notebook",
       "target": "category:literature-review",
       "type": "in_category"
-    },
-    {
-      "source": "skill:open-notebook",
-      "target": "skill:llm-app-frameworks",
-      "type": "references"
-    },
-    {
-      "source": "skill:open-notebook",
-      "target": "skill:vector-search",
-      "type": "references"
     },
     {
       "source": "skill:open-notebook",
@@ -4301,11 +4231,6 @@
       "type": "in_category"
     },
     {
-      "source": "skill:opentrons-integration",
-      "target": "skill:protocolsio-integration",
-      "type": "references"
-    },
-    {
       "source": "skill:optimize-for-gpu",
       "target": "category:data-science-and-ml",
       "type": "in_category"
@@ -4317,17 +4242,12 @@
     },
     {
       "source": "skill:optimizing-attention-flash",
-      "target": "skill:efficient-sequence-architectures",
-      "type": "references"
-    },
-    {
-      "source": "skill:optimizing-attention-flash",
       "target": "skill:llama-cpp",
       "type": "references"
     },
     {
       "source": "skill:optimizing-attention-flash",
-      "target": "skill:llm-serving",
+      "target": "skill:long-context",
       "type": "references"
     },
     {
@@ -4417,18 +4337,28 @@
     },
     {
       "source": "skill:paper-lookup",
-      "target": "skill:fulltext-acquisition",
+      "target": "skill:citation-verification",
       "type": "references"
     },
     {
       "source": "skill:paper-lookup",
-      "target": "skill:literature-review",
+      "target": "skill:fulltext-acquisition",
       "type": "references"
     },
     {
       "source": "skill:paperclip",
       "target": "category:literature-review",
       "type": "in_category"
+    },
+    {
+      "source": "skill:paperclip",
+      "target": "skill:literature-review",
+      "type": "references"
+    },
+    {
+      "source": "skill:paperclip",
+      "target": "skill:preregistration-osf",
+      "type": "references"
     },
     {
       "source": "skill:pathml",
@@ -4517,12 +4447,12 @@
     },
     {
       "source": "skill:peft-fine-tuning",
-      "target": "skill:generate-image",
+      "target": "skill:llm-finetuning-frontends",
       "type": "references"
     },
     {
       "source": "skill:peft-fine-tuning",
-      "target": "skill:llm-finetuning-frontends",
+      "target": "skill:ml-training-recipes",
       "type": "references"
     },
     {
@@ -4617,6 +4547,11 @@
     },
     {
       "source": "skill:polars",
+      "target": "skill:nnsight-remote-interpretability",
+      "type": "references"
+    },
+    {
+      "source": "skill:polars",
       "target": "skill:ray-data",
       "type": "references"
     },
@@ -4692,18 +4627,13 @@
     },
     {
       "source": "skill:protocolsio-integration",
-      "target": "skill:opentrons-integration",
+      "target": "skill:dataset-deposit",
       "type": "references"
     },
     {
       "source": "skill:pufferlib",
       "target": "category:data-science-and-ml",
       "type": "in_category"
-    },
-    {
-      "source": "skill:pufferlib",
-      "target": "skill:robot-vla-policies",
-      "type": "references"
     },
     {
       "source": "skill:pufferlib",
@@ -4726,6 +4656,11 @@
       "type": "in_category"
     },
     {
+      "source": "skill:pydicom",
+      "target": "skill:deidentification-anonymization",
+      "type": "references"
+    },
+    {
       "source": "skill:pyhealth",
       "target": "category:clinical-and-health",
       "type": "in_category"
@@ -4738,6 +4673,11 @@
     {
       "source": "skill:pylabrobot",
       "target": "skill:opentrons-integration",
+      "type": "references"
+    },
+    {
+      "source": "skill:pylabrobot",
+      "target": "skill:protocolsio-integration",
       "type": "references"
     },
     {
@@ -4754,6 +4694,16 @@
       "source": "skill:pymc",
       "target": "category:data-science-and-ml",
       "type": "in_category"
+    },
+    {
+      "source": "skill:pymc",
+      "target": "skill:bayesian-workflow-stan",
+      "type": "references"
+    },
+    {
+      "source": "skill:pymc",
+      "target": "skill:mixed-effects-models",
+      "type": "references"
     },
     {
       "source": "skill:pymc",
@@ -4774,6 +4724,11 @@
       "source": "skill:pysam",
       "target": "category:life-sciences",
       "type": "in_category"
+    },
+    {
+      "source": "skill:pysam",
+      "target": "skill:genomic-coordinates",
+      "type": "references"
     },
     {
       "source": "skill:pysam",
@@ -4827,11 +4782,6 @@
     },
     {
       "source": "skill:pyvene-interventions",
-      "target": "skill:llm-observability",
-      "type": "references"
-    },
-    {
-      "source": "skill:pyvene-interventions",
       "target": "skill:transformer-lens-interpretability",
       "type": "references"
     },
@@ -4847,7 +4797,7 @@
     },
     {
       "source": "skill:pyzotero",
-      "target": "skill:literature-review",
+      "target": "skill:protocolsio-integration",
       "type": "references"
     },
     {
@@ -4942,7 +4892,7 @@
     },
     {
       "source": "skill:ray-train",
-      "target": "skill:pytorch-lightning",
+      "target": "skill:huggingface-accelerate",
       "type": "references"
     },
     {
@@ -5386,16 +5336,6 @@
       "type": "references"
     },
     {
-      "source": "skill:scientific-critical-thinking",
-      "target": "skill:paper-corpus-rag",
-      "type": "references"
-    },
-    {
-      "source": "skill:scientific-critical-thinking",
-      "target": "skill:peer-review",
-      "type": "references"
-    },
-    {
       "source": "skill:scientific-schematics",
       "target": "category:visualization-and-presentation",
       "type": "in_category"
@@ -5541,11 +5481,6 @@
       "type": "in_category"
     },
     {
-      "source": "skill:seaborn",
-      "target": "skill:scientific-visualization",
-      "type": "references"
-    },
-    {
       "source": "skill:segment-anything-model",
       "target": "category:multimodal-and-emerging",
       "type": "in_category"
@@ -5567,6 +5502,11 @@
     },
     {
       "source": "skill:sentence-transformers",
+      "target": "skill:llm-app-frameworks",
+      "type": "references"
+    },
+    {
+      "source": "skill:sentence-transformers",
       "target": "skill:vector-search",
       "type": "references"
     },
@@ -5584,11 +5524,6 @@
       "source": "skill:sparse-autoencoder-training",
       "target": "category:ml-evaluation-and-safety",
       "type": "in_category"
-    },
-    {
-      "source": "skill:sparse-autoencoder-training",
-      "target": "skill:llm-finetuning-frontends",
-      "type": "references"
     },
     {
       "source": "skill:sparse-autoencoder-training",
@@ -5831,11 +5766,6 @@
       "type": "references"
     },
     {
-      "source": "skill:tiledbvcf",
-      "target": "skill:vector-search",
-      "type": "references"
-    },
-    {
       "source": "skill:timesfm-forecasting",
       "target": "category:data-science-and-ml",
       "type": "in_category"
@@ -5912,18 +5842,18 @@
     },
     {
       "source": "skill:transformers",
-      "target": "skill:llm-finetuning-frontends",
+      "target": "skill:peft-fine-tuning",
+      "type": "references"
+    },
+    {
+      "source": "skill:transformers",
+      "target": "skill:sentence-transformers",
       "type": "references"
     },
     {
       "source": "skill:umap-learn",
       "target": "category:data-science-and-ml",
       "type": "in_category"
-    },
-    {
-      "source": "skill:umap-learn",
-      "target": "skill:experiment-tracking",
-      "type": "references"
     },
     {
       "source": "skill:umap-learn",
@@ -6027,17 +5957,17 @@
     },
     {
       "source": "skill:venue-templates",
+      "target": "skill:arxiv-submission",
+      "type": "references"
+    },
+    {
+      "source": "skill:venue-templates",
       "target": "skill:ieee-transactions",
       "type": "references"
     },
     {
       "source": "skill:venue-templates",
       "target": "skill:latex-posters",
-      "type": "references"
-    },
-    {
-      "source": "skill:venue-templates",
-      "target": "skill:systems-paper-writing",
       "type": "references"
     },
     {
@@ -6059,11 +5989,6 @@
       "source": "skill:waypoint-bio",
       "target": "category:life-sciences",
       "type": "in_category"
-    },
-    {
-      "source": "skill:waypoint-bio",
-      "target": "skill:llm-pretraining-at-scale",
-      "type": "references"
     },
     {
       "source": "skill:waypoint-bio",
@@ -6089,6 +6014,16 @@
       "source": "skill:whisper",
       "target": "category:multimodal-and-emerging",
       "type": "in_category"
+    },
+    {
+      "source": "skill:whisper",
+      "target": "skill:interview-transcription-diarization",
+      "type": "references"
+    },
+    {
+      "source": "skill:whisper",
+      "target": "skill:nemo-curator",
+      "type": "references"
     },
     {
       "source": "skill:zarr-python",

@@ -36,7 +36,6 @@ In Claude Code you can also add the marketplace with `/plugin marketplace add Ka
 
 ## Related
 
-- [`nemo-curator`](/skills/nemo-curator)
 - [`open-notebook`](/skills/open-notebook)
 - [`research-lookup`](/skills/research-lookup)
 - [`fulltext-acquisition`](/skills/fulltext-acquisition)

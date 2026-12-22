@@ -36,7 +36,6 @@ In Claude Code you can also add the marketplace with `/plugin marketplace add Ka
 
 ## Related
 
-- [`pufferlib`](/skills/pufferlib)
 - [`llm-rl-frameworks`](/skills/llm-rl-frameworks)
 - [`stable-baselines3`](/skills/stable-baselines3)
 - [Skills for AI research](/fields/artificial-intelligence)

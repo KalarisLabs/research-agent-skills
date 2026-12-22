@@ -36,7 +36,6 @@ In Claude Code you can also add the marketplace with `/plugin marketplace add Ka
 
 ## Related
 
-- [`labarchive-integration`](/skills/labarchive-integration)
 - [Skills for biology and bioinformatics](/fields/biology)
 
 ## Full playbook

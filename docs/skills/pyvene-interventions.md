@@ -37,7 +37,6 @@ In Claude Code you can also add the marketplace with `/plugin marketplace add Ka
 ## Related
 
 - [`hypothesis-generation`](/skills/hypothesis-generation)
-- [`llm-observability`](/skills/llm-observability)
 - [`transformer-lens-interpretability`](/skills/transformer-lens-interpretability)
 - [Skills for machine learning research](/fields/machine-learning)
 

@@ -36,7 +36,6 @@ In Claude Code you can also add the marketplace with `/plugin marketplace add Ka
 
 ## Related
 
-- [`ara-research-manager`](/skills/ara-research-manager)
 - [`clinical-decision-support`](/skills/clinical-decision-support)
 - [`scientific-writing`](/skills/scientific-writing)
 - [`research-grants`](/skills/research-grants)

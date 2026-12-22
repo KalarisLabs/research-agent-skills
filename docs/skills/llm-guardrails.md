@@ -37,7 +37,6 @@ In Claude Code you can also add the marketplace with `/plugin marketplace add Ka
 ## Related
 
 - [`llm-observability`](/skills/llm-observability)
-- [`nemo-curator`](/skills/nemo-curator)
 - [Skills for machine learning research](/fields/machine-learning)
 
 ## Full playbook

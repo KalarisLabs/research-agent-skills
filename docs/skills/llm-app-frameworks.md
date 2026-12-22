@@ -36,11 +36,11 @@ In Claude Code you can also add the marketplace with `/plugin marketplace add Ka
 
 ## Related
 
-- [`aeon`](/skills/aeon)
+- [`evolving-ai-agents`](/skills/evolving-ai-agents)
 - [`llm-serving`](/skills/llm-serving)
 - [`paper-corpus-rag`](/skills/paper-corpus-rag)
 - [`structured-llm-output`](/skills/structured-llm-output)
-- [`open-notebook`](/skills/open-notebook)
+- [`sentence-transformers`](/skills/sentence-transformers)
 - [Skills for AI research](/fields/artificial-intelligence)
 
 ## Full playbook

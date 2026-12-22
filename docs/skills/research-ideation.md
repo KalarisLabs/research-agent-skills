@@ -38,7 +38,6 @@ In Claude Code you can also add the marketplace with `/plugin marketplace add Ka
 
 - [`arbor`](/skills/arbor)
 - [`autoresearch`](/skills/autoresearch)
-- [`hugging-science`](/skills/hugging-science)
 - [`hypothesis-generation`](/skills/hypothesis-generation)
 - [`experimental-design`](/skills/experimental-design)
 - [`literature-review`](/skills/literature-review)

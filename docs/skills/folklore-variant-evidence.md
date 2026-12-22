@@ -40,6 +40,7 @@ In Claude Code you can also add the marketplace with `/plugin marketplace add Ka
 - [`bgpt-paper-search`](/skills/bgpt-paper-search)
 - [`database-lookup`](/skills/database-lookup)
 - [`genomic-coordinates`](/skills/genomic-coordinates)
+- [`literature-review`](/skills/literature-review)
 - [Skills for biology and bioinformatics](/fields/biology)
 
 ## Full playbook

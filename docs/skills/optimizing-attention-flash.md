@@ -37,9 +37,8 @@ In Claude Code you can also add the marketplace with `/plugin marketplace add Ka
 ## Related
 
 - [`nanogpt`](/skills/nanogpt)
-- [`efficient-sequence-architectures`](/skills/efficient-sequence-architectures)
 - [`llama-cpp`](/skills/llama-cpp)
-- [`llm-serving`](/skills/llm-serving)
+- [`long-context`](/skills/long-context)
 - [Skills for machine learning research](/fields/machine-learning)
 
 ## Full playbook

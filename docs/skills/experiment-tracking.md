@@ -41,7 +41,6 @@ In Claude Code you can also add the marketplace with `/plugin marketplace add Ka
 - [`pytorch-lightning`](/skills/pytorch-lightning)
 - [`ray-train`](/skills/ray-train)
 - [`scikit-learn`](/skills/scikit-learn)
-- [`umap-learn`](/skills/umap-learn)
 - [Skills for machine learning research](/fields/machine-learning)
 
 ## Full playbook

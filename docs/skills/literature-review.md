@@ -37,13 +37,13 @@ In Claude Code you can also add the marketplace with `/plugin marketplace add Ka
 ## Related
 
 - [`autoskill`](/skills/autoskill)
-- [`citation-management`](/skills/citation-management)
 - [`citation-verification`](/skills/citation-verification)
+- [`folklore-variant-evidence`](/skills/folklore-variant-evidence)
 - [`bibtex-hygiene`](/skills/bibtex-hygiene)
+- [`citation-management`](/skills/citation-management)
 - [`paper-lookup`](/skills/paper-lookup)
 - [`scientific-writing`](/skills/scientific-writing)
 - [`systematic-review-prisma`](/skills/systematic-review-prisma)
-- [`markdown-mermaid-writing`](/skills/markdown-mermaid-writing)
 - [Write a research paper with AI](/guides/write-a-research-paper)
 
 ## Full playbook

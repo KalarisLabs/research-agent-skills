@@ -38,7 +38,6 @@ In Claude Code you can also add the marketplace with `/plugin marketplace add Ka
 
 - [`llm-finetuning-frontends`](/skills/llm-finetuning-frontends)
 - [`llm-serving`](/skills/llm-serving)
-- [`optimizing-attention-flash`](/skills/optimizing-attention-flash)
 - [Skills for machine learning research](/fields/machine-learning)
 
 ## Full playbook
