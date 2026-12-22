@@ -30,6 +30,8 @@ sources:
     renames: {}
     # Folded into another skill (final name -> host); see third_party/aliases.yaml.
     merges:
+      hypogenic: hypothesis-generation
+      geopandas: geomaster
       markitdown: document-to-text
       liteparse: document-to-text
 

@@ -61,7 +61,7 @@ the deceptive-review example files were independently streamed and hashed:
 | `real/deceptive_reviews/hotel_reviews_val.json` | 246,718 | `c0a935f6f93a966658328a096e7da601ae51a844448f2560e53dbd2b16630128` |
 | `real/deceptive_reviews/hotel_reviews_test.json` | 410,892 | `0b8abf2f4afac02b201908b7942051b0fe097794dd1fdbe9845aeb5e2419b609` |
 
-`assets/dataset_manifest.example.json` contains the three data hashes. It is a
+`assets/hypogenic/dataset_manifest.example.json` contains the three data hashes. It is a
 dated snapshot, not an instruction to download or use those data for every
 task.
 
@@ -95,8 +95,8 @@ Copy and edit the example in a review workspace. Keep the manifest and pinned
 dataset beneath explicit local roots, or provide separate roots:
 
 ```bash
-python3 scripts/audit_dataset.py \
-  --manifest assets/dataset_manifest.example.json \
+python3 scripts/hypogenic/audit_dataset.py \
+  --manifest assets/hypogenic/dataset_manifest.example.json \
   --manifest-root . \
   --data-root /path/to/pinned/HypoBench-datasets
 ```

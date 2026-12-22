@@ -17,7 +17,7 @@ Before plotting:
 5. inspect the output itself—HTML, SVG, PDF, and GeoJSON can preserve exact
    coordinates or attributes even when the image looks coarse.
 
-The bundled `scripts/sensitive_coordinates_checklist.py` provides a conservative
+The bundled `scripts/geopandas/sensitive_coordinates_checklist.py` provides a conservative
 release gate. It does not claim legal or privacy compliance.
 
 ## Static plotting

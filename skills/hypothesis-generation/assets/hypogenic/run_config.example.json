@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0",
   "data": {
-    "task_config": "assets/task_config.example.yaml",
-    "dataset_manifest": "assets/dataset_manifest.example.json",
+    "task_config": "assets/hypogenic/task_config.example.yaml",
+    "dataset_manifest": "assets/hypogenic/dataset_manifest.example.json",
     "output_directory": "outputs/reviewed-hypogenic-run",
     "test_split_policy": "locked_until_final"
   },

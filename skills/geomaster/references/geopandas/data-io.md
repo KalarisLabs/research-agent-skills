@@ -303,8 +303,8 @@ For every output:
    at protected precision, and representative attribute values;
 6. hash the completed artifact and store the audit separately.
 
-Use `scripts/vector_inventory.py` for redacted intake and
-`scripts/export_plan.py` for a non-executing output contract.
+Use `scripts/geopandas/vector_inventory.py` for redacted intake and
+`scripts/geopandas/export_plan.py` for a non-executing output contract.
 
 ## Sources (verified 2026-07-23)
 

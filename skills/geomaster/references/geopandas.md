@@ -1,16 +1,4 @@
----
-name: geopandas
-description: 'Guidance and local audit CLIs for Python workflows using GeoPandas 1.1.4 GeoSeries and GeoDataFrame for planar vector data: CRS handling, geometry validity and repair, sjoin, overlay, clip, dissolve, union, GeoPackage, GeoParquet and PostGIS I/O, and plotting. Use when reprojecting or assigning a CRS, auditing invalid or empty geometries, running spatial joins and checking cardinality, exporting vector data with a reproducible contract, or migrating code from GeoPandas 0.14 to 1.x. Use when checking privacy risks in coordinate data. Do not use for raster data or geodesic-only calculations.'
-license: MIT
-compatibility: Requires Python 3.10+ and uv. Bundled CLIs are local-only; runtime analysis requires the pinned GeoPandas stack below.
-allowed-tools: Read Write Bash Glob Grep
-metadata:
-  version: '1.2'
-  category: physical-sciences
-  maintainer: Kalaris Labs
-  last-reviewed: '2026-07-23'
-  tags: geospatial, GIS, vector data, spatial analysis, Python
----
+<!-- Folded from the former `geopandas` skill. Paths below are relative to the skill root. -->
 
 # GeoPandas
 
@@ -107,7 +95,7 @@ unit_names = [axis.unit_name for axis in crs.axis_info]
 areas = gdf.geometry.area  # square CRS units, not automatically square metres
 ```
 
-See [CRS management](references/crs-management.md).
+See [CRS management](geopandas/crs-management.md).
 
 ## Core API decisions
 
@@ -121,7 +109,7 @@ See [CRS management](references/crs-management.md).
 - Duplicate column names and duplicate feature IDs are ambiguous; reject or
   resolve them before joins and exports.
 
-See [data structures](references/data-structures.md).
+See [data structures](geopandas/data-structures.md).
 
 ### Geometry validity, precision, and union
 
@@ -136,7 +124,7 @@ robust default. Use `coverage` only after `is_valid_coverage()` proves
 non-overlap and edge matching; use `disjoint_subset` with Shapely >=2.1 when its
 partitioning assumption is useful.
 
-See [geometric operations](references/geometric-operations.md).
+See [geometric operations](geopandas/geometric-operations.md).
 
 ### Joins, overlay, clip, and dissolve
 
@@ -154,7 +142,7 @@ See [geometric operations](references/geometric-operations.md).
 - `dissolve` combines `groupby.agg` with `union_all`; choose explicit attribute
   aggregations and audit null group keys.
 
-See [spatial analysis](references/spatial-analysis.md).
+See [spatial analysis](geopandas/spatial-analysis.md).
 
 ### I/O, Arrow, and PostGIS
 
@@ -170,7 +158,7 @@ them. Reopen and validate every export.
 Use parameterized SQL and a SQLAlchemy `Engine`/`Connection` for PostGIS.
 `if_exists="replace"` is destructive; default to `"fail"` and use a transaction.
 
-See [data I/O](references/data-io.md).
+See [data I/O](geopandas/data-io.md).
 
 ## Migration checklist
 
@@ -203,7 +191,7 @@ normalization denominator, and date. `explore()` can expose every attribute in
 tooltips/popups and contact tile/CDN servers; generalize first and use
 `tiles=None`, `tooltip=False`, and `popup=False` for a local draft.
 
-See [visualization](references/visualization.md).
+See [visualization](geopandas/visualization.md).
 
 ## Bundled local CLIs
 
@@ -213,12 +201,12 @@ JSON without coordinates or record identifiers.
 
 | CLI | Purpose |
 |---|---|
-| `scripts/vector_inventory.py` | Redacted local vector/GeoParquet technical inventory |
-| `scripts/crs_reprojection_plan.py` | CRS units, axes, candidate transform and antimeridian plan |
-| `scripts/geometry_validity_report.py` | Dry-run validity audit; optional repair to a new GeoPackage |
-| `scripts/spatial_join_audit.py` | Predicate semantics, duplicate IDs and join cardinality |
-| `scripts/export_plan.py` | Non-executing vector/GeoParquet export contract |
-| `scripts/sensitive_coordinates_checklist.py` | Privacy/generalization release gate |
+| `scripts/geopandas/vector_inventory.py` | Redacted local vector/GeoParquet technical inventory |
+| `scripts/geopandas/crs_reprojection_plan.py` | CRS units, axes, candidate transform and antimeridian plan |
+| `scripts/geopandas/geometry_validity_report.py` | Dry-run validity audit; optional repair to a new GeoPackage |
+| `scripts/geopandas/spatial_join_audit.py` | Predicate semantics, duplicate IDs and join cardinality |
+| `scripts/geopandas/export_plan.py` | Non-executing vector/GeoParquet export contract |
+| `scripts/geopandas/sensitive_coordinates_checklist.py` | Privacy/generalization release gate |
 
 ```bash
 python skills/geopandas/scripts/vector_inventory.py --help
@@ -236,12 +224,12 @@ python skills/geopandas/scripts/sensitive_coordinates_checklist.py \
 
 ## Reference index
 
-- [Data structures](references/data-structures.md)
-- [CRS management](references/crs-management.md)
-- [Geometric operations](references/geometric-operations.md)
-- [Spatial analysis](references/spatial-analysis.md)
-- [Data I/O](references/data-io.md)
-- [Visualization](references/visualization.md)
+- [Data structures](geopandas/data-structures.md)
+- [CRS management](geopandas/crs-management.md)
+- [Geometric operations](geopandas/geometric-operations.md)
+- [Spatial analysis](geopandas/spatial-analysis.md)
+- [Data I/O](geopandas/data-io.md)
+- [Visualization](geopandas/visualization.md)
 
 ## Sources (verified 2026-07-23)
 

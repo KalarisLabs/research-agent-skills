@@ -247,7 +247,7 @@ For every geometry-changing operation, record:
 - area/length conservation checks where meaningful;
 - a new output path and source/output hashes.
 
-The bundled `scripts/geometry_validity_report.py` provides bounded dry-run
+The bundled `scripts/geopandas/geometry_validity_report.py` provides bounded dry-run
 counts and optional new-file repair without emitting geometries or coordinates.
 
 ## Sources (verified 2026-07-23)

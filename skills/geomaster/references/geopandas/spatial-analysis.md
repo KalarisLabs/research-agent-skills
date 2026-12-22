@@ -114,7 +114,7 @@ right_multiplicity = pairs.groupby("_right_row").size()
 
 Report pair count, matched/unmatched counts on both sides, and counts with
 multiple matches. Compare these to the declared contract. The bundled
-`scripts/spatial_join_audit.py` implements this with redacted aggregate output.
+`scripts/geopandas/spatial_join_audit.py` implements this with redacted aggregate output.
 
 ## Nearest spatial joins
 

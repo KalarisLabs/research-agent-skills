@@ -24,20 +24,20 @@ dataset revision rather than inventing keys. The upstream config does **not**
 select a model/provider, store credentials, approve network access, impose
 token/cost caps, or redact logs.
 
-`assets/task_config.example.yaml` demonstrates only the basic source shape. It
+`assets/hypogenic/task_config.example.yaml` demonstrates only the basic source shape. It
 is not a claim that an arbitrary task is ready to run.
 
 Validate JSON task configs without dependencies:
 
 ```bash
-python3 scripts/validate_config.py task --input task_config.json --root .
+python3 scripts/hypogenic/validate_config.py task --input task_config.json --root .
 ```
 
 For YAML, use only the reviewed parser version:
 
 ```bash
 uv run --with "pyyaml==6.0.2" \
-  python scripts/validate_config.py task \
+  python scripts/hypogenic/validate_config.py task \
   --input task_config.yaml \
   --root . \
   --check-data-files
@@ -49,7 +49,7 @@ and oversized files. Package help paths do not import PyYAML.
 
 ### Local run policy
 
-`assets/run_config.example.json` is a safety and reproducibility overlay used
+`assets/hypogenic/run_config.example.json` is a safety and reproducibility overlay used
 only by this skill's validator/planner. HypoGeniC does not read it.
 
 Required sections:
@@ -94,7 +94,7 @@ review status separately.
   controls. Rotate after suspected exposure.
 
 ```bash
-python3 scripts/validate_config.py run \
+python3 scripts/hypogenic/validate_config.py run \
   --input reviewed_run_config.json \
   --root . \
   --check-env \

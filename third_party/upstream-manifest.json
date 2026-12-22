@@ -590,16 +590,15 @@
       "source": "upstream-a",
       "path": "skills/geomaster",
       "category": "physical-sciences",
-      "rewrite_status": "imported",
-      "license": "MIT"
+      "rewrite_status": "original",
+      "retains_upstream_content": true
     },
     {
       "name": "geopandas",
       "source": "upstream-a",
       "path": "skills/geopandas",
-      "category": "physical-sciences",
-      "rewrite_status": "imported",
-      "license": "MIT"
+      "rewrite_status": "merged",
+      "merged_into": "geomaster"
     },
     {
       "name": "get-available-resources",
@@ -708,17 +707,16 @@
       "name": "hypogenic",
       "source": "upstream-a",
       "path": "skills/hypogenic",
-      "category": "ideation-and-design",
-      "rewrite_status": "imported",
-      "license": "MIT"
+      "rewrite_status": "merged",
+      "merged_into": "hypothesis-generation"
     },
     {
       "name": "hypothesis-generation",
       "source": "upstream-a",
       "path": "skills/hypothesis-generation",
       "category": "ideation-and-design",
-      "rewrite_status": "imported",
-      "license": "MIT"
+      "rewrite_status": "original",
+      "retains_upstream_content": true
     },
     {
       "name": "imaging-data-commons",

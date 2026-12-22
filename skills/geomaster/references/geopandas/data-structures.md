@@ -194,8 +194,8 @@ Record, without emitting coordinates or identifiers:
 5. index uniqueness and stable-ID null/duplicate counts;
 6. source hash, parser/driver, package/native versions, and operation timestamp.
 
-The bundled `scripts/vector_inventory.py` emits a redacted metadata inventory;
-`scripts/geometry_validity_report.py` adds bounded geometry-state counts.
+The bundled `scripts/geopandas/vector_inventory.py` emits a redacted metadata inventory;
+`scripts/geopandas/geometry_validity_report.py` adds bounded geometry-state counts.
 
 ## Sources (verified 2026-07-23)
 

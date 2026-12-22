@@ -179,7 +179,7 @@ than a `--method hyporefine` flag on the packaged generation entry point.
 Default inference sorts the bank by stored accuracy, applies the best entry to
 the selected split, and returns prediction/label lists internally. The CLI
 logs per-seed accuracy, F1, and wrong indices; it does not define the strict
-result artifact used by this skill. `assets/result.example.json` is a
+result artifact used by this skill. `assets/hypogenic/result.example.json` is a
 skill-local, model-free interchange schema.
 
 The upstream papers evaluate classification utility, human decision support,

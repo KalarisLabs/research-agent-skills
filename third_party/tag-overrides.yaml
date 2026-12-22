@@ -46,14 +46,12 @@ tags:
   genomic-coordinates: genomic coordinates, liftover, variant normalization, genome assemblies, bioinformatics
   genomic-intelligence: DNA language models, regulatory genomics, gene structure, sequence analysis
   geomaster: geospatial, remote sensing, Earth observation, satellite imagery, GIS
-  geopandas: geospatial, GIS, vector data, spatial analysis, Python
   get-available-resources: compute resources, GPU detection, resource planning, HPC
   gget: bioinformatics databases, Ensembl, BLAST, AlphaFold, gene lookup
   ginkgo-cloud-lab: cloud lab, lab automation, protein expression, synthetic biology
   gtars: genomic intervals, BED files, peak sets, genomics, bioinformatics
   histolab: digital pathology, whole slide images, H&E, tile extraction, medical imaging
   hugging-science: AI for science, scientific datasets, foundation models, Hugging Face, machine learning
-  hypogenic: hypothesis generation, LLM, text datasets, research automation
   hypothesis-generation: hypothesis generation, research questions, preregistration, study design, scientific method
   imaging-data-commons: cancer imaging, DICOM, radiology, pathology, public datasets, medical imaging
   infographics: infographics, data visualization, science communication, figures

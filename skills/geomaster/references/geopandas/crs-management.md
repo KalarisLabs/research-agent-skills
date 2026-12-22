@@ -154,7 +154,7 @@ Operational rules:
 6. Record PROJ database/native versions and the selected operation description.
 7. For dynamic CRS, record coordinate epoch. A CRS alone may be insufficient.
 
-The bundled `scripts/crs_reprojection_plan.py` performs this inspection without
+The bundled `scripts/geopandas/crs_reprojection_plan.py` performs this inspection without
 transforming coordinates or enabling network access.
 
 ## Geometry transformation caveat

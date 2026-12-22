@@ -28,7 +28,7 @@ assign:
   journal-formats: [venue-templates]
   literature-review: [literature-review, citation-management, pyzotero, paper-lookup, research-lookup, bgpt-paper-search,
     paperclip, exa-search, parallel-web, open-notebook]
-  ideation-and-design: [scientific-brainstorming, hypothesis-generation, hypogenic, experimental-design, statistical-power,
+  ideation-and-design: [scientific-brainstorming, hypothesis-generation, experimental-design, statistical-power,
     consciousness-council, analytical-method-validation, uncertainty-and-units, iso-standards-readiness,
     relsa-severity-assessment, brainstorming-research-ideas, creative-thinking-for-research]
   data-science-and-ml: [scikit-learn, scikit-survival, shap, umap-learn, statsmodels, statistical-analysis,
@@ -46,7 +46,7 @@ assign:
   chemistry-and-drug-discovery: [rdkit, datamol, deepchem, medchem, molfeat, diffdock, torchdrug, molecular-dynamics,
     pkpd-modeling, rowan, tamarind, adaptyv]
   clinical-and-health: [clinical-decision-support, clinical-reports, treatment-plans, pyhealth, pydicom, histolab, pathml]
-  physical-sciences: [astropy, qiskit, cirq, pennylane, qutip, pymatgen, fluidsim, openpiv, geopandas, geomaster]
+  physical-sciences: [astropy, qiskit, cirq, pennylane, qutip, pymatgen, fluidsim, openpiv, geomaster]
   lab-automation: [benchling-integration, dnanexus-integration, labarchive-integration, latchbio-integration,
     omero-integration, opentrons-integration, protocolsio-integration, pylabrobot, ginkgo-cloud-lab, fictiv,
     lab-hardware-cad]

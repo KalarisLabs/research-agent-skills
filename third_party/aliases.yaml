@@ -12,6 +12,8 @@ renamed:
   markitdown: document-to-text
   huggingface-tokenizers: tokenizers
   sentencepiece: tokenizers
+  geopandas: geomaster
+  hypogenic: hypothesis-generation
 
 deprecated:
   audiocraft-audio-generation: music and sound generation has negligible academic research demand; last upstream release 2024-06

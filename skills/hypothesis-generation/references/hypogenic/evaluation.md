@@ -18,7 +18,7 @@ text and whose values contain:
 Inspect without echoing text:
 
 ```bash
-python3 scripts/inspect_outputs.py hypotheses \
+python3 scripts/hypogenic/inspect_outputs.py hypotheses \
   --input outputs/hypotheses.json \
   --root .
 ```
@@ -57,12 +57,12 @@ schema:
 `prediction` may be `null` for an abstention or extraction failure. IDs must be
 unique. Do not store prompts, chain-of-thought, provider responses, credentials,
 or raw sensitive features in this file. Replace the placeholder hashes in
-`assets/result.example.json` with hashes of the exact reviewed artifacts.
+`assets/hypogenic/result.example.json` with hashes of the exact reviewed artifacts.
 
 Inspect structure:
 
 ```bash
-python3 scripts/inspect_outputs.py results \
+python3 scripts/hypogenic/inspect_outputs.py results \
   --input results/test_predictions.json \
   --root .
 ```
@@ -75,7 +75,7 @@ by short SHA-256 fingerprints.
 Freeze a plan before looking at test metrics:
 
 ```bash
-python3 scripts/evaluate_local.py plan \
+python3 scripts/hypogenic/evaluate_local.py plan \
   --config reviewed_run_config.json \
   --manifest dataset_manifest.json \
   --root .
@@ -95,7 +95,7 @@ It does not read dataset rows or invoke a model.
 ## Metrics report
 
 ```bash
-python3 scripts/evaluate_local.py report \
+python3 scripts/hypogenic/evaluate_local.py report \
   --results results/test_predictions.json \
   --root . \
   --expected-split test

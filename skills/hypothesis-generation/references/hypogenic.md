@@ -1,15 +1,4 @@
----
-name: hypogenic
-description: Plans and audits use of ChicagoHAI HypoGeniC/HypoRefine for LLM-assisted hypothesis generation from labeled text datasets. Use for the `hypogenic` package, its task configs, hypothesis banks, or HypoBench datasets—not for manual hypothesis formulation or scientific validation.
-license: MIT
-compatibility: Requires Python 3.10+ and uv for the pinned upstream package. Bundled local audit tools use only the Python standard library for JSON; YAML input requires exactly PyYAML 6.0.2. Actual HypoGeniC runs may require a separately approved LLM provider, credentials, Redis, local model resources, and network access.
-allowed-tools: Read Write Edit Bash Glob Grep
-metadata:
-  version: '1.2'
-  category: ideation-and-design
-  maintainer: Kalaris Labs
-  tags: hypothesis generation, LLM, text datasets, research automation
----
+<!-- Folded from the former `hypogenic` skill. Paths below are relative to the skill root. -->
 
 # HypoGeniC
 
@@ -70,7 +59,7 @@ Wheel SHA-256:
 Source-distribution SHA-256:
 `5e1e5590f3612cb606a669909aab117d66577cf078dd56cae0f4123c5e8c44ae`.
 Use a lockfile or hash-verified artifact in reproducible environments. Do not
-install an unpinned branch tip. See `references/upstream.md` for package/source
+install an unpinned branch tip. See `references/hypogenic/upstream.md` for package/source
 alignment and known limitations.
 
 The dependency set is old and broad, including pinned-compatible ranges around
@@ -84,7 +73,7 @@ There are two different configuration layers:
 - An **official HypoGeniC task config** contains task name, train/validation/test
   paths, optional label/OOD fields, and prompt templates. It does not select a
   provider or enforce a budget.
-- `assets/run_config.example.json` is this skill's **local review policy**. It
+- `assets/hypogenic/run_config.example.json` is this skill's **local review policy**. It
   is not an upstream HypoGeniC API. It makes provider, model, credential
   variable name, data destination, caps, split lock, and logging policy
   explicit before a run.
@@ -92,8 +81,8 @@ There are two different configuration layers:
 Validate JSON without dependencies:
 
 ```bash
-python3 scripts/validate_config.py run \
-  --input assets/run_config.example.json \
+python3 scripts/hypogenic/validate_config.py run \
+  --input assets/hypogenic/run_config.example.json \
   --root .
 ```
 
@@ -101,8 +90,8 @@ Validate an official YAML task config only with the reviewed parser version:
 
 ```bash
 uv run --with "pyyaml==6.0.2" \
-  python scripts/validate_config.py task \
-  --input assets/task_config.example.yaml \
+  python scripts/hypogenic/validate_config.py task \
+  --input assets/hypogenic/task_config.example.yaml \
   --root .
 ```
 
@@ -111,7 +100,7 @@ provider-specific name (`OPENAI_API_KEY` or `ANTHROPIC_API_KEY`). The report
 contains only a boolean. Never place a key in JSON/YAML, print it, read an
 entire `.env`, or dump the environment.
 
-Read `references/configuration.md` before adapting either template.
+Read `references/hypogenic/configuration.md` before adapting either template.
 
 ## Dataset and prompt-text safety
 
@@ -131,8 +120,8 @@ Pin datasets to immutable revisions and verify file hashes. Do not clone or
 download `main`, `master`, or another moving branch automatically.
 
 ```bash
-python3 scripts/audit_dataset.py \
-  --manifest assets/dataset_manifest.example.json \
+python3 scripts/hypogenic/audit_dataset.py \
+  --manifest assets/hypogenic/dataset_manifest.example.json \
   --manifest-root . \
   --data-root /path/to/pinned/HypoBench-datasets
 ```
@@ -142,7 +131,7 @@ row objects. It reports only schemas, counts, checksums, label counts, and
 bounded hashes/indices for duplicate evidence—not raw text. Cross-split exact
 or identity duplicates fail the audit. The pinned deceptive-review example
 currently fails this gate with three cross-split duplicate groups; see
-`references/datasets.md` before deriving a cleaned snapshot.
+`references/hypogenic/datasets.md` before deriving a cleaned snapshot.
 
 ## Run and cost planning
 
@@ -150,7 +139,7 @@ Fill current provider prices in a reviewed copy of the run policy; the bundled
 example intentionally leaves them `null`. Then:
 
 ```bash
-python3 scripts/plan_run.py \
+python3 scripts/hypogenic/plan_run.py \
   --config reviewed_run_config.json \
   --root .
 ```
@@ -186,7 +175,7 @@ hypogenic_inference --help
 
 `--help` is safe. Running either command can call an external API or load a
 model. Do not construct commands from the old skill or README prose; inspect
-the pinned help and `references/upstream.md` first.
+the pinned help and `references/hypogenic/upstream.md` first.
 
 Verified source facts:
 
@@ -210,7 +199,7 @@ config is supported.
 Inspect a generated bank without printing candidate text:
 
 ```bash
-python3 scripts/inspect_outputs.py hypotheses \
+python3 scripts/hypogenic/inspect_outputs.py hypotheses \
   --input outputs/hypotheses.json \
   --root .
 ```
@@ -218,7 +207,7 @@ python3 scripts/inspect_outputs.py hypotheses \
 Inspect a strict local result file:
 
 ```bash
-python3 scripts/inspect_outputs.py results \
+python3 scripts/hypogenic/inspect_outputs.py results \
   --input results/test_predictions.json \
   --root .
 ```
@@ -232,7 +221,7 @@ only aggregate counts, lengths, hashes, and numeric summaries.
 Generate a split-aware evaluation plan:
 
 ```bash
-python3 scripts/evaluate_local.py plan \
+python3 scripts/hypogenic/evaluate_local.py plan \
   --config reviewed_run_config.json \
   --manifest dataset_manifest.json \
   --root .
@@ -242,7 +231,7 @@ Compute accuracy, coverage, macro-F1, and a confusion matrix from already saved
 predictions:
 
 ```bash
-python3 scripts/evaluate_local.py report \
+python3 scripts/hypogenic/evaluate_local.py report \
   --results results/test_predictions.json \
   --root .
 ```
@@ -251,7 +240,7 @@ This evaluator never imports a provider SDK or model package. Report the
 dataset revision, manifest and hypothesis-bank hashes, split, seeds, selection
 procedure, missing predictions, and all deviations. Never describe benchmark
 metrics or LLM judgments as scientific validation. See
-`references/evaluation.md`.
+`references/hypogenic/evaluation.md`.
 
 ## Provider privacy gate
 
@@ -273,20 +262,20 @@ whether a model ID would trigger a Hub download.
 
 ## References
 
-- `references/configuration.md` — official task YAML versus local run policy
-- `references/upstream.md` — package, source, CLI, providers, and known quirks
-- `references/datasets.md` — pinned repositories, hashes, splits, and audits
-- `references/evaluation.md` — local schemas, metrics, and scientific limits
-- `references/security.md` — credentials, privacy, prompt injection, and logs
-- `references/sources.md` — dated official sources used for this refresh
+- `references/hypogenic/configuration.md` — official task YAML versus local run policy
+- `references/hypogenic/upstream.md` — package, source, CLI, providers, and known quirks
+- `references/hypogenic/datasets.md` — pinned repositories, hashes, splits, and audits
+- `references/hypogenic/evaluation.md` — local schemas, metrics, and scientific limits
+- `references/hypogenic/security.md` — credentials, privacy, prompt injection, and logs
+- `references/hypogenic/sources.md` — dated official sources used for this refresh
 
 ## Bundled local tools
 
-- `scripts/validate_config.py` — schema and named-env presence checks
-- `scripts/plan_run.py` — bounded token/cost preflight
-- `scripts/audit_dataset.py` — manifest, checksum, schema, and leakage audit
-- `scripts/inspect_outputs.py` — redacted hypothesis/result inspection
-- `scripts/evaluate_local.py` — model-free evaluation plan and report
+- `scripts/hypogenic/validate_config.py` — schema and named-env presence checks
+- `scripts/hypogenic/plan_run.py` — bounded token/cost preflight
+- `scripts/hypogenic/audit_dataset.py` — manifest, checksum, schema, and leakage audit
+- `scripts/hypogenic/inspect_outputs.py` — redacted hypothesis/result inspection
+- `scripts/hypogenic/evaluate_local.py` — model-free evaluation plan and report
 
 All commands default to strict JSON output and return nonzero on invalid or
 unsafe input. Review generated plans and reports before acting.
