@@ -1,6 +1,6 @@
 ---
 name: thesis-proposal
-description: Helps a graduate student structure and check a thesis or dissertation proposal (prospectus, candidacy or qualifying-exam document, thesis-by-publication plan) against their own department handbook: aims, chapters, methods, preliminary results, risks and a timeline checked for dependencies and handbook rules. Use when asked for a thesis proposal, prospectus, candidacy document, dissertation plan or chapter outline. Not for grant proposals (use research-grants), fellowship applications (fellowship-applications) or writing thesis chapters as papers (use scientific-writing).
+description: Helps a graduate student structure and check a thesis or dissertation proposal (prospectus, candidacy or qualifying-exam document, thesis-by-publication plan) against their own department handbook, covering aims, chapters, methods, preliminary results, risks and a timeline checked for dependencies and handbook rules. Use when asked for a thesis proposal, prospectus, candidacy document, dissertation plan or chapter outline. Not for grant proposals (use research-grants), fellowship applications (fellowship-applications) or writing thesis chapters as papers (use scientific-writing).
 license: MIT
 compatibility: Python 3.11+, standard library only; scripts are offline. The department handbook (supplied by the student) is the authority; no web access needed.
 metadata:

@@ -9,7 +9,7 @@ quote that allows them.
 Usage:
     python scripts/eligibility_window.py --phd-date 2019-06-20 --deadline 2027-03-01 --max-years 8 \
         --rule-quote "maximum of eight years experience in research, from the date of the award of their PhD" \
-        --rule-source https://marie-sklodowska-curie-actions.ec.europa.eu/actions/postdoctoral-fellowships
+        --rule-source <URL-of-the-call>
     python scripts/eligibility_window.py ... --min-years 5 --max-years 15 ...   # window with a lower bound
     python scripts/eligibility_window.py ... --break-months 12 --break-quote "<quote allowing it>"
 

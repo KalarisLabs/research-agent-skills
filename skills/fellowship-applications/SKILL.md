@@ -1,6 +1,6 @@
 ---
 name: fellowship-applications
-description: Helps a student or early-career researcher prepare fellowship and career-award applications (NIH F and K awards, NSF GRFP, MSCA Postdoctoral Fellowships, HFSP, EMBO, Humboldt, Wellcome early-career schemes) in assist mode: checks eligibility windows from the quoted call, structures the candidate's goals, training plan, mentor alignment and research plan, and critiques the applicant's own text. Use when asked about a fellowship, GRFP, K99, F31, MSCA-PF or personal statement. Not for lab grants (use research-grants), a thesis prospectus (thesis-proposal), or locating calls (funder-opportunity-search).
+description: Helps a student or early-career researcher prepare fellowship and career-award applications (NIH F and K awards, NSF GRFP, MSCA Postdoctoral Fellowships, HFSP, EMBO, Humboldt, Wellcome early-career schemes) in assist mode. It checks eligibility windows from the quoted call, structures the candidate's goals, training plan, mentor alignment and research plan, and critiques the applicant's own text. Use when asked about a fellowship, GRFP, K99, F31, MSCA-PF or personal statement. Not for lab grants (use research-grants), a thesis prospectus (thesis-proposal), or locating calls (funder-opportunity-search).
 license: MIT
 compatibility: Python 3.11+, standard library only; scripts are offline. Needs web access to read the call; the call overrides every rule here.
 metadata:
