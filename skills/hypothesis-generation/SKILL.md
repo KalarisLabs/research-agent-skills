@@ -280,4 +280,4 @@ Do local review first (`audit_dataset.py`, `plan_run.py`) and get user consent b
 ## Related skills
 
 - `pyvene-interventions`: Provides guidance for performing causal interventions on PyTorch models using pyvene's declarative intervention framework.
-- `scientific-brainstorming`: Facilitates evidence-aware scientific ideation with independent generation, structured discussion, explicit assumptions, transparent evalua…
+- `research-ideation`: Generate, critique and rank research ideas in structured modes: framework-driven ideation (abstraction ladder, problem reformulation, analo?

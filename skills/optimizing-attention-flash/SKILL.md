@@ -390,6 +390,6 @@ Flash Attention uses float16/bfloat16 for speed. Float32 not supported.
 
 ## Related skills
 
-- `rwkv-architecture`: Covers the RWKV (Receptance Weighted Key Value) architecture, an RNN/Transformer hybrid with O(n) inference and no KV cache, including RWKV…
+- `efficient-sequence-architectures`: Sub-quadratic sequence models: Mamba selective state-space models (Mamba-1, Mamba-2) and RWKV (RNN/Transformer hybrid, RWKV-7). Use when yo?
 - `llama-cpp`: Runs LLM inference on CPU, Apple Silicon, and consumer GPUs without NVIDIA hardware.
-- `tensorrt-llm`: Optimizes LLM inference with NVIDIA TensorRT for maximum throughput and lowest latency.
+- `llm-serving`: Serve LLMs for high-throughput batch or API inference with vLLM (default), SGLang or TensorRT-LLM. Use when deploying a model behind an Ope?

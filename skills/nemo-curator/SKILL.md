@@ -405,6 +405,6 @@ cluster.close()
 
 ## Related skills
 
-- `nemo-guardrails`: Adds runtime safety rails to LLM applications with NVIDIA NeMo Guardrails, configured through Colang 2.0 flows.
+- `llm-guardrails`: Safety classifiers and runtime rails for LLM applications: Meta LlamaGuard (prompt/response safety classification), Prompt Guard (prompt-in?
 - `modal`: Modal is a serverless cloud platform for running Python on demand, including on-demand GPUs.
-- `exa-search`: Web toolkit powered by Exa, tuned for scientific and technical content.
+- `web-research-apis`: Paid web search and extraction APIs for research: Exa (semantic search, research-paper category, URL content extraction) and Parallel (`par?

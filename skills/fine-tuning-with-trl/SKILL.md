@@ -489,4 +489,4 @@ Do not quote benchmark gains (for example AlpacaEval deltas) from the SimPO refe
 
 ## Related skills
 
-- `verl-rl-training`: Provides guidance for training LLMs with reinforcement learning using verl (Volcano Engine RL).
+- `llm-rl-frameworks`: Pick and run a multi-GPU or multi-node RL post-training framework for LLMs: verl, OpenRLHF, slime, miles or torchforge. Use when single-nod?

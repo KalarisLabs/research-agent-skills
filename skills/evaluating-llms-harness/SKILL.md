@@ -450,4 +450,4 @@ Report which harness produced each score; scores from the two stacks are not int
 ## Related skills
 
 - `evaluating-code-models`: Evaluates code generation models across HumanEval, MBPP, MultiPL-E, and 15+ benchmarks with pass@k metrics.
-- `hqq-quantization`: Half-Quadratic Quantization for LLMs without calibration data.
+- `llm-compression`: Post-training compression of LLMs so they fit and run on smaller GPUs, using bitsandbytes (8-bit/NF4, QLoRA), GPTQ, AWQ, HQQ quantization o?

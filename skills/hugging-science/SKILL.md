@@ -159,4 +159,4 @@ If you're creating a new project, also add `.env` to `.gitignore` if it isn't al
 ## Related skills
 
 - `science-aaas`: Prepare manuscripts for Science and the Science family of journals (Science, Science Advances, Science Translational Medicine, Science Robo…
-- `brainstorming-research-ideas`: Guides researchers through structured ideation frameworks to discover high-impact research directions.
+- `research-ideation`: Generate, critique and rank research ideas in structured modes: framework-driven ideation (abstraction ladder, problem reformulation, analo?

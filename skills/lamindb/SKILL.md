@@ -432,4 +432,4 @@ Read the relevant reference file(s) based on the specific LaminDB capability nee
 
 ## Related skills
 
-- `qdrant-vector-search`: High-performance vector similarity search engine for RAG and semantic search.
+- `vector-search`: Choose and use a vector store for research retrieval and RAG: FAISS or Chroma locally, Qdrant or Pinecone hosted or at scale. Use when stor?
