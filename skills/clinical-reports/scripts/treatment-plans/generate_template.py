@@ -44,7 +44,7 @@ def generate_package(
     ):
         raise ValidationError("REAL_PATIENT_LOCAL_ACK_REQUIRED")
 
-    assets = Path(__file__).resolve().parents[1] / "assets"
+    assets = Path(__file__).resolve().parents[2] / "assets" / "treatment-plans"
     prepared: list[tuple[str, dict]] = []
     for _, (template_name, output_name) in TEMPLATE_FILES.items():
         document = copy_template_document(
