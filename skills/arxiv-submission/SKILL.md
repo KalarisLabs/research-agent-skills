@@ -2,7 +2,7 @@
 name: arxiv-submission
 description: Prepare a LaTeX paper's source for upload to arXiv and check it with a preflight script before the user submits, covering .bbl/.bib handling, figure formats, case-mismatched paths, private comments and files, hidden files, file size, license choice, endorsement, metadata, versions and replacements. Use when posting a preprint to arXiv, when arXiv's TeX processing fails, before uploading source, or when replacing a version after acceptance. Not for choosing a journal (use journal-selection), venue templates (use venue-templates), cleaning the .bib itself (use bibtex-hygiene), or double-blind venue anonymity rules (check the venue; use cover-letter-to-editor for the pitch).
 license: MIT
-compatibility: Python 3.9+ standard library for scripts/arxiv_preflight.py. A local TeX installation is needed only to build a .bbl. The skill never uploads anything; the user submits on arxiv.org.
+compatibility: Python 3.9+ standard library for scripts/arxiv_preflight.py. A local TeX installation is needed only to build a .bbl. The skill never uploads anything; the user submits on the arXiv website.
 metadata:
   version: '2.0'
   category: journal-formats
