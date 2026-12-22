@@ -33,9 +33,9 @@ Full table: [`results/skill-quality.md`](https://github.com/KalarisLabs/research
 - 80 dead links repaired.
 - Popularity and marketing lines stripped, such as GitHub star counts and user numbers.
 - A category-specific agent operating procedure added where a workflow, decision table or verification
-  rules were missing (186 skills): environment check, small first run, validation, failure-recovery
+  rules were missing (186 of the skills then in the library): environment check, small first run, validation, failure-recovery
   table and integrity rules (`third_party/operating-procedures.yaml`).
-- Related-skill handoffs computed from description similarity (216 skills).
+- Related-skill handoffs computed from description similarity (216 of the skills then in the library).
 
 The procedures are written per category, not per skill. Part of the score gain therefore reflects consistent structure
 rather than new domain content, and per-skill rewrites remain the path to deeper quality.
@@ -45,12 +45,12 @@ rather than new domain content, and per-skill rewrites remain the path to deeper
 The reviewed suite grew from 53 to 106 prompts in 1.2.0 (new near-misses for the script-backed skills), so the
 PR-gate row is harder than before and its hit@1 fell from 1.00 to 0.90. Prompts that quote a skill's own script
 names or error messages are flagged `follow_up: true` and skipped, because a fresh session never phrases them that
-way. The two model-router rows below were measured on the earlier 283-skill library and have not been rerun.
+way. The two model-router rows below were measured on the earlier library of 283 entries and have not been rerun.
 
 | Router | Prompts | hit@1 | hit@3 | False-trigger |
 |---|---:|---:|---:|---:|
 | BM25, reviewed evals (PR gate) | 106 | 0.90 | 0.99 | 0.08 |
-| BM25, all evals incl. generated (283 skills) | 1,388 | 0.51 | 0.66 | 0.06 |
+| BM25, all evals incl. generated (283 entries) | 1,388 | 0.51 | 0.66 | 0.06 |
 | BM25, random sample of all evals (seed 7) | 99 | 0.62 | 0.77 | 0.04 |
 | Claude Haiku 4.5 router, same sample | 99 | 0.92 | 0.96 | 0.00 |
 
