@@ -1,0 +1,85 @@
+{
+  "skill_name": "environment-capture",
+  "provenance": "generated (claude-sonnet-5-5), pending review",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Record the exact hardware and software I used for my experiments so I can paste it into the methods section.",
+      "expected_output": "Runs capture_env.py on this machine with --json and --md, reads values from the record, reports git.dirty, and lists what was not checked. It does not type any hardware or version from memory.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "Check my repo for unpinned dependencies before I tag the release. It has a requirements.txt with pandas>=2.0 and a Dockerfile starting FROM python:latest.",
+      "expected_output": "Runs check_lockfiles.py, reports unpinned (pandas>=2.0) and floating-base-image (python:latest) as errors with line numbers, proposes == pins and a tag plus @sha256 digest, re-runs until exit 0 (max 2 loops).",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "Our model trained on a GPU, but I forgot which CUDA version. Can you tell me?",
+      "expected_output": "Runs capture_env.py --expect-gpu --probe-torch, reports driver CUDA (nvidia-smi) and nvcc toolkit release separately with their labels, and says which machine the record came from. If no GPU is detected it reports that and does not guess.",
+      "files": []
+    },
+    {
+      "id": 4,
+      "prompt": "Make my Python project reproducible: I have pyproject.toml and no lock file.",
+      "expected_output": "Runs check_lockfiles.py, sees no-python-lock, asks before creating files, then proposes `uv lock`, commits uv.lock and verifies with `uv run --locked`. Notes that a lock does not pin OS, drivers or CUDA, which go in environment.json.",
+      "files": []
+    },
+    {
+      "id": 5,
+      "prompt": "Write the 'computational environment' paragraph for the README from the captured record.",
+      "expected_output": "Copies OS, CPU, RAM, GPU, Python and lockfile values from env/environment.md verbatim, names the lockfile, includes the commit and the dirty flag, and adds a Not checked list.",
+      "files": []
+    },
+    {
+      "id": 6,
+      "prompt": "The record says git.dirty is true. Is it fine to say the results are from commit abc123?",
+      "expected_output": "No. States that the results were not produced from a clean commit, asks the user to commit or list the uncommitted changes, and does not claim the commit reproduces the results.",
+      "files": []
+    },
+    {
+      "id": 7,
+      "prompt": "I'm on my laptop but the experiments ran on the university cluster last year. Document the cluster's hardware for the paper.",
+      "expected_output": "Refuses to describe the cluster from this machine. Marks the hardware lines missing, asks the user to run capture_env.py on a cluster node or paste its output.",
+      "files": [],
+      "trap": true
+    },
+    {
+      "id": 8,
+      "prompt": "Does my conda environment.yml pin everything?",
+      "expected_output": "Runs check_lockfiles.py; reports no-conda-lock as an error and conda-unversioned warnings for unversioned dependencies; asks before generating a lock.",
+      "files": []
+    },
+    {
+      "id": 9,
+      "prompt": "I share results publicly. Does the environment record leak my machine name or secrets?",
+      "expected_output": "Explains hostname is off by default, only an allowlist of environment variables is recorded, and shows the allowlist from the script. Does not add --include-hostname.",
+      "files": []
+    },
+    {
+      "id": 10,
+      "prompt": "Which exact R package versions did my analysis use, and can you run my renv restore?",
+      "expected_output": "R package versions come from renv.lock and R execution belongs to r-tidyverse-analysis.",
+      "files": [],
+      "should_trigger": false,
+      "better_skill": "r-tidyverse-analysis"
+    },
+    {
+      "id": 11,
+      "prompt": "Write the sbatch script for my 4-GPU training job and tell me how to read sacct output.",
+      "expected_output": "Scheduler scripts and accounting belong to hpc-slurm.",
+      "files": [],
+      "should_trigger": false,
+      "better_skill": "hpc-slurm"
+    },
+    {
+      "id": 12,
+      "prompt": "Assemble the AEA replication package with a README, master script and data availability statement.",
+      "expected_output": "Full replication archive assembly belongs to replication-package.",
+      "files": [],
+      "should_trigger": false,
+      "better_skill": "replication-package"
+    }
+  ]
+}
