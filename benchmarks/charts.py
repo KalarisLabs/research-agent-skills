@@ -194,27 +194,29 @@ def citations(t: dict):
 
 
 def quality(t: dict):
-    """Handle quality."""
+    """Histogram of static quality scores (rubric v2), 10-point bins."""
     d = load("skill-quality.json")
     scores = [s["score"] for s in d["skills"]]
-    counts = Counter(min(int(s // 2) * 2, 98) for s in scores)
+    counts = Counter(min(int(s // 10) * 10, 90) for s in scores)
     mean = sum(scores) / len(scores)
-    fig, ax = figure(t, 9, 3.6, f"All {len(scores)} skills score {int(min(scores))}+ on the quality rubric",
-                     f"Static rubric: triggers, workflow, verification, references, tests · mean {mean:.1f} / 100")
-    xs = list(range(80, 100, 2))
-    ax.bar([x + 1 for x in xs], [counts.get(x, 0) for x in xs], width=1.7, color=t["skill"],
+    passing = sum(s >= 80 for s in scores)
+    fig, ax = figure(t, 9, 3.6, f"{passing} of {len(scores)} skills reach the 80-point bar on the v2 quality rubric",
+                     f"Static rubric v2: structure, verification rules, scripts, evals \u2014 mean {mean:.1f} / 100. "
+                     "New skills must reach 80; older skills ratchet upward")
+    xs = list(range(10, 100, 10))
+    ax.bar([x + 5 for x in xs], [counts.get(x, 0) for x in xs], width=8.5, color=t["skill"],
            edgecolor=t["surface"], linewidth=2)
     for x in xs:
         if counts.get(x):
-            ax.text(x + 1, counts[x], str(counts[x]), ha="center", va="bottom", fontsize=9, color=t["text"])
+            ax.text(x + 5, counts[x], str(counts[x]), ha="center", va="bottom", fontsize=9, color=t["text"])
     ax.grid(axis="x", visible=False)
     ax.grid(axis="y", color=t["grid"], linewidth=0.8)
-    ax.set_xticks(range(80, 101, 2))
-    ax.set_xlim(79.5, 100.5)
+    ax.set_xticks(range(10, 101, 10))
+    ax.set_xlim(9.5, 100.5)
     ax.set_xlabel("score", color=t["text2"], fontsize=9)
     ax.set_ylabel("skills", color=t["text2"], fontsize=9)
     fig.subplots_adjust(left=0.08, right=0.97, top=0.76, bottom=0.24)
-    footnote(fig, t, "Gate on every pull request: original skills must score 80 or more. "
+    footnote(fig, t, "Gate on every pull request: no skill may fall below its baseline; new skills need 80. "
                      "benchmarks/results/skill-quality.json")
     return fig
 

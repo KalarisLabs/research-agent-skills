@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+﻿#!/usr/bin/env python3
 """Generate benchmark leaderboard graphics in the exact visual style of frontier AI leaderboards.
 Produces standalone SVGs, high-resolution PNGs via Chrome headless, and an interactive HTML report.
 """
@@ -726,7 +726,7 @@ def build_dashboard_html(benchmarks: list[dict]) -> str:
 <body>
     <div class="container">
         <header>
-            <h1>Research Agent Skills · Benchmark Suite</h1>
+            <h1>Research Agent Skills Â· Benchmark Suite</h1>
             <p class="header-desc">Frontier AI model evaluations, academic task win rates, domain quality scores, and verification guardrails.</p>
         </header>
 
@@ -801,7 +801,7 @@ def main():
             "max_score": 105,
             "y_ticks": [20, 40, 60, 80, 100],
             "title": "Research Agent Skills - Scientific Disciplines Quality Score",
-            "subtitle": "Static quality & strict policy compliance across all 19 research fields (222 skills)",
+            "subtitle": "Static quality & strict policy compliance across all research fields",
             "svg_filename": "benchmark_leaderboard_disciplines.svg",
             "png_filename": "benchmark_leaderboard_disciplines.png",
             "width": 1100,

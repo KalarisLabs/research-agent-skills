@@ -6,7 +6,7 @@ skills whose correctness can be checked mechanically.
 
 | Tier | Question | Tool | Cost | Runs |
 |---|---|---|---|---|
-| 1. Static quality | Is the skill written to a professional standard? | `tools/skill_quality.py` | free | every PR (gate: original skills ≥ 80) |
+| 1. Static quality | Is the skill written to a professional standard? | `tools/skill_quality.py` | free | every PR (gate: no skill below its baseline; new skills ≥ 80) |
 | 2. Trigger routing | Is the right skill picked for a request, and not for near misses? | `tools/trigger_bench.py` | free (BM25) / paid (Claude router) | reviewed evals on every PR (gate: hit@3 ≥ 0.9, false-trigger ≤ 0.15) |
 | 3. Task outcomes | Are answers better with the skill than without? | `benchmarks/task_evals/run.py` | paid | manual (`benchmarks.yml` dispatch) |
 | Domain | Does the skill's tool do its job? | `benchmarks/citation_verification/`, `benchmarks/slop/` | network / paid | weekly / manual |
@@ -18,11 +18,13 @@ small model, so treat them as indicative. Rerun with larger models and samples b
 
 ### 1. Static quality rubric
 
-| Scope | Skills | Mean | Min | ≥ 85 |
+Rubric v2 (docs/maintainers/skill-standard.md; the v1 numbers of earlier releases are not comparable).
+
+| Scope | Skills | Mean | Min | ≥ 80 |
 |---|---:|---:|---:|---:|
-| Original skills | 26 | 95.8 | 82 | 25 |
-| Adapted skills | 257 | 95.2 | 80 | 256 |
-| All skills | 283 | 95.2 | 80 | 281 |
+| Original skills | 92 | 65.8 | 24.0 | 37 |
+| Adapted skills | 158 | 33.9 | 19.3 | 0 |
+| All skills | 250 | 45.6 | 19.3 | 37 |
 
 Full table: [`results/skill-quality.md`](https://github.com/KalarisLabs/research-agent-skills/blob/main/benchmarks/results/skill-quality.md). The report lists concrete fixes per skill
 (e.g. missing "Use when" triggers, no numbered workflow, broken reference links).

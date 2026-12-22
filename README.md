@@ -70,7 +70,7 @@ each. Numbers come from the committed [benchmark results](#measured-not-claimed)
 | **Text that reads as AI-generated** | `unslop-academic-writing` removes the patterns reviewers recognise | Slop index 83% lower than the same model without it (pilot) |
 | **Your agent picks the wrong method** | Each skill states when it applies, so the agent loads the right protocol for the task | Right skill in the top 3 for 96% of 100 held-out prompts, with no false triggers |
 | **Journal formatting and submission rules** | Venue skills for Nature, Cell, Science, IEEE, ACM, Springer, Elsevier, APA, PLOS and arXiv | 11 journal-format skills, each with a checklist |
-| **Analyses you cannot reproduce** | Skills carry tested scripts, reproducibility statements and explicit verification steps | Every skill passes the static quality gate (mean 95.2/100) |
+| **Analyses you cannot reproduce** | Skills carry tested scripts, reproducibility statements and explicit verification steps | Every skill is scored by the static quality rubric v2 (mean 45.6/100; new skills must reach 80, older ones cannot regress) |
 | **Unsafe third-party skills** | Every skill is scanned for prompt injection, payloads and unreviewed network calls | Cisco skill-scanner, CodeQL and an injection linter run on every pull request |
 
 What it does not do: it will not run your experiments or replace your judgement, and the model-based results are pilots on small samples.
@@ -300,7 +300,7 @@ drifts from its data. Methodology and caveats: [benchmarks/README.md](benchmarks
 </tr>
 <tr>
 <td width="50%"><picture><source media="(prefers-color-scheme: dark)" srcset="PUBLIC/benchmarks/routing-dark.svg" /><img src="PUBLIC/benchmarks/routing-light.svg" alt="Grouped bars: on 100 held-out prompts an LLM router picks the right skill hit@3 0.96 with 0.00 false triggers, versus 0.77 and 0.04 for keyword routing." width="100%" /></picture></td>
-<td width="50%"><picture><source media="(prefers-color-scheme: dark)" srcset="PUBLIC/benchmarks/quality-dark.svg" /><img src="PUBLIC/benchmarks/quality-light.svg" alt="Histogram of static quality scores: all 222 skills score 80 or more, mean 95.2." width="100%" /></picture></td>
+<td width="50%"><picture><source media="(prefers-color-scheme: dark)" srcset="PUBLIC/benchmarks/quality-dark.svg" /><img src="PUBLIC/benchmarks/quality-light.svg" alt="Histogram of static quality scores on rubric v2: 37 of 250 skills reach 80, mean 45.6." width="100%" /></picture></td>
 </tr>
 </table>
 
@@ -311,7 +311,7 @@ drifts from its data. Methodology and caveats: [benchmarks/README.md](benchmarks
 
 | Check | Result |
 |---|---|
-| Static quality rubric (structure, triggers, verification rules, tests) | Original skills: mean **95.5/100** · all skills: 95.3 |
+| Static quality rubric (structure, triggers, verification rules, tests) | Rubric v2: original skills mean **65.8/100** · adapted 33.9 · all skills 45.6; 37 of 250 reach 80 |
 | Trigger routing: 50 reviewed prompts, including near misses | hit@3 **1.00**, hit@1 1.00; false-trigger 0.12 |
 | Citation verification on 18 labeled references (real, corrupted, fabricated) | precision **1.00**, recall **1.00** |
 | No-slop writing: model abstracts with vs without `unslop-academic-writing` (pilot) | slop index **83% lower**, clean share 68% → 89% |
