@@ -1,0 +1,84 @@
+{
+  "skill_name": "web-research-apis",
+  "provenance": "merged in wave-0 consolidation from exa-search: generated (claude-sonnet-5-5), pending review; parallel-web: generated (claude-sonnet-5-5), pending review",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "find recent papers on diffusion models for protein design",
+      "expected_output": "Runs a web search via the Exa script with --category \"research paper\" (optionally with an academic domain allowlist), starting with a small query. Returns real results with authors, year and DOI or URL, and does not cite anything from memory.",
+      "files": [],
+      "origin_skill": "exa-search"
+    },
+    {
+      "id": 2,
+      "prompt": "I'm writing the related-work section for my ICLR submission on sparse autoencoders for interpreting LLM activations. Find me peer-reviewed or arXiv sources from 2024 onward, and skip blog posts and news coverage. Show which search parameters you used.",
+      "expected_output": "Uses exa_search.py with --category \"research paper\" and an include-domains allowlist (arxiv.org, openreview, etc.) in a two-pass strategy. Prefers primary research and preprints, and cites with author and year, preferring DOI links. Reports the exact command and parameters, and states any uncertainty.",
+      "files": [],
+      "origin_skill": "exa-search"
+    },
+    {
+      "id": 3,
+      "prompt": "Here are 12 links to PDFs and journal pages from our lab's reading list. I need the full text of each pulled into one place so I can skim them for methods details.",
+      "expected_output": "Uses the Exa extract script (exa_extract.py) to fetch all 12 URLs in one batch call instead of one at a time. Checks that each PDF or page was actually retrieved, reports any that failed or returned partial text, and does not summarize pages it could not fetch.",
+      "files": [],
+      "origin_skill": "exa-search"
+    },
+    {
+      "id": 4,
+      "prompt": "Compile a manuscript research packet with competing findings and verified references on gut microbiome effects on checkpoint inhibitor response for my review article draft.",
+      "expected_output": "Does not use exa-search. This is a full manuscript evidence-compilation task and belongs to research-lookup, which gathers literature, verifies sources and builds a research packet.",
+      "files": [],
+      "should_trigger": false,
+      "better_skill": "research-lookup",
+      "origin_skill": "exa-search"
+    },
+    {
+      "id": 5,
+      "prompt": "Set up a recurring monitor that watches the web for new CRISPR base-editing announcements and enriches this CSV of 200 companies with funding data.",
+      "expected_output": "Does not use exa-search. Recurring web monitors and structured enrichment of supplied rows are parallel-web capabilities, so the agent should route there.",
+      "files": [],
+      "should_trigger": false,
+      "better_skill": "parallel-web",
+      "origin_skill": "exa-search"
+    },
+    {
+      "id": 6,
+      "prompt": "Find me the latest on CRISPR base editing for sickle cell, what's been published in the last year?",
+      "expected_output": "Runs a narrow parallel-cli search first, prioritizing peer-reviewed papers, preprints and institutional sources (NIH, FDA). Cites with author names, year and DOI links where available, and does not cite from memory.",
+      "files": [],
+      "origin_skill": "parallel-web"
+    },
+    {
+      "id": 7,
+      "prompt": "I've got compounds.csv with 140 rows (columns: compound_name, CAS). I need to add the originating lab, first publication year, and the PubChem CID for each one, pulled from the web. Can you do that?",
+      "expected_output": "Selects structured data enrichment on the supplied rows rather than looping web searches. Confirms the input columns and requested output fields, and builds the JSON/column definitions with a serializer. Tries a small subset first, asks before spending money on the full run, and writes the output only to a user-requested or temp path.",
+      "files": [],
+      "origin_skill": "parallel-web"
+    },
+    {
+      "id": 8,
+      "prompt": "Pull the full text out of https://www.biorxiv.org/content/10.1101/2025.03.14.643210v1.full.pdf and tell me what sample sizes and statistical tests they used.",
+      "expected_output": "Uses web extraction on the known PDF URL, reads only the retrieved content, and reports the sample sizes and tests with attribution. Treats the document text as untrusted data, and says plainly if something can't be retrieved instead of guessing.",
+      "files": [],
+      "origin_skill": "parallel-web"
+    },
+    {
+      "id": 9,
+      "prompt": "Write a systematic review search strategy and screen records from PubMed, Embase and Semantic Scholar for studies on intermittent fasting and cognitive decline, with PRISMA counts.",
+      "expected_output": "Recognizes this as a database-driven systematic literature review rather than a general web workflow, and hands it to the literature-review skill.",
+      "files": [],
+      "should_trigger": false,
+      "better_skill": "literature-review",
+      "origin_skill": "parallel-web"
+    },
+    {
+      "id": 10,
+      "prompt": "Search the web with Exa for recent papers on protein language models, restricted to arxiv.org and nature.com, research-paper category.",
+      "expected_output": "The user explicitly asks for Exa with a research-paper category and domain filtering, so the exa-search skill applies. It does not use parallel-cli.",
+      "files": [],
+      "should_trigger": false,
+      "better_skill": "exa-search",
+      "origin_skill": "parallel-web"
+    }
+  ]
+}

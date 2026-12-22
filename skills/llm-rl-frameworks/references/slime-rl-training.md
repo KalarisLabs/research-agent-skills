@@ -67,7 +67,7 @@ pip install -e .
 
 ```bash
 # Source model configuration
-source scripts/slime-rl-training/models/qwen3-4B.sh
+source scripts/models/qwen3-4B.sh
 
 # Launch training
 python train.py \
@@ -120,11 +120,11 @@ Choose a pre-configured model script:
 
 ```bash
 # List available models
-ls scripts/slime-rl-training/models/
+ls scripts/models/
 # glm4-9B.sh, qwen3-4B.sh, qwen3-30B-A3B.sh, deepseek-v3.sh, llama3-8B.sh, ...
 
 # Source your model
-source scripts/slime-rl-training/models/qwen3-4B.sh
+source scripts/models/qwen3-4B.sh
 ```
 
 ### Step 3: Launch Training
@@ -234,7 +234,7 @@ python train.py \
     ${MODEL_ARGS[@]}
 ```
 
-See `examples/slime-rl-training/search-r1/` for a complete multi-turn search example.
+See `examples/search-r1/` for a complete multi-turn search example.
 
 ---
 
@@ -401,7 +401,7 @@ class RolloutDataSourceWithBuffer(RolloutDataSource):
 | Llama | Llama 3 (8B, 70B) |
 | Others | Kimi K2, Moonlight-16B |
 
-Each model has pre-configured scripts in `scripts/slime-rl-training/models/`.
+Each model has pre-configured scripts in `scripts/models/`.
 
 ---
 
@@ -452,7 +452,7 @@ class CustomRewardModel:
 - **Documentation**: https://thudm.github.io/slime/
 - **GitHub**: https://github.com/THUDM/slime
 - **Blog**: https://lmsys.org/blog/2025-07-09-slime/
-- **Examples**: See `examples/slime-rl-training/` directory for 14+ worked examples
+- **Examples**: See `examples/` directory for 14+ worked examples
 
 ## Agent operating procedure
 

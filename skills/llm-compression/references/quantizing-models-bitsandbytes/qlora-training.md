@@ -511,7 +511,7 @@ model.save_pretrained("./merged-model")
 
 ## Example: Complete Training Script
 
-See full working example at `examples/quantizing-models-bitsandbytes/qlora_training.py` in the repository.
+See full working example at `examples/qlora_training.py` in the repository.
 
 ## References
 

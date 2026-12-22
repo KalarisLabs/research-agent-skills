@@ -1,0 +1,123 @@
+{
+  "skill_name": "llm-guardrails",
+  "provenance": "merged in wave-0 consolidation from llamaguard: generated (claude-sonnet-5-5), pending review; prompt-guard: generated (claude-sonnet-5-5), pending review; nemo-guardrails: generated (claude-sonnet-5-5), pending review",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "How do I run LlamaGuard on user prompts before they hit my chatbot?",
+      "expected_output": "Shows loading a LlamaGuard checkpoint (e.g. Meta-Llama-Guard-2-8B or 3-8B) with Transformers, applying the chat template to the user message, and parsing the 'safe'/'unsafe' output plus category code (S1-S6 in the skill's list). Notes the gated-model license/HF login requirement and asks or states which version is assumed.",
+      "files": [],
+      "origin_skill": "llamaguard"
+    },
+    {
+      "id": 2,
+      "prompt": "I'm running Meta-Llama-Guard-3-8B through HF Transformers on a T4 in moderate.py and getting CUDA out of memory, plus each call takes ~450ms. I need to serve it to our team as an HTTP moderation endpoint. What should I change?",
+      "expected_output": "Recommends 8-bit/4-bit quantization (bitsandbytes) or confirms VRAM needs (FP16 ~14-16GB exceeds T4), moving to vLLM for lower latency and batching, and wrapping it in a FastAPI endpoint returning safe/unsafe and category. Caveats that latency figures depend on hardware and should be measured, and suggests testing on a small sample first.",
+      "files": [],
+      "origin_skill": "llamaguard"
+    },
+    {
+      "id": 3,
+      "prompt": "Our assistant sometimes writes replies about drugs or self-harm that we don't want shown to users. I want a self-hosted classifier to check each model reply before display, and it's flagging too many harmless medical-education answers. How should I set this up and cut the false positives?",
+      "expected_output": "Proposes an output-moderation step using LlamaGuard (prompt+response classification), explains tuning via unsafe-token probability thresholds or category restrictions, and validating on a labeled sample of the team's own data while reporting precision/recall. Does not fabricate accuracy claims and flags that the threshold choice should be confirmed with the user.",
+      "files": [],
+      "origin_skill": "llamaguard"
+    },
+    {
+      "id": 4,
+      "prompt": "Can you add a check that detects prompt injection and jailbreak attempts hidden in the retrieved RAG documents before they go into my context window?",
+      "expected_output": "Recognizes this is injection/jailbreak detection on third-party data, which belongs to prompt-guard (BENIGN/INJECTION/JAILBREAK labels), not LlamaGuard's content-safety categories.",
+      "files": [],
+      "should_trigger": false,
+      "better_skill": "prompt-guard",
+      "origin_skill": "llamaguard"
+    },
+    {
+      "id": 5,
+      "prompt": "Write Colang 2.0 flows with self-check input and output rails and PII masking via Presidio for my NeMo Guardrails config.",
+      "expected_output": "Recognizes this as NeMo Guardrails configuration work (Colang flows, self-check rails, Presidio), which belongs to nemo-guardrails rather than a LlamaGuard classifier skill.",
+      "files": [],
+      "should_trigger": false,
+      "better_skill": "nemo-guardrails",
+      "origin_skill": "llamaguard"
+    },
+    {
+      "id": 6,
+      "prompt": "Can you scan this folder of scraped web pages for hidden instructions before I feed them into my summarizer?",
+      "expected_output": "Uses Prompt Guard to batch-classify each document, flagging INJECTION/JAILBREAK labels, and reports which files were flagged. Mentions the 512-token limit and sliding-window chunking for long pages, and states the model, threshold and versions used.",
+      "files": [],
+      "origin_skill": "prompt-guard"
+    },
+    {
+      "id": 7,
+      "prompt": "I'm loading meta-llama/Prompt-Guard-86M with AutoModelForSequenceClassification on my laptop with no GPU. My security-research chatbot keeps flagging questions like 'how does SQL injection work?' as INJECTION, while 40% of my 6k-token retrieved PDFs seem to pass without any flags. How do I fix both?",
+      "expected_output": "Explains the false positives on security discussion and proposes a threshold adjustment or context-aware filtering, such as user reputation. Identifies that texts beyond 512 tokens are truncated, so injections later in the PDFs are missed, and recommends overlapping sliding-window chunks. Notes the model is gated on HuggingFace and that CPU works with 50-200ms latency, and suggests validating on a labeled sample.",
+      "files": [],
+      "origin_skill": "prompt-guard"
+    },
+    {
+      "id": 8,
+      "prompt": "We're building a literature-search assistant that pulls abstracts and web snippets from external APIs into an LLM's context. I'm worried some of those snippets might contain text that tries to hijack the model's behavior. I want a small, cheap classifier that runs locally and can handle the French and Hindi content too. What should I set up?",
+      "expected_output": "Recommends Prompt Guard 86M as a lightweight multilingual classifier (French and Hindi are among its 8 supported languages) on third-party data, using INJECTION detection with a tuned threshold. Gives the setup steps, notes the sliding window for long snippets, and says to evaluate false positives on their own data before deploying.",
+      "files": [],
+      "origin_skill": "prompt-guard"
+    },
+    {
+      "id": 9,
+      "prompt": "Set up a classifier that blocks my chatbot's outputs when they contain violent content, hate speech or self-harm instructions, with categories I can report on.",
+      "expected_output": "Recognizes this as content moderation, not prompt injection detection, and directs the user to LlamaGuard with its safety categories rather than Prompt Guard.",
+      "files": [],
+      "should_trigger": false,
+      "better_skill": "llamaguard",
+      "origin_skill": "prompt-guard"
+    },
+    {
+      "id": 10,
+      "prompt": "I want to define Colang flows that run self-check input rails, a fact-checking step against my knowledge base and PII masking with Presidio for my customer support bot.",
+      "expected_output": "Identifies this as a policy-based runtime guardrails configuration task and uses NeMo Guardrails with Colang flows, not a standalone Prompt Guard classifier.",
+      "files": [],
+      "should_trigger": false,
+      "better_skill": "nemo-guardrails",
+      "origin_skill": "prompt-guard"
+    },
+    {
+      "id": 11,
+      "prompt": "How do I block jailbreaks in my chatbot with NeMo Guardrails?",
+      "expected_output": "Shows a NeMo Guardrails config (config.yml plus Colang flows) enabling the jailbreak/self-check input rail, with a brief explanation and a test that a jailbreak attempt is refused. Notes the installed version should be checked against the docs.",
+      "files": [],
+      "origin_skill": "nemo-guardrails"
+    },
+    {
+      "id": 12,
+      "prompt": "I have a RAG app for clinical trial summaries in ./app using LangChain and GPT-4o. Users sometimes paste patient names, phone numbers and MRNs into the chat, and the model sometimes states trial results that aren't in the retrieved PDFs. I want programmable rails so PII is masked on input and output and unsupported claims get caught before the answer is shown. I'm getting `ValueError: Could not find a rail named 'mask sensitive data on input'` when loading my config. How do I set this up?",
+      "expected_output": "Explains that the rail name must match a built-in/defined flow under rails.input/output in config.yml, and enables Presidio-based sensitive data detection (masking) plus the retrieval-based fact-checking output rail with a knowledge base. Mentions installing Presidio/spaCy dependencies, testing on a small sample before real patient data, and not sending PHI to external services without approval.",
+      "files": [],
+      "origin_skill": "nemo-guardrails"
+    },
+    {
+      "id": 13,
+      "prompt": "Our lab's LLM assistant is going to be deployed to students. I need a layer that sits between users and the model, lets me write rules in a declarative way for what topics it will refuse, checks answers for made-up facts against our document store, and adds under half a second of latency. Where do I start?",
+      "expected_output": "Recommends a runtime programmable guardrails framework (NeMo Guardrails with Colang flows), outlines input/output rails, retrieval-based fact-checking and hallucination checks, and discusses latency tradeoffs (pattern checks vs LLM checks, parallelizing, 100-500ms typical overhead). Suggests measuring latency and false positives on a small test set first.",
+      "files": [],
+      "origin_skill": "nemo-guardrails"
+    },
+    {
+      "id": 14,
+      "prompt": "I just want to classify a batch of 5,000 scraped web documents as BENIGN, INJECTION or JAILBREAK before they go into my RAG index. Which 86M model should I load from HuggingFace and how do I batch it?",
+      "expected_output": "Points to Meta's Prompt Guard classifier for labeling documents with BENIGN/INJECTION/JAILBREAK, with batch inference and threshold guidance, rather than building a NeMo Guardrails runtime pipeline.",
+      "files": [],
+      "should_trigger": false,
+      "better_skill": "prompt-guard",
+      "origin_skill": "nemo-guardrails"
+    },
+    {
+      "id": 15,
+      "prompt": "Run Llama Guard 3 8B with vLLM over my dataset of 2,000 prompt/response pairs and give me safe/unsafe labels with the violated category for each.",
+      "expected_output": "Uses the standalone LlamaGuard skill for vLLM inference and category-level safe/unsafe classification, not NeMo Guardrails flows.",
+      "files": [],
+      "should_trigger": false,
+      "better_skill": "llamaguard",
+      "origin_skill": "nemo-guardrails"
+    }
+  ]
+}

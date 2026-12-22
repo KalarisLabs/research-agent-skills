@@ -58,6 +58,27 @@ renamed:
   instructor: structured-llm-output
   lambda-labs-gpu-cloud: cloud-gpu-orchestration
   skypilot-multi-cloud-orchestration: cloud-gpu-orchestration
+  training-llms-megatron: llm-pretraining-at-scale
+  distributed-llm-pretraining-torchtitan: llm-pretraining-at-scale
+  axolotl: llm-finetuning-frontends
+  llama-factory: llm-finetuning-frontends
+  unsloth: llm-finetuning-frontends
+  implementing-llms-litgpt: llm-finetuning-frontends
+  mamba-architecture: efficient-sequence-architectures
+  rwkv-architecture: efficient-sequence-architectures
+  llamaguard: llm-guardrails
+  prompt-guard: llm-guardrails
+  nemo-guardrails: llm-guardrails
+  langsmith-observability: llm-observability
+  phoenix-observability: llm-observability
+  exa-search: web-research-apis
+  parallel-web: web-research-apis
+  clip: vision-language-models
+  blip-2-vision-language: vision-language-models
+  llava: vision-language-models
+  fine-tuning-openvla-oft: robot-vla-policies
+  fine-tuning-serving-openpi: robot-vla-policies
+  evaluating-cosmos-policy: robot-vla-policies
 
 deprecated:
   audiocraft-audio-generation: music and sound generation has negligible academic research demand; last upstream release 2024-06

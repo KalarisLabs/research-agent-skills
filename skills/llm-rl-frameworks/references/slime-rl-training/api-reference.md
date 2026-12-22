@@ -294,22 +294,22 @@ python train.py \
 
 ### Pre-configured Model Scripts
 
-Located in `scripts/slime-rl-training/models/`:
+Located in `scripts/models/`:
 
 ```bash
 # List available models
-ls scripts/slime-rl-training/models/
+ls scripts/models/
 # glm4-9B.sh, qwen3-4B.sh, qwen3-30B-A3B.sh, deepseek-v3.sh, llama3-8B.sh
 
 # Source model configuration
-source scripts/slime-rl-training/models/qwen3-4B.sh
+source scripts/models/qwen3-4B.sh
 # This sets MODEL_ARGS and CKPT_ARGS arrays
 ```
 
 ### Example Model Script
 
 ```bash
-# scripts/slime-rl-training/models/qwen3-4B.sh
+# scripts/models/qwen3-4B.sh
 export MODEL_ARGS=(
     --num-layers 36
     --hidden-size 2560
@@ -389,4 +389,4 @@ python train_async.py \
 - Documentation: https://thudm.github.io/slime/
 - GitHub: https://github.com/THUDM/slime
 - Blog: https://lmsys.org/blog/2025-07-09-slime/
-- Examples: `examples/slime-rl-training/` directory (14+ worked examples)
+- Examples: `examples/` directory (14+ worked examples)

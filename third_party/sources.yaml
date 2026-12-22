@@ -30,6 +30,8 @@ sources:
     renames: {}
     # Folded into another skill (final name -> host); see third_party/aliases.yaml.
     merges:
+      parallel-web: web-research-apis
+      exa-search: web-research-apis
       consciousness-council: research-ideation
       scientific-brainstorming: research-ideation
       infographics: generate-image
@@ -65,6 +67,25 @@ sources:
       0-autoresearch-skill: autoresearch
     # Folded into another skill (final name -> host); see third_party/aliases.yaml.
     merges:
+      evaluating-cosmos-policy: robot-vla-policies
+      fine-tuning-serving-openpi: robot-vla-policies
+      fine-tuning-openvla-oft: robot-vla-policies
+      llava: vision-language-models
+      blip-2-vision-language: vision-language-models
+      clip: vision-language-models
+      phoenix-observability: llm-observability
+      langsmith-observability: llm-observability
+      nemo-guardrails: llm-guardrails
+      prompt-guard: llm-guardrails
+      llamaguard: llm-guardrails
+      rwkv-architecture: efficient-sequence-architectures
+      mamba-architecture: efficient-sequence-architectures
+      implementing-llms-litgpt: llm-finetuning-frontends
+      unsloth: llm-finetuning-frontends
+      llama-factory: llm-finetuning-frontends
+      axolotl: llm-finetuning-frontends
+      distributed-llm-pretraining-torchtitan: llm-pretraining-at-scale
+      training-llms-megatron: llm-pretraining-at-scale
       skypilot-multi-cloud-orchestration: cloud-gpu-orchestration
       lambda-labs-gpu-cloud: cloud-gpu-orchestration
       instructor: structured-llm-output

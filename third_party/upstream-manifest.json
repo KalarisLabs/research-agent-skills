@@ -148,9 +148,8 @@
       "name": "axolotl",
       "source": "upstream-b",
       "path": "03-fine-tuning/axolotl",
-      "category": "ml-training",
-      "rewrite_status": "imported",
-      "license": "MIT"
+      "rewrite_status": "merged",
+      "merged_into": "llm-finetuning-frontends"
     },
     {
       "name": "benchling-integration",
@@ -196,9 +195,8 @@
       "name": "blip-2-vision-language",
       "source": "upstream-b",
       "path": "18-multimodal/blip-2",
-      "category": "multimodal-and-emerging",
-      "rewrite_status": "imported",
-      "license": "MIT"
+      "rewrite_status": "merged",
+      "merged_into": "vision-language-models"
     },
     {
       "name": "brainstorming-research-ideas",
@@ -266,9 +264,8 @@
       "name": "clip",
       "source": "upstream-b",
       "path": "18-multimodal/clip",
-      "category": "multimodal-and-emerging",
-      "rewrite_status": "imported",
-      "license": "MIT"
+      "rewrite_status": "merged",
+      "merged_into": "vision-language-models"
     },
     {
       "name": "cobrapy",
@@ -383,9 +380,8 @@
       "name": "distributed-llm-pretraining-torchtitan",
       "source": "upstream-b",
       "path": "01-model-architecture/torchtitan",
-      "category": "ml-training",
-      "rewrite_status": "imported",
-      "license": "MIT"
+      "rewrite_status": "merged",
+      "merged_into": "llm-pretraining-at-scale"
     },
     {
       "name": "dnanexus-integration",
@@ -431,9 +427,8 @@
       "name": "evaluating-cosmos-policy",
       "source": "upstream-b",
       "path": "18-multimodal/cosmos-policy",
-      "category": "multimodal-and-emerging",
-      "rewrite_status": "imported",
-      "license": "MIT"
+      "rewrite_status": "merged",
+      "merged_into": "robot-vla-policies"
     },
     {
       "name": "evaluating-llms-harness",
@@ -455,9 +450,8 @@
       "name": "exa-search",
       "source": "upstream-a",
       "path": "skills/exa-search",
-      "category": "literature-review",
-      "rewrite_status": "imported",
-      "license": "MIT"
+      "rewrite_status": "merged",
+      "merged_into": "web-research-apis"
     },
     {
       "name": "experiment-tracking-swanlab",
@@ -500,17 +494,15 @@
       "name": "fine-tuning-openvla-oft",
       "source": "upstream-b",
       "path": "18-multimodal/openvla-oft",
-      "category": "multimodal-and-emerging",
-      "rewrite_status": "imported",
-      "license": "MIT"
+      "rewrite_status": "merged",
+      "merged_into": "robot-vla-policies"
     },
     {
       "name": "fine-tuning-serving-openpi",
       "source": "upstream-b",
       "path": "18-multimodal/openpi",
-      "category": "multimodal-and-emerging",
-      "rewrite_status": "imported",
-      "license": "MIT"
+      "rewrite_status": "merged",
+      "merged_into": "robot-vla-policies"
     },
     {
       "name": "fine-tuning-with-trl",
@@ -715,9 +707,8 @@
       "name": "implementing-llms-litgpt",
       "source": "upstream-b",
       "path": "01-model-architecture/litgpt",
-      "category": "ml-training",
-      "rewrite_status": "imported",
-      "license": "MIT"
+      "rewrite_status": "merged",
+      "merged_into": "llm-finetuning-frontends"
     },
     {
       "name": "infographics",
@@ -791,9 +782,8 @@
       "name": "langsmith-observability",
       "source": "upstream-b",
       "path": "17-observability/langsmith",
-      "category": "ml-inference-and-ops",
-      "rewrite_status": "imported",
-      "license": "MIT"
+      "rewrite_status": "merged",
+      "merged_into": "llm-observability"
     },
     {
       "name": "latchbio-integration",
@@ -838,17 +828,15 @@
       "name": "llama-factory",
       "source": "upstream-b",
       "path": "03-fine-tuning/llama-factory",
-      "category": "ml-training",
-      "rewrite_status": "imported",
-      "license": "MIT"
+      "rewrite_status": "merged",
+      "merged_into": "llm-finetuning-frontends"
     },
     {
       "name": "llamaguard",
       "source": "upstream-b",
       "path": "07-safety-alignment/llamaguard",
-      "category": "ml-evaluation-and-safety",
-      "rewrite_status": "imported",
-      "license": "MIT"
+      "rewrite_status": "merged",
+      "merged_into": "llm-guardrails"
     },
     {
       "name": "llamaindex",
@@ -861,9 +849,8 @@
       "name": "llava",
       "source": "upstream-b",
       "path": "18-multimodal/llava",
-      "category": "multimodal-and-emerging",
-      "rewrite_status": "imported",
-      "license": "MIT"
+      "rewrite_status": "merged",
+      "merged_into": "vision-language-models"
     },
     {
       "name": "long-context",
@@ -877,9 +864,8 @@
       "name": "mamba-architecture",
       "source": "upstream-b",
       "path": "01-model-architecture/mamba",
-      "category": "ml-training",
-      "rewrite_status": "imported",
-      "license": "MIT"
+      "rewrite_status": "merged",
+      "merged_into": "efficient-sequence-architectures"
     },
     {
       "name": "markdown-mermaid-writing",
@@ -1047,9 +1033,8 @@
       "name": "nemo-guardrails",
       "source": "upstream-b",
       "path": "07-safety-alignment/nemo-guardrails",
-      "category": "ml-evaluation-and-safety",
-      "rewrite_status": "imported",
-      "license": "MIT"
+      "rewrite_status": "merged",
+      "merged_into": "llm-guardrails"
     },
     {
       "name": "networkx",
@@ -1197,9 +1182,8 @@
       "name": "parallel-web",
       "source": "upstream-a",
       "path": "skills/parallel-web",
-      "category": "literature-review",
-      "rewrite_status": "imported",
-      "license": "MIT"
+      "rewrite_status": "merged",
+      "merged_into": "web-research-apis"
     },
     {
       "name": "pathml",
@@ -1253,9 +1237,8 @@
       "name": "phoenix-observability",
       "source": "upstream-b",
       "path": "17-observability/phoenix",
-      "category": "ml-inference-and-ops",
-      "rewrite_status": "imported",
-      "license": "MIT"
+      "rewrite_status": "merged",
+      "merged_into": "llm-observability"
     },
     {
       "name": "pinecone",
@@ -1307,9 +1290,8 @@
       "name": "prompt-guard",
       "source": "upstream-b",
       "path": "07-safety-alignment/prompt-guard",
-      "category": "ml-evaluation-and-safety",
-      "rewrite_status": "imported",
-      "license": "MIT"
+      "rewrite_status": "merged",
+      "merged_into": "llm-guardrails"
     },
     {
       "name": "protocolsio-integration",
@@ -1536,9 +1518,8 @@
       "name": "rwkv-architecture",
       "source": "upstream-b",
       "path": "01-model-architecture/rwkv",
-      "category": "ml-training",
-      "rewrite_status": "imported",
-      "license": "MIT"
+      "rewrite_status": "merged",
+      "merged_into": "efficient-sequence-architectures"
     },
     {
       "name": "scanpy",
@@ -1860,9 +1841,8 @@
       "name": "training-llms-megatron",
       "source": "upstream-b",
       "path": "08-distributed-training/megatron-core",
-      "category": "ml-training",
-      "rewrite_status": "imported",
-      "license": "MIT"
+      "rewrite_status": "merged",
+      "merged_into": "llm-pretraining-at-scale"
     },
     {
       "name": "transformer-lens-interpretability",
@@ -1907,9 +1887,8 @@
       "name": "unsloth",
       "source": "upstream-b",
       "path": "03-fine-tuning/unsloth",
-      "category": "ml-training",
-      "rewrite_status": "imported",
-      "license": "MIT"
+      "rewrite_status": "merged",
+      "merged_into": "llm-finetuning-frontends"
     },
     {
       "name": "usfiscaldata",

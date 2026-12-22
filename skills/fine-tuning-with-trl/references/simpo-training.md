@@ -27,7 +27,7 @@ python -m pip install flash-attn --no-build-isolation
 ```bash
 ACCELERATE_LOG_LEVEL=info accelerate launch \
   --config_file accelerate_configs/deepspeed_zero3.yaml \
-  scripts/simpo-training/run_simpo.py \
+  scripts/run_simpo.py \
   training_configs/mistral-7b-base-simpo.yaml
 ```
 
@@ -67,7 +67,7 @@ output_dir: ./outputs/mistral-7b-simpo
 **Launch training**:
 ```bash
 accelerate launch --config_file accelerate_configs/deepspeed_zero3.yaml \
-  scripts/simpo-training/run_simpo.py training_configs/mistral-7b-base-simpo.yaml
+  scripts/run_simpo.py training_configs/mistral-7b-base-simpo.yaml
 ```
 
 ### Workflow 2: Fine-tune instruct model (Llama 3 8B)
@@ -93,7 +93,7 @@ output_dir: ./outputs/llama3-8b-simpo
 **Launch**:
 ```bash
 accelerate launch --config_file accelerate_configs/deepspeed_zero3.yaml \
-  scripts/simpo-training/run_simpo.py training_configs/llama3-8b-instruct-simpo.yaml
+  scripts/run_simpo.py training_configs/llama3-8b-instruct-simpo.yaml
 ```
 
 ### Workflow 3: Reasoning-intensive tasks (lower LR)

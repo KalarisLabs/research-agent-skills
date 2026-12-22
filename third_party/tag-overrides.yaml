@@ -33,7 +33,6 @@ tags:
   dnanexus-integration: genomics, cloud computing, bioinformatics pipelines, workflows, DNAnexus
   esm: protein language models, protein design, structure prediction, protein embeddings
   etetoolkit: phylogenetics, phylogenetic trees, Newick, evolutionary biology, bioinformatics
-  exa-search: web search, research search, scientific content, URL extraction
   experimental-design: experimental design, randomization, blocking, study design, statistics
   exploratory-data-analysis: exploratory data analysis, data profiling, data quality, scientific data
   flowio: flow cytometry, FCS files, cytometry, immunology, bioinformatics
@@ -81,7 +80,6 @@ tags:
   pacsomatic: tumor-normal, somatic variants, nf-core, long-read sequencing, cancer genomics
   paper-lookup: paper search, PubMed, arXiv, OpenAlex, Crossref, open access, citations
   paperclip: full-text papers, regulatory documents, clinical trials, biomedical literature
-  parallel-web: web research, deep research, data enrichment, web extraction
   pathml: computational pathology, whole slide images, digital pathology, medical imaging
   pathogen-variant-surveillance: pathogen genomics, genomic surveillance, viral lineages, epidemiology
   pathway-enrichment: pathway enrichment, gene set enrichment, GSEA, functional analysis, bioinformatics

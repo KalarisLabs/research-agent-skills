@@ -66,7 +66,7 @@ The details live in the reference files. This is the backbone.
 
 **2. Pre-flight**
 ```bash
-python3 <skill-dir>/scripts/check_cad_file.py path/to/part.step [...] --process cnc
+python3 <skill-dir>/scripts/fictiv/check_cad_file.py path/to/part.step [...] --process cnc
 ```
 Resolve blocking items before uploading:
 - Export STEP.

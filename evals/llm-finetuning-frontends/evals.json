@@ -1,0 +1,162 @@
+{
+  "skill_name": "llm-finetuning-frontends",
+  "provenance": "merged in wave-0 consolidation from axolotl: generated (claude-sonnet-5-5), pending review; llama-factory: generated (claude-sonnet-5-5), pending review; unsloth: generated (claude-sonnet-5-5), pending review; implementing-llms-litgpt: generated (claude-sonnet-5-5), pending review",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "my axolotl run dies with OOM on 2x A100 40GB when I turn on 8k context. how do I split sequences across the two GPUs?",
+      "expected_output": "Explains sequence/context parallelism via context_parallel_size in the Axolotl YAML, which must divide the GPU count (here 2). Notes that the effective global batch size shrinks because each batch is split across GPUs, and suggests checking the installed version's docs and doing a small smoke run first.",
+      "files": [],
+      "origin_skill": "axolotl"
+    },
+    {
+      "id": 2,
+      "prompt": "I'm fine-tuning Llama-3.1-8B with QLoRA in Axolotl on a JSONL file of {\"prompt\", \"chosen\", \"rejected\"} rows at data/prefs.jsonl. Can you write me a config for DPO and tell me which dataset type to set? I get 'KeyError: messages' right now.",
+      "expected_output": "Provides an Axolotl YAML with rl: dpo, adapter: qlora, 4-bit loading and a datasets entry whose type matches the chosen/rejected format. Explains the KeyError as a mismatch between the data columns and the dataset type or format, points to the dataset-formats reference, and recommends a few-step smoke run first.",
+      "files": [],
+      "origin_skill": "axolotl"
+    },
+    {
+      "id": 3,
+      "prompt": "I trained a model and want to ship a smaller checkpoint to serve with vLLM, and maybe quantize it further later with llmcompressor. How can I save it so the files take less disk space while still loading in those tools?",
+      "expected_output": "Recommends setting save_compressed: true in the Axolotl config, which cuts disk use by roughly 40% and stays compatible with vLLM and llmcompressor. Cautions that the exact figure and option behaviour should be verified against the installed version.",
+      "files": [],
+      "origin_skill": "axolotl"
+    },
+    {
+      "id": 4,
+      "prompt": "I want to do GRPO on Qwen2.5-1.5B with my own correctness and format reward functions using TRL's GRPOTrainer and Unsloth. How should I structure the rewards?",
+      "expected_output": "Recognises this as TRL GRPOTrainer with Unsloth, not Axolotl. Should route to grpo-rl-training for reward composition and chat-format datasets.",
+      "files": [],
+      "should_trigger": false,
+      "better_skill": "grpo-rl-training",
+      "origin_skill": "axolotl"
+    },
+    {
+      "id": 5,
+      "prompt": "Which LoRA rank, alpha and target_modules should I use if I'm loading and merging adapters with Hugging Face PEFT directly in my own training script?",
+      "expected_output": "Recognises this as plain PEFT usage outside Axolotl and routes to peft-fine-tuning for rank, alpha, target module selection and adapter merging.",
+      "files": [],
+      "should_trigger": false,
+      "better_skill": "peft-fine-tuning",
+      "origin_skill": "axolotl"
+    },
+    {
+      "id": 6,
+      "prompt": "How do I launch the LLaMA-Factory WebUI to fine-tune a model without writing code?",
+      "expected_output": "Explains starting the WebUI (e.g., `llamafactory-cli webui`), then selecting model, dataset, finetuning method and hyperparameters in the interface. Advises a small smoke run first and checking GPU/environment, and does not invent flags absent from the installed version.",
+      "files": [],
+      "origin_skill": "llama-factory"
+    },
+    {
+      "id": 7,
+      "prompt": "I'm running QLoRA on Qwen2-7B with LLaMA-Factory on a single 24GB RTX 4090, dataset is my_data.json registered in dataset_info.json. I get 'CUDA out of memory' at step 3 with quantization_bit 8, cutoff_len 4096, batch size 4. What should I change?",
+      "expected_output": "Suggests lowering per_device_train_batch_size and using gradient accumulation, enabling gradient checkpointing, reducing cutoff_len, and moving to 4-bit quantization. Checks the dataset_info.json registration and nvidia-smi, and tells the user to verify option names against the installed version's docs.",
+      "files": [],
+      "origin_skill": "llama-factory"
+    },
+    {
+      "id": 8,
+      "prompt": "I want to adapt a vision-language model to read chest X-ray images and produce short captions, using my own image-text pairs on one GPU with limited VRAM. Where do I start, and how can I make it fit in memory?",
+      "expected_output": "Recommends a LLaMA-Factory-supported multimodal model, formatting the image-text data in the expected dataset format, and using low-bit quantized LoRA to fit memory. Runs a small test first, asks about the data source (patient data privacy), GPU specs and the specific model, and holds out data for validation.",
+      "files": [],
+      "origin_skill": "llama-factory"
+    },
+    {
+      "id": 9,
+      "prompt": "Write me an Axolotl YAML config for DPO training on Llama-3 8B with FSDP across 4 GPUs.",
+      "expected_output": "Recognizes this as Axolotl-specific (YAML config, DPO, FSDP) and not LLaMA-Factory, so it should use the axolotl skill.",
+      "files": [],
+      "should_trigger": false,
+      "better_skill": "axolotl",
+      "origin_skill": "llama-factory"
+    },
+    {
+      "id": 10,
+      "prompt": "I have a Llama-2 13B model. How do I quantize it to 4-bit with GPTQ using group size 128 and pick the right kernel for inference?",
+      "expected_output": "Recognizes this as GPTQ post-training quantization and kernel selection, not a fine-tuning run with LLaMA-Factory, so it should use the gptq skill.",
+      "files": [],
+      "should_trigger": false,
+      "better_skill": "gptq",
+      "origin_skill": "llama-factory"
+    },
+    {
+      "id": 11,
+      "prompt": "How do I load Llama 3 8B in 4-bit with Unsloth and add LoRA adapters?",
+      "expected_output": "Shows FastLanguageModel.from_pretrained with load_in_4bit=True and max_seq_length, then FastLanguageModel.get_peft_model with r, lora_alpha, target_modules and use_gradient_checkpointing=\"unsloth\". Confirms exact argument names against the Unsloth docs or the installed version rather than inventing them.",
+      "files": [],
+      "origin_skill": "unsloth"
+    },
+    {
+      "id": 12,
+      "prompt": "I'm fine-tuning Qwen2.5-7B with Unsloth on my 24GB RTX 4090 using train.py and a JSONL file, data/clinical_notes.jsonl, with 'instruction' and 'response' fields. It crashes with 'torch.OutOfMemoryError: CUDA out of memory' at step 12 with max_seq_length=8192 and per_device_train_batch_size=4. What should I change?",
+      "expected_output": "Checks nvidia-smi and the Unsloth version first. Suggests lowering per_device_train_batch_size and raising gradient_accumulation_steps, reducing max_seq_length, using 4-bit loading and Unsloth gradient checkpointing, and a smaller LoRA rank. Recommends a short smoke run to confirm loss decreases. Asks about or flags the sensitivity of clinical data before any upload or cloud use. Makes no claims about results without logs.",
+      "files": [],
+      "origin_skill": "unsloth"
+    },
+    {
+      "id": 13,
+      "prompt": "I have a single consumer GPU with 16GB VRAM and want to adapt a 8B open-weight model to answer questions in my lab's protocol style, using as little memory and time as possible. Which library and setup would speed up the training and cut memory use, and how would I export the result to GGUF for local use?",
+      "expected_output": "Recommends a memory-efficient LoRA/QLoRA workflow with Unsloth, explaining 4-bit loading, gradient checkpointing and a small batch with gradient accumulation. Describes saving the merged model or LoRA adapter and exporting to GGUF through Unsloth's documented save methods, checking the docs for exact method names. Notes the VRAM estimate is uncertain and suggests a smoke run first.",
+      "files": [],
+      "origin_skill": "unsloth"
+    },
+    {
+      "id": 14,
+      "prompt": "Write a plain Hugging Face PEFT script with LoraConfig and get_peft_model, then train it with TRL SFTTrainer on my dataset. I'm not using Unsloth and don't want it as a dependency. Also show how to merge the adapter afterward.",
+      "expected_output": "Should not use the unsloth skill. Uses peft-fine-tuning guidance: LoraConfig with r, alpha, target_modules, get_peft_model, SFTTrainer, and merge_and_unload.",
+      "files": [],
+      "should_trigger": false,
+      "better_skill": "peft-fine-tuning",
+      "origin_skill": "unsloth"
+    },
+    {
+      "id": 15,
+      "prompt": "Set up a LLaMA-Factory YAML config and use its WebUI to fine-tune Qwen2-VL with 4-bit QLoRA on my image-caption dataset.",
+      "expected_output": "Should not use the unsloth skill. Uses llama-factory guidance for the WebUI or YAML config, the dataset_info.json registration, and quantization_bit settings for multimodal QLoRA.",
+      "files": [],
+      "should_trigger": false,
+      "better_skill": "llama-factory",
+      "origin_skill": "unsloth"
+    },
+    {
+      "id": 16,
+      "prompt": "How do I LoRA fine-tune Phi-2 with litgpt on a 16GB GPU?",
+      "expected_output": "Gives the litgpt workflow: download the model with `litgpt download`, run `litgpt finetune_lora` with a chosen rank (e.g. r=16) and a small micro-batch size, and note that checkpoints go to `out/`. Checks GPU memory first and optionally mentions merging the adapters afterward.",
+      "files": [],
+      "origin_skill": "implementing-llms-litgpt"
+    },
+    {
+      "id": 17,
+      "prompt": "I have 8k instruction/response pairs in data/lab_protocols.json in Alpaca format. I want to fine-tune Llama 3 1B using litgpt, but I get CUDA out of memory on my 12GB RTX 3060 when I run full finetuning. What should I change?",
+      "expected_output": "Recommends switching to LoRA (`litgpt finetune_lora`), or lowering the micro-batch size and using gradient accumulation or checkpointing. Confirms the Alpaca JSON fields (instruction/input/output) and runs a small smoke test before the full run. It does not claim results it hasn't run.",
+      "files": [],
+      "origin_skill": "implementing-llms-litgpt"
+    },
+    {
+      "id": 18,
+      "prompt": "I want to read the actual code of a Llama-style transformer, then train a small 1B model from scratch on my own tokenized domain corpus across 4 GPUs. I want clean single-file implementations, not a framework with many abstraction layers. What do you suggest, and how would I set it up?",
+      "expected_output": "Recommends LitGPT as a clean, readable implementation. Outlines the pretraining workflow: prepare and tokenize the data, pick or edit a model config, set up multi-GPU training with FSDP, and launch. Notes the need to estimate compute cost, run a smoke test first, and verify flags against the installed version.",
+      "files": [],
+      "origin_skill": "implementing-llms-litgpt"
+    },
+    {
+      "id": 19,
+      "prompt": "Using Unsloth, fine-tune Qwen 2.5 7B with QLoRA on my Colab T4 for a medical Q&A dataset. How do I set up the trainer and speed it up?",
+      "expected_output": "Uses the unsloth skill for Unsloth-specific QLoRA setup on a T4 (FastLanguageModel, 4-bit loading, the trainer). Does not use LitGPT workflows.",
+      "files": [],
+      "should_trigger": false,
+      "better_skill": "unsloth",
+      "origin_skill": "implementing-llms-litgpt"
+    },
+    {
+      "id": 20,
+      "prompt": "I already trained a LoRA adapter with Hugging Face Transformers. How do I configure PEFT with AdaLoRA and IA3 and compare them against my baseline on a classification task?",
+      "expected_output": "Uses the peft-fine-tuning skill: PEFT config for AdaLoRA and IA3, trainable-parameter counts, and a comparison against the baseline on held-out data. Does not use LitGPT.",
+      "files": [],
+      "should_trigger": false,
+      "better_skill": "peft-fine-tuning",
+      "origin_skill": "implementing-llms-litgpt"
+    }
+  ]
+}

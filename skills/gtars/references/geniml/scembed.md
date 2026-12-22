@@ -76,7 +76,7 @@ test-set feature prevalence even when labels are hidden.
 Audit a local manifest without printing metadata values:
 
 ```bash
-python skills/geniml/scripts/corpus_auditor.py \
+python skills/geniml/scripts/geniml/corpus_auditor.py \
   --manifest data/cells.tsv \
   --group-column patient_id \
   --split-column split \
@@ -174,7 +174,7 @@ untrusted `.model` files.
 Generate a run plan first:
 
 ```bash
-python skills/geniml/scripts/embedding_plan.py \
+python skills/geniml/scripts/geniml/embedding_plan.py \
   --mode scembed \
   --data work/train_tokens.parquet \
   --universe refs/training_universe.bed \
@@ -204,10 +204,10 @@ validated `universe.bed` yourself and generate checksums.
 Inspect before loading:
 
 ```bash
-python skills/geniml/scripts/model_artifact_inspector.py \
+python skills/geniml/scripts/geniml/model_artifact_inspector.py \
   --model-dir models/scembed
 
-python skills/geniml/scripts/tokenizer_compatibility.py \
+python skills/geniml/scripts/geniml/tokenizer_compatibility.py \
   --model-dir models/scembed \
   --universe refs/training_universe.bed \
   --assembly GRCh38

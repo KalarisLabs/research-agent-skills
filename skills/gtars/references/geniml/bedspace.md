@@ -53,7 +53,7 @@ Before preprocessing:
 6. Decide how missing/multi-valued labels are encoded.
 
 ```bash
-python skills/geniml/scripts/corpus_auditor.py \
+python skills/geniml/scripts/geniml/corpus_auditor.py \
   --manifest data/bedspace.tsv \
   --group-column patient_id \
   --split-column split \

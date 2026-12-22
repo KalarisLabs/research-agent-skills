@@ -218,10 +218,10 @@ and checksum artifacts before loading; use an isolated environment and never
 load a checkpoint merely to discover its metadata.
 
 ```bash
-python skills/geniml/scripts/model_artifact_inspector.py \
+python skills/geniml/scripts/geniml/model_artifact_inspector.py \
   --model-dir models/region2vec
 
-python skills/geniml/scripts/tokenizer_compatibility.py \
+python skills/geniml/scripts/geniml/tokenizer_compatibility.py \
   --model-dir models/region2vec \
   --universe refs/universe.bed \
   --assembly GRCh38
@@ -259,21 +259,21 @@ All scripts are standard-library-only and default to redacted JSON:
 
 ```bash
 # Audit manifest paths, checksums, assemblies, and patient/donor leakage
-python skills/geniml/scripts/corpus_auditor.py \
+python skills/geniml/scripts/geniml/corpus_auditor.py \
   --manifest data/manifest.tsv --assembly-column assembly \
   --group-column patient_id --split-column split
 
 # Plan tokenizer/model compatibility checks
-python skills/geniml/scripts/tokenizer_compatibility.py \
+python skills/geniml/scripts/geniml/tokenizer_compatibility.py \
   --model-dir models/r2v --universe refs/universe.bed --assembly GRCh38
 
 # Plan consensus construction; does not execute Geniml or coverage tools
-python skills/geniml/scripts/consensus_plan.py \
+python skills/geniml/scripts/geniml/consensus_plan.py \
   --manifest data/manifest.tsv --chrom-sizes refs/GRCh38.chrom.sizes \
   --assembly GRCh38 --method cc --output-dir work/consensus
 
 # Plan an embedding run; does not import ML libraries
-python skills/geniml/scripts/embedding_plan.py \
+python skills/geniml/scripts/geniml/embedding_plan.py \
   --mode region2vec --data work/tokens.parquet \
   --universe refs/universe.bed --output-dir work/r2v \
   --assembly GRCh38

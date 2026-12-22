@@ -79,7 +79,7 @@ Each generation produces a JSON review log:
 ## Command-Line Reference
 
 ```bash
-python skills/infographics/scripts/generate_infographic.py [OPTIONS] PROMPT
+python skills/infographics/scripts/infographics/generate_infographic.py [OPTIONS] PROMPT
 
 Arguments:
   PROMPT                    Description of the infographic content
@@ -100,7 +100,7 @@ Options:
 ### List All Options
 
 ```bash
-python skills/infographics/scripts/generate_infographic.py --list-options
+python skills/infographics/scripts/infographics/generate_infographic.py --list-options
 ```
 
 ---

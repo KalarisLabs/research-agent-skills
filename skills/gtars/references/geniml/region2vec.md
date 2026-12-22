@@ -147,7 +147,7 @@ Suggested run record:
 Generate a bounded plan first:
 
 ```bash
-python skills/geniml/scripts/embedding_plan.py \
+python skills/geniml/scripts/geniml/embedding_plan.py \
   --mode region2vec \
   --data work/tokens.parquet \
   --universe refs/universe.bed \
@@ -186,10 +186,10 @@ Do not overwrite an existing bundle without preserving its prior manifest.
 Inspect without deserialization:
 
 ```bash
-python skills/geniml/scripts/model_artifact_inspector.py \
+python skills/geniml/scripts/geniml/model_artifact_inspector.py \
   --model-dir models/region2vec
 
-python skills/geniml/scripts/tokenizer_compatibility.py \
+python skills/geniml/scripts/geniml/tokenizer_compatibility.py \
   --model-dir models/region2vec \
   --universe refs/universe.bed \
   --assembly GRCh38

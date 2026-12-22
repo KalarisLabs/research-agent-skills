@@ -1,0 +1,75 @@
+---
+name: llm-observability
+description: 'Trace, evaluate and monitor LLM pipelines with Arize Phoenix (open source, self-hosted) or LangSmith (hosted). Use when debugging an LLM or RAG application with traces, running evaluations over a dataset, comparing prompt or model versions, or choosing between Phoenix and LangSmith. Covers the former phoenix-observability and langsmith-observability skills. Not for ML training-run metrics (use experiment-tracking), for building the application (use llm-app-frameworks) or for safety filtering (use llm-guardrails).'
+license: MIT
+compatibility: Python 3.10+; Phoenix runs locally or in Docker (no account); LangSmith needs an account, API key and network; pin per references/facts.yaml.
+metadata:
+  version: '1.0'
+  category: ml-inference-and-ops
+  maintainer: Kalaris Labs
+  last-reviewed: '2026-12-22'
+  review-interval-days: '90'
+  status: active
+  tags: LLM observability, tracing, evaluation, Phoenix, LangSmith, OpenTelemetry
+---
+
+# LLM Observability
+
+Traces contain prompts and outputs. Decide where that data may go before you turn tracing on.
+
+## When to use / when not
+- You need to see what an LLM pipeline did (spans, retrieved context, latency, cost) or score outputs on a dataset.
+- Not for training-run curves (`experiment-tracking`) or guard filtering (`llm-guardrails`).
+
+## Which tool
+| Situation | Tool | Read |
+|---|---|---|
+| Local or self-hosted, open source, OpenTelemetry-based, no account | Phoenix | `references/phoenix-observability.md` (+ `phoenix-observability/advanced-usage.md`, `troubleshooting.md`) |
+| Hosted platform, team datasets and evals, LangChain-centric projects | LangSmith | `references/langsmith-observability.md` (+ `langsmith-observability/advanced-usage.md`, `troubleshooting.md`) |
+
+Default: Phoenix (data stays local).
+
+## Rules
+- MUST get consent before sending prompts, documents or outputs to a hosted service; participant, patient or unpublished data stays on local Phoenix.
+- MUST NOT put API keys in code; use environment variables set by the user.
+- MUST define the evaluation criteria and a labelled sample before reading scores; LLM-as-judge scores are `unverified` until compared with human labels on at least 20 items.
+- Versions per `references/facts.yaml` (verified 2026-12-22); API names change, so check `python -c "import <pkg>; help(<pkg>)"` before writing calls. If a lookup fails, write `[UNVERIFIED: reason]` and keep going.
+
+## Procedure
+1. Ask: framework used by the app, where traces may be stored, what to evaluate.
+2. Choose the tool; read its reference and `references/facts.yaml`.
+3. Install pinned (`uv pip install <pkg>`); start Phoenix locally or set the LangSmith environment variables.
+4. Instrument the app with the reference's minimal setup; run 3 requests.
+5. Confirm traces appear; add evaluations on a small labelled dataset.
+6. Run the gate.
+
+## Verification gate
+The 3 test requests each appear as a trace with input, output, latency and (for RAG) retrieved context; the evaluation run completes on the labelled sample and the judge agrees with human labels on at least 80% of 20 items, or the disagreement is reported. Max 2 fix loops, then report.
+
+## Output contract
+```
+tool+version | storage location | traces seen x/3 | eval criteria | judge-human agreement (n=20) | cost/latency findings
+Not checked: production load, retention and access policy
+```
+
+## Stop and escalate
+| Situation | Action |
+|---|---|
+| Sensitive data and hosted tracing requested | Stop; ask; use local Phoenix. |
+| No traces appear | Check endpoint/env vars from the troubleshooting file; do not claim instrumentation works. |
+| Judge disagrees with humans often | Report; do not use its scores to rank models. |
+
+## Worked example
+Input: "See why my RAG answers cite the wrong paper." Local Phoenix, instrument retrieval, inspect 5 traces, find that retrieved chunks lack the paper, report with trace ids.
+Unverified case: "Is the LLM judge accurate?" Answer: unknown until compared against human labels.
+
+## Known traps
+- Auto-instrumentation can record full prompts including secrets; review what is captured.
+- Trace sampling can hide rare failures.
+
+## Related skills
+| Skill | Switch when |
+|---|---|
+| experiment-tracking | tracking training runs |
+| llm-guardrails | blocking unsafe inputs/outputs |
+| llm-app-frameworks | building the pipeline being traced |

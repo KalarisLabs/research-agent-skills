@@ -43,7 +43,7 @@ held-out patient contribute to coverage, the resulting vocabulary leaks test
 feature prevalence.
 
 ```bash
-python skills/geniml/scripts/corpus_auditor.py \
+python skills/geniml/scripts/geniml/corpus_auditor.py \
   --manifest data/train_manifest.tsv \
   --group-column patient_id \
   --split-column split \
@@ -82,7 +82,7 @@ The bundled planner validates local inputs and emits the Geniml stage, but
 intentionally marks coverage generation as an external prerequisite:
 
 ```bash
-python skills/geniml/scripts/consensus_plan.py \
+python skills/geniml/scripts/geniml/consensus_plan.py \
   --manifest data/train_manifest.tsv \
   --chrom-sizes refs/GRCh38.chrom.sizes \
   --assembly GRCh38 \

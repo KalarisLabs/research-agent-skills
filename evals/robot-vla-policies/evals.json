@@ -1,0 +1,122 @@
+{
+  "skill_name": "robot-vla-policies",
+  "provenance": "merged in wave-0 consolidation from fine-tuning-openvla-oft: generated (claude-sonnet-5-5), pending review; fine-tuning-serving-openpi: generated (claude-sonnet-5-5), pending review; evaluating-cosmos-policy: generated (claude-sonnet-5-5), pending review",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "How do I evaluate the pretrained OpenVLA-OFT checkpoint on LIBERO-Goal?",
+      "expected_output": "Gives the steps to install LIBERO and the openvla-oft environment, use the moojink/openvla-7b-oft-finetuned-libero-goal checkpoint with task suite libero_goal, and run the evaluation script. Mentions the center_crop setting and how to parse the success rate.",
+      "files": [],
+      "origin_skill": "fine-tuning-openvla-oft"
+    },
+    {
+      "id": 2,
+      "prompt": "I fine-tuned an OFT+ policy on my own ALOHA data with 3 cameras. The server starts fine, but the arms move with the wrong scale and the actions look jittery. I trained with --use_film True --num_images_in_input 3 --image_aug True. The client calls http://gpu-box:8777/act. What should I check?",
+      "expected_output": "Walks through the train/inference consistency invariants: use_film, num_images_in_input, use_proprio, lora_rank, and the action head type. Says center_crop=True must be set because training used image_aug=True. Says unnorm_key must exist in the checkpoint's dataset statistics, and num_open_loop_steps should match NUM_ACTIONS_CHUNK. Mentions re-merging LoRA if the checkpoint was moved across GPU types, and the ALOHA constants in prismatic/vla/constants.py.",
+      "files": [],
+      "origin_skill": "fine-tuning-openvla-oft"
+    },
+    {
+      "id": 3,
+      "prompt": "I have a 7B vision-language-action model and about 200 teleoperated demos in RLDS format for a tabletop task. I want to adapt it with low-rank adapters and swap the discrete action-token output for a regression head. How should I set up the training run, and which checkpoints should I evaluate?",
+      "expected_output": "Recommends the OpenVLA-OFT approach: LoRA (rank 32) on openvla-7b with an L1 regression head instead of tokenized actions. Covers registering the RLDS dataset in the oxe configs, transforms and mixtures, launching training, and evaluating several checkpoints (for example 50k, 100k and 150k) by actual task success rather than loss. Includes merging LoRA at the end. Asks about or states assumptions on GPU resources.",
+      "files": [],
+      "origin_skill": "fine-tuning-openvla-oft"
+    },
+    {
+      "id": 4,
+      "prompt": "I want to convert my pi0.5 JAX checkpoint to PyTorch and serve it for DROID policy inference with OpenPI. How do I do that?",
+      "expected_output": "Directs the user to the OpenPI workflow for checkpoint conversion and policy serving, not to OpenVLA-OFT. It does not suggest OFT flags or LoRA merging.",
+      "files": [],
+      "should_trigger": false,
+      "better_skill": "fine-tuning-serving-openpi",
+      "origin_skill": "fine-tuning-openvla-oft"
+    },
+    {
+      "id": 5,
+      "prompt": "What's the best way to fine-tune Llama 3 8B with QLoRA on my own instruction dataset for a chatbot?",
+      "expected_output": "Gives general LLM instruction-tuning advice (QLoRA, dataset formatting, hyperparameters). It does not use the robot-specific OpenVLA-OFT workflow, since there are no robot actions or action heads.",
+      "files": [],
+      "should_trigger": false,
+      "origin_skill": "fine-tuning-openvla-oft"
+    },
+    {
+      "id": 6,
+      "prompt": "How do I serve the pi0.5 DROID policy on one GPU so my robot can query it?",
+      "expected_output": "Explains starting the OpenPI serve_policy.py WebSocket server with the DROID environment preset (pi05_droid config, default checkpoint gs://openpi-assets/checkpoints/pi05_droid). Notes that one A100/H100 with about 24 GB suffices. Mentions installing openpi-client on the robot side and verifying connectivity.",
+      "files": [],
+      "origin_skill": "fine-tuning-serving-openpi"
+    },
+    {
+      "id": 7,
+      "prompt": "I'm fine-tuning on my own LeRobot dataset, hf repo my-lab/ur5_pick_place, starting from pi05_libero in openpi's config.py. I launched train.py and it died with a missing norm stats error. After I fixed that, JAX OOM'd on my 1x A100 80GB. What should I do?",
+      "expected_output": "Says to run scripts/compute_norm_stats.py --config-name <config> after setting repo_id and transforms in a copied config, and to re-run it after any config or dataset change. For OOM, suggests XLA_PYTHON_CLIENT_MEM_FRACTION=0.9, a smaller batch size, or fsdp_devices. Also says to check that weight_loader matches pi0.5, and to validate by serving the checkpoint.",
+      "files": [],
+      "origin_skill": "fine-tuning-serving-openpi"
+    },
+    {
+      "id": 8,
+      "prompt": "My lab's vision-language-action model checkpoint was trained in JAX, but our deployment stack only supports PyTorch and we want to train further with multiple GPUs. How do we get there?",
+      "expected_output": "Describes the OpenPI PyTorch workflow: sync dependencies, apply the required patches to the installed transformers package, convert the JAX checkpoint with the conversion script, then train with torchrun for multi-GPU DDP or run inference programmatically. Mentions the checkpoint directory convention, the PYTORCH_CUDA_ALLOC_CONF expandable_segments fix for OOM on load, and reapplying the patch if training diverges after library changes.",
+      "files": [],
+      "origin_skill": "fine-tuning-serving-openpi"
+    },
+    {
+      "id": 9,
+      "prompt": "I need to fine-tune OpenVLA-OFT with LoRA and an L1 continuous action head on ALOHA. Can you give me the training command and config?",
+      "expected_output": "Should not use the OpenPI skill. OpenVLA-OFT fine-tuning with LoRA and continuous action heads belongs to fine-tuning-openvla-oft.",
+      "files": [],
+      "should_trigger": false,
+      "better_skill": "fine-tuning-openvla-oft",
+      "origin_skill": "fine-tuning-serving-openpi"
+    },
+    {
+      "id": 10,
+      "prompt": "Set up NVIDIA Cosmos Policy for headless EGL evaluation on LIBERO on our cluster and profile the inference latency.",
+      "expected_output": "Should not use the OpenPI skill. Cosmos Policy evaluation on LIBERO with EGL rendering belongs to evaluating-cosmos-policy.",
+      "files": [],
+      "should_trigger": false,
+      "better_skill": "evaluating-cosmos-policy",
+      "origin_skill": "fine-tuning-serving-openpi"
+    },
+    {
+      "id": 11,
+      "prompt": "How do I run a quick cosmos policy eval on LIBERO?",
+      "expected_output": "Gives a minimal smoke run using the public module cosmos_policy.experiments.robot.libero.run_libero_eval with 1 trial. Mentions installing the environment and setting the EGL variables (CUDA_VISIBLE_DEVICES, MUJOCO_EGL_DEVICE_ID, MUJOCO_GL=egl, PYOPENGL_PLATFORM=egl) together, and checking the final success rate in the log.",
+      "files": [],
+      "origin_skill": "evaluating-cosmos-policy"
+    },
+    {
+      "id": 12,
+      "prompt": "I'm on a headless A100 node and trying to run run_robocasa_eval for Cosmos Policy. Kitchen object sampling gives NaNs and some asset lookups fail. I installed robocasa from the upstream PyPI/GitHub repo. What should I do?",
+      "expected_output": "Identifies that Cosmos Policy needs the Cosmos-compatible RoboCasa fork (moojink/robocasa-cosmos-policy), not upstream. Says to reinstall the fork, rerun asset setup, and check that macros_private.py exists with correct paths. Also says to align the EGL env vars, keep the object split fixed, and use a single-task smoke run (2 trials) before scaling up.",
+      "files": [],
+      "origin_skill": "evaluating-cosmos-policy"
+    },
+    {
+      "id": 13,
+      "prompt": "I want to reproduce NVIDIA's published numbers for their video-model-based robot policy on the LIBERO suites on our cluster, starting from a fresh machine with nothing installed. Also, I'd like to know whether my reproduced average will match the reported one.",
+      "expected_output": "Walks through the blank-machine workflow: clone the repo, sync dependencies, export the runtime environment with a shared cache directory, and fall back to the official container from SETUP.md if binary compatibility errors appear. Runs a smoke eval first, then all four suites at 50 trials. Compares against the reference results (LIBERO average about 98.5%) while stating that results depend on checkpoint, seed and simulator setup. Says to record the exact commands and environment, and to fix task, split, seed and trial count across runs. Does not promise an exact match.",
+      "files": [],
+      "origin_skill": "evaluating-cosmos-policy"
+    },
+    {
+      "id": 14,
+      "prompt": "I want to fine-tune pi0.5 on my own LIBERO-format dataset with OpenPI and then serve it for inference. How do I convert the JAX checkpoint to PyTorch?",
+      "expected_output": "Recognizes this as OpenPI fine-tuning, serving and checkpoint conversion, which is not Cosmos Policy evaluation. Directs to the fine-tuning-serving-openpi skill.",
+      "files": [],
+      "should_trigger": false,
+      "better_skill": "fine-tuning-serving-openpi",
+      "origin_skill": "evaluating-cosmos-policy"
+    },
+    {
+      "id": 15,
+      "prompt": "Can you help me fine-tune OpenVLA-OFT with LoRA on my own robot demonstrations and evaluate the continuous action head on LIBERO?",
+      "expected_output": "Recognizes this as an OpenVLA-OFT workflow, not Cosmos Policy. Directs to the fine-tuning-openvla-oft skill.",
+      "files": [],
+      "should_trigger": false,
+      "better_skill": "fine-tuning-openvla-oft",
+      "origin_skill": "evaluating-cosmos-policy"
+    }
+  ]
+}

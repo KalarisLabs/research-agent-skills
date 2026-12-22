@@ -187,24 +187,24 @@ import swanlab
 
 # Image
 image = np.random.randint(0, 255, (224, 224, 3), dtype=np.uint8)
-swanlab.log({"examples/experiment-tracking-swanlab/image": swanlab.Image(image, caption="Augmented sample")})
+swanlab.log({"examples/image": swanlab.Image(image, caption="Augmented sample")})
 
 # Audio
 wave = np.sin(np.linspace(0, 8 * np.pi, 16000)).astype("float32")
-swanlab.log({"examples/experiment-tracking-swanlab/audio": swanlab.Audio(wave, sample_rate=16000)})
+swanlab.log({"examples/audio": swanlab.Audio(wave, sample_rate=16000)})
 
 # Text
-swanlab.log({"examples/experiment-tracking-swanlab/text": swanlab.Text("Training notes for this run.")})
+swanlab.log({"examples/text": swanlab.Text("Training notes for this run.")})
 
 # GIF video
-swanlab.log({"examples/experiment-tracking-swanlab/video": swanlab.Video("predictions.gif", caption="Validation rollout")})
+swanlab.log({"examples/video": swanlab.Video("predictions.gif", caption="Validation rollout")})
 
 # Point cloud
 points = np.random.rand(128, 3).astype("float32")
-swanlab.log({"examples/experiment-tracking-swanlab/point_cloud": swanlab.Object3D(points, caption="Point cloud sample")})
+swanlab.log({"examples/point_cloud": swanlab.Object3D(points, caption="Point cloud sample")})
 
 # Molecule
-swanlab.log({"examples/experiment-tracking-swanlab/molecule": swanlab.Molecule.from_smiles("CCO", caption="Ethanol")})
+swanlab.log({"examples/molecule": swanlab.Molecule.from_smiles("CCO", caption="Ethanol")})
 ```
 
 ```python

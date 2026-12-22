@@ -383,4 +383,4 @@ Example: `32 × 8 = 256 × 1`
 
 - GitHub Issues: https://github.com/THUDM/slime/issues
 - Documentation: https://thudm.github.io/slime/
-- Examples: `examples/slime-rl-training/` directory
+- Examples: `examples/` directory

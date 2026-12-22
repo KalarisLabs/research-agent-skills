@@ -47,7 +47,7 @@ A Fictiv quote is only as good as its configuration. Before you touch the UI, ma
 Run the checker before uploading:
 
 ```bash
-python3 <skill>/scripts/check_cad_file.py part1.step part2.sldprt --process cnc
+python3 <skill>/scripts/fictiv/check_cad_file.py part1.step part2.sldprt --process cnc
 ```
 
 It flags problems that block the upload or silently cost money:

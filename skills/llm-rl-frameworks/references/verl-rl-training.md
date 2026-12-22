@@ -346,7 +346,7 @@ pip install vllm>=0.8.5,<=0.12.0
 
 ### Multi-Turn Tool Calling
 
-See references/verl-rl-training/multi-turn.md for agentic workflows with tool use.
+See references/multi-turn.md for agentic workflows with tool use.
 
 ### Vision-Language Models
 
