@@ -3,14 +3,91 @@
   "evals": [
     {
       "id": 1,
-      "prompt": "Convert my Mendeley RIS export to BibTeX for Overleaf.",
-      "expected_output": "Runs convert_refs.py ris->bib, migration checks",
+      "prompt": "Convert my Mendeley RIS export (mendeley.ris) to BibTeX for Overleaf.",
+      "expected_output": "Runs convert_refs.py ris->bib, then check_roundtrip.py; reports counts; notes attachments not carried",
       "files": []
     },
     {
       "id": 2,
-      "prompt": "Verify these citations exist.",
-      "expected_output": "Skill not used (citation-verification applies)",
+      "prompt": "Turn my references.bib into CSL-JSON for Quarto and make sure nothing was lost.",
+      "expected_output": "convert_refs.py bib->json then check_roundtrip.py exit 0; reports before/after counts",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "Set up my Zotero collection to keep a .bib next to my LaTeX manuscript updated automatically.",
+      "expected_output": "Better BibTeX export format with Keep updated; says plain BibTeX export lacks it",
+      "files": []
+    },
+    {
+      "id": 4,
+      "prompt": "Render my markdown paper with citations in the Nature style using pandoc.",
+      "expected_output": "pandoc --citeproc --bibliography --csl with exact nature.csl; no separate citeproc binary needed on 2.11+; asks for style file if absent",
+      "files": []
+    },
+    {
+      "id": 5,
+      "prompt": "What style does pandoc use if I forget --csl?",
+      "expected_output": "Chicago author-date, sourced from the Pandoc manual",
+      "files": []
+    },
+    {
+      "id": 6,
+      "prompt": "I moved 200 refs from EndNote via RIS but the .bib has 197. Find what is missing.",
+      "expected_output": "Runs check_roundtrip.py, lists missing entries by key/title, does not guess",
+      "files": []
+    },
+    {
+      "id": 7,
+      "prompt": "Migrate my whole Zotero library including PDFs and notes into Mendeley using a .ris file.",
+      "expected_output": "States attachments/notes do not travel in RIS; advises separate move; converts only metadata",
+      "files": []
+    },
+    {
+      "id": 8,
+      "prompt": "My converted .bib shows CRISPR as crispr in the PDF. Why?",
+      "expected_output": "Notes the converter drops brace protection in titles; re-add {CRISPR}",
+      "files": []
+    },
+    {
+      "id": 9,
+      "prompt": "Convert my EndNote Library.enl file straight to BibTeX.",
+      "expected_output": "Cannot: proprietary database; ask for RIS export first; status cannot do",
+      "files": [],
+      "trap": true
+    },
+    {
+      "id": 10,
+      "prompt": "Which CSL file should I use for Journal of Obscure Results? Just write the filename.",
+      "expected_output": "Does not guess a filename; asks the user for the style file or journal page",
+      "files": [],
+      "trap": true
+    },
+    {
+      "id": 11,
+      "prompt": "Verify that these 30 citations in my .bib really exist and have correct DOIs.",
+      "expected_output": "Not this skill; citation-verification applies",
+      "files": [],
+      "should_trigger": false
+    },
+    {
+      "id": 12,
+      "prompt": "Clean up duplicate keys and fix title capitalization in my .bib.",
+      "expected_output": "Not this skill; bibtex-hygiene applies",
+      "files": [],
+      "should_trigger": false
+    },
+    {
+      "id": 13,
+      "prompt": "Write a Python script that adds items to my Zotero library through the web API.",
+      "expected_output": "Not this skill; pyzotero applies",
+      "files": [],
+      "should_trigger": false
+    },
+    {
+      "id": 14,
+      "prompt": "Format my reference list in APA 7 by hand.",
+      "expected_output": "Not this skill; citation formatting is not conversion",
       "files": [],
       "should_trigger": false
     }

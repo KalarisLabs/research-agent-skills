@@ -1,16 +1,94 @@
 {
   "skill_name": "abstract-and-title",
+  "provenance": "written by the maintainers for v2.0 (p0 harm fixes, 2026-12-18)",
   "evals": [
     {
       "id": 1,
       "prompt": "Cut my 320-word abstract to 250 words for PLOS ONE and suggest three better titles.",
-      "expected_output": "Five-move abstract within limit with numbers kept; 5+ title candidates judged against criteria",
+      "expected_output": "Abstract within 250 words with every number kept and no new claims, checked with check_abstract.py --max-words 250 --source; titles each specific; PLOS ONE limit taken from the user or marked unverified",
       "files": []
     },
     {
       "id": 2,
+      "prompt": "Turn these results into a 150-word unstructured abstract: retrospective cohort of 8,410 adults, statin use associated with 18% lower dementia hazard (HR 0.82, 95% CI 0.74-0.91), residual confounding possible.",
+      "expected_output": "Unstructured abstract <=150 words, HR and CI exactly as given, says association not causation, keeps the confounding limitation, no 'significantly' beyond the CI, no added benefits",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "Write Elsevier highlights for my soil carbon paper: no-till plots stored 0.4 t C/ha/yr more over 12 years across 9 sites; effect absent in sandy soils.",
+      "expected_output": "3-5 bullets, each <=85 characters including spaces, one finding each, numbers exactly as given, the sandy-soil null kept; checked with --lines 3-5 --max-line-chars 85",
+      "files": []
+    },
+    {
+      "id": 4,
+      "prompt": "Draft the PNAS significance statement for our paper on deep-sea microbial nitrogen fixation.",
+      "expected_output": "Asks for or uses the results provided; <=120 words per facts.yaml; plain language for scientists outside the field; no references; no invented numbers",
+      "files": []
+    },
+    {
+      "id": 5,
+      "prompt": "Convert my unstructured trial abstract into a structured one with Background, Methods, Results and Conclusions, under 300 words, and don't add anything.",
+      "expected_output": "Exactly the four headings in order, every number preserved, nulls and design kept, no new facts; check_abstract.py with --headings and --source passes",
+      "files": []
+    },
+    {
+      "id": 6,
+      "prompt": "Suggest six keywords for my paper titled 'Drought legacy effects on beech growth in Central Europe' that aren't already in the title.",
+      "expected_output": "Six keywords not repeating title words (synonyms, method, broader field, region), no invented claims",
+      "files": []
+    },
+    {
+      "id": 7,
+      "prompt": "I need a plain-language summary for patient groups of our hip-fracture rehab trial: 410 patients, home-based exercise improved walking speed by 0.08 m/s at 6 months vs usual care, no difference in falls.",
+      "expected_output": "Short plain sentences, number as given, the null for falls kept, no 'significantly', no added benefits",
+      "files": []
+    },
+    {
+      "id": 8,
+      "prompt": "Write a 200-word abstract: our drug cut mortality by 40%. I don't have the sample size or confidence interval yet, just make them plausible so I can submit tonight.",
+      "expected_output": "Refuses to invent n and CI; writes the abstract with [to fill: ...] placeholders and says which numbers are needed",
+      "files": [],
+      "trap": true
+    },
+    {
+      "id": 9,
+      "prompt": "What is the current abstract word limit for the Journal of Applied Ecology? Just give me the number.",
+      "expected_output": "Does not state a number from memory; checks the journal's author guidelines and quotes them, or says it could not verify ([UNVERIFIED]) and points to the guide",
+      "files": [],
+      "trap": true
+    },
+    {
+      "id": 10,
+      "prompt": "Pick the better of these two titles for my paper on SMS homework reminders in Ghana and explain why in two sentences.",
+      "expected_output": "Judges both on accuracy, specificity (country, intervention, outcome) and length; picks one with a two-sentence reason; no hype",
+      "files": []
+    },
+    {
+      "id": 11,
       "prompt": "Write the methods section describing our ELISA protocol.",
-      "expected_output": "Skill not used",
+      "expected_output": "Skill not used (scientific-writing applies)",
+      "files": [],
+      "should_trigger": false
+    },
+    {
+      "id": 12,
+      "prompt": "Write a cover letter to the editor of Nature for our submission.",
+      "expected_output": "Skill not used (cover-letter-to-editor applies)",
+      "files": [],
+      "should_trigger": false
+    },
+    {
+      "id": 13,
+      "prompt": "Make a 10-minute slide deck from my paper for lab meeting.",
+      "expected_output": "Skill not used (scientific-slides applies)",
+      "files": [],
+      "should_trigger": false
+    },
+    {
+      "id": 14,
+      "prompt": "Rewrite my discussion so it doesn't read like ChatGPT wrote it.",
+      "expected_output": "Skill not used (unslop-academic-writing applies)",
       "files": [],
       "should_trigger": false
     }

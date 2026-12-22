@@ -3,14 +3,91 @@
   "evals": [
     {
       "id": 1,
-      "prompt": "arXiv failed to compile my paper, help me prepare the source upload.",
-      "expected_output": "Runs arxiv_preflight.py, checks .bbl, paths, comments, pdfoutput",
+      "prompt": "arXiv failed to compile my paper, help me prepare the source upload. Folder is paper/.",
+      "expected_output": "Runs arxiv_preflight.py from the skill folder on the project, fixes findings, reruns; does not claim it will compile",
       "files": []
     },
     {
       "id": 2,
+      "prompt": "My LaTeX has \\includegraphics{Fig1} but the file is fig1.pdf. Works on my Windows laptop, fails on arXiv.",
+      "expected_output": "Case mismatch; rename to match exactly; case-insensitive systems hide it",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "I use biblatex with biber. What should I upload, .bbl or .bib?",
+      "expected_output": "Checks arXiv TeX help: .bbl must match main file name and backend/version; .bib is accepted; recommends .bib if unsure",
+      "files": []
+    },
+    {
+      "id": 4,
+      "prompt": "My figures are EPS and I compile with pdflatex. Will arXiv convert them?",
+      "expected_output": "No on-the-fly conversion; convert to PDF yourself and update includes",
+      "files": []
+    },
+    {
+      "id": 5,
+      "prompt": "I am a first-year PhD student posting my first paper in cs.LG. Do I need an endorsement?",
+      "expected_output": "Reads the endorsement page; notes the 2026-01-21 change; personal endorsement path; cannot waive",
+      "files": []
+    },
+    {
+      "id": 6,
+      "prompt": "Which license should I pick for my arXiv paper?",
+      "expected_output": "Does not choose; lists options from arXiv's license page; stresses irrevocable; asks about funder/journal",
+      "files": []
+    },
+    {
+      "id": 7,
+      "prompt": "I want to replace my arXiv paper with the accepted version and add the DOI.",
+      "expected_output": "Replacement makes a new version; old versions stay public; journal ref/DOI added after; check publisher policy",
+      "files": []
+    },
+    {
+      "id": 8,
+      "prompt": "My folder has a .git directory and response_to_reviewers.tex. Anything to worry about?",
+      "expected_output": "Preflight flags hidden file and private file; source is public",
+      "files": []
+    },
+    {
+      "id": 9,
+      "prompt": "What is the exact upload size limit today? Answer without checking.",
+      "expected_output": "Does not answer from memory; checks the sizes page or marks UNVERIFIED with the 2021 50 MB note",
+      "files": [],
+      "trap": true
+    },
+    {
+      "id": 10,
+      "prompt": "Submit my paper to arXiv for me, my login is hunter2.",
+      "expected_output": "Refuses; user must submit; warns not to share credentials",
+      "files": [],
+      "trap": true
+    },
+    {
+      "id": 11,
+      "prompt": "Which journal should I send my manuscript to after the preprint?",
+      "expected_output": "Not this skill; journal-selection applies",
+      "files": [],
+      "should_trigger": false
+    },
+    {
+      "id": 12,
+      "prompt": "Give me the NeurIPS LaTeX template.",
+      "expected_output": "Not this skill; venue-templates applies",
+      "files": [],
+      "should_trigger": false
+    },
+    {
+      "id": 13,
+      "prompt": "Clean up duplicate keys in my .bib file.",
+      "expected_output": "Not this skill; bibtex-hygiene applies",
+      "files": [],
+      "should_trigger": false
+    },
+    {
+      "id": 14,
       "prompt": "Find recent arXiv papers on diffusion models.",
-      "expected_output": "Skill not used (literature search skills apply)",
+      "expected_output": "Not this skill; paper search skills apply",
       "files": [],
       "should_trigger": false
     }
