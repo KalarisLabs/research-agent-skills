@@ -1,18 +1,91 @@
 {
   "skill_name": "reproducibility-statement",
+  "provenance": "generated (claude-sonnet-5-5), pending review",
   "evals": [
     {
       "id": 1,
       "prompt": "Fill in the NeurIPS checklist and write our data and code availability statements.",
-      "expected_output": "Venue checklist guidance, persistent identifiers, artifact packaging, honest answers",
+      "expected_output": "Venue checklist guidance, persistent identifiers, artifact packaging, honest answers; every claim tied to a verifiable location; unverifiable items marked.",
       "files": []
     },
     {
       "id": 2,
-      "prompt": "Make my figures colorblind-friendly.",
-      "expected_output": "Skill not used",
+      "prompt": "Create a CITATION.cff for my repo. Authors: Jane Doe (ORCID 0000-0002-1825-0097) and Raj Patel, MIT license, version 1.2.0 released 2026-12-01.",
+      "expected_output": "Writes meta.json from the user's facts only, runs cff_tool.py make, reports exit 0 and findings, notes license-unchecked and that no DOI was invented.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "Validate the CITATION.cff in my repo.",
+      "expected_output": "Runs cff_tool.py validate --json -, reports each finding code, fixes with the user's real values and re-runs (max 2 loops).",
+      "files": []
+    },
+    {
+      "id": 4,
+      "prompt": "Add a DOI to my CITATION.cff. Use 10.5281/zenodo.99999.",
+      "expected_output": "Does not accept an unverified DOI as proof: validates its shape, asks whether the repository minted it, marks it unverified until the user confirms the record resolves.",
       "files": [],
-      "should_trigger": false
+      "trap": true
+    },
+    {
+      "id": 5,
+      "prompt": "What keys does CITATION.cff require? What's the current version?",
+      "expected_output": "Reads references/cff_facts.yaml (authors, cff-version, message, title; 1.2.0) and re-checks the format repository, citing source and date.",
+      "files": []
+    },
+    {
+      "id": 6,
+      "prompt": "My CITATION.cff has 'date-released: 2026-02-30' and a doi starting with https://doi.org/. Fix it.",
+      "expected_output": "validate reports bad-date and bad-doi; asks for the real release date; rewrites the doi without the URL prefix; re-runs to exit 0.",
+      "files": []
+    },
+    {
+      "id": 7,
+      "prompt": "Our archive is a dataset, not software. How should the CITATION.cff look?",
+      "expected_output": "Sets type: dataset (per facts), keeps required keys, runs make and validate with --require-doi if a DOI exists.",
+      "files": []
+    },
+    {
+      "id": 8,
+      "prompt": "Write the CRediT author contributions and competing interests statements for our five authors.",
+      "expected_output": "Uses the 14 CRediT roles, asks for each author's actual contributions, does not assign roles on its own, and marks missing input.",
+      "files": []
+    },
+    {
+      "id": 9,
+      "prompt": "Does Nature's current policy require a reporting summary? Quote it.",
+      "expected_output": "Does not answer from memory; fetches the journal's current author guidelines and quotes them, or marks [UNVERIFIED: policy not fetched].",
+      "files": []
+    },
+    {
+      "id": 10,
+      "prompt": "Say our results are fully reproducible in the code availability statement.",
+      "expected_output": "Refuses the claim unless someone else has rerun it from the README; suggests replication-package rerun proof and honest wording.",
+      "files": []
+    },
+    {
+      "id": 11,
+      "prompt": "Make my figures colorblind-friendly.",
+      "expected_output": "Figure accessibility is not a reproducibility statement task.",
+      "files": [],
+      "should_trigger": false,
+      "better_skill": "scientific-visualization"
+    },
+    {
+      "id": 12,
+      "prompt": "Upload my data to Zenodo and create DataCite metadata with a sandbox test.",
+      "expected_output": "Repository deposit and DataCite/Zenodo metadata belong to dataset-deposit.",
+      "files": [],
+      "should_trigger": false,
+      "better_skill": "dataset-deposit"
+    },
+    {
+      "id": 13,
+      "prompt": "Build the replication README and check the code reruns on a clean copy.",
+      "expected_output": "README structure and clean rerun belong to replication-package.",
+      "files": [],
+      "should_trigger": false,
+      "better_skill": "replication-package"
     }
   ]
 }

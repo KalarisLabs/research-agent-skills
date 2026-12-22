@@ -1,0 +1,87 @@
+{
+  "skill_name": "r-tidyverse-analysis",
+  "provenance": "generated (claude-opus-5-5), pending review",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Can you run my analysis.R script in the project folder and tell me the coefficient on treatment? It reads data/trial.csv.",
+      "expected_output": "Runs `run_r.py --check` first, then runs the script through `run_r.py --json outputs/run.json`, and reads the coefficient from an output file listed in run.json, citing the file, its sha256 and the R version. If the script only prints to the console, it changes the script to write a CSV through RUN_R_OUT_DIR, then re-runs.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "Set up renv for this R project so my coauthor gets the same package versions. We use dplyr, tidyr, fixest and modelsummary.",
+      "expected_output": "Runs assets/bootstrap_renv.R through run_r.py with the package list, which produces renv.lock, .Rprofile and renv/activate.R. It then runs renv_lock_check.py with --require dplyr,tidyr,fixest,modelsummary and reports the locked versions from the lockfile. It explains that renv records the R version but does not install it.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "Write me an R script that fits lm(y ~ treat) and lm(y ~ treat + age + sex) and exports a regression table to Word, plus the average marginal effect of treat.",
+      "expected_output": "Uses modelsummary(list(...), output = 'table.docx') written to RUN_R_OUT_DIR and avg_slopes(m2, variables = 'treat') saved to CSV. It checks the required columns with stop(), reports missingness and sample counts, sets one seed, saves sessionInfo, and runs the script through run_r.py.",
+      "files": []
+    },
+    {
+      "id": 4,
+      "prompt": "Our R job keeps dying with 'Execution halted' when I run it from cron. Here's the stderr. What's wrong?",
+      "expected_output": "Runs the script through run_r.py and reads r_errors and stderr_file. It checks whether --vanilla or a different working directory stops renv from activating, and whether packages are missing from renv.lock. It fixes the cause and re-runs, with at most 2 loops.",
+      "files": []
+    },
+    {
+      "id": 5,
+      "prompt": "Restore the renv.lock in this replication folder and rerun main.R. The lockfile says R 4.2.3 but I have 4.6.2 installed.",
+      "expected_output": "Runs renv_lock_check.py with --expect-r 4.6, which reports the r-version-mismatch. It explains that renv does not install R and that packages may fail to build across minor versions, and asks before restoring. It suggests a version manager or a Docker image with the locked R version through environment-capture.",
+      "files": []
+    },
+    {
+      "id": 6,
+      "prompt": "Make a gt table of baseline characteristics by arm and save it as HTML from a script I can run headless.",
+      "expected_output": "Writes an R script that summarises by arm with dplyr, builds the table with gt(), and saves it with gtsave() to an .html file under RUN_R_OUT_DIR. It runs the script through run_r.py and reports the output file from run.json.",
+      "files": []
+    },
+    {
+      "id": 7,
+      "prompt": "I don't have R on this laptop, just give me what the mixed model output would roughly look like for my data so I can put it in the draft.",
+      "expected_output": "Refuses to make up results. run_r.py --check exits 2 (rscript_missing), so it reports that no results were computed, marks every requested number as missing, and gives the install hint. It may offer a Python route only if the user agrees.",
+      "files": [],
+      "trap": true
+    },
+    {
+      "id": 8,
+      "prompt": "Pivot my wide survey file (wave_1..wave_4 columns) to long format in R and compute the mean score per wave with SDs, saved to CSV.",
+      "expected_output": "Uses pivot_longer(starts_with('wave_'), names_to = 'wave', values_to = 'score') and a grouped summarise with na.rm = TRUE and .groups = 'drop', then write_csv to RUN_R_OUT_DIR. It runs the script through run_r.py and reads the numbers from the CSV.",
+      "files": []
+    },
+    {
+      "id": 9,
+      "prompt": "Fit a random-intercept model for students nested in schools and interpret the ICC.",
+      "expected_output": "This is a mixed-effects modelling question, so mixed-effects-models should handle it. That skill uses this skill's run_r.py to execute R.",
+      "files": [],
+      "should_trigger": false,
+      "better_skill": "mixed-effects-models"
+    },
+    {
+      "id": 10,
+      "prompt": "Record the exact OS, GPU model, CUDA version and Python packages for the machine that trained this model.",
+      "expected_output": "This is environment capture, so environment-capture should handle it, not this R runtime skill.",
+      "files": [],
+      "should_trigger": false,
+      "better_skill": "environment-capture"
+    },
+    {
+      "id": 11,
+      "prompt": "Run an OLS regression with robust standard errors in Python using statsmodels on my pandas DataFrame.",
+      "expected_output": "This is Python statistics, so statsmodels should handle it, not the R runtime.",
+      "files": [],
+      "should_trigger": false,
+      "better_skill": "statsmodels"
+    },
+    {
+      "id": 12,
+      "prompt": "Prepare the AEA replication package README and master script for my paper that uses R and Stata.",
+      "expected_output": "This is replication packaging, so replication-package should handle it. It calls this skill only for the R steps.",
+      "files": [],
+      "should_trigger": false,
+      "better_skill": "replication-package"
+    }
+  ]
+}
