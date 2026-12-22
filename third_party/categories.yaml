@@ -31,7 +31,7 @@ assign:
   ideation-and-design: [scientific-brainstorming, hypothesis-generation, hypogenic, experimental-design, statistical-power,
     consciousness-council, analytical-method-validation, uncertainty-and-units, iso-standards-readiness,
     relsa-severity-assessment, brainstorming-research-ideas, creative-thinking-for-research]
-  data-science-and-ml: [scikit-learn, scikit-survival, shap, umap-learn, statsmodels, statistical-analysis,
+  data-science-and-ml: [scikit-learn, scikit-survival, shap, umap-learn, statsmodels, statistical-analysis, meta-analysis,
     exploratory-data-analysis, pymc, polars, dask, vaex, zarr-python, networkx, sympy, matlab, transformers,
     pytorch-lightning, torch-geometric, stable-baselines3, pufferlib, timesfm-forecasting, aeon, simpy, pymoo,
     optimize-for-gpu, modal, get-available-resources, datalad, lamindb, hugging-science]
