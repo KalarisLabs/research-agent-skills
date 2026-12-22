@@ -11,6 +11,7 @@ sources:
     layout: flat            # skills/<name>/SKILL.md
     root: skills
     exclude:
+      vaex: "Deprecated in wave-0 consolidation: out-of-core DataFrames are covered by polars and dask"
       paperzilla: "Deprecated in wave-0 consolidation: single commercial recommender; use paper-lookup for paper search"
       pi-agent: "Deprecated in wave-0 consolidation: general coding harness, not a research skill"
       dhdna-profiler: "Deprecated in wave-0 consolidation: cognitive fingerprinting of authors has no validated research use and is an integrity risk"

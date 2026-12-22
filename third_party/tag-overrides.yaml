@@ -151,7 +151,6 @@ tags:
   umap-learn: UMAP, dimensionality reduction, embeddings, data visualization
   uncertainty-and-units: measurement uncertainty, units, GUM, metrology, physics
   usfiscaldata: US Treasury, fiscal data, economics, public finance, open data
-  vaex: big data, out-of-core DataFrames, HDF5, data analysis, Python
   venue-templates: journal templates, LaTeX templates, conference papers, academic formatting, posters
   waypoint-bio: microbiome, foundation models, metagenomics, benchmarks
   zarr-python: Zarr, chunked arrays, cloud storage, N-dimensional data, scientific data

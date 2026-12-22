@@ -16,3 +16,4 @@ deprecated:
   market-research-reports: business market sizing is outside the academic research scope
   paperzilla: single commercial recommender; use paper-lookup for paper search
   pi-agent: general coding harness, not a research skill
+  vaex: out-of-core DataFrames are covered by polars and dask

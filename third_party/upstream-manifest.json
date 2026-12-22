@@ -1968,14 +1968,6 @@
       "license": "MIT"
     },
     {
-      "name": "vaex",
-      "source": "upstream-a",
-      "path": "skills/vaex",
-      "category": "data-science-and-ml",
-      "rewrite_status": "imported",
-      "license": "MIT"
-    },
-    {
       "name": "venue-templates",
       "source": "upstream-a",
       "path": "skills/venue-templates",

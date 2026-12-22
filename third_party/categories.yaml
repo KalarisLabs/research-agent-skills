@@ -32,7 +32,7 @@ assign:
     consciousness-council, analytical-method-validation, uncertainty-and-units, iso-standards-readiness,
     relsa-severity-assessment, brainstorming-research-ideas, creative-thinking-for-research]
   data-science-and-ml: [scikit-learn, scikit-survival, shap, umap-learn, statsmodels, statistical-analysis,
-    exploratory-data-analysis, pymc, polars, dask, vaex, zarr-python, networkx, sympy, matlab, transformers,
+    exploratory-data-analysis, pymc, polars, dask, zarr-python, networkx, sympy, matlab, transformers,
     pytorch-lightning, torch-geometric, stable-baselines3, pufferlib, timesfm-forecasting, aeon, simpy, pymoo,
     optimize-for-gpu, modal, get-available-resources, datalad, lamindb, hugging-science]
   visualization-and-presentation: [matplotlib, seaborn, scientific-visualization, scientific-schematics, scientific-slides,
