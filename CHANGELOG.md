@@ -10,6 +10,10 @@ https://github.com/KalarisLabs/research-agent-skills/security/advisories.
 
 ## [Unreleased]
 
+### Changed
+- Consolidated the library from 283 to 222 skills (wave 0). Merged skills keep their content as `references/<former-skill>.md` (scripts under `scripts/<former-skill>/`). Thirteen existing skills absorbed duplicates and narrow neighbours (`modal`, `pytorch-lightning`, `geomaster`, `hypothesis-generation`, `peer-review`, `gtars`, `lab-hardware-cad`, `clinical-reports`, `llama-cpp`, `fine-tuning-with-trl`, `evaluating-llms-harness`, `generate-image`, `scientific-slides`), and 19 router skills replace tool families (`document-to-text`, `tokenizers`, `llm-serving`, `experiment-tracking`, `llm-compression`, `llm-rl-frameworks`, `vector-search`, `research-ideation`, `llm-app-frameworks`, `structured-llm-output`, `cloud-gpu-orchestration`, `llm-finetuning-frontends`, `llm-pretraining-at-scale`, `efficient-sequence-architectures`, `llm-guardrails`, `llm-observability`, `web-research-apis`, `vision-language-models`, `robot-vla-policies`). Old install names resolve through `third_party/aliases.yaml`.
+- Deprecated `market-research-reports`, `dhdna-profiler`, `autogpt-agents`, `pi-agent`, `paperzilla`, `vaex` and `audiocraft-audio-generation`.
+
 ### Security
 - Hardened the eight skills that failed their skills.sh partner audits: `autoresearch`, `literature-review`,
   `paperclip`, `nextflow`, `open-notebook`, `nemo-evaluator-sdk`, `paper-corpus-rag` and
