@@ -1,14 +1,4 @@
----
-name: pytorch-lightning-distributed
-description: High-level PyTorch framework with Trainer class, automatic distributed training (DDP/FSDP/DeepSpeed), callbacks system, and minimal boilerplate. Scales from laptop to supercomputer with same code. Use when you want clean training loops with built-in best practices.
-license: MIT
-metadata:
-  version: 1.0.0
-  category: ml-training
-  maintainer: Kalaris Labs
-  tags: PyTorch Lightning, Training Framework, Distributed Training, DDP, FSDP, DeepSpeed, High-Level API, Callbacks, Best Practices, Scalable
-  dependencies: lightning, torch, transformers
----
+<!-- Folded from the former `pytorch-lightning-distributed` skill. Paths below are relative to the skill root. -->
 
 # PyTorch Lightning - High-Level Training Framework
 
@@ -315,11 +305,11 @@ trainer = L.Trainer(accelerator='gpu', devices=1)
 
 ## Advanced topics
 
-**Callbacks**: See [references/callbacks.md](references/callbacks.md) for EarlyStopping, ModelCheckpoint, custom callbacks, and callback hooks.
+**Callbacks**: See [references/pytorch-lightning-distributed/callbacks.md](pytorch-lightning-distributed/callbacks.md) for EarlyStopping, ModelCheckpoint, custom callbacks, and callback hooks.
 
-**Distributed strategies**: See [references/distributed.md](references/distributed.md) for DDP, FSDP, DeepSpeed ZeRO integration, multi-node setup.
+**Distributed strategies**: See [references/pytorch-lightning-distributed/distributed.md](pytorch-lightning-distributed/distributed.md) for DDP, FSDP, DeepSpeed ZeRO integration, multi-node setup.
 
-**Hyperparameter tuning**: See [references/hyperparameter-tuning.md](references/hyperparameter-tuning.md) for integration with Optuna, Ray Tune, and WandB sweeps.
+**Hyperparameter tuning**: See [references/pytorch-lightning-distributed/hyperparameter-tuning.md](pytorch-lightning-distributed/hyperparameter-tuning.md) for integration with Optuna, Ray Tune, and WandB sweeps.
 
 ## Hardware requirements
 

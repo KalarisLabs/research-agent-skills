@@ -53,6 +53,7 @@ sources:
       0-autoresearch-skill: autoresearch
     # Folded into another skill (final name -> host); see third_party/aliases.yaml.
     merges:
+      pytorch-lightning-distributed: pytorch-lightning
       modal-serverless-gpu: modal
 
 # Skills whose SKILL.md exceeds the 500-line budget are allowed temporarily;

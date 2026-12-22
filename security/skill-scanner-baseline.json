@@ -58,7 +58,7 @@
     "prompt-guard|MDBLOCK_PYTHON_EVAL_EXEC|skill.md",
     "prompt-guard|PROMPT_INJECTION_IGNORE_INSTRUCTIONS|skill.md",
     "prompt-guard|PROMPT_INJECTION_UNRESTRICTED_MODE|skill.md",
-    "pytorch-lightning-distributed|MDBLOCK_PYTHON_EVAL_EXEC|references/distributed.md",
+    "pytorch-lightning|MDBLOCK_PYTHON_EVAL_EXEC|references/pytorch-lightning-distributed/distributed.md",
     "research-lookup|BEHAVIOR_CROSSFILE_ENV_VAR_EXFILTRATION|",
     "research-lookup|BEHAVIOR_CROSSFILE_EXFILTRATION_CHAIN|",
     "research-lookup|BEHAVIOR_ENV_VAR_EXFILTRATION|scripts/research_lookup.py",
