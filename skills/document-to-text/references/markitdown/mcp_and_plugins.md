@@ -122,7 +122,7 @@ List discovered plugins without enabling them:
 
 ```bash
 markitdown --list-plugins
-python scripts/inspect_installation.py
+python scripts/markitdown/inspect_installation.py
 ```
 
 Enable plugins for one CLI conversion:

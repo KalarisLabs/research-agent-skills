@@ -60,7 +60,7 @@ Signature checks are only one validation layer; they do not make the parser sand
 ## 3. Batch Directory Conversion
 
 ```bash
-python scripts/batch_convert.py inputs/ outputs/ \
+python scripts/markitdown/batch_convert.py inputs/ outputs/ \
   --recursive \
   --extensions .pdf .docx .pptx .xlsx .csv .html \
   --manifest outputs/manifest.json
@@ -81,7 +81,7 @@ Retry failed files after installing the missing format extra:
 
 ```bash
 uv pip install "markitdown[pdf,docx,pptx,xlsx]==0.1.6"
-python scripts/batch_convert.py inputs/ outputs/ --recursive --overwrite
+python scripts/markitdown/batch_convert.py inputs/ outputs/ --recursive --overwrite
 ```
 
 Use a fresh output directory when comparing converter versions.
@@ -97,7 +97,7 @@ Author_Year_Title.pdf
 Convert and build indexes:
 
 ```bash
-python scripts/convert_literature.py papers/ literature/ \
+python scripts/markitdown/convert_literature.py papers/ literature/ \
   --recursive \
   --create-index
 ```
@@ -105,7 +105,7 @@ python scripts/convert_literature.py papers/ literature/ \
 Organize by inferred year:
 
 ```bash
-python scripts/convert_literature.py papers/ literature/ \
+python scripts/markitdown/convert_literature.py papers/ literature/ \
   --recursive \
   --organize-by-year \
   --create-index

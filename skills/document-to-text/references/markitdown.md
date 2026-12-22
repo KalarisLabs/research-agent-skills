@@ -1,14 +1,4 @@
----
-name: markitdown
-description: Converts documents to Markdown with Microsoft MarkItDown (Python API, markitdown CLI, markitdown-ocr plugin, markitdown-mcp server), covering PDF, Word, PowerPoint, Excel, HTML, CSV, EPUB, ZIP, and streams, plus Azure extraction. Use when preparing papers or reports for LLM/RAG ingestion; when batch-converting a literature folder to Markdown with provenance; when converting uploaded bytes or file streams; when OCR of scanned PDFs or image text is needed; when exposing conversion to a local agent through MCP. Do not use for bounding boxes or page coordinates (use LiteParse) or PDF merge/split/forms (use the pdf skill).
-license: MIT
-compatibility: Python 3.10+ and uv. Examples target MarkItDown 0.1.6. Core local conversion can run offline; URL, YouTube, audio transcription, LLM, Azure, and MCP workflows may use network or external services.
-metadata:
-  version: '2.2'
-  category: literature-review
-  maintainer: Kalaris Labs
-  tags: document conversion, PDF to Markdown, Word, PowerPoint, text extraction
----
+<!-- Folded from the former `markitdown` skill. Paths below are relative to the skill root. -->
 
 # MarkItDown
 
@@ -63,7 +53,7 @@ Verify the installation:
 
 ```bash
 markitdown --version
-python scripts/inspect_installation.py
+python scripts/markitdown/inspect_installation.py
 ```
 
 The `[all]` extra does **not** install the separate `markitdown-ocr` plugin or an OpenAI-compatible client.
@@ -160,7 +150,7 @@ These features send content outside the local process:
 - LLM image descriptions and the `markitdown-ocr` plugin
 - Azure Document Intelligence and Azure Content Understanding
 
-Obtain user approval before transmitting private, regulated, unpublished, or proprietary material. See `references/security.md`.
+Obtain user approval before transmitting private, regulated, unpublished, or proprietary material. See `references/markitdown/security.md`.
 
 ### 4. Keep plugins opt-in
 
@@ -173,7 +163,7 @@ Plugins execute Python code in the current process and are disabled by default. 
 The bundled helper accepts local file inputs only, skips symlinks, preserves subdirectories, and writes each result as `<source-filename>.md` (for example, `paper.pdf.md`) to avoid basename collisions:
 
 ```bash
-python scripts/batch_convert.py documents/ markdown/ \
+python scripts/markitdown/batch_convert.py documents/ markdown/ \
   --recursive \
   --extensions .pdf .docx .pptx .xlsx \
   --manifest markdown/manifest.json
@@ -184,14 +174,14 @@ Existing outputs are skipped unless `--overwrite` is supplied. Plugins remain di
 ### Convert a literature collection
 
 ```bash
-python scripts/convert_literature.py papers/ literature-markdown/ \
+python scripts/markitdown/convert_literature.py papers/ literature-markdown/ \
   --recursive \
   --create-index
 ```
 
 The helper uses local PDF conversion, writes YAML front matter with provenance, and can organize outputs by year inferred from filenames such as `Smith_2025_Title.pdf`.
 
-Detailed recipes are in `references/workflows.md`.
+Detailed recipes are in `references/markitdown/workflows.md`.
 
 ## OCR and Cloud Extraction
 
@@ -203,7 +193,7 @@ Choose among:
 - **Azure Document Intelligence**: cloud layout/OCR for documents and images.
 - **Azure Content Understanding**: cloud multimodal analysis, structured fields in YAML front matter, custom analyzers, audio, and video.
 
-The 0.1.6 core CLI does not expose LLM-client/model flags for the OCR plugin. Configure OCR through the Python API. See `references/cloud_and_ocr.md`.
+The 0.1.6 core CLI does not expose LLM-client/model flags for the OCR plugin. Configure OCR through the Python API. See `references/markitdown/cloud_and_ocr.md`.
 
 ## MCP Server
 
@@ -216,7 +206,7 @@ markitdown-mcp
 
 Use STDIO for the smallest local attack surface. HTTP/SSE mode has no authentication; keep it bound to `127.0.0.1` and prefer a sandbox or container with only the required directory mounted.
 
-See `references/mcp_and_plugins.md`.
+See `references/markitdown/mcp_and_plugins.md`.
 
 ## Quality Checks
 
@@ -248,13 +238,13 @@ Do not infer that a successful conversion is complete. MarkItDown intentionally 
 
 | File | Read when |
 |---|---|
-| `references/api_reference.md` | Python classes, result object, conversion methods, CLI flags, exceptions |
-| `references/file_formats.md` | Exact built-in formats, extras, behavior, and limitations |
-| `references/cloud_and_ocr.md` | Vision descriptions, OCR plugin, Azure services, credentials, and data flow |
-| `references/mcp_and_plugins.md` | MCP transports/security and custom plugin authoring |
-| `references/security.md` | Trust boundaries, URI/SSRF controls, archives, plugins, prompt injection |
-| `references/workflows.md` | Batch, literature, RAG, streams, and validation recipes |
-| `references/migration.md` | Changes from 0.0.x through 0.1.6 and stale-pattern replacements |
+| `references/markitdown/api_reference.md` | Python classes, result object, conversion methods, CLI flags, exceptions |
+| `references/markitdown/file_formats.md` | Exact built-in formats, extras, behavior, and limitations |
+| `references/markitdown/cloud_and_ocr.md` | Vision descriptions, OCR plugin, Azure services, credentials, and data flow |
+| `references/markitdown/mcp_and_plugins.md` | MCP transports/security and custom plugin authoring |
+| `references/markitdown/security.md` | Trust boundaries, URI/SSRF controls, archives, plugins, prompt injection |
+| `references/markitdown/workflows.md` | Batch, literature, RAG, streams, and validation recipes |
+| `references/markitdown/migration.md` | Changes from 0.0.x through 0.1.6 and stale-pattern replacements |
 
 ## Authoritative Sources
 

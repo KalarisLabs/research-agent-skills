@@ -837,9 +837,8 @@
       "name": "liteparse",
       "source": "upstream-a",
       "path": "skills/liteparse",
-      "category": "literature-review",
-      "rewrite_status": "imported",
-      "license": "Apache-2.0"
+      "rewrite_status": "merged",
+      "merged_into": "document-to-text"
     },
     {
       "name": "literature-review",
@@ -917,9 +916,8 @@
       "name": "markitdown",
       "source": "upstream-a",
       "path": "skills/markitdown",
-      "category": "literature-review",
-      "rewrite_status": "imported",
-      "license": "MIT"
+      "rewrite_status": "merged",
+      "merged_into": "document-to-text"
     },
     {
       "name": "matchms",

@@ -8,6 +8,8 @@
 renamed:
   modal-serverless-gpu: modal
   pytorch-lightning-distributed: pytorch-lightning
+  liteparse: document-to-text
+  markitdown: document-to-text
 
 deprecated:
   audiocraft-audio-generation: music and sound generation has negligible academic research demand; last upstream release 2024-06

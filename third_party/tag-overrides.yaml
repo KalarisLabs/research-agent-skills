@@ -63,10 +63,8 @@ tags:
   lamindb: data lineage, biological data, data management, ontologies, MLOps
   latchbio-integration: bioinformatics workflows, cloud computing, Nextflow, Snakemake, Latch
   latex-posters: research posters, LaTeX, conference posters, beamerposter, academic presentations
-  liteparse: PDF parsing, OCR, document extraction, RAG, papers
   literature-review: literature review, systematic review, PubMed, arXiv, evidence synthesis, citations
   markdown-mermaid-writing: Markdown, Mermaid diagrams, technical writing, documentation, diagrams
-  markitdown: document conversion, PDF to Markdown, Word, PowerPoint, text extraction
   matchms: mass spectrometry, MS/MS, spectral matching, metabolomics, cheminformatics
   matlab: MATLAB, GNU Octave, numerical computing, scientific computing
   matplotlib: plotting, data visualization, scientific figures, publication figures, Python

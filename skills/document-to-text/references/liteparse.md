@@ -1,15 +1,4 @@
----
-name: liteparse
-description: Local document and PDF parsing that returns spatial text with bounding boxes. Use for extracting text from PDFs, DOCX, Office files, and images; running OCR on scans; producing layout-preserved JSON for RAG; batch-ingesting folders of papers; or rendering pages to PNG for multimodal agents. Distinguishing capabilities are per-token bounding boxes, page raster output, and fully local processing with no cloud API.
-license: Apache-2.0
-compatibility: Python 3.10+. Optional LibreOffice (Office formats) and ImageMagick (images). Bundled Tesseract for OCR. All processing is local — no cloud API required.
-allowed-tools: Read Write Edit Bash
-metadata:
-  version: '1.2'
-  category: literature-review
-  maintainer: Kalaris Labs
-  tags: PDF parsing, OCR, document extraction, RAG, papers
----
+<!-- Folded from the former `liteparse` skill. Paths below are relative to the skill root. -->
 
 # LiteParse — Local Document Parsing
 
@@ -19,7 +8,7 @@ LiteParse is a fast, open-source document parser (Rust core, Python/Node binding
 
 **Version note:** Examples target **liteparse 2.0.0** (PyPI, May 2026). The upstream V1 branch is legacy; this skill documents **V2 / main** only.
 
-For parser selection vs MarkItDown, the `pdf` skill, or LlamaParse, see `references/choosing_a_parser.md`.
+For parser selection vs MarkItDown, the `pdf` skill, or LlamaParse, see `references/liteparse/choosing_a_parser.md`.
 
 ## When to Use This Skill
 
@@ -58,9 +47,9 @@ python -c "import liteparse; print(liteparse.__version__)"
 - **LibreOffice** — Word, Excel, PowerPoint, OpenDocument, CSV/TSV
 - **ImageMagick** — PNG, JPEG, TIFF, WebP, SVG, etc.
 
-Install commands are in `references/ocr_and_formats.md`.
+Install commands are in `references/liteparse/ocr_and_formats.md`.
 
-**Node.js / TypeScript** (optional): `npm i @llamaindex/liteparse` — see `references/api_reference.md`.
+**Node.js / TypeScript** (optional): `npm i @llamaindex/liteparse` — see `references/liteparse/api_reference.md`.
 
 ---
 
@@ -132,7 +121,7 @@ for page in result.pages:
 lit parse document.pdf --format json -o document.json
 ```
 
-JSON field layout: `references/output_formats.md`.
+JSON field layout: `references/liteparse/output_formats.md`.
 
 ### 3. Parse specific pages
 
@@ -190,10 +179,10 @@ lit batch-parse ./papers ./parsed --extension .pdf --no-ocr
 ```
 
 ```bash
-python scripts/batch_parse_dir.py ./papers ./parsed --format json --recursive
+python scripts/liteparse/batch_parse_dir.py ./papers ./parsed --format json --recursive
 ```
 
-See `scripts/batch_parse_dir.py` for a Python batch wrapper without network calls.
+See `scripts/liteparse/batch_parse_dir.py` for a Python batch wrapper without network calls.
 
 ### 7. OCR configuration
 
@@ -214,7 +203,7 @@ lit parse scan.pdf --no-ocr
 lit parse scan.pdf --ocr-server-url http://localhost:8080/ocr
 ```
 
-**Offline / air-gapped:** set `TESSDATA_PREFIX` to a directory of `.traineddata` files, or pass `--tessdata-path`. Details: `references/ocr_and_formats.md`.
+**Offline / air-gapped:** set `TESSDATA_PREFIX` to a directory of `.traineddata` files, or pass `--tessdata-path`. Details: `references/liteparse/ocr_and_formats.md`.
 
 ### 8. Encrypted PDFs
 
@@ -267,11 +256,11 @@ Files are converted to PDF internally, then parsed. If conversion tools are miss
 
 | File | Read when |
 |------|-----------|
-| `references/choosing_a_parser.md` | Unsure whether to use LiteParse, MarkItDown, pdf, or LlamaParse |
-| `references/api_reference.md` | Python/TypeScript API, types, `search_items` |
-| `references/cli_reference.md` | Full `lit` command flags |
-| `references/output_formats.md` | JSON schema, bboxes, confidence scores |
-| `references/ocr_and_formats.md` | Tesseract, HTTP OCR, LibreOffice, ImageMagick |
+| `references/liteparse/choosing_a_parser.md` | Unsure whether to use LiteParse, MarkItDown, pdf, or LlamaParse |
+| `references/liteparse/api_reference.md` | Python/TypeScript API, types, `search_items` |
+| `references/liteparse/cli_reference.md` | Full `lit` command flags |
+| `references/liteparse/output_formats.md` | JSON schema, bboxes, confidence scores |
+| `references/liteparse/ocr_and_formats.md` | Tesseract, HTTP OCR, LibreOffice, ImageMagick |
 
 ---
 

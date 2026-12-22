@@ -29,7 +29,9 @@ sources:
       primekg: "License unknown - pending review"
     renames: {}
     # Folded into another skill (final name -> host); see third_party/aliases.yaml.
-    merges: {}
+    merges:
+      markitdown: document-to-text
+      liteparse: document-to-text
 
   - id: upstream-b
     repo: https://github.com/orchestra-research/AI-research-SKILLs.git
