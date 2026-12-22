@@ -43,6 +43,10 @@ sronpersonalpages.nl
 storage.googleapis.com
 
 # Venues, standards and funders (template/guideline downloads)
+# funder-opportunity-search: public read-only funding APIs
+api.grants.gov
+api.reporter.nih.gov
+api.nsf.gov
 neurips.cc
 icml.cc
 iclr.cc
