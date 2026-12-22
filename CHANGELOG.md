@@ -17,14 +17,14 @@ successor or deprecated, so installing or referencing an old name can behave dif
 
 ### Added
 47 new skills (the library now has 250):
-- **Statistics and data science:** ayesian-workflow-stan, causal-inference-panel, mixed-effects-models, meta-analysis, -tidyverse-analysis
-- **Research writing and funding:** data-and-software-papers, data-management-sharing-plan, ellowship-applications, under-opportunity-search, hci-paper-writing, perspective-and-commentary, policy-brief, qualitative-coding, egistered-reports, esource-allocation-proposals, statistical-consistency-check, 	hesis-proposal
-- **Clinical, ethics and open science:** deidentification-anonymization, irb-ethics-application, eporting-guidelines-checker, preregistration-osf, 
+- **Statistics and data science:** bayesian-workflow-stan, causal-inference-panel, mixed-effects-models, meta-analysis, r-tidyverse-analysis
+- **Research writing and funding:** data-and-software-papers, data-management-sharing-plan, fellowship-applications, funder-opportunity-search, hci-paper-writing, perspective-and-commentary, policy-brief, qualitative-coding, registered-reports, resource-allocation-proposals, statistical-consistency-check, thesis-proposal
+- **Clinical, ethics and open science:** deidentification-anonymization, irb-ethics-application, reporting-guidelines-checker, preregistration-osf, 
 ovelty-prior-art-check
-- **Reproducibility and research software:** dataset-deposit, environment-capture, hpc-slurm, eplication-package; maths: lean4-formalization
-- **Router skills replacing tool families:** document-to-text, 	okenizers, llm-serving, experiment-tracking, llm-compression, llm-rl-frameworks, ector-search, esearch-ideation, llm-app-frameworks, structured-llm-output, cloud-gpu-orchestration, llm-finetuning-frontends, llm-pretraining-at-scale, efficient-sequence-architectures, llm-guardrails, llm-observability, web-research-apis, ision-language-models, obot-vla-policies
+- **Reproducibility and research software:** dataset-deposit, environment-capture, hpc-slurm, replication-package; maths: lean4-formalization
+- **Router skills replacing tool families:** document-to-text, tokenizers, llm-serving, experiment-tracking, llm-compression, llm-rl-frameworks, vector-search, research-ideation, llm-app-frameworks, structured-llm-output, cloud-gpu-orchestration, llm-finetuning-frontends, llm-pretraining-at-scale, efficient-sequence-architectures, llm-guardrails, llm-observability, web-research-apis, vision-language-models, robot-vla-policies
 - **Other:** interview-transcription-diarization
-- Quality baseline entries for all 47 new skills (	ools/quality_baseline.json); no existing entry was lowered.
+- Quality baseline entries for all 47 new skills (`tools/quality_baseline.json`); no existing entry was lowered.
 
 ### Changed
 - Added two categories, `mathematics-and-formal-methods` (`lean4-formalization`) and `reproducibility-and-research-software` (`environment-capture`, `hpc-slurm`, `replication-package`, `dataset-deposit`, `reproducibility-statement`).
@@ -46,7 +46,7 @@ ovelty-prior-art-check
 
 ### Breaking changes / migration
 - Skill names listed below no longer exist as folders under skills/. Their content lives in the successor skill.
-- `research-agent-skills install <old-name>` (npm CLI and Python CLI) resolves the old name through 	hird_party/aliases.yaml, installs the successor and prints a notice. Deprecated names fail with the reason.
+- `research-agent-skills install <old-name>` (npm CLI and Python CLI) resolves the old name through third_party/aliases.yaml, installs the successor and prints a notice. Deprecated names fail with the reason.
 - Update any prompt, config or script that names an old skill directly.
 
 | Old name | Now | Notes |
