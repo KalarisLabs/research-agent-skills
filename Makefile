@@ -36,9 +36,9 @@ cli: ## Build and test the npm installer (with the coverage gate)
 catalog: ## Regenerate marketplace, plugin manifest, catalog, notices and README tables
 	uv run tools/build_catalog.py
 
-quality: ## Static quality rubric for all skills (report) and original skills (gate)
+quality: ## Static quality rubric v2 for all skills (report) and the ratchet baseline (gate)
 	uv run tools/skill_quality.py --json benchmarks/results/skill-quality.json --markdown benchmarks/results/skill-quality.md
-	uv run tools/skill_quality.py --origin original --min-score 80
+	uv run tools/skill_quality.py --check-baseline
 
 scorecard: ## Automated PR scorecard (runs on changed skills or SKILL=name)
 	uv run tools/skill_scorecard.py $$(if [ -n "$$SKILL" ]; then echo "$$SKILL"; else echo "--changed"; fi)

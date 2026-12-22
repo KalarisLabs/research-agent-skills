@@ -6,6 +6,7 @@ import json
 from pathlib import Path
 
 import common
+import skill_quality
 import skill_scorecard
 import trigger_bench
 
@@ -46,7 +47,7 @@ def test_evaluate_existing_skill():
 
     sc = skill_scorecard.evaluate_skill(skill_obj, tests_blob, all_skills, index, min_score=80.0)
     assert sc.name == "unslop-academic-writing"
-    assert sc.score >= 80.0
+    assert sc.score >= skill_quality.load_baseline().get(sc.name, 80.0) - 0.05  # ratchet, not a flat bar
     assert sc.lines <= 500
     assert sc.passed is True
     assert sc.security["pass"] is True
@@ -116,12 +117,24 @@ def test_main_cli_single_skill(tmp_path: Path):
 
 
 def test_main_cli_fail_under(tmp_path: Path):
-    # Setting threshold to 105 must fail
+    # A baselined skill is held to its ratchet baseline, not to --fail-under (that bar is for new skills).
     code = skill_scorecard.main([
         "unslop-academic-writing",
         "--fail-under", "105.0",
     ])
-    assert code == 1
+    assert code == 0
+
+
+def test_new_skill_must_reach_bar():
+    skill_obj = common.load_skill(common.SKILLS_DIR / "unslop-academic-writing")
+    all_skills = {s.name: s for s in common.load_skills()}
+    index = trigger_bench.BM25({
+        n: trigger_bench.tokens(n.replace("-", " ")) * 2 + trigger_bench.tokens(str(s.meta.get("description", "")))
+        for n, s in all_skills.items()
+    })
+    # Empty baseline = the skill is treated as new, so an unreachable bar must fail it.
+    sc = skill_scorecard.evaluate_skill(skill_obj, "", all_skills, index, min_score=105.0, baseline={})
+    assert sc.passed is False
 
 
 def test_find_changed_skills():
