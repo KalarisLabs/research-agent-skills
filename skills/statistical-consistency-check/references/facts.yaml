@@ -1,4 +1,4 @@
-﻿facts:
+facts:
   - key: statcheck.behaviour
     value: "statcheck recalculates p from the reported statistic and df, accounts for rounding of the statistic, optionally one-tailed"
     source: https://github.com/MicheleNuijten/statcheck

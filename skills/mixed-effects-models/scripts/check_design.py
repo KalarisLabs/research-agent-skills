@@ -1,4 +1,4 @@
-﻿#!/usr/bin/env python3
+#!/usr/bin/env python3
 """Check the grouping structure of a dataset BEFORE fitting a mixed model.
 
 Reports levels per grouping factor, observations per level, singleton levels,

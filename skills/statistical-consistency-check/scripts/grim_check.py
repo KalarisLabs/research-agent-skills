@@ -1,4 +1,4 @@
-﻿#!/usr/bin/env python3
+#!/usr/bin/env python3
 """GRIM and GRIMMER consistency checks for means and SDs of integer data.
 
 GRIM: a mean of n integers (or of n respondents averaging `items` items) must equal k / (n * items) for an integer k.

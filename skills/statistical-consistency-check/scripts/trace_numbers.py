@@ -1,4 +1,4 @@
-﻿#!/usr/bin/env python3
+#!/usr/bin/env python3
 """Trace every reported number in a manuscript back to a number in analysis output files.
 
 Extracts decimal numbers and percentages from the manuscript (skipping years, citation brackets, URLs, DOIs,

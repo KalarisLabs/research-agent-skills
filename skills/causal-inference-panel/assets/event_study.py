@@ -1,4 +1,4 @@
-﻿# Event-study template. NOT run in CI; check pyfixest/diff-diff docs (references/facts.yaml) for current signatures first.
+# Event-study template. NOT run in CI; check pyfixest/diff-diff docs (references/facts.yaml) for current signatures first.
 # Goal: write es.csv with columns event_time,coef,se (reference period: se 0) for scripts/pretrend_check.py.
 import sys
 

@@ -1,4 +1,4 @@
-﻿facts:
+facts:
   - key: cmdstanpy.pypi_version
     value: "2.0.0"
     source: https://pypi.org/pypi/cmdstanpy/json

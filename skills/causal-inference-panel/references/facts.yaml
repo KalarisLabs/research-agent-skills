@@ -1,4 +1,4 @@
-﻿facts:
+facts:
   - key: pyfixest.pypi_version
     value: "0.70.1 (requires Python >=3.11)"
     source: https://pypi.org/pypi/pyfixest/json

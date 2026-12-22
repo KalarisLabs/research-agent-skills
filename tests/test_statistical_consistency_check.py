@@ -1,4 +1,4 @@
-﻿"""Tests for skills/statistical-consistency-check.
+"""Tests for skills/statistical-consistency-check.
 
 References:
 - scrutiny GRIM vignette (https://cran.r-project.org/web/packages/scrutiny/vignettes/grim.html, read 2026-12-22):

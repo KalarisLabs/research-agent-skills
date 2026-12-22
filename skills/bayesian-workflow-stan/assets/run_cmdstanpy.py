@@ -1,4 +1,4 @@
-﻿"""Template: sample a Stan model with CmdStanPy, then run the diagnostics gate. Not run in CI (no CmdStan).
+"""Template: sample a Stan model with CmdStanPy, then run the diagnostics gate. Not run in CI (no CmdStan).
 
 Usage: python run_cmdstanpy.py model.stan data.json
 Check CmdStanPy method names in references/facts.yaml (cmdstanpy.api_methods) before editing.

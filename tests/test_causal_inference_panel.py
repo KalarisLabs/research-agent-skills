@@ -1,4 +1,4 @@
-﻿"""Tests for skills/causal-inference-panel scripts.
+"""Tests for skills/causal-inference-panel scripts.
 
 chi2_sf is checked against the 5% critical values of the chi-square distribution (3.84 for 1 df, 5.99 for 2, 11.07 for 5)
 and against scipy.stats.chi2.sf values computed on 2026-12-22 (1.0,10 -> 0.99982788; 30,10 -> 8.566412e-04).

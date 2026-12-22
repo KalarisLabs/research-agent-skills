@@ -1,4 +1,4 @@
-﻿facts:
+facts:
   - key: lme4.cran_version
     value: "2.1-0"
     source: https://cran.r-project.org/package=lme4

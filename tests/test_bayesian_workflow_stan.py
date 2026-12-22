@@ -1,4 +1,4 @@
-﻿"""Tests for skills/bayesian-workflow-stan/scripts/diagnostics_gate.py.
+"""Tests for skills/bayesian-workflow-stan/scripts/diagnostics_gate.py.
 
 The R-hat/ESS implementation is checked against analytic results: iid draws give ESS close to the draw count, and an AR(1)
 chain with autocorrelation rho has ESS close to S*(1-rho)/(1+rho). Chains with different means must fail R-hat.

@@ -1,4 +1,4 @@
-﻿# GLMMs, df methods and contrasts (R)
+# GLMMs, df methods and contrasts (R)
 
 | Task | R call (check argument names in the package help before use) |
 |---|---|

@@ -1,4 +1,4 @@
-﻿---
+---
 name: causal-inference-panel
 description: Estimates treatment effects from panel data with difference-in-differences and event studies - checks the panel design, chooses an estimator that is valid under staggered adoption (Callaway-Sant'Anna, Sun-Abraham, imputation) instead of plain two-way fixed effects, runs pre-trend and sensitivity checks, and reports effects with the assumptions stated. Use when the user says difference-in-differences, DiD, event study, staggered adoption, TWFE, parallel trends, pre-trend, synthetic control, pyfixest, fixest, did package, diff-diff, HonestDiD, or has unit-by-period data with a policy or treatment rollout. Not for randomised experiments (use statistical-analysis), not for instrumental-variable or regression-discontinuity designs with no panel, not for repeated-measures mixed models (use mixed-effects-models).
 license: MIT

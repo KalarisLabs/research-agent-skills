@@ -1,4 +1,4 @@
-﻿#!/usr/bin/env python3
+#!/usr/bin/env python3
 """Fit a linear mixed model with statsmodels MixedLM and print a reportable summary.
 
 Python fallback for lme4::lmer. Gaussian outcome only. Exit 0 = converged and non-singular,

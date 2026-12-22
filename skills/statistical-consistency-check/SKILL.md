@@ -1,4 +1,4 @@
-﻿---
+---
 name: statistical-consistency-check
 description: Audits a manuscript's reported statistics for internal consistency - recomputes p-values from t, F, chi-square, z and r results with statcheck-style rounding rules, applies GRIM and GRIMMER tests to means and SDs of integer data, and traces every reported number to an analysis output file. Use when the user says check my statistics, statcheck, recompute p-values, GRIM test, GRIMMER, are these numbers consistent, trace numbers to outputs, or reviews a paper for numerical errors. Not for fixing or running the analysis (use statistical-analysis), not for pooling effect sizes (use meta-analysis), not for judging misconduct (report inconsistencies only).
 license: MIT

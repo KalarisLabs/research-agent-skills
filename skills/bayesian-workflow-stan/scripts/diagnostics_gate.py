@@ -1,4 +1,4 @@
-﻿#!/usr/bin/env python3
+#!/usr/bin/env python3
 """Gate for Stan (NUTS) output: divergences, treedepth, E-BFMI, rank-normalised split R-hat, bulk/tail ESS.
 
 Input: CmdStan output CSV files, one per chain (CmdStanPy/cmdstanr write these). Standard library only.

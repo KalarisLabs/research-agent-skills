@@ -1,4 +1,4 @@
-﻿"""Tests for skills/mixed-effects-models scripts against the lme4 sleepstudy reference output.
+"""Tests for skills/mixed-effects-models scripts against the lme4 sleepstudy reference output.
 
 Reference (lme4 vignette 'Fitting Linear Mixed-Effects Models using lme4', verified 2026-12-22):
 https://cran.r-project.org/web/packages/lme4/vignettes/lmer.pdf

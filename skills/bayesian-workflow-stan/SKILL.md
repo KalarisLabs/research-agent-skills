@@ -1,4 +1,4 @@
-﻿---
+---
 name: bayesian-workflow-stan
 description: Runs a disciplined Bayesian workflow with Stan (CmdStanPy or brms/cmdstanr) - prior predictive checks, a fitting run, a hard diagnostics gate (divergences, treedepth, E-BFMI, rank-normalised R-hat, bulk and tail ESS), posterior predictive checks, and LOO model comparison - and reports posteriors honestly. Use when the user says Stan, CmdStanPy, cmdstanr, brms, NUTS, divergent transitions, R-hat, ESS, prior predictive, posterior predictive, LOO, ArviZ, or hierarchical Bayesian model. Not for frequentist mixed models (use mixed-effects-models), not for PyMC-based modelling (use pymc), not for summary-statistic pooling without priors (use meta-analysis).
 license: MIT

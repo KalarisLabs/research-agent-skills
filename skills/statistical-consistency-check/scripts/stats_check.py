@@ -1,4 +1,4 @@
-﻿#!/usr/bin/env python3
+#!/usr/bin/env python3
 """statcheck-style recomputation of p-values from APA-formatted test results in a text file.
 
 Finds t(df) = x, F(df1, df2) = x, chi2(df) = x, z = x, r(df) = x followed by p = / < / > value, recomputes p

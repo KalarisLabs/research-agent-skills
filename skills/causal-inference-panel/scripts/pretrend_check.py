@@ -1,4 +1,4 @@
-﻿#!/usr/bin/env python3
+#!/usr/bin/env python3
 """Summarise pre-treatment event-study coefficients: joint Wald test, largest |t|, and linear pre-trend slope.
 
 Input CSV columns: event_time, coef, se. Optional --vcov CSV: square matrix, rows/cols in the order of the

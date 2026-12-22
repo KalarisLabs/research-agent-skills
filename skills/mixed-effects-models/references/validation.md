@@ -1,4 +1,4 @@
-﻿# Validation of the Python fallback
+# Validation of the Python fallback
 
 `tests/test_mixed_effects_models.py` reproduces the lme4 vignette's sleepstudy output
 (https://cran.r-project.org/web/packages/lme4/vignettes/lmer.pdf, read 2026-12-22):

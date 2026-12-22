@@ -1,4 +1,4 @@
-﻿---
+---
 name: mixed-effects-models
 description: Fits and reports linear and generalized mixed-effects (multilevel, hierarchical, repeated-measures) models with random intercepts and slopes, checks the grouping structure first, handles singular fits and convergence, picks denominator-df methods for p-values, and reports variance components, ICC and post-hoc contrasts. Use when the user says mixed model, lmer, glmer, glmmTMB, random effects, random slope, multilevel, hierarchical model, nested or crossed, repeated measures, longitudinal, ICC, singular fit, emmeans, statsmodels MixedLM, or pymer4. Not for pooling summary statistics from studies (use meta-analysis), not for fully Bayesian multilevel models (use bayesian-workflow-stan), not for sample-size planning (use statistical-power), not for fixed-effect-only regression (use statsmodels).
 license: MIT

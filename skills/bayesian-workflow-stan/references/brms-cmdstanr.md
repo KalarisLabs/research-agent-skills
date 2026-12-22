@@ -1,4 +1,4 @@
-﻿# brms and cmdstanr (R)
+# brms and cmdstanr (R)
 
 Template, not run in CI (R and CmdStan absent). Verify argument names in the package help for the installed version
 (`brms.cran_version` in facts.yaml) before use.

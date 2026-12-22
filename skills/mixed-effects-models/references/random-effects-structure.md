@@ -1,4 +1,4 @@
-﻿# Random-effects structure
+# Random-effects structure
 
 | Design | Random terms |
 |---|---|

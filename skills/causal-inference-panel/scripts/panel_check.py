@@ -1,4 +1,4 @@
-﻿#!/usr/bin/env python3
+#!/usr/bin/env python3
 """Check a unit-by-time panel before any difference-in-differences estimate.
 
 Reports duplicates, balance, whether treatment is absorbing, treatment cohorts (first treated period),

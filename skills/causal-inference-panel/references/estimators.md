@@ -1,4 +1,4 @@
-﻿# Estimator choices
+# Estimator choices
 
 Read `references/facts.yaml` for what each package documents; the table says what to use, not how the call is spelled.
 

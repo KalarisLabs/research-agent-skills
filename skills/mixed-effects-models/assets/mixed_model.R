@@ -1,4 +1,4 @@
-﻿# Mixed-model template (lme4 + lmerTest + emmeans). Run through the r-tidyverse-analysis skill:
+# Mixed-model template (lme4 + lmerTest + emmeans). Run through the r-tidyverse-analysis skill:
 #   python <r-tidyverse-analysis>/scripts/run_r.py mixed_model.R --json
 # Edit only CONFIG. NOT executed in CI (R is not installed there): treat as a template, verify the first run.
 suppressPackageStartupMessages({ library(lme4); library(lmerTest); library(emmeans); library(jsonlite) })

@@ -1,4 +1,4 @@
-﻿"""Tail probabilities in pure Python (no scipy): t, F, chi-square, normal, correlation."""
+"""Tail probabilities in pure Python (no scipy): t, F, chi-square, normal, correlation."""
 from __future__ import annotations
 
 import math

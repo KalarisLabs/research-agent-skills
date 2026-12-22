@@ -1,4 +1,4 @@
-﻿# Callaway-Sant'Anna template (did package). NOT run in CI (R absent). Run via r-tidyverse-analysis run_r.py.
+# Callaway-Sant'Anna template (did package). NOT run in CI (R absent). Run via r-tidyverse-analysis run_r.py.
 suppressPackageStartupMessages({ library(did); library(jsonlite) })
 # ---- CONFIG ----
 d <- read.csv("data.csv")

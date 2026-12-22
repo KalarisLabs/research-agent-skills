@@ -1,4 +1,4 @@
-﻿# Workflow checklist
+# Workflow checklist
 
 1. Standardise or sensibly scale predictors; put priors on that scale.
 2. For group-level parameters use a non-centred form (`theta = mu + tau * z`, `z ~ normal(0, 1)`) when divergences appear.
