@@ -82,8 +82,16 @@ def cmd_check(a: argparse.Namespace) -> int:
         print("error: mapping.csv needs columns item,status,location,quote", file=sys.stderr)
         return 2
     problems, counts = [], {s: 0 for s in STATUSES}
+    seen_items: set[str] = set()
     for r in rows:
         i, st = r["item"].strip(), r["status"].strip().lower()
+        if not i:
+            problems.append({"item": "?", "problem": "row has no item ID"})
+            continue
+        if i.lower() in seen_items:
+            problems.append({"item": i, "problem": "duplicate item ID (a later row would hide the earlier one)"})
+            continue
+        seen_items.add(i.lower())
         if st not in STATUSES:
             problems.append({"item": i, "problem": "status empty or invalid"})
             continue

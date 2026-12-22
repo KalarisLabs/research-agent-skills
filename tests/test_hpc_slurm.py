@@ -199,3 +199,11 @@ def test_sacct_bad_input():
     assert run(SACCT, "-", stdin="JobID|Foo\n1|x\n").returncode == 2
     assert run(SACCT, "-", stdin="").returncode == 2
     assert run(SACCT, "nope.txt").returncode == 2
+
+
+@pytest.mark.parametrize("content", ["[]", '{"gpu": 5}', '"text"'])
+def test_limits_file_must_map_partitions_to_objects(tmp_path: Path, content: str):
+    bad = tmp_path / "bad.json"
+    bad.write_text(content, encoding="utf-8")
+    r = run(MAKE, *base(bad))
+    assert r.returncode == 2 and "limits file" in r.stderr

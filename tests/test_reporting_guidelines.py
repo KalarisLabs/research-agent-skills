@@ -74,3 +74,13 @@ def test_check_clean_pass(tmp_path: Path):
     )
     assert run("check", "--guideline", "care", str(m), "--manuscript", str(ms)).returncode == 0
     assert run("check", "--guideline", "care", str(tmp_path / "missing.csv")).returncode == 2
+
+
+def test_check_flags_duplicate_and_blank_item_ids(tmp_path: Path):
+    m = tmp_path / "m.csv"
+    rows = [f"{i},not_reported,," for i in range(1, 14)] + ["3,not_reported,,", ",not_reported,,"]
+    m.write_text("item,status,location,quote\n" + "\n".join(rows) + "\n", encoding="utf-8")
+    r = run("check", "--guideline", "care", str(m), "--json")
+    probs = [(p["item"], p["problem"]) for p in json.loads(r.stdout)["problems"]]
+    assert r.returncode == 1
+    assert any(i == "3" and "duplicate" in p for i, p in probs) and any("no item ID" in p for _, p in probs)

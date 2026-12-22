@@ -190,6 +190,8 @@ def main(argv: list[str] | None = None) -> int:
                 table = json.loads(Path(args.limits).read_text(encoding="utf-8"))
             except (OSError, json.JSONDecodeError) as exc:
                 raise InputError(f"cannot read limits file: {exc}") from exc
+            if not isinstance(table, dict) or not all(isinstance(v, dict) for v in table.values()):
+                raise InputError("limits file must be a JSON object mapping partition name -> {limit: value}")
             if args.partition not in table:
                 raise InputError(f"partition {args.partition!r} not in limits file (has: {', '.join(table) or 'none'}); "
                                  "do not guess limits, add the partition from the cluster docs")

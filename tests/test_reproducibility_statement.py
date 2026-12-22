@@ -60,6 +60,9 @@ def test_make_then_validate_roundtrip(tmp_path: Path):
         {"date_released": "2026-13-45"},
         {"title": "TODO name"},
         {"authors": [{"family": "Doe", "orcid": "0000-0002-1825-0098"}]},
+        {"authors": ["Jane Doe"]},
+        {"authors": "Jane Doe"},
+        {"authors": [{"given": "Jane"}]},
     ],
 )
 def test_make_refuses_invalid_metadata(tmp_path: Path, change: dict):

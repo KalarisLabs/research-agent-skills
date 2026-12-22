@@ -169,8 +169,11 @@ def build(meta: dict) -> str:
     problems = []
     if not str(meta.get("title", "")).strip():
         problems.append("title")
-    if not meta.get("authors"):
+    authors = meta.get("authors")
+    if not authors:
         problems.append("authors")
+    elif not isinstance(authors, list) or not all(isinstance(a, dict) and (a.get("family") or a.get("name")) for a in authors):
+        problems.append("authors (must be a list of objects, each with family or name)")
     if problems:
         raise MissingData("missing required data: " + ", ".join(problems))
     lines = [f'cff-version: "{CFF_VERSION}"', f"message: {q(meta.get('message') or DEFAULT_MESSAGE)}",
