@@ -33,7 +33,7 @@ Detailed notes: [RELEASE_NOTES/v2.0.0.md](RELEASE_NOTES/v2.0.0.md).
 ### Changed
 - Consolidated the library: 73 skills were folded into 32 successors (13 existing skills and the 19 router skills above). Folded content is kept as `references/<former-skill>.md`, and scripts under `scripts/<former-skill>/`. Old install names resolve through `third_party/aliases.yaml`.
 - Rewrote ten skills to the v2 standard: abstract-and-title, arxiv-submission, literature-review, ml-paper-writing, paper-corpus-rag, rebuttal-and-response-to-reviewers, reference-manager-interop, research-grants, scientific-writing, systems-paper-writing. Extended citation-verification with a verification section, an output contract and `facts.yaml`.
-- Static quality now uses rubric v2 with a ratchet baseline (`tools/quality_baseline.json`): no skill may score below its entry, and new skills must reach 80. Results and the README chart were regenerated (mean 47.1 over 250 skills). The older 95.x figures used rubric v1 and are not comparable.
+- Static quality now uses rubric v2 with a ratchet baseline (`tools/quality_baseline.json`): no skill may score below its entry, and new skills must reach 80. Results and the README chart were regenerated (mean 47.2 over 250 skills). The older 95.x figures used rubric v1 and are not comparable.
 
 ### Removed
 - 7 skills were removed without a successor: market-research-reports, dhdna-profiler, autogpt-agents, pi-agent, paperzilla, vaex, audiocraft-audio-generation (reasons in the table below).
@@ -51,7 +51,11 @@ Detailed notes: [RELEASE_NOTES/v2.0.0.md](RELEASE_NOTES/v2.0.0.md).
   `pip-audit` and in `osv-scanner.toml` (lapses 2027-03-01). Upgrade when a fix ships.
 
 ### Dependency updates
-<!-- TODO(integrator): list the Python and npm dependency updates from the dependency worktree. -->
+- All Python, npm and GitHub Actions dependencies updated to their latest compatible releases (full table in
+  `RELEASE_NOTES/v2.0.0.md`). Notable: astro 7.5.3, typescript 7.1.2, ruff 0.17.8, semgrep 1.190.0,
+  osv-scanner 2.8.1, zizmor 1.33.1. `npm audit --omit=dev` reports 0 vulnerabilities for the CLI and the website.
+- Held back: fast-check 4.11.0 (v5 needs Node 22.12+, the CLI supports Node 18 and 20); Pillow 13.0.0 (newest).
+- Website: added a `css-what` `^8.1.0` override to clear a moderate advisory from Astro's SVG optimizer.
 
 ### Breaking changes / migration
 - Skill names listed below no longer exist as folders under skills/. Their content lives in the successor skill.

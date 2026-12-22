@@ -22,9 +22,9 @@ Rubric v2 (docs/maintainers/skill-standard.md; the v1 numbers of earlier release
 
 | Scope | Skills | Mean | Min | ≥ 80 |
 |---|---:|---:|---:|---:|
-| Original skills | 92 | 70.0 | 24.0 | 56 |
+| Original skills | 92 | 70.1 | 24.0 | 57 |
 | Adapted skills | 158 | 33.8 | 19.3 | 0 |
-| All skills | 250 | 47.1 | 19.3 | 56 |
+| All skills | 250 | 47.2 | 19.3 | 57 |
 
 Full table: [`results/skill-quality.md`](https://github.com/KalarisLabs/research-agent-skills/blob/main/benchmarks/results/skill-quality.md). The report lists concrete fixes per skill
 (e.g. missing "Use when" triggers, no numbered workflow, broken reference links).

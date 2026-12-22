@@ -627,7 +627,7 @@ drifts from its data. Methods and caveats: [benchmarks/README.md](benchmarks/REA
 
 | What was measured | Result | How much to trust it |
 |---|---|---|
-| **Static quality score** (structure, triggers, verification rules, tests; 0 to 100) | Mean 47.1 over 250 skills. 56 reach 80. The 92 original skills average 70.0. The 158 skills adapted from other open-source projects average 33.8. | Mechanical score of how a skill is written, not proof that its answers are right. New skills must reach 80 and no skill may score lower than before. |
+| **Static quality score** (structure, triggers, verification rules, tests; 0 to 100) | Mean 47.2 over 250 skills. 57 reach 80. The 92 original skills average 70.1. The 158 skills adapted from other open-source projects average 33.8. | Mechanical score of how a skill is written, not proof that its answers are right. New skills must reach 80 and no skill may score lower than before. |
 | **Trigger routing**, keyword matching, 106 reviewed prompts including near misses | Right skill in the top 3 for 99% of prompts, first for 90%. Wrong skill triggered on 8% of near misses. | Reviewed prompts, run on every pull request. |
 | **Trigger routing**, Claude Haiku 4.5 as the router, random sample of 99 prompts | Right skill in the top 3 for 96%. No false triggers. | Measured on the earlier library of 283 entries and not rerun for 2.0. |
 | **Citation verification**, 18 labeled references | Passed 10 of 10 real ones. Flagged 4 of 4 corrupted and 4 of 4 fabricated ones. | Small sample. Needs network access to Crossref, and a rate-limited run can score lower. |
@@ -643,7 +643,7 @@ drifts from its data. Methods and caveats: [benchmarks/README.md](benchmarks/REA
 </tr>
 <tr>
 <td width="50%"><picture><source media="(prefers-color-scheme: dark)" srcset="PUBLIC/benchmarks/routing-dark.svg" /><img src="PUBLIC/benchmarks/routing-light.svg" alt="Grouped bars: on a random sample of 99 prompts an LLM router picks the right skill in its top 3 for 96 percent with no false triggers, versus 77 percent and 4 percent false triggers for keyword routing." width="100%" /></picture></td>
-<td width="50%"><picture><source media="(prefers-color-scheme: dark)" srcset="PUBLIC/benchmarks/quality-dark.svg" /><img src="PUBLIC/benchmarks/quality-light.svg" alt="Histogram of static quality scores on rubric v2: 56 of 250 skills reach 80, mean 47.1." width="100%" /></picture></td>
+<td width="50%"><picture><source media="(prefers-color-scheme: dark)" srcset="PUBLIC/benchmarks/quality-dark.svg" /><img src="PUBLIC/benchmarks/quality-light.svg" alt="Histogram of static quality scores on rubric v2: 57 of 250 skills reach 80, mean 47.2." width="100%" /></picture></td>
 </tr>
 </table>
 

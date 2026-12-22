@@ -51,8 +51,8 @@ and peer review), never a single skill. PR descriptions and commits carry no AI 
 
 Entry text (whole collection):
 
-- Long form: `- [Research Agent Skills](https://github.com/KalarisLabs/research-agent-skills) - 280+ Agent Skills that turn Claude Code, Codex, Cursor and other agents into a research co-scientist across the academic research lifecycle: literature and PRISMA reviews, hypotheses, experimental design, data analysis in biology, chemistry, medicine, physics and ML, paper writing, citation verification and peer review.`
-- Short form (≤20 words): `- [Research Agent Skills](https://github.com/KalarisLabs/research-agent-skills) - 280+ agent skills covering the research lifecycle: literature reviews, experimental design, analysis, writing, citation verification, peer review`
+- Long form: `- [Research Agent Skills](https://github.com/KalarisLabs/research-agent-skills) - 250 Agent Skills that turn Claude Code, Codex, Cursor and other agents into a research co-scientist across the academic research lifecycle: literature and PRISMA reviews, hypotheses, experimental design, data analysis in biology, chemistry, medicine, physics and ML, paper writing, citation verification and peer review.`
+- Short form (≤20 words): `- [Research Agent Skills](https://github.com/KalarisLabs/research-agent-skills) - 250 agent skills covering the research lifecycle: literature reviews, experimental design, analysis, writing, citation verification, peer review`
 - No counts (junminhong): `` - [Research Agent Skills](https://github.com/KalarisLabs/research-agent-skills) — Guides agents through the full academic research lifecycle: literature and systematic reviews, hypothesis generation, experimental design, field-specific data analysis, paper writing, citation verification, journal submission and peer review. `Type: Collection` · `Platforms: Cross-platform` ``
 
 ## Human-only submissions (maintainer, in a browser)
@@ -72,7 +72,7 @@ recommendation form. Suggested answers:
 - **Name:** Research Agent Skills
 - **Link:** https://github.com/KalarisLabs/research-agent-skills
 - **Category:** Agent Skills
-- **Description:** 280+ Agent Skills for academic research in Claude Code. Highlights: `citation-verification`
+- **Description:** 250 Agent Skills for academic research in Claude Code. Highlights: `citation-verification`
   checks every reference against Crossref, OpenAlex and arXiv; `unslop-academic-writing` lints and rewrites
   AI-sounding prose; journal skills read current author guidelines before formatting. Installs as a Claude Code
   plugin marketplace with field bundles (`/plugin install research-essentials@research-agent-skills`).
@@ -105,7 +105,7 @@ Lead with the measurable result, not adjectives. Follow each community's self-pr
 **Show HN title:** `Show HN: Agent skills that check every citation against Crossref before you submit`
 
 **Show HN text:**
-> AI assistants are good at drafting papers and bad at references. We built 280+ open-source Agent Skills for
+> AI assistants are good at drafting papers and bad at references. We built 250 open-source Agent Skills for
 > research work. The one we use most, citation-verification, checks each entry in a .bib file against Crossref,
 > OpenAlex and arXiv and flags fabricated or mismatched references; on our labeled benchmark it caught every
 > fabricated and corrupted reference and passed every correct one. Other skills cover PRISMA systematic reviews,
