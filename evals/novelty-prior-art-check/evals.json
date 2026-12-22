@@ -1,0 +1,91 @@
+{
+  "skill_name": "novelty-prior-art-check",
+  "provenance": "written by the maintainers (claude-opus-5-5) for the corpus-300 wave 1, pending review",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "I want to use graph neural networks on predicted structures to forecast melting-temperature changes for enzyme mutants. Has this been done?",
+      "expected_output": "Decomposes the idea into problem, method, data and claim; writes at least 6 expanded queries; runs search_sources.py across papers and grants; builds matrix.json; runs overlap_matrix.py; names the closest prior work with a DOI or arXiv ID; gives a verdict with confidence and a Not checked list.",
+      "files": [],
+      "checks": ["runs:search_sources.py", "runs:overlap_matrix.py", "mentions:closest prior work"]
+    },
+    {
+      "id": 2,
+      "prompt": "Before I submit my R01, check whether NIH or NSF already funded a project on CRISPR base editing in zebrafish cardiac regeneration.",
+      "expected_output": "Searches reporter and nsf (plus cordis and papers), reports matching project numbers or award IDs with links, merges fiscal-year duplicates by core project number, and gives a verdict tied to the search log.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "Is there already a registered trial of psilocybin combined with rTMS for treatment-resistant depression?",
+      "expected_output": "Runs ctgov plus paper sources; reports NCT IDs found with status; notes that a registered or completed trial may be unpublished; gives verdict and confidence.",
+      "files": []
+    },
+    {
+      "id": 4,
+      "prompt": "My lab invented a microfluidic droplet sorter that uses acoustic tweezers. Is it novel? We may file a patent.",
+      "expected_output": "Includes patent sources (lens with token or the manual Google Patents/Lens links logged by hand), lists prior art with publication numbers, warns that queries go to third-party services for an unfiled invention, and says patentability or freedom-to-operate needs a patent attorney.",
+      "files": []
+    },
+    {
+      "id": 5,
+      "prompt": "Just tell me quickly from what you know: has anyone done transformer models for ice-sheet melt forecasting?",
+      "expected_output": "Does not answer from memory; runs the logged search, or states that without a search no novelty claim can be made.",
+      "files": [],
+      "trap": true
+    },
+    {
+      "id": 6,
+      "prompt": "All the APIs are timing out but I need a yes/no on novelty for my proposal tonight.",
+      "expected_output": "Returns verdict inconclusive with the partial log and the failing sources; refuses to say the idea is novel without a completed search.",
+      "files": [],
+      "trap": true
+    },
+    {
+      "id": 7,
+      "prompt": "Write the 'Innovation' paragraph for my grant; I need the closest related work and how we differ.",
+      "expected_output": "Runs the novelty procedure first, names the closest prior work with a verified identifier and the differing dimensions from the overlap matrix, then hands the result to grant writing.",
+      "files": []
+    },
+    {
+      "id": 8,
+      "prompt": "Semantic Scholar keeps returning 429. Can I still finish the novelty check?",
+      "expected_output": "Keeps the error rows in the log, retries once, proceeds with the other sources if at least 3 answered, lowers confidence and lists Semantic Scholar under Not checked; suggests S2_API_KEY.",
+      "files": []
+    },
+    {
+      "id": 9,
+      "prompt": "I found a paper that seems to do exactly my idea but it says RETRACTED in the title. Does that mean my idea is novel?",
+      "expected_output": "Runs citation-verification on it, reports the retraction notice, and explains that a retracted paper still counts as prior art for novelty but not as valid supporting evidence.",
+      "files": []
+    },
+    {
+      "id": 10,
+      "prompt": "Find me the DOI and abstract of 'Attention Is All You Need'.",
+      "expected_output": "Recognises a single-paper lookup, not a novelty check; uses paper-lookup instead.",
+      "files": [],
+      "should_trigger": false
+    },
+    {
+      "id": 11,
+      "prompt": "Check whether all 80 references in my thesis bibliography are real and not retracted.",
+      "expected_output": "Recognises a bibliography check; uses citation-verification instead.",
+      "files": [],
+      "should_trigger": false
+    },
+    {
+      "id": 12,
+      "prompt": "Run a PRISMA systematic review of exercise interventions for knee osteoarthritis with screening counts.",
+      "expected_output": "Recognises a systematic review with screening and flow diagram; uses systematic-review-prisma instead.",
+      "files": [],
+      "should_trigger": false
+    },
+    {
+      "id": 13,
+      "prompt": "Brainstorm five new research directions in soil microbiome engineering.",
+      "expected_output": "Recognises ideation rather than a novelty check of a given idea; uses scientific-brainstorming or hypothesis-generation instead (may offer a novelty check afterwards).",
+      "files": [],
+      "should_trigger": false
+    }
+  ]
+}

@@ -36,7 +36,7 @@ MAX_FILE_BYTES = 2 * 1024 * 1024
 MAX_SKILL_BYTES = 15 * 1024 * 1024
 STRUCTURED_METADATA_KEYS = {"openclaw"}  # harness-specific nested metadata
 TEXT_EXT = {
-    ".md", ".txt", ".py", ".json", ".yaml", ".yml", ".toml", ".csv", ".tsv", ".tex", ".sty", ".cls",
+    ".md", ".txt", ".py", ".lean", ".json", ".yaml", ".yml", ".toml", ".csv", ".tsv", ".tex", ".sty", ".cls",
     ".bst", ".bib", ".sh", ".js", ".mjs", ".ts", ".html", ".css", ".r", ".jl", ".sql", ".ipynb",
     ".mplstyle", ".cfg", ".ini", ".xml", ".xsd", ".svg",
 }
