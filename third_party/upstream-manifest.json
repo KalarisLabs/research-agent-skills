@@ -1598,7 +1598,7 @@
       "source": "upstream-a",
       "path": "skills/research-grants",
       "category": "research-writing",
-      "rewrite_status": "imported",
+      "rewrite_status": "original",
       "license": "MIT"
     },
     {
