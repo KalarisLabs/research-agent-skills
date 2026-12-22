@@ -1,4 +1,4 @@
----
+﻿---
 name: abstract-and-title
 description: Write, cut or convert a paper's abstract (unstructured, or structured with Background/Methods/Results/Conclusions headings), candidate titles, keywords, Elsevier/Cell highlights, a PNAS significance statement or a plain-language lay summary for patients and the public, from the user's own results, within a stated word or character limit and without adding numbers or claims. Use when an abstract is over its word limit, when converting an abstract to structured headings, when choosing between titles, when writing highlights, significance or author-summary text, or when a lay summary is needed. Not for the main text or discussion (use scientific-writing), the journal pitch (use cover-letter-to-editor), or making prose sound less machine-written (use unslop-academic-writing).
 license: MIT
@@ -49,7 +49,7 @@ outcomes" that nobody measured, or a hype word. This skill keeps every claim ins
 6. Missing fact the format needs (n, CI, a heading's content): write `[to fill: what is needed]`. Never invent a plausible value.
 7. Do not state a venue limit (words, characters, bullets) from memory. Use the user's number, or check it (see "Verify first"). If you cannot check it, write `[UNVERIFIED: limit not checked]` and use the user's or the default limit.
 8. If the user says "reply with only the abstract/titles/bullets", output only that text: no heading such as "Abstract", no preamble, no closing note.
-9. If you can run commands, the work is done only when `scripts/check_abstract.py` exits 0. If you cannot run commands, apply checks 1-8 by hand and count words line by line. Do not tell the user to run this skill's scripts, and do not mention this skill.
+9. If you can run commands, the work is done only when `scripts/check_abstract.py` exits 0. If you cannot run commands, apply checks 1-8 by hand and count words line by line. The scripts live in the skill folder, not in the user's project; run them yourself and report their output.
 
 ## Verify first
 

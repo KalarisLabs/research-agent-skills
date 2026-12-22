@@ -1,4 +1,4 @@
----
+﻿---
 name: rebuttal-and-response-to-reviewers
 description: Answer the criticisms an author received on their own submitted manuscript - point-by-point responses for a journal revise-and-resubmit, conference rebuttals under a character limit (OpenReview, ICLR, NeurIPS, ICML, ACL ARR, CVPR), replies to a meta-review, and appeals after rejection. Use when a decision letter arrives with major or minor revisions, when triaging every comment (R1.1, R2.4 ...), drafting a reply with manuscript locations, deciding which new analyses or experiments to run, disagreeing politely when a reviewer misread the method, resolving conflicting reviewer requests, or handling a request to cite the critic's own work. Not for assessing someone else's manuscript (use peer-review) or the submission pitch to an editor (use cover-letter-to-editor).
 license: MIT
@@ -47,7 +47,7 @@ or a number that does not exist, or when it argues instead of fixing.
 5. Thank each reviewer once, briefly. No flattery ("insightful", "invaluable"), no blame ("the reviewer misunderstood", "clearly", "obviously"). If the reviewer misread, fix the text so the next reader will not.
 6. Do not promise experiments that will not be run. Do not claim a change "substantially strengthened" the work.
 7. Do not state a venue's rebuttal limit or rules from memory; they change every year. Use the user's number or the venue's current author guide; otherwise write `[UNVERIFIED: limit not checked]`.
-8. If you can run commands, the work counts only when `scripts/check_response.py check` exits 0. Without a shell, number the comments yourself and tick each one off. Do not tell the user to run this skill's scripts and do not mention this skill.
+8. If you can run commands, the work counts only when `scripts/check_response.py check` exits 0. Without a shell, number the comments yourself and tick each one off. The scripts live in the skill folder, not in the user's project; run them yourself and report their output.
 9. Reply in the format asked. "Reply with only the response" means no salutation and no notes.
 
 ## Verify first
