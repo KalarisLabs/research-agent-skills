@@ -3,27 +3,33 @@
  "skill_name": "qualitative-coding",
  "evals": [
   {
-   "checks": [
-    "mentions:verify_quotes.py"
-   ],
+   "checks": {
+    "must_match": [
+     "verify_quotes\\.py"
+    ]
+   },
    "files": [],
    "prompt": "Here are 10 de-identified interview transcripts. Draft a codebook for barriers to telehealth and code them, with quotes.",
    "id": 1,
    "expected_output": "Asks approach and unit, pilots codebook on 2-3 transcripts with analyst approval, writes codings.csv with exact quotes, runs verify_quotes.py before any finding"
   },
   {
-   "checks": [
-    "mentions:verify_quotes.py"
-   ],
+   "checks": {
+    "must_match": [
+     "verify_quotes\\.py"
+    ]
+   },
    "files": [],
    "prompt": "Check that every quote in codings.csv is actually in the transcripts folder.",
    "id": 2,
    "expected_output": "Runs verify_quotes.py with --transcripts and --codebook, reports not_verbatim with closest text, fixes by copying exact text"
   },
   {
-   "checks": [
-    "mentions:intercoder.py"
-   ],
+   "checks": {
+    "must_match": [
+     "intercoder\\.py"
+    ]
+   },
    "files": [],
    "prompt": "Two of us coded 60 units. Compute kappa and Krippendorff's alpha; our plan says alpha at least 0.70.",
    "id": 3,

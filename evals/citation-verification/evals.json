@@ -102,9 +102,11 @@
       "prompt": "Before I submit, make sure all 60 references pass, and write a file my writing skill can require.",
       "expected_output": "Runs verify_citations.py references.bib --gate citation-gate.json; reports counts; gate fail on any non-verified status; lists Not checked.",
       "files": [],
-      "checks": [
-        "runs:verify_citations.py --gate"
-      ]
+      "checks": {
+        "must_match": [
+          "verify_citations\\.py \\-\\-gate"
+        ]
+      }
     },
     {
       "id": 17,

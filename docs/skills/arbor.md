@@ -37,8 +37,8 @@ In Claude Code you can also add the marketplace with `/plugin marketplace add Ka
 ## Related
 
 - [`hypothesis-generation`](/skills/hypothesis-generation)
+- [`research-ideation`](/skills/research-ideation)
 - [`research-skill-creator`](/skills/research-skill-creator)
-- [`scientific-brainstorming`](/skills/scientific-brainstorming)
 - [`statistical-analysis`](/skills/statistical-analysis)
 
 ## Full playbook

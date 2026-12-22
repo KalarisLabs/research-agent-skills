@@ -3,18 +3,22 @@
  "skill_name": "reporting-guidelines-checker",
  "evals": [
   {
-   "checks": [
-    "mentions:CONSORT 2025"
-   ],
+   "checks": {
+    "must_match": [
+     "CONSORT 2025"
+    ]
+   },
    "files": [],
    "prompt": "Which reporting guideline should I use for my randomised trial of a tutoring program, and is it the latest version?",
    "id": 1,
    "expected_output": "CONSORT 2025 via facts.yaml, cites BMJ 2025;389:e081123, mentions replaces 2010, asks about extensions"
   },
   {
-   "checks": [
-    "mentions:checklist_map.py"
-   ],
+   "checks": {
+    "must_match": [
+     "checklist_map\\.py"
+    ]
+   },
    "files": [],
    "prompt": "Fill in the CONSORT checklist for paper.md and tell me which items are missing.",
    "id": 2,

@@ -40,6 +40,7 @@ In Claude Code you can also add the marketplace with `/plugin marketplace add Ka
 - [`rebuttal-and-response-to-reviewers`](/skills/rebuttal-and-response-to-reviewers)
 - [`scientific-visualization`](/skills/scientific-visualization)
 - [`venue-templates`](/skills/venue-templates)
+- [`hci-paper-writing`](/skills/hci-paper-writing)
 - [Write a research paper with AI](/guides/write-a-research-paper)
 
 ## Full playbook

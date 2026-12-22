@@ -36,13 +36,13 @@ In Claude Code you can also add the marketplace with `/plugin marketplace add Ka
 ## Related
 
 - [`abstract-and-title`](/skills/abstract-and-title)
+- [`perspective-and-commentary`](/skills/perspective-and-commentary)
 - [`citation-verification`](/skills/citation-verification)
 - [`cover-letter-to-editor`](/skills/cover-letter-to-editor)
 - [`ml-paper-writing`](/skills/ml-paper-writing)
 - [`peer-review`](/skills/peer-review)
 - [`rebuttal-and-response-to-reviewers`](/skills/rebuttal-and-response-to-reviewers)
 - [`reproducibility-statement`](/skills/reproducibility-statement)
-- [`scientific-critical-thinking`](/skills/scientific-critical-thinking)
 - [Write a research paper with AI](/guides/write-a-research-paper)
 
 ## Full playbook

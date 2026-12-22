@@ -12,7 +12,7 @@ keywords: ["Post-Training", "TRL", "Reinforcement Learning", "Fine-Tuning", "SFT
 
 ## When to use it
 
-Fine-tune LLMs using reinforcement learning with TRL - SFT for instruction tuning, DPO for preference alignment, PPO/GRPO for reward optimization, and reward model training. Use when need RLHF, align model with preferences, or train from human feedback. Works with HuggingFace Transformers.
+Fine-tune LLMs using reinforcement learning with TRL - SFT for instruction tuning, DPO for preference alignment, PPO/GRPO for reward optimization, and reward model training. Use when need RLHF, align model with preferences, or train from human feedback. Works with HuggingFace Transformers. Also covers the former grpo-rl-training and simpo-training skills: GRPOTrainer reward functions and format-following RL, and SimPO reference-free preference optimization.
 
 ## Example requests
 
@@ -37,11 +37,9 @@ In Claude Code you can also add the marketplace with `/plugin marketplace add Ka
 ## Related
 
 - [`constitutional-ai`](/skills/constitutional-ai)
-- [`grpo-rl-training`](/skills/grpo-rl-training)
-- [`simpo-training`](/skills/simpo-training)
-- [`verl-rl-training`](/skills/verl-rl-training)
-- [`llava`](/skills/llava)
-- [`openrlhf-training`](/skills/openrlhf-training)
+- [`llm-rl-frameworks`](/skills/llm-rl-frameworks)
+- [`llm-finetuning-frontends`](/skills/llm-finetuning-frontends)
+- [`tokenizers`](/skills/tokenizers)
 - [Skills for machine learning research](/fields/machine-learning)
 
 ## Full playbook

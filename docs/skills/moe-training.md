@@ -36,7 +36,6 @@ In Claude Code you can also add the marketplace with `/plugin marketplace add Ka
 
 ## Related
 
-- [`training-llms-megatron`](/skills/training-llms-megatron)
 - [Skills for AI research](/fields/artificial-intelligence)
 
 ## Full playbook

@@ -40,7 +40,6 @@ In Claude Code you can also add the marketplace with `/plugin marketplace add Ka
 - [`gtars`](/skills/gtars)
 - [`pysam`](/skills/pysam)
 - [`tiledbvcf`](/skills/tiledbvcf)
-- [`vaex`](/skills/vaex)
 - [Skills for biology and bioinformatics](/fields/biology)
 
 ## Full playbook

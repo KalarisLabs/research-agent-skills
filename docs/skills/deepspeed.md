@@ -37,8 +37,8 @@ In Claude Code you can also add the marketplace with `/plugin marketplace add Ka
 ## Related
 
 - [`huggingface-accelerate`](/skills/huggingface-accelerate)
+- [`llm-pretraining-at-scale`](/skills/llm-pretraining-at-scale)
 - [`pytorch-lightning`](/skills/pytorch-lightning)
-- [`training-llms-megatron`](/skills/training-llms-megatron)
 - [Skills for machine learning research](/fields/machine-learning)
 
 ## Full playbook

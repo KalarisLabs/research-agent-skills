@@ -1,18 +1,18 @@
 ---
 title: "ml-paper-writing — AI agent skill for research writing"
-description: "Write publication-ready ML/AI papers for NeurIPS, ICML, ICLR, ACL, AAAI, COLM."
-keywords: ["Academic Writing", "NeurIPS", "ICML", "ICLR", "ACL", "AAAI", "COLM", "LaTeX", "Paper Writing", "Citations", "Research"]
+description: "Help authors plan, draft and check machine-learning papers for NeurIPS, ICML, ICLR, ACL/ARR and AAAI."
+keywords: ["ML papers", "NeurIPS", "ICML", "ICLR", "ACL", "ARR", "AAAI", "LaTeX", "checklist", "citations", "narrative"]
 ---
 
 # `ml-paper-writing`
 
-**Category:** [research-writing](/skills#research-writing) · **License:** MIT · **Version:** 1.2.0
+**Category:** [research-writing](/skills#research-writing) · **License:** MIT · **Version:** 2.0
 
-**Tags:** Academic Writing, NeurIPS, ICML, ICLR, ACL, AAAI, COLM, LaTeX, Paper Writing, Citations, Research
+**Tags:** ML papers, NeurIPS, ICML, ICLR, ACL, ARR, AAAI, LaTeX, checklist, citations, narrative
 
 ## When to use it
 
-Write publication-ready ML/AI papers for NeurIPS, ICML, ICLR, ACL, AAAI, COLM. Use when drafting papers from research repos, structuring arguments, verifying citations, or preparing camera-ready submissions. For systems venues (OSDI, NSDI, ASPLOS, SOSP), use systems-paper-writing instead.
+Help authors plan, draft and check machine-learning papers for NeurIPS, ICML, ICLR, ACL/ARR and AAAI. Every section is built from the authors' own results and verified citations, with venue limits read from references/facts.yaml and checked against the current call. Use when the user says "NeurIPS paper", "ICML submission", "ICLR paper", "ACL ARR paper", "AAAI paper", "ML paper abstract", "paper checklist", "camera-ready for an ML conference", or "convert my paper to another venue". Not for systems venues; use systems-paper-writing instead. Not for HCI; use hci-paper-writing. Not for position-track opinion pieces; use perspective-and-commentary.
 
 ## Example requests
 
@@ -39,11 +39,11 @@ In Claude Code you can also add the marketplace with `/plugin marketplace add Ka
 - [`abstract-and-title`](/skills/abstract-and-title)
 - [`academic-plotting`](/skills/academic-plotting)
 - [`acm-sigconf`](/skills/acm-sigconf)
-- [`arxiv-submission`](/skills/arxiv-submission)
-- [`rebuttal-and-response-to-reviewers`](/skills/rebuttal-and-response-to-reviewers)
-- [`reproducibility-statement`](/skills/reproducibility-statement)
-- [`systems-paper-writing`](/skills/systems-paper-writing)
-- [`unslop-academic-writing`](/skills/unslop-academic-writing)
+- [`data-and-software-papers`](/skills/data-and-software-papers)
+- [`hci-paper-writing`](/skills/hci-paper-writing)
+- [`citation-verification`](/skills/citation-verification)
+- [`paper-lookup`](/skills/paper-lookup)
+- [`perspective-and-commentary`](/skills/perspective-and-commentary)
 - [Write a research paper with AI](/guides/write-a-research-paper)
 
 ## Full playbook

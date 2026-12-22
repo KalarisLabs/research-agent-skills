@@ -37,6 +37,7 @@ In Claude Code you can also add the marketplace with `/plugin marketplace add Ka
 ## Related
 
 - [`pufferlib`](/skills/pufferlib)
+- [`robot-vla-policies`](/skills/robot-vla-policies)
 - [Skills for machine learning research](/fields/machine-learning)
 
 ## Full playbook

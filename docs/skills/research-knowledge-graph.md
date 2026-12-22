@@ -35,9 +35,9 @@ In Claude Code you can also add the marketplace with `/plugin marketplace add Ka
 ## Related
 
 - [`networkx`](/skills/networkx)
-- [`paper-corpus-rag`](/skills/paper-corpus-rag)
 - [`citation-verification`](/skills/citation-verification)
 - [`literature-review`](/skills/literature-review)
+- [`paper-corpus-rag`](/skills/paper-corpus-rag)
 - [`reference-manager-interop`](/skills/reference-manager-interop)
 - [`systematic-review-prisma`](/skills/systematic-review-prisma)
 

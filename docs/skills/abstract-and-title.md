@@ -1,24 +1,26 @@
 ---
 title: "abstract-and-title — AI agent skill for research writing"
-description: "Write and sharpen research paper titles, abstracts (structured and unstructured), keywords, highlights, significance statements, graphical-abstract text and…"
-keywords: ["abstract", "title", "keywords", "highlights", "significance statement", "lay summary", "scientific writing"]
+description: "Write, cut or convert a paper's abstract (unstructured, or structured with Background/Methods/Results/Conclusions headings), candidate titles, keywords…"
+keywords: ["abstract", "title", "keywords", "highlights", "significance statement", "lay summary", "word limit"]
 ---
 
 # `abstract-and-title`
 
-**Category:** [research-writing](/skills#research-writing) · **License:** MIT · **Version:** 1.0
+**Category:** [research-writing](/skills#research-writing) · **License:** MIT · **Version:** 2.0 · **Includes scripts**
 
-**Tags:** abstract, title, keywords, highlights, significance statement, lay summary, scientific writing
+**Tags:** abstract, title, keywords, highlights, significance statement, lay summary, word limit
 
 ## When to use it
 
-Write and sharpen research paper titles, abstracts (structured and unstructured), keywords, highlights, significance statements, graphical-abstract text and lay summaries. Use when drafting or revising an abstract to a word limit, turning results into a one-sentence contribution, choosing between candidate titles, writing Cell/Elsevier highlights, a PNAS significance statement or a plain-language summary, or optimizing discoverability (keywords, search terms).
+Write, cut or convert a paper's abstract (unstructured, or structured with Background/Methods/Results/Conclusions headings), candidate titles, keywords, Elsevier/Cell highlights, a PNAS significance statement or a plain-language lay summary for patients and the public, from the user's own results, within a stated word or character limit and without adding numbers or claims. Use when an abstract is over its word limit, when converting an abstract to structured headings, when choosing between titles, when writing highlights, significance or author-summary text, or when a lay summary is needed. Not for the main text or discussion (use scientific-writing), the journal pitch (use cover-letter-to-editor), or making prose sound less machine-written (use unslop-academic-writing).
 
 ## Example requests
 
 Ask your agent in plain language, for example:
 
 - *"Cut my 320-word abstract to 250 words for PLOS ONE and suggest three better titles."*
+- *"Turn these results into a 150-word unstructured abstract: retrospective cohort of 8,410 adults, statin use associated with 18% lower dementia hazard (HR 0.82, 95% CI 0.74-0.91), residual confounding possible."*
+- *"Write Elsevier highlights for my soil carbon paper: no-till plots stored 0.4 t C/ha/yr more over 12 years across 9 sites; effect absent in sandy soils."*
 
 ## Install
 
@@ -34,14 +36,14 @@ In Claude Code you can also add the marketplace with `/plugin marketplace add Ka
 
 ## Related
 
-- [`cell-press`](/skills/cell-press)
 - [`cover-letter-to-editor`](/skills/cover-letter-to-editor)
 - [`ml-paper-writing`](/skills/ml-paper-writing)
-- [`nature-portfolio`](/skills/nature-portfolio)
 - [`scientific-slides`](/skills/scientific-slides)
 - [`scientific-writing`](/skills/scientific-writing)
+- [`unslop-academic-writing`](/skills/unslop-academic-writing)
 - [`venue-templates`](/skills/venue-templates)
-- [`elsevier-cas`](/skills/elsevier-cas)
+- [`cell-press`](/skills/cell-press)
+- [`data-and-software-papers`](/skills/data-and-software-papers)
 - [Write a research paper with AI](/guides/write-a-research-paper)
 
 ## Full playbook

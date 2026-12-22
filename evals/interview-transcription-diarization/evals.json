@@ -3,19 +3,23 @@
  "skill_name": "interview-transcription-diarization",
  "evals": [
   {
-   "checks": [
-    "mentions:transcribe.py",
-    "mentions:HF_TOKEN"
-   ],
+   "checks": {
+    "must_match": [
+     "transcribe\\.py",
+     "HF_TOKEN"
+    ]
+   },
    "files": [],
    "prompt": "Transcribe interview01.wav (English, two speakers) with speaker labels, on my laptop without GPU.",
    "id": 1,
    "expected_output": "Checks consent/local processing, dry-runs transcribe.py with --min-speakers 2 --max-speakers 2, notes HF_TOKEN and gated model conditions, runs QC"
   },
   {
-   "checks": [
-    "mentions:transcript_qc.py"
-   ],
+   "checks": {
+    "must_match": [
+     "transcript_qc\\.py"
+    ]
+   },
    "files": [],
    "prompt": "Check transcripts/a.json from WhisperX: are the speakers right? We expect 2 speakers and the recording is 2700 seconds.",
    "id": 2,

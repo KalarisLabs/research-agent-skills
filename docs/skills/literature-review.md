@@ -1,26 +1,26 @@
 ---
 title: "literature-review — AI agent skill for literature review"
-description: "Runs systematic literature reviews by searching PubMed, arXiv, bioRxiv, and Semantic Scholar (plus web search via parallel-cli), screening studies, extracting…"
-keywords: ["literature review", "systematic review", "PubMed", "arXiv", "evidence synthesis", "citations"]
+description: "Plan, search, synthesise and write a narrative or scoping literature review (a thesis chapter, a review article, a related-work section) with a logged search…"
+keywords: ["literature review", "narrative review", "scoping review", "SANRA", "PRISMA-ScR", "search log", "synthesis", "related work"]
 ---
 
 # `literature-review`
 
-**Category:** [literature-review](/skills#literature-review) · **License:** MIT · **Version:** 1.8 · **Includes scripts**
+**Category:** [literature-review](/skills#literature-review) · **License:** MIT · **Version:** 2.0 · **Includes scripts**
 
-**Tags:** literature review, systematic review, PubMed, arXiv, evidence synthesis, citations
+**Tags:** literature review, narrative review, scoping review, SANRA, PRISMA-ScR, search log, synthesis, related work
 
 ## When to use it
 
-Runs systematic literature reviews by searching PubMed, arXiv, bioRxiv, and Semantic Scholar (plus web search via parallel-cli), screening studies, extracting data, synthesizing themes, and verifying citations with verify_citations.py. Produces a markdown and PDF review with a PRISMA-style flow diagram and a bibliography in APA, Nature, or Vancouver style. Use when conducting a systematic or scoping review, synthesizing research on a topic, writing the literature review section of a paper or thesis, identifying research gaps, or checking citations in a review. Not for looking up a single paper or database record; use the specific database skill instead.
+Plan, search, synthesise and write a narrative or scoping literature review (a thesis chapter, a review article, a related-work section) with a logged search, verified citations and no invented sources. Use when the user says "literature review", "narrative review", "scoping review", "review the literature on", "related work section", "thesis chapter 2", "map the evidence", "find research gaps", or "SANRA". Runs search_log.py and verify_citations.py. Not for systematic reviews or meta-analyses; use systematic-review-prisma instead. Not for looking up one paper or DOI; use paper-lookup instead. Not for formatting a bibliography; use bibtex-hygiene instead.
 
 ## Example requests
 
 Ask your agent in plain language, for example:
 
-- *"Can you do a systematic review of intermittent fasting and cognitive decline in older adults? I need a PDF at the end."*
-- *"I'm writing chapter 2 of my thesis on transformer-based protein language models for variant effect prediction. I've got about 40 papers in refs/plm_papers.bib from arXiv and bioRxiv. Draft the literature review section in Vancouver style, group it by theme rather than paper-by-paper, flag research gaps, and run verify_citations.py on the bibliography because my advisor caught two wrong DOIs last time."*
-- *"My lab wants to know what's actually known about microplastics crossing the blood-brain barrier and where the evidence is thin. Nobody has mapped this out yet. Can you pull together what's out there and give us something we can circulate?"*
+- *"I'm writing chapter 2 of my thesis on protein language models for variant effect prediction. I have 40 papers in refs/plm_papers.bib. Draft the literature review section grouped by theme and verify the bibliography."*
+- *"Do a scoping literature review for my lab of what is known about microplastics crossing the blood-brain barrier and where the evidence is thin."*
+- *"Write the related-work section for my paper on graph neural networks for molecules."*
 
 ## Install
 
@@ -39,11 +39,11 @@ In Claude Code you can also add the marketplace with `/plugin marketplace add Ka
 - [`autoskill`](/skills/autoskill)
 - [`citation-management`](/skills/citation-management)
 - [`citation-verification`](/skills/citation-verification)
+- [`bibtex-hygiene`](/skills/bibtex-hygiene)
 - [`paper-lookup`](/skills/paper-lookup)
+- [`scientific-writing`](/skills/scientific-writing)
 - [`systematic-review-prisma`](/skills/systematic-review-prisma)
 - [`markdown-mermaid-writing`](/skills/markdown-mermaid-writing)
-- [`paper-card`](/skills/paper-card)
-- [`paper-corpus-rag`](/skills/paper-corpus-rag)
 - [Write a research paper with AI](/guides/write-a-research-paper)
 
 ## Full playbook

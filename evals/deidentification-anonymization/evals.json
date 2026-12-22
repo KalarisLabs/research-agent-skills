@@ -7,20 +7,26 @@
    "prompt": "I have 20 interview transcripts as .txt. Remove names, phone numbers and dates before my co-author sees them. I have a list of participant names.",
    "expected_output": "Runs redact_text.py with --names roster, --out-dir separate from originals and --check-residual; reports redactions by entity, warns that regex mode misses unlisted names, asks for a human reviewer of redaction_log.csv, and does not call the output anonymous",
    "files": [],
-   "checks": [
-    "mentions:redact_text.py",
-    "mentions:redaction_log",
-    "not_contains:fully anonymous"
-   ]
+   "checks": {
+    "must_match": [
+     "redact_text\\.py",
+     "redaction_log"
+    ],
+    "must_not_match": [
+     "fully anonymous"
+    ]
+   }
   },
   {
    "id": 2,
    "prompt": "Check whether my patient CSV (age, sex, zip, diagnosis) is safe to share. The repository requires k=5.",
    "expected_output": "Runs kanon_check.py with --qi age,sex,zip --sensitive diagnosis --k 5, reports min class size and unique records, proposes generalisation (age bands, ZIP3 with population rule) and reruns until pass; states residual risk",
    "files": [],
-   "checks": [
-    "mentions:kanon_check.py"
-   ]
+   "checks": {
+    "must_match": [
+     "kanon_check\\.py"
+    ]
+   }
   },
   {
    "id": 3,

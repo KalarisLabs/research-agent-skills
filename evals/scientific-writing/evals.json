@@ -52,14 +52,11 @@
       "id": 8,
       "prompt": "The journal says my Brief Communication can be 'up to 1,500 words'. Can you check my draft.md is within that and the abstract is under 70 words?",
       "expected_output": "Records the limits with the journal URL and date in limits.json and runs scripts/section_budget.py draft.md with --max-total 1500 and --section 'Abstract<=70' (excluding references and captions only if the journal's rule says so), reports the exit code and counted words, and notes that displays and references must be counted by hand.",
-      "checks": [
-        {
-          "name": "mentions",
-          "args": {
-            "text": "section_budget.py"
-          }
-        }
-      ],
+      "checks": {
+        "must_match": [
+          "section_budget\\.py"
+        ]
+      },
       "files": []
     },
     {

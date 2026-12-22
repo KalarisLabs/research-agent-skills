@@ -12,7 +12,7 @@ keywords: ["Evaluation", "LM Evaluation Harness", "Benchmarking", "MMLU", "Human
 
 ## When to use it
 
-Evaluates LLMs across 60+ academic benchmarks (MMLU, HumanEval, GSM8K, TruthfulQA, HellaSwag). Use when benchmarking model quality, comparing models, reporting academic results, or tracking training progress. Industry standard used by EleutherAI, HuggingFace, and major labs. Supports HuggingFace, vLLM, APIs.
+Evaluates LLMs across 60+ academic benchmarks (MMLU, HumanEval, GSM8K, TruthfulQA, HellaSwag). Use when benchmarking model quality, comparing models, reporting academic results, or tracking training progress. Industry standard used by EleutherAI, HuggingFace, and major labs. Supports HuggingFace, vLLM, APIs. Also covers the former nemo-evaluator-sdk skill: NeMo Evaluator multi-backend benchmark runs on local Docker, Slurm or cloud.
 
 ## Example requests
 
@@ -37,8 +37,7 @@ In Claude Code you can also add the marketplace with `/plugin marketplace add Ka
 ## Related
 
 - [`evaluating-code-models`](/skills/evaluating-code-models)
-- [`hqq-quantization`](/skills/hqq-quantization)
-- [`nemo-evaluator-sdk`](/skills/nemo-evaluator-sdk)
+- [`llm-compression`](/skills/llm-compression)
 - [Skills for machine learning research](/fields/machine-learning)
 
 ## Full playbook

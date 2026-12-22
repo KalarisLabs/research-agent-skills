@@ -39,7 +39,6 @@ In Claude Code you can also add the marketplace with `/plugin marketplace add Ka
 - [`academic-plotting`](/skills/academic-plotting)
 - [`autoskill`](/skills/autoskill)
 - [`generate-image`](/skills/generate-image)
-- [`infographics`](/skills/infographics)
 - [`markdown-mermaid-writing`](/skills/markdown-mermaid-writing)
 - [`matplotlib`](/skills/matplotlib)
 

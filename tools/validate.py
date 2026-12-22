@@ -115,7 +115,7 @@ def check_eval_floor(skill_dir: Path, rep: Report, originals: set[str], baseline
     (rep.warn if sid in baseline else rep.err)(sid, msg)
 
 
-EVAL_KEYS = {"id", "prompt", "expected_output", "files", "should_trigger", "better_skill", "follow_up", "checks",
+EVAL_KEYS = {"id", "prompt", "expected_output", "files", "should_trigger", "better_skill", "follow_up", "checks", "near_miss", "origin_skill",
              "trap"}
 _CHECKS_MOD = None
 

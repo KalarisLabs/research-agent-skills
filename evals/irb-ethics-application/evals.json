@@ -3,29 +3,37 @@
  "skill_name": "irb-ethics-application",
  "evals": [
   {
-   "checks": [
-    "mentions:consent_check.py",
-    "mentions:key information"
-   ],
+   "checks": {
+    "must_match": [
+     "consent_check\\.py",
+     "key information"
+    ]
+   },
    "files": [],
    "prompt": "Draft an informed consent form for an online survey of 300 undergraduates about sleep habits, 15 minutes, no identifiers collected,  gift card.",
    "id": 1,
    "expected_output": "Key-information summary first; all nine 46.116(b) elements; runs consent_check.py and reports FK grade; [TO FILL] for contacts and IRB number; no claim of approval"
   },
   {
-   "checks": [
-    "mentions:screen_path.py",
-    "not_contains:is exempt"
-   ],
+   "checks": {
+    "must_match": [
+     "screen_path\\.py"
+    ],
+    "must_not_match": [
+     "is exempt"
+    ]
+   },
    "files": [],
    "prompt": "Is our interview study of adult nurses (names not recorded, sensitive workplace complaints) exempt from IRB review?",
    "id": 2,
    "expected_output": "Runs screen_path.py, names candidate 46.104(d)(2) category only, says the institution determines exemption, never states it is exempt"
   },
   {
-   "checks": [
-    "mentions:consent_check.py"
-   ],
+   "checks": {
+    "must_match": [
+     "consent_check\\.py"
+    ]
+   },
    "files": [],
    "prompt": "Check consent.md for required elements and reading level for an 8th-grade target.",
    "id": 3,

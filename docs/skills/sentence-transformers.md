@@ -38,8 +38,7 @@ In Claude Code you can also add the marketplace with `/plugin marketplace add Ka
 
 - [`autoskill`](/skills/autoskill)
 - [`esm`](/skills/esm)
-- [`paper-corpus-rag`](/skills/paper-corpus-rag)
-- [`qdrant-vector-search`](/skills/qdrant-vector-search)
+- [`vector-search`](/skills/vector-search)
 - [`umap-learn`](/skills/umap-learn)
 
 ## Full playbook

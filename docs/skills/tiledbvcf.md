@@ -37,6 +37,7 @@ In Claude Code you can also add the marketplace with `/plugin marketplace add Ka
 ## Related
 
 - [`polars-bio`](/skills/polars-bio)
+- [`vector-search`](/skills/vector-search)
 - [Skills for biology and bioinformatics](/fields/biology)
 
 ## Full playbook

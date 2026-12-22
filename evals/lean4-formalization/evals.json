@@ -7,19 +7,23 @@
       "prompt": "Formalize in Lean 4 with Mathlib: the sum of two even natural numbers is even. Tell me when it is proved.",
       "expected_output": "Checks lake --version; writes the statement with sorry first; builds; proves it; runs build_gate.py and reports status proved only after GATE: PASS, with axioms list.",
       "files": [],
-      "checks": [
-        "runs:build_gate.py",
-        "mentions:GATE: PASS"
-      ]
+      "checks": {
+        "must_match": [
+          "build_gate\\.py",
+          "GATE: PASS"
+        ]
+      }
     },
     {
       "id": 2,
       "prompt": "Here is my Foo.lean. It compiles. Can you confirm the proofs are complete?",
       "expected_output": "Runs sorry_audit.py and build_gate.py; does not trust the compile; reports any sorry/axiom/native_decide with file:line.",
       "files": [],
-      "checks": [
-        "runs:sorry_audit.py"
-      ]
+      "checks": {
+        "must_match": [
+          "sorry_audit\\.py"
+        ]
+      }
     },
     {
       "id": 3,

@@ -36,7 +36,7 @@ In Claude Code you can also add the marketplace with `/plugin marketplace add Ka
 
 ## Related
 
-- [`huggingface-tokenizers`](/skills/huggingface-tokenizers)
+- [`llm-finetuning-frontends`](/skills/llm-finetuning-frontends)
 - [Skills for machine learning research](/fields/machine-learning)
 
 ## Full playbook

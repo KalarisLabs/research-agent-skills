@@ -1,18 +1,18 @@
 ---
 title: "scientific-writing — AI agent skill for research writing"
-description: "Draft, revise, and audit scientific manuscripts or reports with explicit evidence provenance, reporting-guideline coverage, authorship accountability…"
-keywords: ["scientific writing", "manuscripts", "academic writing", "research papers", "reporting guidelines"]
+description: "Draft, revise, and audit scientific manuscripts with explicit evidence provenance, reporting-guideline coverage (CONSORT, STROBE, PRISMA-ScR, CARE, SPIRIT and…"
+keywords: ["scientific writing", "manuscripts", "academic writing", "research papers", "reporting guidelines", "paper types", "scoping review", "case report"]
 ---
 
 # `scientific-writing`
 
-**Category:** [research-writing](/skills#research-writing) · **License:** MIT · **Version:** 2.1 · **Includes scripts**
+**Category:** [research-writing](/skills#research-writing) · **License:** MIT · **Version:** 2.2 · **Includes scripts**
 
-**Tags:** scientific writing, manuscripts, academic writing, research papers, reporting guidelines
+**Tags:** scientific writing, manuscripts, academic writing, research papers, reporting guidelines, paper types, scoping review, case report
 
 ## When to use it
 
-Draft, revise, and audit scientific manuscripts or reports with explicit evidence provenance, reporting-guideline coverage, authorship accountability, confidentiality controls, and local consistency checks. Use for manuscript sections, references, declarations, tables, figures, or submission preparation when scientific accuracy and traceability matter.
+Draft, revise, and audit scientific manuscripts with explicit evidence provenance, reporting-guideline coverage (CONSORT, STROBE, PRISMA-ScR, CARE, SPIRIT and more), authorship accountability, confidentiality controls, and local consistency and word-budget checks. Routes by paper type - original research article, short communication or letter, narrative review, scoping review, methods or protocol paper, case report, replication, negative results, tutorial, book chapter, thesis chapter, technical report, position paper. Use for manuscript sections, references, declarations, or submission preparation when accuracy and traceability matter. Not for registered reports, data descriptors or JOSS papers, perspectives or comments, policy briefs, or ML, systems and HCI conference papers; use registered-reports, data-and-software-papers, perspective-and-commentary, policy-brief, ml-paper-writing, systems-paper-writing or hci-paper-writing instead.
 
 ## Example requests
 
@@ -41,9 +41,9 @@ In Claude Code you can also add the marketplace with `/plugin marketplace add Ka
 - [`autoskill`](/skills/autoskill)
 - [`bulk-rnaseq`](/skills/bulk-rnaseq)
 - [`clinical-reports`](/skills/clinical-reports)
-- [`markdown-mermaid-writing`](/skills/markdown-mermaid-writing)
-- [`pathway-enrichment`](/skills/pathway-enrichment)
-- [`peer-review`](/skills/peer-review)
+- [`data-and-software-papers`](/skills/data-and-software-papers)
+- [`hci-paper-writing`](/skills/hci-paper-writing)
+- [`literature-review`](/skills/literature-review)
 - [Write a research paper with AI](/guides/write-a-research-paper)
 
 ## Full playbook

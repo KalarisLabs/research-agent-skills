@@ -4,6 +4,5 @@ ara-rigor-reviewer
 arbor
 autoresearch
 autoskill
-pi-agent
 research-agent-skills
 research-skill-creator

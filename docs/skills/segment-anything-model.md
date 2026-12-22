@@ -36,11 +36,9 @@ In Claude Code you can also add the marketplace with `/plugin marketplace add Ka
 
 ## Related
 
-- [`clip`](/skills/clip)
 - [`histolab`](/skills/histolab)
-- [`liteparse`](/skills/liteparse)
-- [`blip-2-vision-language`](/skills/blip-2-vision-language)
 - [`generate-image`](/skills/generate-image)
+- [`vision-language-models`](/skills/vision-language-models)
 - [`timesfm-forecasting`](/skills/timesfm-forecasting)
 - [Skills for AI research](/fields/artificial-intelligence)
 

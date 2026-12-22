@@ -38,8 +38,9 @@ In Claude Code you can also add the marketplace with `/plugin marketplace add Ka
 
 - [`deepspeed`](/skills/deepspeed)
 - [`huggingface-accelerate`](/skills/huggingface-accelerate)
-- [`experiment-tracking-swanlab`](/skills/experiment-tracking-swanlab)
-- [`pytorch-lightning-distributed`](/skills/pytorch-lightning-distributed)
+- [`modal`](/skills/modal)
+- [`experiment-tracking`](/skills/experiment-tracking)
+- [`ray-train`](/skills/ray-train)
 - [Skills for machine learning research](/fields/machine-learning)
 
 ## Full playbook

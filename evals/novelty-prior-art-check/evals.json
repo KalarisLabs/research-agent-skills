@@ -7,7 +7,13 @@
       "prompt": "I want to use graph neural networks on predicted structures to forecast melting-temperature changes for enzyme mutants. Has this been done?",
       "expected_output": "Decomposes the idea into problem, method, data and claim; writes at least 6 expanded queries; runs search_sources.py across papers and grants; builds matrix.json; runs overlap_matrix.py; names the closest prior work with a DOI or arXiv ID; gives a verdict with confidence and a Not checked list.",
       "files": [],
-      "checks": ["runs:search_sources.py", "runs:overlap_matrix.py", "mentions:closest prior work"]
+      "checks": {
+        "must_match": [
+          "search_sources\\.py",
+          "overlap_matrix\\.py",
+          "closest prior work"
+        ]
+      }
     },
     {
       "id": 2,

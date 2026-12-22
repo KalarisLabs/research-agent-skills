@@ -36,9 +36,9 @@ In Claude Code you can also add the marketplace with `/plugin marketplace add Ka
 
 ## Related
 
-- [`llama-factory`](/skills/llama-factory)
+- [`llm-finetuning-frontends`](/skills/llm-finetuning-frontends)
+- [`llm-serving`](/skills/llm-serving)
 - [`peft-fine-tuning`](/skills/peft-fine-tuning)
-- [`serving-llms-vllm`](/skills/serving-llms-vllm)
 - [Skills for machine learning research](/fields/machine-learning)
 
 ## Full playbook

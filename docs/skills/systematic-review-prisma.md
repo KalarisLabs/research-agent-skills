@@ -39,11 +39,11 @@ In Claude Code you can also add the marketplace with `/plugin marketplace add Ka
 - [`firecrawl-research-index`](/skills/firecrawl-research-index)
 - [`fulltext-acquisition`](/skills/fulltext-acquisition)
 - [`literature-review`](/skills/literature-review)
+- [`meta-analysis`](/skills/meta-analysis)
 - [`paper-card`](/skills/paper-card)
 - [`paper-corpus-rag`](/skills/paper-corpus-rag)
 - [`plos`](/skills/plos)
 - [`research-knowledge-graph`](/skills/research-knowledge-graph)
-- [`citation-verification`](/skills/citation-verification)
 - [Write a research paper with AI](/guides/write-a-research-paper)
 
 ## Full playbook
