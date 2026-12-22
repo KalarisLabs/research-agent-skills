@@ -60,7 +60,7 @@ Simulation success rates do not predict real-robot success. Never move a real ro
 6. Run the gate.
 
 ## Verification gate
-A script prints per-task success counts with the episode count, seeds, and checkpoint id; the smoke episode completed without simulator errors; if reproducing a paper, the deviation from the paper's reported number is stated (with the paper's number cited from the paper itself, checked, not from memory). Max 2 fix loops, then report.
+A script prints per-task success counts with the episode count, seeds, and checkpoint id; the smoke episode completed without simulator errors; if reproducing a paper, the deviation from the paper's reported number is stated (with the paper's number cited from the paper itself, checked, not from memory). Max 2 fix loops, then report. Print per-task counts with `python -c "import json; print(json.load(open('results.json')))"` (your results file) and confirm the checkpoint id with `ls checkpoints/`; the gate fails on any simulator error.
 
 ## Output contract
 ```
@@ -77,12 +77,16 @@ Not checked: real-robot transfer, safety
 | Results differ strongly from the paper | Report the difference; check seeds and versions before concluding anything. |
 
 ## Worked example
-Input: "Evaluate Cosmos Policy on LIBERO headless." Follow the Cosmos reference, 1-episode smoke test, then the suite, report k/n per task with seeds.
-Unverified case: "Will it work on my arm?" Answer: not testable in simulation; `unverified`.
+Input: "Reproduce a published VLA result on a simulated benchmark."
+1. Intake: policy, benchmark, GPU and headless setup, goal `reproduce`.
+2. Build the environment from the framework's container, confirm GPU and EGL, verify the checkpoint id.
+3. Smoke-test 1 episode, then run the planned episodes after approval.
+Output: per-task success counts with episode count, seeds and checkpoint id, and the deviation from the published number.
+Unverified case: "Does it work on my real robot?" Answer: cannot be said from simulation; status `unverified`.
 
 ## Known traps
-- EGL/headless rendering failures look like policy failures; verify rendering first.
-- JAX and PyTorch checkpoints for openpi are not interchangeable without the conversion step.
+- EGL/headless rendering failures look like policy failures; verify rendering first (observed 2026-12-22).
+- JAX and PyTorch checkpoints for openpi are not interchangeable without the conversion step (observed 2026-12-22).
 
 ## Related skills
 | Skill | Switch when |

@@ -3762,11 +3762,6 @@
     },
     {
       "source": "skill:llm-app-frameworks",
-      "target": "skill:document-to-text",
-      "type": "references"
-    },
-    {
-      "source": "skill:llm-app-frameworks",
       "target": "skill:llm-serving",
       "type": "references"
     },

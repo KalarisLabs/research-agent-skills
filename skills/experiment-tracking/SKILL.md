@@ -61,10 +61,11 @@ Router for four trackers. Choose one, read its reference, instrument the trainin
 6. Run the gate.
 
 ## Verification gate
-After the smoke run, the run must be visible: the local log folder exists and is non-empty (`runs/`, `mlruns/`, `swanlog/` or `wandb/`), and the tool's listing or UI shows the run with the config and at least 2 metric points. Max 2 fix loops, then report.
+After the smoke run, the run must be visible: the local log folder exists and is non-empty (`runs/`, `mlruns/`, `swanlog/` or `wandb/`), and the tool's listing or UI shows the run with the config and at least 2 metric points. Max 2 fix loops, then report. Check the folder with `ls runs mlruns swanlog wandb` (whichever the tool writes) and open the run; the gate fails if fewer than 2 metric points are logged.
 
 ## Output contract
 ```
+status per claim: verified | unverified | missing
 tracker+version | where data is stored (local path or service) | run id/path | logged: config, metrics, artifacts, seed, commit | gate result
 Not checked: sweep behaviour at scale, access control on the dashboard
 ```
@@ -77,12 +78,16 @@ Not checked: sweep behaviour at scale, access control on the dashboard
 | Team already uses another tracker | Use that one. |
 
 ## Worked example
-Input: "Log my PyTorch run so I can compare learning rates, no cloud." Choose TensorBoard (or MLflow local), add a `SummaryWriter` per the reference, run 50 steps, check `runs/` is non-empty, report path and the command to view it.
-Unverified case: "Which is cheaper at 50 users?" Answer: pricing not verified; check the vendor page.
+Input: "Add logging to my training script so I can compare runs."
+1. Intake: offline only, solo, no sweeps; entry point `train.py`.
+2. Pick the offline tracker from the table, install it pinned, add init, config, per-step metrics and a final artifact.
+3. Run a 1-minute smoke run and open the run.
+Output: tracker and version, run folder, config logged with seed and git commit, metric points seen (n).
+Unverified case: "Is the hosted plan free for our team?" Answer: pricing in the references is `unverified`; check the vendor page.
 
 ## Known traps
-- `mlflow ui` and `tensorboard --logdir` read the log folder they are pointed at; a wrong path shows an empty dashboard rather than an error.
-- Auto-logging can capture more than intended (parameters, environment); review what was logged.
+- `mlflow ui` and `tensorboard --logdir` read the log folder they are pointed at; a wrong path shows an empty dashboard rather than an error (observed 2026-12-22).
+- Auto-logging can capture more than intended (parameters, environment); review what was logged (observed 2026-12-22).
 
 ## Related skills
 | Skill | Switch when |

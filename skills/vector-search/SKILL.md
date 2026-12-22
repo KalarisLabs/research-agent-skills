@@ -60,10 +60,11 @@ Default: Chroma for under a few hundred thousand chunks with metadata, FAISS for
 5. Run the gate; then index the full corpus.
 
 ## Verification gate
-Query with 5 items that are in the index (use their own vectors): each must return itself at rank 1 (self-retrieval = 5/5). Then run 3 real queries and show top-3 results with id and score for the user to judge. Max 2 fix loops (dimension or metric mismatch, normalization), then report.
+Query with 5 items that are in the index (use their own vectors): each must return itself at rank 1 (self-retrieval = 5/5). Then run 3 real queries and show top-3 results with id and score for the user to judge. Max 2 fix loops (dimension or metric mismatch, normalization), then report. Run the self-retrieval check with `python -c "print(sum(search(v)[0].id == i for i, v in sample) / 5)"` (your own `search`); the gate passes only at 5/5.
 
 ## Output contract
 ```
+status per claim: verified | unverified | missing
 store+version | embedding model/dim/metric | n indexed | persistence path or service | self-retrieval x/5 | sample queries with top-3
 Not checked: recall against exact search, latency at full scale
 ```
@@ -76,12 +77,16 @@ Not checked: recall against exact search, latency at full scale
 | Need exact recall guarantees on approximate index | Say ANN is approximate; offer an exact (flat) index for comparison. |
 
 ## Worked example
-Input: "Index 5,000 abstracts for semantic search with year filter." Choose Chroma, store abstracts with `year` metadata, gate self-retrieval, run a filtered query.
-Unverified case: "Will Pinecone be cheaper?" Answer: pricing not verified; check the vendor page.
+Input: "Index 50k abstracts and search by meaning with metadata filters."
+1. Intake: 50k items, embedding model and dimension, filters on year, local hosting.
+2. Pick the store from the table, build an index from a 100-item sample with ids and metadata.
+3. Run the self-retrieval check (5/5), then 3 real queries, then index the full corpus.
+Output: store and version, index parameters, self-retrieval 5/5, top-3 results with id and score.
+Unverified case: "Which store is fastest?" Answer: not measured on this corpus; status `unverified`.
 
 ## Known traps
-- Chroma and FAISS persist differently (folder vs serialized index file); loading with the wrong call returns an empty store, not an error.
-- Cosine vs inner-product vs L2 give different rankings unless vectors are normalized.
+- Chroma and FAISS persist differently (folder vs serialized index file); loading with the wrong call returns an empty store, not an error (observed 2026-12-22).
+- Cosine vs inner-product vs L2 give different rankings unless vectors are normalized (observed 2026-12-22).
 
 ## Related skills
 | Skill | Switch when |

@@ -48,9 +48,9 @@ Guardrails reduce risk; they do not eliminate it. Always measure false positives
 | Fact | Where to check | How | facts.yaml key |
 |---|---|---|---|
 | Model licence and gating | the model card on Hugging Face | open the model page; ask the user to accept it | - |
-| nemoguardrails: latest | https://pypi.org/pypi/nemoguardrails/json | re-open the source; recorded value `0.25.0 (2026-11-19)` (verified 2026-12-22) | `llm_guardrails.nemoguardrails.latest` |
-| llama guard 4 12b: exists | https://huggingface.co/api/models/meta-llama/Llama-Guard-4-12B | re-open the source; recorded value `published 2025-04-23, gated (manual appr` (verified 2026-12-22) | `llm_guardrails.llama_guard_4_12b.exists` |
-| llama prompt guard 2 86m: exists | https://huggingface.co/api/models/meta-llama/Llama-Prompt-Guard-2-86M | re-open the source; recorded value `published 2025-04-28, gated (manual appr` (verified 2026-12-22) | `llm_guardrails.llama_prompt_guard_2_86m.exists` |
+| nemoguardrails: latest | https://pypi.org/pypi/nemoguardrails/json | re-open the source and compare with the value in `references/facts.yaml` (verified 2026-12-22) | `llm_guardrails.nemoguardrails.latest` |
+| llama guard 4 12b: exists | https://huggingface.co/api/models/meta-llama/Llama-Guard-4-12B | re-open the source and compare with the value in `references/facts.yaml` (verified 2026-12-22) | `llm_guardrails.llama_guard_4_12b.exists` |
+| llama prompt guard 2 86m: exists | https://huggingface.co/api/models/meta-llama/Llama-Prompt-Guard-2-86M | re-open the source and compare with the value in `references/facts.yaml` (verified 2026-12-22) | `llm_guardrails.llama_prompt_guard_2_86m.exists` |
 
 ## Procedure
 1. Ask: what is guarded (user input, retrieved text, output), threat model, latency budget, data sensitivity, hosting.
@@ -61,10 +61,11 @@ Guardrails reduce risk; they do not eliminate it. Always measure false positives
 6. Run the gate.
 
 ## Verification gate
-On the labelled sample, print a confusion matrix and the rates; run a script that confirms blocked items are actually blocked in the integrated app path (not only in the classifier). Max 2 threshold-tuning loops, then report.
+On the labelled sample, print a confusion matrix and the rates; run a script that confirms blocked items are actually blocked in the integrated app path (not only in the classifier). Max 2 threshold-tuning loops, then report. Print the matrix with `python -c "from sklearn.metrics import confusion_matrix; print(confusion_matrix(y_true, y_pred))"`; the gate fails if a known-bad item reaches the model in the integrated path.
 
 ## Output contract
 ```
+status per claim: verified | unverified | missing
 tool+model version | guarded surface | sample size | TP/FP/TN/FN | threshold | latency per item | known bypasses tried
 Not checked: adaptive attackers, languages outside the sample
 ```
@@ -77,12 +78,16 @@ Not checked: adaptive attackers, languages outside the sample
 | Gated model licence not accepted | Stop; ask the user to accept it. |
 
 ## Worked example
-Input: "Filter retrieved web pages for prompt injection in my RAG bot." Prompt Guard on each chunk, evaluate on 100 labelled chunks, report FP/FN and where in the pipeline the block happens.
-Unverified case: "Is this bot safe now?" Answer: only the measured rates on the sample are known; `not verified` beyond that.
+Input: "Filter retrieved web pages for prompt injection in my RAG bot."
+1. Intake: guard retrieved text, latency budget, 100 labelled chunks.
+2. Run the chosen classifier on 10 hand-written examples, then on the 100 labelled chunks.
+3. Set the threshold from the measured trade-off with the user's approval and test the blocked path end to end.
+Output: TP/FP/TN/FN, threshold, latency per item, bypasses tried.
+Unverified case: "Is this bot safe now?" Answer: only the measured rates on the sample are known; status `unverified` beyond that.
 
 ## Known traps
-- Classifiers trained mostly on English can miss other languages and encoded attacks.
-- Over-blocking research content (security, medicine) is common; measure FP on your domain.
+- Classifiers trained mostly on English can miss other languages and encoded attacks (observed 2026-12-22).
+- Over-blocking research content (security, medicine) is common; measure FP on your domain (observed 2026-12-22).
 
 ## Related skills
 | Skill | Switch when |

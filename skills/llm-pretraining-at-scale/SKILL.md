@@ -48,8 +48,8 @@ Pretraining is rarely the right tool for a research question. Confirm that fine-
 | Fact | Where to check | How | facts.yaml key |
 |---|---|---|---|
 | Launcher flags for the installed version | the installed tool | `<launcher> --help` per the reference | - |
-| megatron core: latest | https://pypi.org/pypi/megatron-core/json | re-open the source; recorded value `0.21.0 (2026-12-17)` (verified 2026-12-22) | `llm_pretraining_at_scale.megatron_core.latest` |
-| torchtitan: latest | https://pypi.org/pypi/torchtitan/json | re-open the source; recorded value `0.4.0 (2026-10-28)` (verified 2026-12-22) | `llm_pretraining_at_scale.torchtitan.latest` |
+| megatron core: latest | https://pypi.org/pypi/megatron-core/json | re-open the source and compare with the value in `references/facts.yaml` (verified 2026-12-22) | `llm_pretraining_at_scale.megatron_core.latest` |
+| torchtitan: latest | https://pypi.org/pypi/torchtitan/json | re-open the source and compare with the value in `references/facts.yaml` (verified 2026-12-22) | `llm_pretraining_at_scale.torchtitan.latest` |
 
 ## Procedure
 1. Ask: model, tokens, data location and license, cluster, scheduler, deadline, budget.
@@ -61,10 +61,11 @@ Pretraining is rarely the right tool for a research question. Confirm that fine-
 7. Run the gate.
 
 ## Verification gate
-A resume-from-checkpoint test succeeds (loss continues from the saved step within noise), and loss on a held-out shard decreases over the smoke run. Max 2 fix loops per failure, then report.
+A resume-from-checkpoint test succeeds (loss continues from the saved step within noise), and loss on a held-out shard decreases over the smoke run. Max 2 fix loops per failure, then report. Check the resume with `ls checkpoints/` (a new step directory exists) and compare the last logged loss before and after the restart; the gate fails if loss jumps by more than run-to-run noise.
 
 ## Output contract
 ```
+status per claim: verified | unverified | missing
 tool+version/image | cluster | layout (TP,PP,DP,CP) with arithmetic | tokens planned vs done | measured tokens/s | GPU-hours | resume test pass/fail
 Not checked: downstream benchmark quality, data contamination
 ```
@@ -77,12 +78,16 @@ Not checked: downstream benchmark quality, data contamination
 | Loss spikes or NaNs | Stop the run; report logs; do not resume blindly. |
 
 ## Worked example
-Input: "Pretrain a 1B model on 50B tokens, 64 GPUs." Show layout arithmetic, choose torchtitan (PyTorch-native), run a one-node smoke test, estimate GPU-hours from measured tokens/s, ask for approval.
-Unverified case: "Will it reach X benchmark score?" Answer: unknown; only evaluation after training answers it.
+Input: "Pretrain a 1B model on 100B tokens on our 16-GPU cluster."
+1. Intake: model size, token budget, GPU model and interconnect, scheduler, deadline, GPU-hour budget.
+2. Show the layout arithmetic, for example TP 1 x PP 1 x DP 16 = 16 GPUs, and the dimensions each factor divides.
+3. Smoke-run on one node, confirm loss falls and throughput is stable, then ask for approval with an estimated GPU-hour total labelled `estimate`.
+Output: layout, container digest, smoke-run throughput measured here, resume test result.
+Unverified case: "Will this reach 50% MFU?" Answer: unknown until measured on this cluster; status `unverified`.
 
 ## Known traps
-- Checkpoint formats differ between the two stacks; conversion needs its own validation.
-- Layouts that look valid on paper can fail on memory; the smoke test is the check.
+- Checkpoint formats differ between the two stacks; conversion needs its own validation (observed 2026-12-22).
+- Layouts that look valid on paper can fail on memory; the smoke test is the check (observed 2026-12-22).
 
 ## Related skills
 | Skill | Switch when |

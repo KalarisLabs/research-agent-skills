@@ -47,7 +47,7 @@ Every command here can spend money. Estimate, confirm, launch small, and tear do
 | Fact | Where to check | How | facts.yaml key |
 |---|---|---|---|
 | Current GPU price and availability | the provider's page or CLI | `sky show-gpus` (SkyPilot) or the provider API | - |
-| skypilot: latest | https://pypi.org/pypi/skypilot/json | re-open the source; recorded value `0.15.0 (2026-12-16)` (verified 2026-12-22) | `cloudgpu.skypilot.latest` |
+| skypilot: latest | https://pypi.org/pypi/skypilot/json | re-open the source and compare with the value in `references/facts.yaml` (verified 2026-12-22) | `cloudgpu.skypilot.latest` |
 
 ## Procedure
 1. Ask: GPU requirement (memory, count), duration, budget, data location and sensitivity, spot acceptable?
@@ -58,10 +58,11 @@ Every command here can spend money. Estimate, confirm, launch small, and tear do
 6. Tear down and run the gate.
 
 ## Verification gate
-Final command lists running resources (`sky status` for SkyPilot; the instance list call for Lambda) and shows none from this job; results exist locally (`ls` the output path). Max 2 fix loops for failed launches, then report.
+Final command lists running resources (`sky status` for SkyPilot; the instance list call for Lambda) and shows none from this job; results exist locally (`ls` the output path). Max 2 fix loops for failed launches, then report. Run `sky status` (or the provider's list call) and `ls <output-path>`; the gate fails if any instance from this job is still listed or the output folder is empty.
 
 ## Output contract
 ```
+status per claim: verified | unverified | missing
 tool+version | resources launched (type, count, region) | hours used | estimated vs actual cost (from provider billing, else "not available") | results path | resources still running: none/listed
 Not checked: provider SLA, data-residency compliance
 ```
@@ -75,12 +76,16 @@ Not checked: provider SLA, data-residency compliance
 | Instances left running after failure | Tear down first, then diagnose. |
 
 ## Worked example
-Input: "Fine-tune on 1 A100 for ~6 hours, cheapest." SkyPilot with spot allowed: show estimate from `sky show-gpus`, user approves cap, launch smoke test, run, copy outputs, `sky down`, `sky status` shows none.
-Unverified case: "Is Lambda cheaper than AWS today?" Answer: prices change; compare current price pages; report `unverified` until checked.
+Input: "Fine-tune on a rented 4xA100 for about 10 hours."
+1. Intake: GPU type and count, 10 hours, cost bound set by the user, spot allowed or not.
+2. Dry run: `sky check` and the resource plan; show the price estimate taken from the provider, not from the references.
+3. After approval, launch a 5-minute smoke test, run the job, copy results off the machine, tear down.
+Output: resources used, hours, cost estimate labelled `estimate`, final `sky status` showing none running.
+Unverified case: "What does an H100 cost today?" Answer: read it from the provider page or CLI; the reference prices are `unverified`.
 
 ## Known traps
-- Spot jobs can be preempted; checkpoint to persistent storage.
-- Egress and storage can cost more than expected; include them in the estimate.
+- Spot jobs can be preempted; checkpoint to persistent storage (observed 2026-12-22).
+- Egress and storage can cost more than expected; include them in the estimate (observed 2026-12-22).
 
 ## Related skills
 | Skill | Switch when |

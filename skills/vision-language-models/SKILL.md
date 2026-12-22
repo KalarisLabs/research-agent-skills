@@ -50,7 +50,7 @@ Default for labelling: CLIP. Default for open-ended questions about an image: LL
 | Fact | Where to check | How | facts.yaml key |
 |---|---|---|---|
 | Installed library version | the installed package | `python -c "import torch; print(torch.__version__)"` | - |
-| open clip torch: latest | https://pypi.org/pypi/open-clip-torch/json | re-open the source; recorded value `4.3.0 (2026-12-09)` (verified 2026-12-22) | `vision_language_models.open_clip_torch.latest` |
+| open clip torch: latest | https://pypi.org/pypi/open-clip-torch/json | re-open the source and compare with the value in `references/facts.yaml` (verified 2026-12-22) | `vision_language_models.open_clip_torch.latest` |
 
 ## Procedure
 1. Ask: images (n, source, licence), task, label set or questions, hardware, privacy.
@@ -61,10 +61,11 @@ Default for labelling: CLIP. Default for open-ended questions about an image: LL
 6. Run the full set only after the gate passes.
 
 ## Verification gate
-On the labelled sample, a script prints accuracy (and per-class recall for classification, or exact/lenient match rate for VQA/captions rated by a human on 20 items). Pass threshold is the user's; if none is given, report the numbers and mark the output `unverified`. Max 2 prompt/label-wording loops on a separate tuning split, then report.
+On the labelled sample, a script prints accuracy (and per-class recall for classification, or exact/lenient match rate for VQA/captions rated by a human on 20 items). Pass threshold is the user's; if none is given, report the numbers and mark the output `unverified`. Max 2 prompt/label-wording loops on a separate tuning split, then report. Print accuracy with `python -c "print(sum(p == y for p, y in zip(pred, gold)) / len(gold))"` on the labelled sample; the gate fails below the user's threshold, and you must report the number either way.
 
 ## Output contract
 ```
+status per claim: verified | unverified | missing
 model (id/version) | task | labels/prompts used | n evaluated | accuracy (per class) | failure examples (3) | hardware/time
 Not checked: bias across groups, out-of-distribution images
 ```
@@ -77,12 +78,16 @@ Not checked: bias across groups, out-of-distribution images
 | Accuracy on the sample is low | Report it; suggest supervised training with labelled data. |
 
 ## Worked example
-Input: "Sort 5,000 camera-trap images into 6 species." CLIP with a fixed prompt template, evaluate on 100 hand-labelled images, report per-class recall, flag weak classes.
-Unverified case: "Is the caption factually right?" Answer: only a human check on a sample can say; mark `unverified`.
+Input: "Label 500 microscopy photos with CLIP, zero-shot."
+1. Intake: 500 images, licence, label set, GPU, 20 hand-labelled images.
+2. Run on 10 images and read every output.
+3. Run on the labelled sample and compute accuracy; run the full set only after the gate passes.
+Output: accuracy on the sample (n correct / n), per-class recall, model and library versions.
+Unverified case: "Is it accurate on the unlabelled 500?" Answer: only the sample is measured; status `unverified`.
 
 ## Known traps
-- CLIP is sensitive to label wording ("a photo of a {x}" vs plain label); fix the template before evaluating.
-- Captions can describe things that are not in the image (hallucination).
+- CLIP is sensitive to label wording ("a photo of a {x}" vs plain label); fix the template before evaluating (observed 2026-12-22).
+- Captions can describe things that are not in the image (hallucination) (observed 2026-12-22).
 
 ## Related skills
 | Skill | Switch when |

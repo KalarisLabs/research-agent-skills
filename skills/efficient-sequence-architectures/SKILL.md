@@ -47,8 +47,8 @@ Two model families. Read the matching reference, run a small test, and compare a
 | Fact | Where to check | How | facts.yaml key |
 |---|---|---|---|
 | CUDA kernels actually loaded | install output | `python -c "import mamba_ssm"` (or the reference's import) and read warnings | - |
-| mamba ssm: latest | https://pypi.org/pypi/mamba-ssm/json | re-open the source; recorded value `2.3.2.post1 (2026-05-09)` (verified 2026-12-22) | `efficient_sequence_architectures.mamba_ssm.latest` |
-| rwkv: latest | https://pypi.org/pypi/rwkv/json | re-open the source; recorded value `0.8.32 (2026-02-11)` (verified 2026-12-22) | `efficient_sequence_architectures.rwkv.latest` |
+| mamba ssm: latest | https://pypi.org/pypi/mamba-ssm/json | re-open the source and compare with the value in `references/facts.yaml` (verified 2026-12-22) | `efficient_sequence_architectures.mamba_ssm.latest` |
+| rwkv: latest | https://pypi.org/pypi/rwkv/json | re-open the source and compare with the value in `references/facts.yaml` (verified 2026-12-22) | `efficient_sequence_architectures.rwkv.latest` |
 
 ## Procedure
 1. Ask: task, sequence length, hardware, train or inference, baseline.
@@ -58,10 +58,11 @@ Two model families. Read the matching reference, run a small test, and compare a
 5. Run the same test for a similar-size Transformer; run the gate.
 
 ## Verification gate
-Forward pass returns finite logits of expected shape; generation of 50 tokens completes; memory and tokens/s for both models are printed in one table at the same sequence length. Max 2 fix loops (kernel build, dtype), then report.
+Forward pass returns finite logits of expected shape; generation of 50 tokens completes; memory and tokens/s for both models are printed in one table at the same sequence length. Max 2 fix loops (kernel build, dtype), then report. Record peak memory with `python -c "import torch; print(torch.cuda.max_memory_allocated())"` after each run and compare the two rows; the gate fails if either run prints NaN or no tokens.
 
 ## Output contract
 ```
+status per claim: verified | unverified | missing
 model+package version | kernel path | seq len | memory | tokens/s | Transformer baseline same metrics | notes
 Not checked: quality on the user's task
 ```
@@ -73,12 +74,16 @@ Not checked: quality on the user's task
 | User wants a quality claim vs Transformers | Require a task evaluation; do not infer from speed. |
 
 ## Worked example
-Input: "Is Mamba cheaper than a Transformer for 64k-token inputs on my GPU?" Install, run the memory/throughput table at 64k, report; quality is a separate question.
-Unverified case: "Does RWKV match Llama quality?" Answer: not measured here; needs a task eval.
+Input: "Is Mamba cheaper than a Transformer for 64k-token inputs on my GPU?"
+1. Intake: inference only, 64k tokens, GPU read from `nvidia-smi`.
+2. Install the pinned package in a fresh venv; confirm the CUDA kernels load.
+3. Run forward plus 50-token generation for the Mamba checkpoint and a similar-size Transformer at 64k.
+Output: one row per model (version, kernel path, memory, tokens/s), status `verified` for measured cells; quality `not checked`.
+Unverified case: "Does RWKV match Llama quality?" Answer: not measured here; needs a task evaluation, status `unverified`.
 
 ## Known traps
-- Mamba-1 and Mamba-2 differ in state size and kernels; do not mix checkpoints and code.
-- RNN-mode and parallel-mode RWKV give the same outputs only up to numerical tolerance.
+- Mamba-1 and Mamba-2 differ in state size and kernels; do not mix checkpoints and code (observed 2026-12-22).
+- RNN-mode and parallel-mode RWKV give the same outputs only up to numerical tolerance (observed 2026-12-22).
 
 ## Related skills
 | Skill | Switch when |

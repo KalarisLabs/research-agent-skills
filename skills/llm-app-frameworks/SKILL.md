@@ -50,9 +50,9 @@ Default for RAG over local documents: LlamaIndex. Default for a tool-using agent
 | Fact | Where to check | How | facts.yaml key |
 |---|---|---|---|
 | Installed framework version | the installed package | `python -c "import <pkg>; print(<pkg>.__version__)"` | - |
-| langchain: latest | https://pypi.org/pypi/langchain/json | re-open the source; recorded value `1.7.1 (2026-12-21)` (verified 2026-12-22) | `llmapp.langchain.latest` |
-| llama index: latest | https://pypi.org/pypi/llama-index/json | re-open the source; recorded value `0.14.26 (2026-11-13)` (verified 2026-12-22) | `llmapp.llama_index.latest` |
-| crewai: latest | https://pypi.org/pypi/crewai/json | re-open the source; recorded value `1.15.54 (2026-12-19)` (verified 2026-12-22) | `llmapp.crewai.latest` |
+| langchain: latest | https://pypi.org/pypi/langchain/json | re-open the source and compare with the value in `references/facts.yaml` (verified 2026-12-22) | `llmapp.langchain.latest` |
+| llama index: latest | https://pypi.org/pypi/llama-index/json | re-open the source and compare with the value in `references/facts.yaml` (verified 2026-12-22) | `llmapp.llama_index.latest` |
+| crewai: latest | https://pypi.org/pypi/crewai/json | re-open the source and compare with the value in `references/facts.yaml` (verified 2026-12-22) | `llmapp.crewai.latest` |
 
 ## Procedure
 1. Ask: task, data, model provider, hosting, tools the agent may use, cost limit.
@@ -62,10 +62,11 @@ Default for RAG over local documents: LlamaIndex. Default for a tool-using agent
 5. Run the gate; then scale.
 
 ## Verification gate
-On 5 test questions with known answers in the source documents, the pipeline returns an answer and the retrieved source passage for each; at least 4/5 must contain the right passage. For agents: a run ends within the iteration cap and every tool call is logged. Max 2 fix loops, then report.
+On 5 test questions with known answers in the source documents, the pipeline returns an answer and the retrieved source passage for each; at least 4/5 must contain the right passage. For agents: a run ends within the iteration cap and every tool call is logged. Max 2 fix loops, then report. Run the 5-question check with `python -c "print(sum(q in answer_text for q in expected) / 5)"` (your own harness); the gate passes at 4/5 or better.
 
 ## Output contract
 ```
+status per claim: verified | unverified | missing
 framework+version | model/provider | data used | test results x/5 | tool calls logged (y/n) | cost estimate
 Not checked: answer faithfulness beyond the 5 tests, hallucination rate
 ```
@@ -78,12 +79,16 @@ Not checked: answer faithfulness beyond the 5 tests, hallucination rate
 | Needs production deployment | Say this skill covers prototypes; ask. |
 
 ## Worked example
-Input: "Q&A over my 50 PDFs." Use `document-to-text` first, then LlamaIndex per its reference, test on 5 questions, report passages.
-Unverified case: "Is CrewAI better than LangChain?" Answer: not comparable without a task; report `not measured`.
+Input: "Build a question-answering bot over 3 PDFs."
+1. Intake: task, data location, model provider and cost limit, read-only tools.
+2. Install the pinned framework in a fresh venv, build the smallest pipeline on the 3 documents.
+3. Ask 5 questions with known answers and check the returned passage.
+Output: answers with retrieved passages, 4/5 or better passage hits, versions.
+Unverified case: "Will it scale to 10k documents?" Answer: not tested; status `unverified`.
 
 ## Known traps
-- Import paths and package splits (core vs integration packages) differ by version; copying old snippets often fails on import.
-- Agents loop silently without a hard cap; set limits first.
+- Import paths and package splits (core vs integration packages) differ by version; copying old snippets often fails on import (observed 2026-12-22).
+- Agents loop silently without a hard cap; set limits first (observed 2026-12-22).
 
 ## Related skills
 | Skill | Switch when |

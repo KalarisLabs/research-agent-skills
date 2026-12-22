@@ -62,7 +62,7 @@ Router for five RL post-training stacks. Start with the smallest tool that works
 6. Run the gate.
 
 ## Verification gate
-The smoke run exits 0, writes a checkpoint, logs a finite reward and KL, and a separate evaluation script scores the checkpoint on a held-out set. For the real run, report held-out score vs the base model on the same set. Max 2 fix loops per failure, then report.
+The smoke run exits 0, writes a checkpoint, logs a finite reward and KL, and a separate evaluation script scores the checkpoint on a held-out set. For the real run, report held-out score vs the base model on the same set. Max 2 fix loops per failure, then report. After the smoke run, confirm exit status with `echo $?` (must be 0) and the checkpoint with `ls checkpoints/`; the gate fails on NaN reward or KL.
 
 ## Output contract
 ```
@@ -80,12 +80,16 @@ Not checked: reward hacking, out-of-distribution behaviour, safety
 | Framework error not in troubleshooting file | Show the log; mark cause `[UNVERIFIED]`. |
 
 ## Worked example
-Input: "RL-train a 7B math model with verifiable rewards on 8 GPUs." Single node, so first try `fine-tuning-with-trl` GRPO; if the user needs rollouts with vLLM at scale, use verl or OpenRLHF with a 1-step smoke test, then report held-out accuracy.
-Unverified case: "Which framework is fastest?" Answer: not measured on this hardware; do not rank.
+Input: "Run GRPO on a 7B model across 2 nodes."
+1. Intake: model size, algorithm, reward source, cluster, budget; confirm one node does not suffice, otherwise route to `fine-tuning-with-trl`.
+2. Use the framework's container, record versions and image digest.
+3. Smoke-test 1-2 steps on a tiny model, then request cost approval.
+Output: exit status, checkpoint path, finite reward and KL, held-out score vs the base model.
+Unverified case: "Will reward keep rising?" Answer: unknown; status `unverified` until the real run is scored.
 
 ## Known traps
-- These frameworks pin different torch/CUDA/vLLM versions; install each in its own container, not in a shared environment.
-- Training reward rising is not evidence of better task performance; check held-out data.
+- These frameworks pin different torch/CUDA/vLLM versions; install each in its own container, not in a shared environment (observed 2026-12-22).
+- Training reward rising is not evidence of better task performance; check held-out data (observed 2026-12-22).
 
 ## Related skills
 | Skill | Switch when |

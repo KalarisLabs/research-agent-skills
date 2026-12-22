@@ -58,7 +58,7 @@ Router for two tokenizer libraries. Choose one with the table, read its referenc
 5. Run the gate. Done when it passes.
 
 ## Verification gate
-Run a script that (a) reloads the saved tokenizer, (b) encodes then decodes 100 held-out lines and counts exact round-trip matches (SentencePiece and byte-level BPE should round-trip; report the rate otherwise), (c) prints the vocabulary size and the 5 special tokens. Max 2 fix loops, then report failures.
+Run a script that (a) reloads the saved tokenizer, (b) encodes then decodes 100 held-out lines and counts exact round-trip matches (SentencePiece and byte-level BPE should round-trip; report the rate otherwise), (c) prints the vocabulary size and the 5 special tokens. Max 2 fix loops, then report failures. Round-trip check: `python -c "print(sum(tok.decode(tok.encode(l).ids) == l for l in lines) / len(lines))"` for HF Tokenizers (use the sentencepiece `encode`/`decode` equivalents otherwise); the gate fails below the rate you reported.
 
 ## Output contract
 ```
@@ -75,12 +75,16 @@ Not checked: downstream model quality
 | High unk rate or failed round-trip | Report numbers; do not claim success; ask about byte-fallback or larger vocabulary. |
 
 ## Worked example
-Input: "Train a 32k Unigram tokenizer on my Japanese abstracts." Choose SentencePiece (CJK, raw text), train with `spm_train` per the reference, reload, run the gate, report round-trip and unk rate.
-Unverified case: "Does it match Llama's tokenizer?" Answer: cannot know without that model's tokenizer file; mark `unverified`.
+Input: "Train a 32k Unigram tokenizer on my Japanese abstracts."
+1. Intake: corpus path and licence, language, 32k vocabulary, no model to match.
+2. Choose SentencePiece (raw text, CJK), train with `spm_train` per the reference, save to a named folder.
+3. Reload and run the round-trip gate on 100 held-out lines.
+Output: vocab size, special tokens, round-trip rate, unk rate on held-out.
+Unverified case: "Does it match Llama's tokenizer?" Answer: cannot know without that model's tokenizer file; status `unverified`.
 
 ## Known traps
-- SentencePiece and HF Tokenizers produce different vocab files; do not mix them in one model.
-- HF `Tokenizer` is not a `transformers` tokenizer until wrapped in `PreTrainedTokenizerFast` (see integration reference).
+- SentencePiece and HF Tokenizers produce different vocab files; do not mix them in one model (observed 2026-12-22).
+- HF `Tokenizer` is not a `transformers` tokenizer until wrapped in `PreTrainedTokenizerFast` (see integration reference) (observed 2026-12-22).
 
 ## Related skills
 | Skill | Switch when |

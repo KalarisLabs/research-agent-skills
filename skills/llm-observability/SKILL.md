@@ -49,8 +49,8 @@ Default: Phoenix (data stays local).
 | Fact | Where to check | How | facts.yaml key |
 |---|---|---|---|
 | Installed SDK API names | the installed package | `python -c "import <pkg>; help(<pkg>)"` | - |
-| arize phoenix: latest | https://pypi.org/pypi/arize-phoenix/json | re-open the source; recorded value `23.2.0 (2026-12-19)` (verified 2026-12-22) | `llm_observability.arize_phoenix.latest` |
-| langsmith: latest | https://pypi.org/pypi/langsmith/json | re-open the source; recorded value `0.18.2 (2026-12-21)` (verified 2026-12-22) | `llm_observability.langsmith.latest` |
+| arize phoenix: latest | https://pypi.org/pypi/arize-phoenix/json | re-open the source and compare with the value in `references/facts.yaml` (verified 2026-12-22) | `llm_observability.arize_phoenix.latest` |
+| langsmith: latest | https://pypi.org/pypi/langsmith/json | re-open the source and compare with the value in `references/facts.yaml` (verified 2026-12-22) | `llm_observability.langsmith.latest` |
 
 ## Procedure
 1. Ask: framework used by the app, where traces may be stored, what to evaluate.
@@ -61,10 +61,11 @@ Default: Phoenix (data stays local).
 6. Run the gate.
 
 ## Verification gate
-The 3 test requests each appear as a trace with input, output, latency and (for RAG) retrieved context; the evaluation run completes on the labelled sample and the judge agrees with human labels on at least 80% of 20 items, or the disagreement is reported. Max 2 fix loops, then report.
+The 3 test requests each appear as a trace with input, output, latency and (for RAG) retrieved context; the evaluation run completes on the labelled sample and the judge agrees with human labels on at least 80% of 20 items, or the disagreement is reported. Max 2 fix loops, then report. Count traces with the tool's listing call or UI after the 3 test requests; compute agreement with `python -c "print(sum(j == h for j, h in zip(judge, human)) / len(human))"` on the 20 labelled items.
 
 ## Output contract
 ```
+status per claim: verified | unverified | missing
 tool+version | storage location | traces seen x/3 | eval criteria | judge-human agreement (n=20) | cost/latency findings
 Not checked: production load, retention and access policy
 ```
@@ -77,12 +78,16 @@ Not checked: production load, retention and access policy
 | Judge disagrees with humans often | Report; do not use its scores to rank models. |
 
 ## Worked example
-Input: "See why my RAG answers cite the wrong paper." Local Phoenix, instrument retrieval, inspect 5 traces, find that retrieved chunks lack the paper, report with trace ids.
-Unverified case: "Is the LLM judge accurate?" Answer: unknown until compared against human labels.
+Input: "Trace my RAG app and tell me if answers are grounded."
+1. Intake: framework, local Phoenix allowed, 20 human-labelled answers.
+2. Install the pinned package, start Phoenix locally, instrument the app and send 3 requests.
+3. Run the groundedness evaluation on the labelled sample and compare with the human labels.
+Output: trace count, judge-human agreement (n/20), disagreements listed; status `verified` only if agreement is at least 80%.
+Unverified case: "Is the judge reliable on other topics?" Answer: only the 20 labelled items are checked; status `unverified`.
 
 ## Known traps
-- Auto-instrumentation can record full prompts including secrets; review what is captured.
-- Trace sampling can hide rare failures.
+- Auto-instrumentation can record full prompts including secrets; review what is captured (observed 2026-12-22).
+- Trace sampling can hide rare failures (observed 2026-12-22).
 
 ## Related skills
 | Skill | Switch when |

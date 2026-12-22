@@ -51,10 +51,10 @@ Default: Unsloth on a single GPU; Axolotl for multi-GPU or preference tuning.
 | Fact | Where to check | How | facts.yaml key |
 |---|---|---|---|
 | Installed trainer version and config keys | the installed package | `<tool> --help` and the version command in the reference | - |
-| axolotl: latest | https://pypi.org/pypi/axolotl/json | re-open the source; recorded value `0.22.0 (2026-12-14)` (verified 2026-12-22) | `llm_finetuning_frontends.axolotl.latest` |
-| llamafactory: latest | https://pypi.org/pypi/llamafactory/json | re-open the source; recorded value `0.9.5 (2026-05-30)` (verified 2026-12-22) | `llm_finetuning_frontends.llamafactory.latest` |
-| unsloth: latest | https://pypi.org/pypi/unsloth/json | re-open the source; recorded value `2026.12.14 (2026-12-21)` (verified 2026-12-22) | `llm_finetuning_frontends.unsloth.latest` |
-| litgpt: latest | https://pypi.org/pypi/litgpt/json | re-open the source; recorded value `0.5.13 (2026-07-03)` (verified 2026-12-22) | `llm_finetuning_frontends.litgpt.latest` |
+| axolotl: latest | https://pypi.org/pypi/axolotl/json | re-open the source and compare with the value in `references/facts.yaml` (verified 2026-12-22) | `llm_finetuning_frontends.axolotl.latest` |
+| llamafactory: latest | https://pypi.org/pypi/llamafactory/json | re-open the source and compare with the value in `references/facts.yaml` (verified 2026-12-22) | `llm_finetuning_frontends.llamafactory.latest` |
+| unsloth: latest | https://pypi.org/pypi/unsloth/json | re-open the source and compare with the value in `references/facts.yaml` (verified 2026-12-22) | `llm_finetuning_frontends.unsloth.latest` |
+| litgpt: latest | https://pypi.org/pypi/litgpt/json | re-open the source and compare with the value in `references/facts.yaml` (verified 2026-12-22) | `llm_finetuning_frontends.litgpt.latest` |
 
 ## Procedure
 1. Ask: base model, task, dataset (format, size, license), GPU and VRAM, eval metric.
@@ -65,10 +65,11 @@ Default: Unsloth on a single GPU; Axolotl for multi-GPU or preference tuning.
 6. Full run only after user approval of GPU hours; then run the gate.
 
 ## Verification gate
-Score base model and fine-tuned model with the same eval script on the same held-out data; report both. Also confirm the saved adapter reloads and generates for 3 prompts. Max 2 fix loops (learning rate, rank, data format), then report.
+Score base model and fine-tuned model with the same eval script on the same held-out data; report both. Also confirm the saved adapter reloads and generates for 3 prompts. Max 2 fix loops (learning rate, rank, data format), then report. Reload the adapter and generate for 3 prompts with `python -c "from transformers import pipeline; print(pipeline('text-generation', model='OUT_DIR')('test'))"`; the gate fails if the held-out metric is below the base model's.
 
 ## Output contract
 ```
+status per claim: verified | unverified | missing
 tool+version | base model | method (LoRA/QLoRA/full) | data (n, license) | steps/epochs | base vs tuned held-out metric | GPU-hours | adapter path
 Not checked: safety regression, out-of-domain behaviour
 ```
@@ -82,12 +83,16 @@ Not checked: safety regression, out-of-domain behaviour
 | Needs more than one node | Route to `llm-rl-frameworks` / `llm-pretraining-at-scale` as appropriate and ask. |
 
 ## Worked example
-Input: "QLoRA fine-tune a 7B on 3k Q&A pairs on one 24 GB GPU." Unsloth, convert data, 20-step smoke run, full run after approval, compare held-out accuracy base vs tuned.
-Unverified case: "Will this beat GPT-4 on my task?" Answer: not measured; only the held-out comparison on your set is evidence.
+Input: "LoRA-tune an 8B model on 5k instruction pairs on a 24 GB card."
+1. Intake: base model and licence, dataset format and licence, GPU from `nvidia-smi`, eval metric.
+2. Convert the data to the tool's format and read 20 rows.
+3. Smoke run of 10-20 steps, then the full run after the user approves GPU hours.
+Output: base vs fine-tuned score on the same held-out data, adapter reload check, versions.
+Unverified case: "Will it beat GPT-class models?" Answer: not measured; status `unverified`.
 
 ## Known traps
-- Data-format mismatches (chat template vs plain text) silently degrade results; inspect samples after templating.
-- Reference examples target older versions; verify keys against the installed version.
+- Data-format mismatches (chat template vs plain text) silently degrade results; inspect samples after templating (observed 2026-12-22).
+- Reference examples target older versions; verify keys against the installed version (observed 2026-12-22).
 
 ## Related skills
 | Skill | Switch when |

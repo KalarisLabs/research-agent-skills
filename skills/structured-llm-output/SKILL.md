@@ -50,9 +50,9 @@ Default for API models: Instructor. Default for local models: Outlines.
 | Fact | Where to check | How | facts.yaml key |
 |---|---|---|---|
 | Installed library API | the installed package | `python -c "import <pkg>; print(<pkg>.__version__)"` | - |
-| outlines: latest | https://pypi.org/pypi/outlines/json | re-open the source; recorded value `1.3.3 (2026-08-06)` (verified 2026-12-22) | `structured.outlines.latest` |
-| instructor: latest | https://pypi.org/pypi/instructor/json | re-open the source; recorded value `1.18.0 (2026-11-26)` (verified 2026-12-22) | `structured.instructor.latest` |
-| guidance: latest | https://pypi.org/pypi/guidance/json | re-open the source; recorded value `0.3.1 (2026-02-03)` (verified 2026-12-22) | `structured.guidance.latest` |
+| outlines: latest | https://pypi.org/pypi/outlines/json | re-open the source and compare with the value in `references/facts.yaml` (verified 2026-12-22) | `structured.outlines.latest` |
+| instructor: latest | https://pypi.org/pypi/instructor/json | re-open the source and compare with the value in `references/facts.yaml` (verified 2026-12-22) | `structured.instructor.latest` |
+| guidance: latest | https://pypi.org/pypi/guidance/json | re-open the source and compare with the value in `references/facts.yaml` (verified 2026-12-22) | `structured.guidance.latest` |
 
 ## Procedure
 1. Ask: source texts, fields and types, which fields may be missing, model and backend, privacy of the text.
@@ -63,10 +63,11 @@ Default for API models: Instructor. Default for local models: Outlines.
 6. Run the gate.
 
 ## Verification gate
-100% of outputs parse against the schema (script: load each JSON with the Pydantic model, count failures), AND each non-null value's quote appears in the source text (substring check), AND a manual spot-check of 20 items is reported with match rate. Max 2 schema-fix loops, then report.
+100% of outputs parse against the schema (script: load each JSON with the Pydantic model, count failures), AND each non-null value's quote appears in the source text (substring check), AND a manual spot-check of 20 items is reported with match rate. Max 2 schema-fix loops, then report. Run a short script with `python -c "import json; [Model.model_validate(json.loads(l)) for l in open('out.jsonl')]"` (with your Pydantic `Model`) and `grep -c` each supporting quote in the source text; the gate fails on any parse error or missing quote.
 
 ## Output contract
 ```
+status per claim: verified | unverified | missing
 tool+version | model/backend | n items | schema-valid x/n | quote-in-source x/n | spot-check match rate (n=20) | fields frequently null
 Not checked: items outside the sample, model bias on rare cases
 ```
@@ -79,12 +80,16 @@ Not checked: items outside the sample, model bias on rare cases
 | Schema forces a categorical choice the text does not support | Add `unclear` option; ask the user. |
 
 ## Worked example
-Input: "Pull sample size and design from 200 abstracts." Choose Instructor with a Pydantic model (`sample_size: int | None`, `design: str | None`, `quote: str`), run, check quotes with a substring test, spot-check 20, report rate.
-Unverified case: "Is the extracted effect size right?" Answer: only the quote match is verified; the value needs a human check.
+Input: "Extract sample size and outcome from 200 abstracts into JSON."
+1. Intake: fields and types, `sample_size` optional, local model because texts are unpublished.
+2. Write the Pydantic schema, test on 3 abstracts, run the batch saving each value with its supporting quote.
+3. Validate all outputs against the schema and check each quote is a substring of its abstract.
+Output: parse failures (n/200), quote mismatches (n), fields `missing` where the abstract is silent.
+Unverified case: an abstract that never states a sample size. Answer: field is `missing`, never guessed.
 
 ## Known traps
-- Constrained decoding can pick a valid but wrong value (it cannot say "I don't know") unless the schema allows it.
-- Pinned examples in the references may not match the installed major version.
+- Constrained decoding can pick a valid but wrong value (it cannot say "I don't know") unless the schema allows it (observed 2026-12-22).
+- Pinned examples in the references may not match the installed major version (observed 2026-12-22).
 
 ## Related skills
 | Skill | Switch when |
