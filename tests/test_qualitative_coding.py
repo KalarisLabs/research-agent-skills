@@ -86,3 +86,22 @@ def test_intercoder_missing_and_bad_input(tmp_path: Path):
     assert run("intercoder.py", str(p)).returncode == 2
     p.write_text("unit,coder,code\nu1,A,x\nu1,A,y\nu1,B,x\n", encoding="utf-8")
     assert run("intercoder.py", str(p)).returncode == 2
+
+
+def test_quote_spanning_two_speakers_fails_speaker_check(tmp_path: Path):
+    tdir = tmp_path / "tr"
+    tdir.mkdir()
+    (tdir / "p01.txt").write_text(
+        "[00:00:01] P01: I felt invisible to the system overall.\n[00:00:09] Interviewer: Tell me more about the app.\n",
+        encoding="utf-8",
+    )
+    codings = tmp_path / "c.csv"
+    quote = "invisible to the system overall. Tell me more about"
+    codings.write_text(f'code,file,quote,speaker\nA,p01.txt,"{quote}",P01\n', encoding="utf-8")
+    r = run("verify_quotes.py", str(codings), "--transcripts", str(tdir), "--json")
+    assert r.returncode == 1
+    problem = json.loads(r.stdout)["problems"][0]
+    assert problem["problem"] == "speaker_mismatch" and "Interviewer" in problem["actual"]
+    # The same quote inside one turn still verifies.
+    codings.write_text('code,file,quote,speaker\nA,p01.txt,"felt invisible to the system",P01\n', encoding="utf-8")
+    assert run("verify_quotes.py", str(codings), "--transcripts", str(tdir)).returncode == 0

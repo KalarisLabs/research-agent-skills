@@ -45,15 +45,28 @@ def load_transcript(path: Path) -> tuple[str, list[tuple[int, int, str]]]:
     return full, spans
 
 
-def find_parts(full: str, quote: str) -> int | None:
-    pos, first = 0, None
+def find_part_spans(full: str, quote: str) -> list[tuple[int, int]] | None:
+    """(start, end) of every [...]-separated part of the quote, found in order; None if any part is missing."""
+    pos, found = 0, []
     for part in [p for p in re.split(r"\[\.\.\.\]|\u2026|\.\.\.", quote) if norm(p)]:
-        i = full.find(norm(part).strip(" .,;"), pos)
+        needle = norm(part).strip(" .,;")
+        i = full.find(needle, pos)
         if i < 0:
             return None
-        first = i if first is None else first
-        pos = i + len(norm(part).strip(" .,;"))
-    return first
+        found.append((i, i + len(needle)))
+        pos = i + len(needle)
+    return found or None
+
+
+def find_parts(full: str, quote: str) -> int | None:
+    """Start of the first matched part (kept for callers that only need the position)."""
+    spans = find_part_spans(full, quote)
+    return spans[0][0] if spans else None
+
+
+def speakers_in(spans: list[tuple[int, int, str]], start: int, end: int) -> set[str]:
+    """Speakers whose turns overlap [start, end) of the joined transcript text."""
+    return {s for a0, b0, s in spans if a0 < end and start < b0}
 
 
 def best_match(full: str, quote: str) -> tuple[float, str]:
@@ -108,16 +121,18 @@ def main(argv: list[str] | None = None) -> int:
         if fname not in cache:
             cache[fname] = load_transcript(p)
         full, spans = cache[fname]
-        i = find_parts(full, quote)
-        if i is None:
+        parts = find_part_spans(full, quote)
+        if parts is None:
             ratio, txt = best_match(full, quote)
             bad("quote_not_verbatim" if ratio >= 0.6 else "quote_not_found", similarity=ratio, closest=txt if ratio >= 0.6 else "")
             continue
         sp = (r.get("speaker") or "").strip()
         if sp:
-            actual = next((s for a0, b0, s in spans if a0 <= i < b0 + 1), "")
-            if actual and actual != sp:
-                bad("speaker_mismatch", claimed=sp, actual=actual)
+            # Every part must lie inside turns of the claimed speaker; a quote that runs on into the next
+            # speaker's turn is not one speaker's words.
+            actual = sorted(set().union(*(speakers_in(spans, a0, b0) for a0, b0 in parts)) - {""})
+            if actual and actual != [sp]:
+                bad("speaker_mismatch", claimed=sp, actual=" + ".join(actual))
                 continue
         if not any(p["row"] == n for p in problems):
             ok += 1
