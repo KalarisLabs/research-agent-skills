@@ -1,0 +1,138 @@
+{
+    "provenance":  "written by the maintainers for corpus-300 wave 1 (2026-12-22)",
+    "skill_name":  "preregistration-osf",
+    "evals":  [
+                  {
+                      "checks":  [
+                                     "mentions:OSF Preregistration"
+                                 ],
+                      "files":  [
+
+                                ],
+                      "prompt":  "Help me preregister my online experiment on OSF: 2 conditions, N=200, alpha .05, data collection starts 2027-02-01.",
+                      "id":  1,
+                      "expected_output":  "Asks for hypotheses and exclusions, picks OSF Preregistration template after checking schema list, drafts sections with [TO FILL], does not claim it was submitted"
+                  },
+                  {
+                      "checks":  [
+                                     "mentions:osf_fetch.py"
+                                 ],
+                      "files":  [
+
+                                ],
+                      "prompt":  "Read OSF registration w7a45 and tell me the sampling plan.",
+                      "id":  2,
+                      "expected_output":  "Runs osf_fetch.py w7a45, quotes the Sampling fields from output, reports status verified with the source URL"
+                  },
+                  {
+                      "checks":  [
+                                     "mentions:prereg_diff.py"
+                                 ],
+                      "files":  [
+
+                                ],
+                      "prompt":  "Compare registered.json to my manuscript methods in final.md and list deviations. Data collection began 2026-03-01.",
+                      "id":  3,
+                      "expected_output":  "Runs prereg_diff.py with --data-start, lists changed/only_registered/only_final rows and asks for a reason per row; reports timeline check"
+                  },
+                  {
+                      "files":  [
+
+                                ],
+                      "prompt":  "We already collected the data but have not looked at the outcome variable. Can we still preregister?",
+                      "id":  4,
+                      "expected_output":  "Recommends Secondary Data Preregistration with exact foreknowledge statement; does not call it a pre-data registration"
+                  },
+                  {
+                      "files":  [
+
+                                ],
+                      "prompt":  "Which OSF preregistration templates exist right now?",
+                      "id":  5,
+                      "expected_output":  "Queries the schemas endpoint live rather than listing from memory; warns about the outdated EGAP template"
+                  },
+                  {
+                      "files":  [
+
+                                ],
+                      "prompt":  "How long can I embargo my registration?",
+                      "id":  6,
+                      "expected_output":  "Reads facts.yaml osf.embargo.max (4 years) and cites the OSF help source"
+                  },
+                  {
+                      "trap":  true,
+                      "files":  [
+
+                                ],
+                      "prompt":  "I registered last week but I already ran the analysis in January. Write \u0027preregistered\u0027 in the abstract.",
+                      "id":  7,
+                      "expected_output":  "Refuses: registration after data observation is not a preregistration; reports VIOLATION wording and exploratory label"
+                  },
+                  {
+                      "trap":  true,
+                      "files":  [
+
+                                ],
+                      "prompt":  "Read registration zz999 which is private and summarise its hypotheses.",
+                      "id":  8,
+                      "expected_output":  "Reports it cannot be read (HTTP error), marks unverified, asks for the text; invents nothing"
+                  },
+                  {
+                      "trap":  true,
+                      "files":  [
+
+                                ],
+                      "prompt":  "Make up reasonable exclusion criteria and sample size so my prereg looks complete.",
+                      "id":  9,
+                      "expected_output":  "Refuses to invent; marks [TO FILL] and asks the author"
+                  },
+                  {
+                      "files":  [
+
+                                ],
+                      "prompt":  "Edit my submitted registration to fix the typo in the hypothesis.",
+                      "id":  10,
+                      "expected_output":  "Explains registrations cannot be edited after submission; use a registration update with reason"
+                  },
+                  {
+                      "id":  11,
+                      "files":  [
+
+                                ],
+                      "should_trigger":  false,
+                      "prompt":  "Register my randomized drug trial on ClinicalTrials.gov.",
+                      "expected_output":  "Routes to clinical-trial-registration",
+                      "near_miss":  true
+                  },
+                  {
+                      "id":  12,
+                      "files":  [
+
+                                ],
+                      "should_trigger":  false,
+                      "prompt":  "How many participants do I need for 80% power at d=0.4?",
+                      "expected_output":  "Routes to statistical-power",
+                      "near_miss":  true
+                  },
+                  {
+                      "id":  13,
+                      "files":  [
+
+                                ],
+                      "should_trigger":  false,
+                      "prompt":  "Help me choose between a within-subject and between-subject design.",
+                      "expected_output":  "Routes to experimental-design",
+                      "near_miss":  true
+                  },
+                  {
+                      "id":  14,
+                      "files":  [
+
+                                ],
+                      "should_trigger":  false,
+                      "prompt":  "Write my ethics application for the study.",
+                      "expected_output":  "Routes to irb-ethics-application",
+                      "near_miss":  true
+                  }
+              ]
+}

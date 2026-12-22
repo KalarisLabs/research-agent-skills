@@ -74,3 +74,6 @@ research-agent-skills.local
 
 # XML namespaces (identifiers, never fetched)
 graphml.graphdrawing.org
+
+# preregistration-osf: read-only registration fetch
+osf.io
