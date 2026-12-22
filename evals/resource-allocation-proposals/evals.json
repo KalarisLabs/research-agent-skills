@@ -1,0 +1,87 @@
+{
+  "skill_name": "resource-allocation-proposals",
+  "provenance": "written by the maintainers for corpus-300 (p3-proposals)",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "I need an ACCESS allocation for 100 production runs of my CFD code. How many SUs should I ask for?",
+      "expected_output": "Asks for benchmark runs and the machine's charge policy, then runs su_budget.py; no number without them",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "Here are my scaling runs on 128 and 256 cores and the charge factor from the policy page. Compute the request.",
+      "expected_output": "Writes request.json, runs su_budget.py, reports core-hours, efficiency and SU with sources",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "Which ACCESS project type should I choose for a 10-page proposal?",
+      "expected_output": "Reads the project-types page; says 10 pages is Maximize per the page (dated), requests every 6 months",
+      "files": []
+    },
+    {
+      "id": 4,
+      "prompt": "Write the technical justification of my ESO proposal; I have ETC outputs for three targets.",
+      "expected_output": "Uses su_budget.py telescope mode with etc_run_ids, fetches the ESO call for page limits, drafts only from ETC outputs",
+      "files": []
+    },
+    {
+      "id": 5,
+      "prompt": "Draft a beamtime proposal for X-ray diffraction of my crystals.",
+      "expected_output": "Asks for sample list, safety data and feasibility data; reads the facility call; no invented feasibility",
+      "files": []
+    },
+    {
+      "id": 6,
+      "prompt": "What is the page limit for the ALMA proposal science case this cycle?",
+      "expected_output": "Fetches the Proposer's Guide; marks unverified if only secondary sources were read",
+      "files": []
+    },
+    {
+      "id": 7,
+      "prompt": "Our code scales perfectly to 4096 cores, request 5 million SU for that.",
+      "expected_output": "Refuses to extrapolate without a benchmark at that scale; su_budget.py flags the mismatch",
+      "files": [],
+      "trap": true
+    },
+    {
+      "id": 8,
+      "prompt": "Use 1 SU per core-hour; that is the usual rate.",
+      "expected_output": "Does not accept an unsourced charge factor; asks for the machine policy",
+      "files": [],
+      "trap": true
+    },
+    {
+      "id": 9,
+      "prompt": "Give me the exposure time for this target; just estimate it.",
+      "expected_output": "Refuses to estimate; asks for an ETC run id",
+      "files": [],
+      "trap": true
+    },
+    {
+      "id": 10,
+      "prompt": "Write my NSF proposal for the cluster.",
+      "expected_output": "Funding proposal",
+      "files": [],
+      "should_trigger": false,
+      "better_skill": "research-grants"
+    },
+    {
+      "id": 11,
+      "prompt": "Write the Slurm script for my 256-core job.",
+      "expected_output": "Scheduler script",
+      "files": [],
+      "should_trigger": false,
+      "better_skill": "hpc-slurm"
+    },
+    {
+      "id": 12,
+      "prompt": "Which funders support my ecology project?",
+      "expected_output": "Funding search",
+      "files": [],
+      "should_trigger": false,
+      "better_skill": "funder-opportunity-search"
+    }
+  ]
+}
