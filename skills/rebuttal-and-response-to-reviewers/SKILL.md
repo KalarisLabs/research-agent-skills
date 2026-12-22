@@ -1,4 +1,4 @@
-﻿---
+---
 name: rebuttal-and-response-to-reviewers
 description: Answer the criticisms an author received on their own submitted manuscript - point-by-point responses for a journal revise-and-resubmit, conference rebuttals under a character limit (OpenReview, ICLR, NeurIPS, ICML, ACL ARR, CVPR), replies to a meta-review, and appeals after rejection. Use when a decision letter arrives with major or minor revisions, when triaging every comment (R1.1, R2.4 ...), drafting a reply with manuscript locations, deciding which new analyses or experiments to run, disagreeing politely when a reviewer misread the method, resolving conflicting reviewer requests, or handling a request to cite the critic's own work. Not for assessing someone else's manuscript (use peer-review) or the submission pitch to an editor (use cover-letter-to-editor).
 license: MIT

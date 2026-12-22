@@ -358,6 +358,9 @@ def check_files(skill_dir: Path, rep: Report) -> None:
         except UnicodeDecodeError:
             rep.err(sid, f"{rel}: text files must be UTF-8")
             continue
+        if path.read_bytes().startswith(b"\xef\xbb\xbf"):
+            rep.err(sid, f"{rel}: UTF-8 BOM is not allowed (breaks YAML frontmatter detection); save without BOM")
+            continue
         m = ABS_PATH_RE.search(text)
         if m:
             rep.warn(sid, f"{rel}: machine-specific absolute path '{m.group(0)}'")

@@ -1,4 +1,4 @@
-﻿"""Offline tests for skills/paper-corpus-rag/scripts/check_citations.py."""
+"""Offline tests for skills/paper-corpus-rag/scripts/check_citations.py."""
 
 from __future__ import annotations
 
