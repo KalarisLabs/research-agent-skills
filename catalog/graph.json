@@ -1,6 +1,6 @@
 {
   "directed": true,
-  "generator": "research-agent-skills 1.2.0",
+  "generator": "research-agent-skills 2.0.0",
   "nodes": [
     {
       "id": "category:research-writing",
