@@ -565,9 +565,8 @@
       "name": "geniml",
       "source": "upstream-a",
       "path": "skills/geniml",
-      "category": "life-sciences",
-      "rewrite_status": "imported",
-      "license": "MIT"
+      "rewrite_status": "merged",
+      "merged_into": "gtars"
     },
     {
       "name": "genomic-coordinates",
@@ -653,8 +652,8 @@
       "source": "upstream-a",
       "path": "skills/gtars",
       "category": "life-sciences",
-      "rewrite_status": "imported",
-      "license": "MIT"
+      "rewrite_status": "original",
+      "retains_upstream_content": true
     },
     {
       "name": "guidance",
@@ -1256,8 +1255,8 @@
       "source": "upstream-a",
       "path": "skills/peer-review",
       "category": "research-writing",
-      "rewrite_status": "imported",
-      "license": "MIT"
+      "rewrite_status": "original",
+      "retains_upstream_content": true
     },
     {
       "name": "peft-fine-tuning",
@@ -1582,9 +1581,8 @@
       "name": "scholar-evaluation",
       "source": "upstream-a",
       "path": "skills/scholar-evaluation",
-      "category": "research-writing",
-      "rewrite_status": "imported",
-      "license": "MIT"
+      "rewrite_status": "merged",
+      "merged_into": "peer-review"
     },
     {
       "name": "scientific-brainstorming",

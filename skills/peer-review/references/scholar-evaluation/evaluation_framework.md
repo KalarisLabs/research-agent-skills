@@ -24,7 +24,7 @@ authorize use in consequential decisions.
 As of the dated source review, arXiv and the official project repository were
 the verified primary publication records. No peer-reviewed publication status
 was verified. Cite it as an arXiv preprint unless a later primary record is
-checked. See `references/source_ledger.md`.
+checked. See `references/scholar-evaluation/source_ledger.md`.
 
 ## Relationship to this skill
 
@@ -237,7 +237,7 @@ content in the authorized source system.
 ## Weight sensitivity and order instability
 
 Weights are value judgments. Predeclare and justify them. Run
-`scripts/weight_sensitivity.py` before interpreting a composite.
+`scripts/scholar-evaluation/weight_sensitivity.py` before interpreting a composite.
 
 The script increases and decreases one weight at a time and renormalizes the
 weights. It reports score ranges and whether pairwise ordinal relationships

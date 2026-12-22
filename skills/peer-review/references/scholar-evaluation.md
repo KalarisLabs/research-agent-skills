@@ -1,15 +1,4 @@
----
-name: scholar-evaluation
-description: Provide qualitative-first, evidence-traceable developmental review of scholarly works and audit low-stakes research-assessment rubrics with optional local quality controls. Never use for ranking people or consequential decisions.
-license: MIT
-compatibility: Requires Python 3.11+ for optional bundled standard-library CLIs. All tooling is local JSON/CSV processing with no network, credentials, external models, or subprocesses.
-allowed-tools: Read Write Bash Glob Python
-metadata:
-  version: '2.2'
-  category: research-writing
-  maintainer: Kalaris Labs
-  tags: scholarly review, research assessment, developmental feedback, academic evaluation
----
+<!-- Folded from the former `scholar-evaluation` skill. Paths below are relative to the skill root. -->
 
 # Scholar Evaluation
 
@@ -45,7 +34,7 @@ compare people, recommend an outcome, or advise a decision.
 
 Do not issue publication-readiness, accept/reject, or “top-tier” judgments.
 
-Read `references/responsible_assessment.md` before any organizational use.
+Read `references/scholar-evaluation/responsible_assessment.md` before any organizational use.
 
 ## ScholarEval status
 
@@ -60,7 +49,7 @@ It reports a retrieval-augmented soundness/contribution framework, a
 
 Do not generalize those results to person assessment, consequential decisions,
 all disciplines, or this skill's rubric. No peer-reviewed publication status
-was verified during the dated review. See `references/source_ledger.md`.
+was verified during the dated review. See `references/scholar-evaluation/source_ledger.md`.
 
 ## Metric and prestige policy
 
@@ -134,7 +123,7 @@ Start with values and disciplinary context, not available metrics.
 
 ### 3. Adapt and validate the rubric
 
-Begin with `assets/rubric_template.json`, then obtain qualified disciplinary,
+Begin with `assets/scholar-evaluation/rubric_template.json`, then obtain qualified disciplinary,
 assessment-methods, stakeholder, accessibility, privacy, and fairness review.
 
 The template deliberately records content validity as `not_established`.
@@ -144,18 +133,18 @@ use.
 Validate structure:
 
 ```bash
-PYTHONDONTWRITEBYTECODE=1 python3 scripts/validate_rubric.py \
-  --rubric assets/rubric_template.json
+PYTHONDONTWRITEBYTECODE=1 python3 scripts/scholar-evaluation/validate_rubric.py \
+  --rubric assets/scholar-evaluation/rubric_template.json
 ```
 
-Read `references/evaluation_framework.md` for construct, anchor, validity, and
+Read `references/scholar-evaluation/evaluation_framework.md` for construct, anchor, validity, and
 rater guidance.
 
 ### 4. Build traceable evidence records
 
 Reviewers may read an authorized work outside the scripts. Record only stable
 local locators and claim references in
-`assets/evidence_manifest_template.json`.
+`assets/scholar-evaluation/evidence_manifest_template.json`.
 
 For every criterion, distinguish:
 
@@ -169,7 +158,7 @@ Failure to find prior work does not prove novelty.
 
 ### 5. Rate independently
 
-Use `assets/evaluation_template.json`. Each criterion must be:
+Use `assets/scholar-evaluation/evaluation_template.json`. Each criterion must be:
 
 - `rated` with an anchor score, bounded uncertainty, evidence IDs, and a local
   rationale reference;
@@ -184,34 +173,34 @@ disclose conflicts, rate independently, and document disagreement.
 Bounded scoring, without labels or recommendation:
 
 ```bash
-PYTHONDONTWRITEBYTECODE=1 python3 scripts/calculate_scores.py \
-  --rubric assets/rubric_template.json \
-  --evaluation assets/evaluation_template.json
+PYTHONDONTWRITEBYTECODE=1 python3 scripts/scholar-evaluation/calculate_scores.py \
+  --rubric assets/scholar-evaluation/rubric_template.json \
+  --evaluation assets/scholar-evaluation/evaluation_template.json
 ```
 
 Evidence traceability:
 
 ```bash
-PYTHONDONTWRITEBYTECODE=1 python3 scripts/check_traceability.py \
-  --rubric assets/rubric_template.json \
-  --evaluation assets/evaluation_template.json \
-  --evidence assets/evidence_manifest_template.json
+PYTHONDONTWRITEBYTECODE=1 python3 scripts/scholar-evaluation/check_traceability.py \
+  --rubric assets/scholar-evaluation/rubric_template.json \
+  --evaluation assets/scholar-evaluation/evaluation_template.json \
+  --evidence assets/scholar-evaluation/evidence_manifest_template.json
 ```
 
 Inter-rater agreement:
 
 ```bash
-PYTHONDONTWRITEBYTECODE=1 python3 scripts/summarize_agreement.py \
-  --rubric assets/rubric_template.json \
-  --ratings assets/ratings_template.csv
+PYTHONDONTWRITEBYTECODE=1 python3 scripts/scholar-evaluation/summarize_agreement.py \
+  --rubric assets/scholar-evaluation/rubric_template.json \
+  --ratings assets/scholar-evaluation/ratings_template.csv
 ```
 
 Weight sensitivity requires two or more distinct scholarly-work evaluation
 files:
 
 ```bash
-PYTHONDONTWRITEBYTECODE=1 python3 scripts/weight_sensitivity.py \
-  --rubric assets/rubric_template.json \
+PYTHONDONTWRITEBYTECODE=1 python3 scripts/scholar-evaluation/weight_sensitivity.py \
+  --rubric assets/scholar-evaluation/rubric_template.json \
   --evaluation /tmp/work-a-evaluation.json \
   --evaluation /tmp/work-b-evaluation.json
 ```
@@ -219,12 +208,12 @@ PYTHONDONTWRITEBYTECODE=1 python3 scripts/weight_sensitivity.py \
 Process controls:
 
 ```bash
-PYTHONDONTWRITEBYTECODE=1 python3 scripts/check_process.py \
-  --process assets/process_checklist_template.json
+PYTHONDONTWRITEBYTECODE=1 python3 scripts/scholar-evaluation/check_process.py \
+  --process assets/scholar-evaluation/process_checklist_template.json
 ```
 
 The checklist template is intentionally unconfirmed and fails closed.
-Instructions and exact schemas are in `references/local_tooling.md`.
+Instructions and exact schemas are in `references/scholar-evaluation/local_tooling.md`.
 
 ### 7. Synthesize qualitative findings
 
@@ -241,9 +230,9 @@ Lead with criterion-level evidence, not the composite. For each criterion:
 Generate an empty-reference scaffold if useful:
 
 ```bash
-PYTHONDONTWRITEBYTECODE=1 python3 scripts/generate_report_scaffold.py \
-  --rubric assets/rubric_template.json \
-  --evaluation assets/evaluation_template.json \
+PYTHONDONTWRITEBYTECODE=1 python3 scripts/scholar-evaluation/generate_report_scaffold.py \
+  --rubric assets/scholar-evaluation/rubric_template.json \
+  --evaluation assets/scholar-evaluation/evaluation_template.json \
   --output /tmp/developmental-report-scaffold.json
 ```
 
@@ -281,21 +270,21 @@ evidence. Periodically evaluate the evaluation and retire harmful criteria.
 
 ## Bundled resources
 
-- `references/responsible_assessment.md` — safety, metrics, governance,
+- `references/scholar-evaluation/responsible_assessment.md` — safety, metrics, governance,
   accessibility, privacy, and bias.
-- `references/evaluation_framework.md` — ScholarEval boundary, construct,
+- `references/scholar-evaluation/evaluation_framework.md` — ScholarEval boundary, construct,
   criteria, anchors, validity, and interpretation.
-- `references/local_tooling.md` — strict schemas, formulas, commands, and
+- `references/scholar-evaluation/local_tooling.md` — strict schemas, formulas, commands, and
   output behavior.
-- `references/source_ledger.md` — authoritative sources and publication-status
+- `references/scholar-evaluation/source_ledger.md` — authoritative sources and publication-status
   verification dated 2026-07-23.
-- `references/security_validation.md` — baseline remediation, validation, and
+- `references/scholar-evaluation/security_validation.md` — baseline remediation, validation, and
   residual security-scan record.
-- `assets/rubric_template.json` — bounded rubric template.
-- `assets/evaluation_template.json` — rating template.
-- `assets/evidence_manifest_template.json` — traceability template.
-- `assets/process_checklist_template.json` — fail-closed process checklist.
-- `assets/ratings_template.csv` — synthetic agreement data.
+- `assets/scholar-evaluation/rubric_template.json` — bounded rubric template.
+- `assets/scholar-evaluation/evaluation_template.json` — rating template.
+- `assets/scholar-evaluation/evidence_manifest_template.json` — traceability template.
+- `assets/scholar-evaluation/process_checklist_template.json` — fail-closed process checklist.
+- `assets/scholar-evaluation/ratings_template.csv` — synthetic agreement data.
 
 ## Agent operating procedure
 

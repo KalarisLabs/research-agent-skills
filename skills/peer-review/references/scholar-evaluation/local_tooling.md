@@ -24,12 +24,12 @@ institution's records system and reference them with opaque local identifiers.
 
 ## Templates
 
-- `assets/rubric_template.json` — valid structure, but deliberately records
+- `assets/scholar-evaluation/rubric_template.json` — valid structure, but deliberately records
   content validity as not established.
-- `assets/evaluation_template.json` — structurally valid all-missing example.
-- `assets/evidence_manifest_template.json` — synthetic local-reference records.
-- `assets/process_checklist_template.json` — fail-closed unconfirmed controls.
-- `assets/ratings_template.csv` — pseudonymous synthetic agreement data.
+- `assets/scholar-evaluation/evaluation_template.json` — structurally valid all-missing example.
+- `assets/scholar-evaluation/evidence_manifest_template.json` — synthetic local-reference records.
+- `assets/scholar-evaluation/process_checklist_template.json` — fail-closed unconfirmed controls.
+- `assets/scholar-evaluation/ratings_template.csv` — pseudonymous synthetic agreement data.
 
 Copy a template into an authorized working directory before editing it. Do not
 replace synthetic identifiers with names or contact information.
@@ -37,8 +37,8 @@ replace synthetic identifiers with names or contact information.
 ## 1. Rubric schema validation
 
 ```bash
-PYTHONDONTWRITEBYTECODE=1 python3 scripts/validate_rubric.py \
-  --rubric assets/rubric_template.json
+PYTHONDONTWRITEBYTECODE=1 python3 scripts/scholar-evaluation/validate_rubric.py \
+  --rubric assets/scholar-evaluation/rubric_template.json
 ```
 
 The validator checks:
@@ -61,9 +61,9 @@ documented. Structural validity is not psychometric validity.
 ## 2. Bounded descriptive scoring
 
 ```bash
-PYTHONDONTWRITEBYTECODE=1 python3 scripts/calculate_scores.py \
-  --rubric assets/rubric_template.json \
-  --evaluation assets/evaluation_template.json \
+PYTHONDONTWRITEBYTECODE=1 python3 scripts/scholar-evaluation/calculate_scores.py \
+  --rubric assets/scholar-evaluation/rubric_template.json \
+  --evaluation assets/scholar-evaluation/evaluation_template.json \
   --output /tmp/scholar-score.json
 ```
 
@@ -90,10 +90,10 @@ contains no quality label, threshold, decision, or recommendation.
 ## 3. Evidence traceability
 
 ```bash
-PYTHONDONTWRITEBYTECODE=1 python3 scripts/check_traceability.py \
-  --rubric assets/rubric_template.json \
-  --evaluation assets/evaluation_template.json \
-  --evidence assets/evidence_manifest_template.json
+PYTHONDONTWRITEBYTECODE=1 python3 scripts/scholar-evaluation/check_traceability.py \
+  --rubric assets/scholar-evaluation/rubric_template.json \
+  --evaluation assets/scholar-evaluation/evaluation_template.json \
+  --evidence assets/scholar-evaluation/evidence_manifest_template.json
 ```
 
 The checker verifies that:
@@ -113,8 +113,8 @@ referenced source.
 Provide two to 50 evaluation JSON files for distinct scholarly works:
 
 ```bash
-PYTHONDONTWRITEBYTECODE=1 python3 scripts/weight_sensitivity.py \
-  --rubric assets/rubric_template.json \
+PYTHONDONTWRITEBYTECODE=1 python3 scripts/scholar-evaluation/weight_sensitivity.py \
+  --rubric assets/scholar-evaluation/rubric_template.json \
   --evaluation /tmp/work-a-evaluation.json \
   --evaluation /tmp/work-b-evaluation.json \
   --delta 0.2 \
@@ -145,9 +145,9 @@ evaluation_id,work_id,rater_id,criterion_id,status,score
 Use pseudonymous rater identifiers. Run:
 
 ```bash
-PYTHONDONTWRITEBYTECODE=1 python3 scripts/summarize_agreement.py \
-  --rubric assets/rubric_template.json \
-  --ratings assets/ratings_template.csv \
+PYTHONDONTWRITEBYTECODE=1 python3 scripts/scholar-evaluation/summarize_agreement.py \
+  --rubric assets/scholar-evaluation/rubric_template.json \
+  --ratings assets/scholar-evaluation/ratings_template.csv \
   --output /tmp/agreement-summary.json
 ```
 
@@ -166,8 +166,8 @@ evidence.
 ## 6. Bias and process checklist
 
 ```bash
-PYTHONDONTWRITEBYTECODE=1 python3 scripts/check_process.py \
-  --process assets/process_checklist_template.json
+PYTHONDONTWRITEBYTECODE=1 python3 scripts/scholar-evaluation/check_process.py \
+  --process assets/scholar-evaluation/process_checklist_template.json
 ```
 
 The template is intentionally unconfirmed and therefore does not pass. Complete
@@ -193,17 +193,17 @@ The checklist does not authorize a prohibited use.
 Generate a minimized scaffold:
 
 ```bash
-PYTHONDONTWRITEBYTECODE=1 python3 scripts/generate_report_scaffold.py \
-  --rubric assets/rubric_template.json \
-  --evaluation assets/evaluation_template.json \
+PYTHONDONTWRITEBYTECODE=1 python3 scripts/scholar-evaluation/generate_report_scaffold.py \
+  --rubric assets/scholar-evaluation/rubric_template.json \
+  --evaluation assets/scholar-evaluation/evaluation_template.json \
   --output /tmp/developmental-report-scaffold.json
 ```
 
 Optional companion reports:
 
 ```bash
-PYTHONDONTWRITEBYTECODE=1 python3 scripts/generate_report_scaffold.py \
-  --rubric assets/rubric_template.json \
+PYTHONDONTWRITEBYTECODE=1 python3 scripts/scholar-evaluation/generate_report_scaffold.py \
+  --rubric assets/scholar-evaluation/rubric_template.json \
   --evaluation /tmp/work-a-evaluation.json \
   --traceability /tmp/traceability.json \
   --agreement /tmp/agreement-summary.json \

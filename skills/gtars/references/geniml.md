@@ -1,17 +1,4 @@
----
-name: geniml
-description: 'Plans and audits local genomic-interval machine learning workflows with Geniml (0.8.4) and Gtars: validates BED files against chromosome sizes and assembly contracts, plans Region2Vec, scEmbed, and BEDspace runs, checks model, tokenizer, and universe.bed compatibility, and assesses consensus universes (CC, CCF, ML, HMM, assess-universe). Bundled scripts only validate or plan; they do not train. Use when checking BED coordinates, contigs, or assembly before analysis. Use when planning Region2Vec or scEmbed training on tokenized Parquet data. Use when verifying that a checkpoint, config.yaml, and universe match. Use when building or assessing a consensus peak universe. Use when reviewing BEDbase or Hugging Face download risks. Not for general BED manipulation or peak calling; use bedtools or similar tools.'
-license: MIT
-compatibility: Requires Python 3.10+ and uv. Guidance targets geniml 0.8.4 with gtars 0.9.2; ML workflows need the pinned ml extra and compatible native wheels. Bundled planners and inspectors are dependency-free, local-only, and make no network requests.
-allowed-tools: Read Write Edit Bash Glob
-metadata:
-  version: '1.2'
-  category: life-sciences
-  maintainer: Kalaris Labs
-  upstream-version: 0.8.4
-  last-reviewed: '2026-07-23'
-  tags: genomic intervals, BED files, machine learning, embeddings, genomics
----
+<!-- Folded from the former `geniml` skill. Paths below are relative to the skill root. -->
 
 # Geniml
 
@@ -158,7 +145,7 @@ model.train(dataset, epochs=10, window_size=5, num_cpus=4, seed=42)
 ```
 
 The Parquet input must contain one list-valued `tokens` column, one document
-per row. See [references/region2vec.md](references/region2vec.md) for export,
+per row. See [references/geniml/region2vec.md](geniml/region2vec.md) for export,
 encoding, legacy CLI, and evaluation details.
 
 ### scEmbed
@@ -167,14 +154,14 @@ Import `ScEmbed` from `geniml.scembed.main`. AnnData `.var` must contain
 `chr`, `start`, and `end`; rows are cells and nonzero features identify
 accessible regions. Pre-tokenize to a Parquet `tokens` column and use the same
 Tokenizer for training and inference. See
-[references/scembed.md](references/scembed.md).
+[references/geniml/scembed.md](geniml/scembed.md).
 
 ### BEDspace
 
 BEDspace remains in 0.8.4 and invokes an external StarSpace executable.
 StarSpace is archived and upstream Geniml does not pin a compatible revision.
 Treat BEDspace as a legacy reproduction path, not the default for new systems.
-See [references/bedspace.md](references/bedspace.md) for the exact stable CLI
+See [references/geniml/bedspace.md](geniml/bedspace.md) for the exact stable CLI
 spelling and an immutable, explicitly unverified build baseline.
 
 ### Consensus universes and assessment
@@ -192,8 +179,8 @@ generate coverage until all BED files pass the same assembly contract.
 Assessment and embedding metrics are distinct: `assess-universe` measures fit
 of a universe to interval collections, while `eval` implements CTT, RCT, GDST,
 and NPT for embeddings. See
-[references/consensus_peaks.md](references/consensus_peaks.md) and
-[references/utilities.md](references/utilities.md).
+[references/geniml/consensus_peaks.md](geniml/consensus_peaks.md) and
+[references/geniml/utilities.md](geniml/utilities.md).
 
 ## Important 0.8.4 migration notes
 
@@ -296,19 +283,19 @@ Use `--help` for resource limits and explicit path-disclosure controls.
 
 ## References
 
-- [Region2Vec](references/region2vec.md): modern API, artifacts, CLI drift,
+- [Region2Vec](geniml/region2vec.md): modern API, artifacts, CLI drift,
   training, encoding, and evaluation.
-- [scEmbed](references/scembed.md): AnnData/token preparation, training,
+- [scEmbed](geniml/scembed.md): AnnData/token preparation, training,
   inference, annotation, privacy, and leakage.
-- [BEDspace](references/bedspace.md): metadata schema, exact legacy CLI,
+- [BEDspace](geniml/bedspace.md): metadata schema, exact legacy CLI,
   StarSpace status, artifacts, and retrieval.
-- [Consensus peaks](references/consensus_peaks.md): coverage prerequisites,
+- [Consensus peaks](geniml/consensus_peaks.md): coverage prerequisites,
   CC/CCF/ML/HMM, assessment, and assembly safeguards.
-- [Utilities](references/utilities.md): I/O, Gtars tokenizers, BBClient,
+- [Utilities](geniml/utilities.md): I/O, Gtars tokenizers, BBClient,
   evaluation, model safety, migration, and dated sources.
 
 Source snapshot and primary-paper links are dated in
-[references/utilities.md](references/utilities.md). Re-check release metadata
+[references/geniml/utilities.md](geniml/utilities.md). Re-check release metadata
 and installed signatures before changing the pinned versions.
 
 ## Agent operating procedure

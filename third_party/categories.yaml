@@ -23,7 +23,7 @@ categories:
   multimodal-and-emerging: "Vision, audio, robotics, data processing and emerging techniques"
 
 assign:
-  research-writing: [scientific-writing, research-grants, peer-review, scholar-evaluation, scientific-critical-thinking,
+  research-writing: [scientific-writing, research-grants, peer-review, scientific-critical-thinking,
     markdown-mermaid-writing, ml-paper-writing, systems-paper-writing]
   journal-formats: [venue-templates]
   literature-review: [literature-review, citation-management, pyzotero, paper-lookup, research-lookup, bgpt-paper-search,
@@ -40,7 +40,7 @@ assign:
   scientific-databases: [database-lookup, gget, bioservices, cellxgene-census, depmap, ontology-term-resolution,
     imaging-data-commons, usfiscaldata, ncats-arax, onekgpd, genomic-coordinates, pytdc]
   life-sciences: [anndata, scanpy, scvelo, scvi-tools, arboreto, biopython, pysam, deeptools, bulk-rnaseq, pydeseq2,
-    pathway-enrichment, polars-bio, tiledbvcf, gtars, geniml, esm, alphagenome, genomic-intelligence, etetoolkit,
+    pathway-enrichment, polars-bio, tiledbvcf, gtars, esm, alphagenome, genomic-intelligence, etetoolkit,
     scikit-bio, nextflow, bids, pacsomatic, pathogen-variant-surveillance, folklore-variant-evidence, cobrapy,
     13c-metabolic-flux, pyopenms, matchms, flowio, neurokit2, neuropixels-analysis, waypoint-bio]
   chemistry-and-drug-discovery: [rdkit, datamol, deepchem, medchem, molfeat, diffdock, torchdrug, molecular-dynamics,

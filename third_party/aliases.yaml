@@ -14,6 +14,8 @@ renamed:
   sentencepiece: tokenizers
   geopandas: geomaster
   hypogenic: hypothesis-generation
+  scholar-evaluation: peer-review
+  geniml: gtars
 
 deprecated:
   audiocraft-audio-generation: music and sound generation has negligible academic research demand; last upstream release 2024-06
