@@ -453,7 +453,7 @@ config = PPOConfig(
   - "Group Relative Policy Optimization" (GRPO, 2024)
 - Examples: https://github.com/huggingface/trl/tree/main/examples/scripts
 
-﻿## Folded skills: grpo-rl-training and simpo-training
+## Folded skills: grpo-rl-training and simpo-training
 
 GRPO and SimPO are TRL-family trainers; their full guides now live in references.
 

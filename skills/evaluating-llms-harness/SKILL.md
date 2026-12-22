@@ -414,7 +414,7 @@ Details, code examples and parameter tables: [references/hardware-requirements.m
 - Task library: 60+ tasks including MMLU, GSM8K, HumanEval, TruthfulQA, HellaSwag, ARC, WinoGrande, etc.
 - Leaderboard: https://huggingface.co/spaces/HuggingFaceH4/open_llm_leaderboard (uses this harness)
 
-﻿## Folded skill: nemo-evaluator-sdk
+## Folded skill: nemo-evaluator-sdk
 
 The former `nemo-evaluator-sdk` skill (container-first, multi-backend evaluation on local Docker, Slurm HPC or cloud, many harnesses) now lives in references. Use the lm-evaluation-harness path above by default; read this only when the user names NeMo Evaluator or needs scheduler/container execution.
 

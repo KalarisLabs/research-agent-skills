@@ -249,7 +249,7 @@ State:
 
 Never say “compliant,” “HIPAA-safe,” “validated clinically,” “approved,” “ready to file,” or “ready to submit.”
 
-﻿## Folded skill: treatment-plans
+## Folded skill: treatment-plans
 
 The former `treatment-plans` skill (formatting and structurally validating local treatment-plan documentation after clinical decisions were already supplied and verified by authorized licensed professionals) now lives in references. It is documentation formatting only, never clinical decision-making: do not propose, change or recommend any intervention.
 

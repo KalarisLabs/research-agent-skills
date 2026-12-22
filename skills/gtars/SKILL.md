@@ -283,7 +283,7 @@ These are the only six bundled references; all links are local and present:
 - `references/refget.md` — digests, stores, BEDbase, network/cache controls
 - `references/cli.md` — CLI 0.9.0 commands, features, and migrations
 
-﻿## Folded skill: geniml
+## Folded skill: geniml
 
 The former `geniml` skill (planning and auditing genomic-interval machine-learning workflows with Geniml and Gtars: Region2Vec, scEmbed, BEDspace, consensus universes) now lives in references. Its scripts only validate or plan; they do not train.
 

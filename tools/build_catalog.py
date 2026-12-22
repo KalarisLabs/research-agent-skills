@@ -67,7 +67,7 @@ CURATED_BUNDLES = {
         "shap", "statistical-analysis", "reproducibility-statement", "academic-plotting",
     ]),
     "ai-research": ("AI agents, language models, retrieval, evaluation and research papers.", [
-        "ml-paper-writing", "dspy", "instructor", "llamaindex", "paper-corpus-rag",
+        "ml-paper-writing", "dspy", "structured-llm-output", "llm-app-frameworks", "paper-corpus-rag",
         "research-knowledge-graph", "research-skill-creator", "autoresearch",
         "evaluating-llms-harness", "transformer-lens-interpretability", "citation-verification",
         "reproducibility-statement",

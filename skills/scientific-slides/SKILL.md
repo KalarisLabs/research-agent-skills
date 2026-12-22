@@ -380,7 +380,7 @@ See `skills/pptx/SKILL.md` for complete PowerPoint workflow.
 - **Visual + Research = Impact**: Combine compelling visuals with research-backed context
 - **You are the presentation, slides are visual support**: They should enhance, not replace your talk
 
-﻿## Folded skill: presenting-conference-talks
+## Folded skill: presenting-conference-talks
 
 The former `presenting-conference-talks` skill (turning a compiled paper into a conference talk: Beamer PDF and editable PPTX, speaker notes, talk script, slide counts per talk type) now lives in references.
 

@@ -265,7 +265,7 @@ Exit codes are `0` for structurally valid output, `1` for completed validation w
 
 The bundled source ledger is `assets/source_ledger.csv`, verified through **2026-07-23**. Recheck time-sensitive policy and guidance before a later or jurisdiction-specific use.
 
-﻿## Folded skill: hypogenic
+## Folded skill: hypogenic
 
 The former `hypogenic` skill (planning and auditing runs of the HypoGeniC/HypoRefine package for LLM-assisted hypothesis generation from labeled text datasets) now lives in references. It is one method, not a replacement for the evidence-bounded workflow above: hypotheses it outputs are candidates, never findings.
 

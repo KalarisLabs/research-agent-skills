@@ -289,7 +289,7 @@ Full schemas and exit codes: `references/tool_reference.md`.
 
 The source ledger is dated. Recheck live primary sources and the target venue policy for a later review, without exposing confidential manuscript text in search queries.
 
-﻿## Folded skill: scholar-evaluation
+## Folded skill: scholar-evaluation
 
 The former `scholar-evaluation` skill (qualitative-first, evidence-traceable developmental review of a scholarly work, and audit of low-stakes assessment rubrics) now lives in references. Use it when the user wants developmental feedback or a rubric audit, not a referee report. Never use it to rank people or for consequential decisions (hiring, promotion, funding).
 

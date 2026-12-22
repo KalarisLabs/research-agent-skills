@@ -299,7 +299,7 @@ output tokens, $0.034. At the same size `gemini-3.1-flash-image` is double that 
 - Rate limits and 5xx responses are retried automatically; a 4xx is final, because the request
   itself is what needs changing.
 
-﻿## Folded skills: infographics and stable-diffusion-image-generation
+## Folded skills: infographics and stable-diffusion-image-generation
 
 | Need | Tool | Read or run |
 |---|---|---|

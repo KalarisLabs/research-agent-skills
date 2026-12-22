@@ -373,7 +373,7 @@ recommend printing a test coupon of the critical interface before committing to 
 All commands accept `--json` for machine-readable output and write progress to stderr.
 `check.py standards`, and `check.py interfaces` on a manifest, run without build123d installed.
 
-﻿## Folded skill: fictiv
+## Folded skill: fictiv
 
 The former `fictiv` skill (driving the Fictiv on-demand manufacturing web app in the user's browser, since it has no public API) now lives in references. It is the last step of the CAD workflow: order the part after `scripts/check.py` passes on the exported STEP/STL.
 

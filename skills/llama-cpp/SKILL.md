@@ -257,7 +257,7 @@ cat prompts.txt | ./llama-cli \
 - **Models**: https://huggingface.co/models?library=gguf
 - **Discord**: https://discord.gg/llama-cpp
 
-﻿## Folded skill: gguf-quantization
+## Folded skill: gguf-quantization
 
 The former `gguf-quantization` skill (GGUF format, conversion workflows, choosing a quantization type, Python usage, server mode) now lives in references.
 

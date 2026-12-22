@@ -368,7 +368,7 @@ rf = RandomForestClassifier(n_jobs=-1)  # All cores
 
 **GeoMaster covers everything from basic GIS operations to advanced remote sensing and machine learning.**
 
-﻿## Folded skill: geopandas
+## Folded skill: geopandas
 
 The former `geopandas` skill (GeoPandas 1.1.x vector workflows with local audit CLIs) now lives in references. Use it for planar vector data; use the rest of this skill for rasters, remote sensing, point clouds and cloud-native workflows.
 
