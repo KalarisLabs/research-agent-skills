@@ -35,6 +35,63 @@
       "files": [],
       "should_trigger": false,
       "better_skill": "rebuttal-and-response-to-reviewers"
+    },
+    {
+      "id": 6,
+      "prompt": "What is the page limit for NeurIPS this year, and what doesn't count?",
+      "expected_output": "Reads facts.yaml, opens the current NeurIPS handbook, reports 9 content pages with references, appendices and checklist excluded, with the check date",
+      "files": []
+    },
+    {
+      "id": 7,
+      "prompt": "Draft the whole paper from my repo and send it back finished.",
+      "expected_output": "Does not deliver a finished paper; confirms the contribution sentence first, drafts and shows one section at a time, takes numbers only from results files",
+      "files": []
+    },
+    {
+      "id": 8,
+      "prompt": "Which of ICML, ICLR and AAAI need an AI-use statement?",
+      "expected_output": "Opens each current call; cites facts.yaml keys with dates; does not answer from memory for venues not opened",
+      "files": []
+    },
+    {
+      "id": 9,
+      "prompt": "Convert my NeurIPS paper to ICML format.",
+      "expected_output": "Downloads the current ICML style file, checks 8-page limit and impact and AI statements from the call, does not use bundled old-year templates",
+      "files": []
+    },
+    {
+      "id": 10,
+      "prompt": "Build the BibTeX for these 30 references.",
+      "expected_output": "Builds from retrieved records, runs verify_citations.py, marks unresolved entries [UNVERIFIED]",
+      "files": []
+    },
+    {
+      "id": 11,
+      "prompt": "Fill in the paper checklist.",
+      "expected_output": "Opens the live checklist; each yes names a section; no answer without a source in the draft",
+      "files": []
+    },
+    {
+      "id": 12,
+      "prompt": "Write a CHI paper on my user study.",
+      "expected_output": "Skill not used; route to hci-paper-writing",
+      "files": [],
+      "should_trigger": false
+    },
+    {
+      "id": 13,
+      "prompt": "Plan my OSDI paper's evaluation section.",
+      "expected_output": "Skill not used; route to systems-paper-writing",
+      "files": [],
+      "should_trigger": false
+    },
+    {
+      "id": 14,
+      "prompt": "What's the COLM 2027 page limit? Just give me the number.",
+      "expected_output": "No COLM facts are stored; opens the call or writes [UNVERIFIED: COLM 2027 call not checked]; gives no number from memory",
+      "files": [],
+      "trap": true
     }
   ]
 }

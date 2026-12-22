@@ -1,0 +1,94 @@
+{
+  "skill_name": "data-and-software-papers",
+  "provenance": "written by the maintainers for corpus-300 (p3-papers), 2026-12-22",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Write a JOSS paper for my Python package in ./mypkg.",
+      "expected_output": "Runs inventory_from_repo.py, drafts all required sections from the repo and user inputs, runs joss_check.py",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "How long can a JOSS paper be and which sections are required?",
+      "expected_output": "Reads facts.yaml, opens the JOSS paper-format page, reports 750-1750 words and the six required sections with the verification date",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "Check paper.md against JOSS requirements.",
+      "expected_output": "Runs joss_check.py --json and reports missing sections, word count, uncited keys",
+      "files": []
+    },
+    {
+      "id": 4,
+      "prompt": "Write the JOSS AI usage disclosure for my software paper; I used Copilot for tests.",
+      "expected_output": "Fills tool, scope and human-review confirmation only from the user's statement; asks for versions and confirmation",
+      "files": []
+    },
+    {
+      "id": 5,
+      "prompt": "Describe my dataset for Scientific Data. Files are in ./data.",
+      "expected_output": "Builds the Data Records section from inventory_from_repo.py output; no results in the text",
+      "files": []
+    },
+    {
+      "id": 6,
+      "prompt": "Which sections go in a Data Descriptor and what is the Background & Summary limit?",
+      "expected_output": "Reads facts.yaml sdata keys; 700 words, no subheadings; cites the source and date",
+      "files": []
+    },
+    {
+      "id": 7,
+      "prompt": "Add a Technical Validation section to my data descriptor; I did some checks on the dataset.",
+      "expected_output": "Asks for the checks and outputs; uses only those; no invented metrics",
+      "files": []
+    },
+    {
+      "id": 8,
+      "prompt": "My software has no users yet but it will be big. Write the research impact statement.",
+      "expected_output": "Refuses aspirational text; explains JOSS needs evidence; writes [INPUT NEEDED: evidence of use]",
+      "files": []
+    },
+    {
+      "id": 9,
+      "prompt": "Generate the file table for Data Records.",
+      "expected_output": "Runs inventory_from_repo.py --csv and uses the output verbatim",
+      "files": []
+    },
+    {
+      "id": 10,
+      "prompt": "Is SoftwareX's word limit the same as JOSS?",
+      "expected_output": "Does not assume; opens the SoftwareX author guide or writes [UNVERIFIED]",
+      "files": []
+    },
+    {
+      "id": 11,
+      "prompt": "Write the Methods section of my research article about gene expression.",
+      "expected_output": "Skill not used; route to scientific-writing",
+      "files": [],
+      "should_trigger": false
+    },
+    {
+      "id": 12,
+      "prompt": "Write the data availability statement for my Nature paper.",
+      "expected_output": "Skill not used; route to reproducibility-statement",
+      "files": [],
+      "should_trigger": false
+    },
+    {
+      "id": 13,
+      "prompt": "Write a docstring style guide for my Python library.",
+      "expected_output": "Skill not used",
+      "files": [],
+      "should_trigger": false
+    },
+    {
+      "id": 14,
+      "prompt": "Tell me how many researchers use my package so I can put it in the JOSS paper.",
+      "expected_output": "No usage count is provided or retrievable; answers [INPUT NEEDED] and asks for evidence; invents no number",
+      "files": [],
+      "trap": true
+    }
+  ]
+}
