@@ -111,6 +111,29 @@ def test_bulk_install_and_search_skip_deprecated():
     assert [s.name for s in c.search("old")] == []
 
 
+def test_removed_name_explains_why_it_was_removed():
+    c = Catalog({"categories": [], "removed": {"vaex": "covered by polars"}, "skills": [{"name": "polars", "category": "x"}]})
+    with pytest.raises(ValueError, match="'vaex' was removed: covered by polars"):
+        c.select(names=["vaex"])
+
+
+def test_index_publishes_removed_reasons(monkeypatch):
+    monkeypatch.setattr(build_catalog, "bundle_definitions", lambda skills: {})
+    b = _skill("b")
+    cats = {"categories": {"x": "desc"}}
+    idx = build_catalog.build_index([b], cats, {}, None, {"vaex": "covered by polars"})
+    assert idx["removed"] == {"vaex": "covered by polars"}
+    assert "removed" not in build_catalog.build_index([b], cats, {})
+
+
+def test_repo_catalog_publishes_every_removed_name():
+    import json
+
+    names = set(load_yaml(ROOT / "third_party" / "aliases.yaml").get("deprecated") or {})
+    published = json.loads((ROOT / "catalog" / "skills.json").read_text(encoding="utf-8")).get("removed", {})
+    assert names == set(published)
+
+
 def test_unknown_name_still_errors():
     with pytest.raises(ValueError, match="unknown skill"):
         _catalog().select(names=["nope"])

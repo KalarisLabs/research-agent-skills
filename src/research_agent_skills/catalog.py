@@ -80,6 +80,7 @@ class Catalog:
             for s in data.get("skills", [])
         ]
         self.aliases: dict[str, str] = dict(data.get("aliases", {}))
+        self.removed: dict[str, str] = dict(data.get("removed", {}))
         self._by_name: dict[str, SkillEntry] = {s.name: s for s in self.skills}
         self.notices: list[str] = []
 
@@ -142,6 +143,8 @@ class Catalog:
         for n in names or []:
             s, notice = self.resolve(n)
             if not s:
+                if n in self.removed:
+                    raise ValueError(f"skill '{n}' was removed: {self.removed[n]}")
                 raise ValueError(f"unknown skill '{n}' (try: research-agent-skills search {n})")
             if notice:
                 self.notices.append(notice)

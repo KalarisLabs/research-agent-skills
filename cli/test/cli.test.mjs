@@ -213,4 +213,6 @@ test("aliases and deprecated skills redirect to the replacement", () => {
   assert.deepEqual(selectSkills(catalog, { categories: ["x"] }).map((s) => s.name), ["new", "other"]);
   assert.throws(() => selectSkills(catalog, { names: ["nope"] }, note), /unknown skill 'nope'/);
   assert.equal(resolveSkillName(catalog, "other").notice, undefined);
+  const withRemoved = { ...catalog, removed: { vaex: "covered by polars and dask" } };
+  assert.throws(() => selectSkills(withRemoved, { names: ["vaex"] }, note), /skill 'vaex' was removed: covered by polars and dask/);
 });

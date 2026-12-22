@@ -1,6 +1,6 @@
 ---
 title: "registered-reports — AI agent skill for research writing"
-description: "Prepare a Registered Report Stage 1 protocol, or the Stage 2 results paper, with a checked study design table linking question, hypothesis, sampling plan…"
+description: "Prepare a Registered Report protocol or results paper with a checked study design table linking question, hypothesis, sampling plan, analysis plan…"
 keywords: ["registered report", "Stage 1", "Stage 2", "preregistration", "PCI RR", "design table", "in-principle acceptance", "power analysis"]
 ---
 
@@ -12,7 +12,7 @@ keywords: ["registered report", "Stage 1", "Stage 2", "preregistration", "PCI RR
 
 ## When to use it
 
-Prepare a Registered Report Stage 1 protocol, or the Stage 2 results paper, with a checked study design table linking question, hypothesis, sampling plan, analysis plan, interpretation and falsifiable theory. Use when the user says "registered report", "Stage 1", "Stage 2", "in-principle acceptance", "IPA", "PCI RR", "design table", "study design template", or wants a journal-reviewed preregistration. Runs check_design_table.py. Not for a plain OSF or AsPredicted preregistration with no journal review; use hypothesis-generation instead. Not for results already collected before submission; use scientific-writing instead.
+Prepare a Registered Report protocol or results paper with a checked study design table linking question, hypothesis, sampling plan, analysis plan, interpretation and falsifiable theory. Use when the user says "registered report", "in-principle acceptance", "IPA", "PCI RR", "design table", "study design template", or wants a journal-reviewed preregistration. Also covers the sample size, effect size and power justification for the registered report sampling plan and estimation-only studies with no hypotheses, where you must fill the design table. Runs check_design_table.py. Not for a plain OSF or AsPredicted preregistration with no journal review; use hypothesis-generation instead. Not for results already collected before submission; use scientific-writing instead.
 
 ## Example requests
 

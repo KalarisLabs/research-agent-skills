@@ -173,6 +173,18 @@ def load_aliases(skills: list[Skill], path: Path | None = None) -> dict[str, str
     return dict(sorted(aliases.items()))
 
 
+def load_removed(skills: list[Skill], path: Path | None = None) -> dict[str, str]:
+    """Read the `deprecated:` section of aliases.yaml (removed name -> reason) so installers can explain it."""
+    path = path or THIRD_PARTY / "aliases.yaml"
+    data = load_yaml(path) if path.exists() else {}
+    removed = {str(k): " ".join(str(v or "").split()) for k, v in dict((data or {}).get("deprecated") or {}).items()}
+    live = {s.name for s in skills}
+    for old in removed:
+        if old in live:
+            raise ValueError(f"removed name '{old}' is still a skill")
+    return dict(sorted(removed.items()))
+
+
 def lifecycle(s: Skill, known: dict[str, Skill]) -> dict:
     """status / superseded_by fields for a catalog entry; empty for active skills. Rejects bad metadata."""
     md = s.metadata
@@ -191,7 +203,10 @@ def lifecycle(s: Skill, known: dict[str, Skill]) -> dict:
     return {}
 
 
-def build_index(skills: list[Skill], cats: dict, manifest: dict, aliases: dict[str, str] | None = None) -> dict:
+def build_index(
+    skills: list[Skill], cats: dict, manifest: dict, aliases: dict[str, str] | None = None,
+    removed: dict[str, str] | None = None,
+) -> dict:
     """Build index."""
     known = {s.name: s for s in skills}
     origin = {s["name"]: s["rewrite_status"] for s in manifest.get("skills", [])}
@@ -218,6 +233,8 @@ def build_index(skills: list[Skill], cats: dict, manifest: dict, aliases: dict[s
             **lifecycle(s, known),
         })
     extra = {"aliases": aliases} if aliases else {}
+    if removed:
+        extra["removed"] = removed
     return {
         "name": MARKETPLACE_NAME,
         "version": VERSION,
@@ -664,7 +681,7 @@ def main(argv: list[str] | None = None) -> int:
     cats = load_yaml(THIRD_PARTY / "categories.yaml")
     manifest_path = THIRD_PARTY / "upstream-manifest.json"
     manifest = json.loads(manifest_path.read_text(encoding="utf-8")) if manifest_path.exists() else {}
-    index = build_index(skills, cats, manifest, load_aliases(skills))
+    index = build_index(skills, cats, manifest, load_aliases(skills), load_removed(skills))
     graph = build_graph(skills, index)
     readme_path = ROOT / "README.md"
 

@@ -35,6 +35,8 @@ export interface Catalog {
   skills: SkillEntry[];
   /** Old skill name -> replacement, from third_party/aliases.yaml. */
   aliases?: Record<string, string>;
+  /** Removed skill name -> reason, from the `deprecated:` section of third_party/aliases.yaml. */
+  removed?: Record<string, string>;
 }
 
 export interface Source {

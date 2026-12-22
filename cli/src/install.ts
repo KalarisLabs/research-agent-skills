@@ -52,7 +52,11 @@ export function selectSkills(catalog: SelectableCatalog, sel: Selection,
   const chosen = new Map<string, SkillEntry>();
   for (const n of sel.names ?? []) {
     const { entry: s, notice } = resolveSkillName(catalog, n);
-    if (!s) throw new Error(`unknown skill '${n}' (try: research-agent-skills search ${n})`);
+    if (!s) {
+      const why = catalog.removed?.[n];
+      if (why) throw new Error(`skill '${n}' was removed: ${why}`);
+      throw new Error(`unknown skill '${n}' (try: research-agent-skills search ${n})`);
+    }
     if (notice) notify(notice);
     chosen.set(s.name, s);
   }
