@@ -5402,6 +5402,11 @@
     },
     {
       "source": "skill:scientific-writing",
+      "target": "skill:ml-paper-writing",
+      "type": "references"
+    },
+    {
+      "source": "skill:scientific-writing",
       "target": "skill:nature-portfolio",
       "type": "references"
     },
@@ -5433,6 +5438,11 @@
     {
       "source": "skill:scientific-writing",
       "target": "skill:systematic-review-prisma",
+      "type": "references"
+    },
+    {
+      "source": "skill:scientific-writing",
+      "target": "skill:systems-paper-writing",
       "type": "references"
     },
     {

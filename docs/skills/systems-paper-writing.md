@@ -38,9 +38,9 @@ In Claude Code you can also add the marketplace with `/plugin marketplace add Ka
 
 - [`hci-paper-writing`](/skills/hci-paper-writing)
 - [`ml-paper-writing`](/skills/ml-paper-writing)
+- [`scientific-writing`](/skills/scientific-writing)
 - [`citation-verification`](/skills/citation-verification)
 - [`rebuttal-and-response-to-reviewers`](/skills/rebuttal-and-response-to-reviewers)
-- [`scientific-writing`](/skills/scientific-writing)
 - [`venue-templates`](/skills/venue-templates)
 - [Write a research paper with AI](/guides/write-a-research-paper)
 
