@@ -1,14 +1,4 @@
----
-name: huggingface-tokenizers
-description: Provides the HuggingFace Tokenizers library (Rust core with Python and Node.js bindings) for training and using BPE, WordPiece, and Unigram tokenizers. Covers the pipeline of normalizers, pre-tokenizers, models, post-processors and decoders, padding and truncation, batch encoding, alignment tracking, and conversion to transformers PreTrainedTokenizerFast. Use when training a custom tokenizer or vocabulary on a new corpus, tokenizing large text corpora quickly, mapping tokens back to character offsets for NER or question answering, or configuring normalization and special tokens. Use when wrapping a custom tokenizer for transformers. For SentencePiece models or tiktoken, use those tools instead; for loading a pretrained tokenizer only, AutoTokenizer is enough.
-license: MIT
-metadata:
-  version: 1.0.0
-  category: ml-training
-  maintainer: Kalaris Labs
-  tags: Tokenization, HuggingFace, BPE, WordPiece, Unigram, Fast Tokenization, Rust, Custom Tokenizer, Alignment Tracking, Production
-  dependencies: tokenizers, transformers, datasets
----
+<!-- Folded from the former `huggingface-tokenizers` skill. Paths below are relative to the skill root. -->
 
 # HuggingFace Tokenizers - Fast Tokenization for NLP
 
@@ -110,7 +100,7 @@ for encoding in encodings:
 
 ## Tokenization algorithms
 
-Details, code examples and parameter tables: [references/tokenization-algorithms.md](references/tokenization-algorithms.md). Read it when this step applies.
+Details, code examples and parameter tables: [references/huggingface-tokenizers/tokenization-algorithms.md](huggingface-tokenizers/tokenization-algorithms.md). Read it when this step applies.
 
 ## Tokenization pipeline
 
@@ -394,10 +384,10 @@ Browse all: https://huggingface.co/models?library=tokenizers
 
 ## References
 
-- **[Training Guide](references/training.md)** - Train custom tokenizers, configure trainers, handle large datasets
-- **[Algorithms Deep Dive](references/algorithms.md)** - BPE, WordPiece, Unigram explained in detail
-- **[Pipeline Components](references/pipeline.md)** - Normalizers, pre-tokenizers, post-processors, decoders
-- **[Transformers Integration](references/integration.md)** - AutoTokenizer, PreTrainedTokenizerFast, special tokens
+- **[Training Guide](huggingface-tokenizers/training.md)** - Train custom tokenizers, configure trainers, handle large datasets
+- **[Algorithms Deep Dive](huggingface-tokenizers/algorithms.md)** - BPE, WordPiece, Unigram explained in detail
+- **[Pipeline Components](huggingface-tokenizers/pipeline.md)** - Normalizers, pre-tokenizers, post-processors, decoders
+- **[Transformers Integration](huggingface-tokenizers/integration.md)** - AutoTokenizer, PreTrainedTokenizerFast, special tokens
 
 ## Resources
 

@@ -1,14 +1,4 @@
----
-name: sentencepiece
-description: Language-independent tokenizer treating text as raw Unicode. Supports BPE and Unigram algorithms. Fast (50k sentences/sec), lightweight (6MB memory), deterministic vocabulary. Used by T5, ALBERT, XLNet, mBART. Train on raw text without pre-tokenization. Use when you need multilingual support, CJK languages, or reproducible tokenization.
-license: MIT
-metadata:
-  version: 1.0.0
-  category: ml-training
-  maintainer: Kalaris Labs
-  tags: Tokenization, SentencePiece, Language-Independent, BPE, Unigram, Multilingual, CJK Languages, Unicode, Deterministic, Google
-  dependencies: sentencepiece, transformers
----
+<!-- Folded from the former `sentencepiece` skill. Paths below are relative to the skill root. -->
 
 # SentencePiece - Language-Independent Tokenization
 
@@ -225,8 +215,8 @@ inputs = tokenizer('translate English to French: Hello', return_tensors='pt')
 
 ## References
 
-- **[Training Guide](references/training.md)** - Detailed options, corpus preparation
-- **[Algorithms](references/algorithms.md)** - BPE vs Unigram, subword regularization
+- **[Training Guide](sentencepiece/training.md)** - Detailed options, corpus preparation
+- **[Algorithms](sentencepiece/algorithms.md)** - BPE vs Unigram, subword regularization
 
 ## Resources
 

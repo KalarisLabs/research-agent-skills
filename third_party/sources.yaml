@@ -56,6 +56,8 @@ sources:
       0-autoresearch-skill: autoresearch
     # Folded into another skill (final name -> host); see third_party/aliases.yaml.
     merges:
+      sentencepiece: tokenizers
+      huggingface-tokenizers: tokenizers
       pytorch-lightning-distributed: pytorch-lightning
       modal-serverless-gpu: modal
 

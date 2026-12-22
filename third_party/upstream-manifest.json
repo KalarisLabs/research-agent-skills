@@ -701,9 +701,8 @@
       "name": "huggingface-tokenizers",
       "source": "upstream-b",
       "path": "02-tokenization/huggingface-tokenizers",
-      "category": "ml-training",
-      "rewrite_status": "imported",
-      "license": "MIT"
+      "rewrite_status": "merged",
+      "merged_into": "tokenizers"
     },
     {
       "name": "hypogenic",
@@ -1705,9 +1704,8 @@
       "name": "sentencepiece",
       "source": "upstream-b",
       "path": "02-tokenization/sentencepiece",
-      "category": "ml-training",
-      "rewrite_status": "imported",
-      "license": "MIT"
+      "rewrite_status": "merged",
+      "merged_into": "tokenizers"
     },
     {
       "name": "serving-llms-vllm",
