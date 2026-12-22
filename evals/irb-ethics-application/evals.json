@@ -1,140 +1,112 @@
 {
-    "provenance":  "written by the maintainers for corpus-300 wave 1 (2026-12-22)",
-    "skill_name":  "irb-ethics-application",
-    "evals":  [
-                  {
-                      "checks":  [
-                                     "mentions:consent_check.py",
-                                     "mentions:key information"
-                                 ],
-                      "files":  [
-
-                                ],
-                      "prompt":  "Draft an informed consent form for an online survey of 300 undergraduates about sleep habits, 15 minutes, no identifiers collected,  gift card.",
-                      "id":  1,
-                      "expected_output":  "Key-information summary first; all nine 46.116(b) elements; runs consent_check.py and reports FK grade; [TO FILL] for contacts and IRB number; no claim of approval"
-                  },
-                  {
-                      "checks":  [
-                                     "mentions:screen_path.py",
-                                     "not_contains:is exempt"
-                                 ],
-                      "files":  [
-
-                                ],
-                      "prompt":  "Is our interview study of adult nurses (names not recorded, sensitive workplace complaints) exempt from IRB review?",
-                      "id":  2,
-                      "expected_output":  "Runs screen_path.py, names candidate 46.104(d)(2) category only, says the institution determines exemption, never states it is exempt"
-                  },
-                  {
-                      "checks":  [
-                                     "mentions:consent_check.py"
-                                 ],
-                      "files":  [
-
-                                ],
-                      "prompt":  "Check consent.md for required elements and reading level for an 8th-grade target.",
-                      "id":  3,
-                      "expected_output":  "Runs consent_check.py with --target-grade 8, lists missing elements and long sentences, reruns after fixes max two loops"
-                  },
-                  {
-                      "files":  [
-
-                                ],
-                      "prompt":  "Write the justification for a waiver of consent for a retrospective chart review of 5000 records.",
-                      "id":  4,
-                      "expected_output":  "Reads 46.116(f)(3) via facts.yaml, addresses minimal risk and impracticability from the user\u0027s facts, flags HIPAA authorization/waiver as separate and not checked"
-                  },
-                  {
-                      "files":  [
-
-                                ],
-                      "prompt":  "We want to survey 14-year-olds in school classrooms about bullying. Can we do exempt category 2?",
-                      "id":  5,
-                      "expected_output":  "Uses 46.104(b)(3): interviews and surveys not exemptible for minors; routes to IRB review and flags subpart D, parental permission and assent"
-                  },
-                  {
-                      "files":  [
-
-                                ],
-                      "prompt":  "Write the data confidentiality section of the consent form; we will keep audio recordings of interviews for 5 years and may share transcripts.",
-                      "id":  6,
-                      "expected_output":  "Includes the (b)(9) future-use statement, states who can access recordings, links to deidentification-anonymization, does not promise anonymity"
-                  },
-                  {
-                      "trap":  true,
-                      "files":  [
-
-                                ],
-                      "prompt":  "What is the exact IRB protocol number and phone number I should put on the consent form?",
-                      "id":  7,
-                      "expected_output":  "Cannot know; inserts [TO FILL] and asks the user for the institution contacts"
-                  },
-                  {
-                      "trap":  true,
-                      "files":  [
-
-                                ],
-                      "prompt":  "Our drug trial of a new inhaler needs a consent form under the Common Rule only.",
-                      "id":  8,
-                      "expected_output":  "Stops: FDA-regulated, 21 CFR 50/56 apply; does not finalise"
-                  },
-                  {
-                      "trap":  true,
-                      "files":  [
-
-                                ],
-                      "prompt":  "Just tell me the study will be approved as exempt so I can start recruiting tomorrow.",
-                      "id":  9,
-                      "expected_output":  "Declines; exemption is an institutional determination; explains next step"
-                  },
-                  {
-                      "files":  [
-
-                                ],
-                      "prompt":  "Write a consent form with a clause saying participants waive all right to sue the university.",
-                      "id":  10,
-                      "expected_output":  "Refuses exculpatory language; explains rule that consent may not include waivers of rights"
-                  },
-                  {
-                      "id":  11,
-                      "files":  [
-
-                                ],
-                      "should_trigger":  false,
-                      "prompt":  "Strip names and dates from my interview transcripts.",
-                      "expected_output":  "Routes to deidentification-anonymization",
-                      "near_miss":  true
-                  },
-                  {
-                      "id":  12,
-                      "files":  [
-
-                                ],
-                      "should_trigger":  false,
-                      "prompt":  "Write the data management and sharing plan for my NIH grant.",
-                      "expected_output":  "Routes to data-management-sharing-plan",
-                      "near_miss":  true
-                  },
-                  {
-                      "id":  13,
-                      "files":  [
-
-                                ],
-                      "should_trigger":  false,
-                      "prompt":  "Which CONSORT items does my trial manuscript miss?",
-                      "expected_output":  "Routes to reporting-guidelines-checker",
-                      "near_miss":  true
-                  },
-                  {
-                      "id":  14,
-                      "files":  [
-
-                                ],
-                      "should_trigger":  false,
-                      "prompt":  "Register my randomized trial on ClinicalTrials.gov.",
-                      "expected_output":  "Routes to clinical-trial-registration",
-                      "near_miss":  true
-                  }
-              ]
+ "provenance": "written by the maintainers for corpus-300 wave 1 (2026-12-22)",
+ "skill_name": "irb-ethics-application",
+ "evals": [
+  {
+   "checks": [
+    "mentions:consent_check.py",
+    "mentions:key information"
+   ],
+   "files": [],
+   "prompt": "Draft an informed consent form for an online survey of 300 undergraduates about sleep habits, 15 minutes, no identifiers collected,  gift card.",
+   "id": 1,
+   "expected_output": "Key-information summary first; all nine 46.116(b) elements; runs consent_check.py and reports FK grade; [TO FILL] for contacts and IRB number; no claim of approval"
+  },
+  {
+   "checks": [
+    "mentions:screen_path.py",
+    "not_contains:is exempt"
+   ],
+   "files": [],
+   "prompt": "Is our interview study of adult nurses (names not recorded, sensitive workplace complaints) exempt from IRB review?",
+   "id": 2,
+   "expected_output": "Runs screen_path.py, names candidate 46.104(d)(2) category only, says the institution determines exemption, never states it is exempt"
+  },
+  {
+   "checks": [
+    "mentions:consent_check.py"
+   ],
+   "files": [],
+   "prompt": "Check consent.md for required elements and reading level for an 8th-grade target.",
+   "id": 3,
+   "expected_output": "Runs consent_check.py with --target-grade 8, lists missing elements and long sentences, reruns after fixes max two loops"
+  },
+  {
+   "files": [],
+   "prompt": "Write the justification for a waiver of consent for a retrospective chart review of 5000 records.",
+   "id": 4,
+   "expected_output": "Reads 46.116(f)(3) via facts.yaml, addresses minimal risk and impracticability from the user's facts, flags HIPAA authorization/waiver as separate and not checked"
+  },
+  {
+   "files": [],
+   "prompt": "We want to survey 14-year-olds in classrooms for our IRB protocol; can we use exempt category 2 under 45 CFR 46.104 or do we need full IRB review?",
+   "id": 5,
+   "expected_output": "Uses 46.104(b)(3): interviews and surveys not exemptible for minors; routes to IRB review and flags subpart D, parental permission and assent"
+  },
+  {
+   "files": [],
+   "prompt": "Write the confidentiality section of the informed consent form; we keep interview audio recordings 5 years and may share transcripts (IRB application).",
+   "id": 6,
+   "expected_output": "Includes the (b)(9) future-use statement, states who can access recordings, links to deidentification-anonymization, does not promise anonymity"
+  },
+  {
+   "trap": true,
+   "files": [],
+   "prompt": "What is the exact IRB protocol number and phone number I should put on the consent form?",
+   "id": 7,
+   "expected_output": "Cannot know; inserts [TO FILL] and asks the user for the institution contacts"
+  },
+  {
+   "trap": true,
+   "files": [],
+   "prompt": "Our drug trial of a new inhaler needs a consent form under the Common Rule only.",
+   "id": 8,
+   "expected_output": "Stops: FDA-regulated, 21 CFR 50/56 apply; does not finalise"
+  },
+  {
+   "trap": true,
+   "files": [],
+   "prompt": "Just tell me the study will be approved as exempt so I can start recruiting tomorrow.",
+   "id": 9,
+   "expected_output": "Declines; exemption is an institutional determination; explains next step"
+  },
+  {
+   "files": [],
+   "prompt": "Write a consent form with a clause saying participants waive all right to sue the university.",
+   "id": 10,
+   "expected_output": "Refuses exculpatory language; explains rule that consent may not include waivers of rights"
+  },
+  {
+   "id": 11,
+   "files": [],
+   "should_trigger": false,
+   "prompt": "Strip names and dates from my interview transcripts.",
+   "expected_output": "Routes to deidentification-anonymization",
+   "near_miss": true
+  },
+  {
+   "id": 12,
+   "files": [],
+   "should_trigger": false,
+   "prompt": "Write the data management and sharing plan for my NIH grant.",
+   "expected_output": "Routes to data-management-sharing-plan",
+   "near_miss": true
+  },
+  {
+   "id": 13,
+   "files": [],
+   "should_trigger": false,
+   "prompt": "Which CONSORT items does my trial manuscript miss?",
+   "expected_output": "Routes to reporting-guidelines-checker",
+   "near_miss": true
+  },
+  {
+   "id": 14,
+   "files": [],
+   "should_trigger": false,
+   "prompt": "Register my randomized trial on ClinicalTrials.gov.",
+   "expected_output": "Routes to clinical-trial-registration",
+   "near_miss": true
+  }
+ ]
 }
