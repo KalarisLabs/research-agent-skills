@@ -141,9 +141,8 @@
       "name": "awq-quantization",
       "source": "upstream-b",
       "path": "10-optimization/awq",
-      "category": "ml-training",
-      "rewrite_status": "imported",
-      "license": "MIT"
+      "rewrite_status": "merged",
+      "merged_into": "llm-compression"
     },
     {
       "name": "axolotl",
@@ -229,9 +228,8 @@
       "name": "chroma",
       "source": "upstream-b",
       "path": "15-rag/chroma",
-      "category": "knowledge-and-rag",
-      "rewrite_status": "imported",
-      "license": "MIT"
+      "rewrite_status": "merged",
+      "merged_into": "vector-search"
     },
     {
       "name": "cirq",
@@ -492,9 +490,8 @@
       "name": "faiss",
       "source": "upstream-b",
       "path": "15-rag/faiss",
-      "category": "knowledge-and-rag",
-      "rewrite_status": "imported",
-      "license": "MIT"
+      "rewrite_status": "merged",
+      "merged_into": "vector-search"
     },
     {
       "name": "fictiv",
@@ -632,9 +629,8 @@
       "name": "gptq",
       "source": "upstream-b",
       "path": "10-optimization/gptq",
-      "category": "ml-training",
-      "rewrite_status": "imported",
-      "license": "MIT"
+      "rewrite_status": "merged",
+      "merged_into": "llm-compression"
     },
     {
       "name": "grpo-rl-training",
@@ -671,9 +667,8 @@
       "name": "hqq-quantization",
       "source": "upstream-b",
       "path": "10-optimization/hqq",
-      "category": "ml-training",
-      "rewrite_status": "imported",
-      "license": "MIT"
+      "rewrite_status": "merged",
+      "merged_into": "llm-compression"
     },
     {
       "name": "hugging-science",
@@ -946,9 +941,8 @@
       "name": "miles-rl-training",
       "source": "upstream-b",
       "path": "06-post-training/miles",
-      "category": "ml-training",
-      "rewrite_status": "imported",
-      "license": "MIT"
+      "rewrite_status": "merged",
+      "merged_into": "llm-rl-frameworks"
     },
     {
       "name": "ml-paper-writing",
@@ -1000,9 +994,8 @@
       "name": "model-pruning",
       "source": "upstream-b",
       "path": "19-emerging-techniques/model-pruning",
-      "category": "multimodal-and-emerging",
-      "rewrite_status": "imported",
-      "license": "MIT"
+      "rewrite_status": "merged",
+      "merged_into": "llm-compression"
     },
     {
       "name": "moe-training",
@@ -1151,9 +1144,8 @@
       "name": "openrlhf-training",
       "source": "upstream-b",
       "path": "06-post-training/openrlhf",
-      "category": "ml-training",
-      "rewrite_status": "imported",
-      "license": "MIT"
+      "rewrite_status": "merged",
+      "merged_into": "llm-rl-frameworks"
     },
     {
       "name": "opentrons-integration",
@@ -1279,9 +1271,8 @@
       "name": "pinecone",
       "source": "upstream-b",
       "path": "15-rag/pinecone",
-      "category": "knowledge-and-rag",
-      "rewrite_status": "imported",
-      "license": "MIT"
+      "rewrite_status": "merged",
+      "merged_into": "vector-search"
     },
     {
       "name": "pkpd-modeling",
@@ -1469,9 +1460,8 @@
       "name": "qdrant-vector-search",
       "source": "upstream-b",
       "path": "15-rag/qdrant",
-      "category": "knowledge-and-rag",
-      "rewrite_status": "imported",
-      "license": "MIT"
+      "rewrite_status": "merged",
+      "merged_into": "vector-search"
     },
     {
       "name": "qiskit",
@@ -1485,9 +1475,8 @@
       "name": "quantizing-models-bitsandbytes",
       "source": "upstream-b",
       "path": "10-optimization/bitsandbytes",
-      "category": "ml-training",
-      "rewrite_status": "imported",
-      "license": "MIT"
+      "rewrite_status": "merged",
+      "merged_into": "llm-compression"
     },
     {
       "name": "qutip",
@@ -1744,9 +1733,8 @@
       "name": "slime-rl-training",
       "source": "upstream-b",
       "path": "06-post-training/slime",
-      "category": "ml-training",
-      "rewrite_status": "imported",
-      "license": "MIT"
+      "rewrite_status": "merged",
+      "merged_into": "llm-rl-frameworks"
     },
     {
       "name": "sparse-autoencoder-training",
@@ -1877,9 +1865,8 @@
       "name": "torchforge-rl-training",
       "source": "upstream-b",
       "path": "06-post-training/torchforge",
-      "category": "ml-training",
-      "rewrite_status": "imported",
-      "license": "MIT"
+      "rewrite_status": "merged",
+      "merged_into": "llm-rl-frameworks"
     },
     {
       "name": "training-llms-megatron",
@@ -1956,9 +1943,8 @@
       "name": "verl-rl-training",
       "source": "upstream-b",
       "path": "06-post-training/verl",
-      "category": "ml-training",
-      "rewrite_status": "imported",
-      "license": "MIT"
+      "rewrite_status": "merged",
+      "merged_into": "llm-rl-frameworks"
     },
     {
       "name": "waypoint-bio",

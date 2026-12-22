@@ -1,0 +1,201 @@
+{
+  "skill_name": "llm-rl-frameworks",
+  "provenance": "merged in wave-0 consolidation from miles-rl-training: generated (claude-sonnet-5-5), pending review; openrlhf-training: generated (claude-sonnet-5-5), pending review; slime-rl-training: generated (claude-sonnet-5-5), pending review; torchforge-rl-training: generated (claude-sonnet-5-5), pending review; verl-rl-training: generated (claude-sonnet-5-5), pending review",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "How do I turn on FP8 rollout and training for a Qwen3-MoE run so RL doesn't collapse?",
+      "expected_output": "Recommends miles's unified FP8 pipeline (end-to-end FP8 sampling and training) on H100/H200. Mentions Rollout Routing Replay for MoE consistency, NVTE_FP8_BLOCK_SCALING_FP32_SCALES=1, and a lower learning rate such as 5e-7. Notes that exact CLI flags may vary and should be checked in the miles repo.",
+      "files": [],
+      "origin_skill": "miles-rl-training"
+    },
+    {
+      "id": 2,
+      "prompt": "I'm running GRPO on DeepSeek-V3 with miles on 4 nodes of H200. After about 200 steps the reward drops sharply and the logprobs from SGLang don't match Megatron's. Is this a train-inference mismatch, and how do I fix it? My args currently include --use-tis --tis-threshold 0.9 but I don't use any routing replay.",
+      "expected_output": "Diagnoses a train-inference mismatch probably caused by MoE expert routing differing between SGLang and Megatron. Recommends enabling Rollout Routing Replay (R3), which stores routing in sample.rollout_routed_experts and replays it during training. Also suggests verifying that log probs match between the two engines, keeping TIS/MIS for off-policy correction, and checking the FP8 settings. Mentions the alignment kernels (FlashAttention-3, DeepGEMM, batch-invariant kernels).",
+      "files": [],
+      "origin_skill": "miles-rl-training"
+    },
+    {
+      "id": 3,
+      "prompt": "My RL rollouts are the bottleneck when post-training a big MoE model. Generation takes far longer than the gradient update. I'd like to speed up sampling by having a small helper model propose tokens that the main model checks, and the helper should stay in sync with the policy as it changes. What setup do I need?",
+      "expected_output": "Describes speculative RL: EAGLE speculative decoding through SGLang, with the draft model updated by online SFT (MTP training) so it tracks the policy. Notes that online MTP needs a torch dist checkpoint converted with --mtp-num-layers 1. Mentions tuning --sglang-speculative-num-steps and the draft weights CPU backup option. Expects roughly a 25-40% rollout speedup, plus partial rollout for more.",
+      "files": [],
+      "origin_skill": "miles-rl-training"
+    },
+    {
+      "id": 4,
+      "prompt": "I want to fine-tune GLM-4.5 with RL using slime and write a custom data generation function for multi-turn rollouts. Where do I hook it in?",
+      "expected_output": "Routes the request to slime-rl-training. It covers slime's custom rollout/data-generation interface and Megatron integration for GLM. It is not about miles-specific FP8, INT4, R3, or speculative RL features.",
+      "files": [],
+      "should_trigger": false,
+      "better_skill": "slime-rl-training",
+      "origin_skill": "miles-rl-training"
+    },
+    {
+      "id": 5,
+      "prompt": "I have a Llama-3 70B model and I want to build a TensorRT-LLM engine with FP8 quantization and in-flight batching to serve it on 8xH100. How do I do that?",
+      "expected_output": "Routes the request to tensorrt-llm. It covers building a TensorRT-LLM engine, FP8 quantization, in-flight batching and multi-GPU tensor parallelism for inference serving. It does not involve RL training.",
+      "files": [],
+      "should_trigger": false,
+      "better_skill": "tensorrt-llm",
+      "origin_skill": "miles-rl-training"
+    },
+    {
+      "id": 6,
+      "prompt": "How do I run GRPO with OpenRLHF on 8 GPUs?",
+      "expected_output": "Gives an OpenRLHF GRPO launch using --advantage_estimator group_norm with --use_kl_loss and a kl_estimator setting. Notes that no critic is needed, and suggests a small smoke run and checking the installed version's --help before the full job.",
+      "files": [],
+      "origin_skill": "openrlhf-training"
+    },
+    {
+      "id": 7,
+      "prompt": "I'm running PPO on a Llama-3 8B SFT checkpoint (./ckpt/llama3-8b-sft) with a reward model at ./ckpt/rm-8b, on 2 nodes of 8×A100 80GB with a Ray cluster. Using the hybrid engine I get CUDA OOM during the actor update, and DeepSpeed also throws 'GPU index out of range'. How do I fix this?",
+      "expected_output": "Suggests disabling model colocation or adjusting the vLLM/actor/critic GPU allocation, and setting the environment variable for the DeepSpeed GPU index error. Also suggests reducing micro-batch size or enabling gradient checkpointing, asks for or states assumptions about the actual launch command, and checks versions with nvidia-smi and --help instead of inventing flags.",
+      "files": [],
+      "origin_skill": "openrlhf-training"
+    },
+    {
+      "id": 8,
+      "prompt": "I want to align a 70B model with a learned reward signal, with rollouts generated by a fast inference engine and the training spread over a multi-node GPU cluster managed by a distributed scheduler. Which approach and setup would you recommend, and what hardware would I need?",
+      "expected_output": "Recommends a Ray plus vLLM based RLHF setup such as OpenRLHF, with algorithm guidance (PPO vs GRPO vs REINFORCE++). Gives a rough hardware estimate (for example, about 48× A100 80GB with a 1:1:1 vLLM:Actor:Critic split), mentions InfiniBand, and warns that these figures are approximate and should be confirmed. Asks about budget and shared cluster use before launching anything.",
+      "files": [],
+      "origin_skill": "openrlhf-training"
+    },
+    {
+      "id": 9,
+      "prompt": "I have a single RTX 4090 and want to do DPO on Qwen2.5-1.5B with Hugging Face TRL's DPOTrainer and LoRA. Can you write the script?",
+      "expected_output": "Writes a TRL DPOTrainer script with a LoRA config for a single GPU. It does not use OpenRLHF, Ray or a multi-node setup.",
+      "files": [],
+      "should_trigger": false,
+      "better_skill": "fine-tuning-with-trl",
+      "origin_skill": "openrlhf-training"
+    },
+    {
+      "id": 10,
+      "prompt": "Help me set up verl with the FSDP backend to run GRPO on a Qwen 72B model, and explain how to configure the rollout workers.",
+      "expected_output": "Uses verl's own configuration and rollout worker setup (Volcano Engine RL), not OpenRLHF commands or flags.",
+      "files": [],
+      "should_trigger": false,
+      "better_skill": "verl-rl-training",
+      "origin_skill": "openrlhf-training"
+    },
+    {
+      "id": 11,
+      "prompt": "How do I launch a GRPO run with slime on GLM-4.7?",
+      "expected_output": "Walks through slime's GRPO workflow: prepare JSONL prompt data, pick the pre-configured GLM model script in scripts/models/, and launch training with Megatron, SGLang and slime arguments. Mentions the batch-size constraint, a small smoke run first, and checking the installed version's docs rather than inventing flags.",
+      "files": [],
+      "origin_skill": "slime-rl-training"
+    },
+    {
+      "id": 12,
+      "prompt": "I'm running THUDM/slime in Docker on 2 nodes of 8xH100 to RL-train Qwen3-30B-A3B on my train.jsonl, which has prompt and label fields. Training hangs right after the first rollout finishes, and then I get a weight sync timeout. What should I check?",
+      "expected_output": "Identifies this as slime's weight-sync-timeout issue (training hangs after rollout) and gives the skill's remedies: SGLang/Megatron memory and co-location settings, and the sync-related arguments. Asks for logs and the installed version, and does not fabricate flag names.",
+      "files": [],
+      "origin_skill": "slime-rl-training"
+    },
+    {
+      "id": 13,
+      "prompt": "I want to train a search agent with RL. It should call a retrieval tool over several turns, get a reward from the final answer, and run on a Megatron-LM stack with SGLang serving the rollouts. The pipeline should overlap generation and training to avoid idle GPUs. How should I set this up?",
+      "expected_output": "Recommends slime's multi-turn agentic workflow: write a custom generate function that handles the tool loop and plug it in with the custom-function launch option. Adds a custom reward function, async training to overlap rollout and training, and a pointer to examples/search-r1/. Notes the data buffer and checks the version.",
+      "files": [],
+      "origin_skill": "slime-rl-training"
+    },
+    {
+      "id": 14,
+      "prompt": "I need to train a large MoE model with FP8 rollouts and speculative RL, and I need enterprise-grade stability and train-inference alignment. Which framework and setup should I use?",
+      "expected_output": "Recognizes this as the miles use case (production-ready fork of slime, FP8/INT4, speculative RL) and routes to miles-rl-training rather than slime-rl-training.",
+      "files": [],
+      "should_trigger": false,
+      "better_skill": "miles-rl-training",
+      "origin_skill": "slime-rl-training"
+    },
+    {
+      "id": 15,
+      "prompt": "Help me set up PPO RLHF with verl on a Ray cluster, using FSDP as the training backend and vLLM for rollouts.",
+      "expected_output": "Recognizes that this is verl territory (flexible backends, PPO/RLHF) and routes to verl-rl-training, not slime.",
+      "files": [],
+      "should_trigger": false,
+      "better_skill": "verl-rl-training",
+      "origin_skill": "slime-rl-training"
+    },
+    {
+      "id": 16,
+      "prompt": "How do I write a custom RL loss in torchforge?",
+      "expected_output": "Explains the custom loss workflow: create a loss class (following forge.losses conventions such as ReinforceLoss), integrate it into the application, and use the dictionary-based training batch format. Warns that torchforge is experimental and to check the installed version's docs instead of inventing APIs.",
+      "files": [],
+      "origin_skill": "torchforge-rl-training"
+    },
+    {
+      "id": 17,
+      "prompt": "I'm trying to run GRPO on Qwen3-1.7B with GSM8K using torchforge on a box with only 2 A100s and I get 'Insufficient GPU resources'. Config is in apps/grpo/gsm8k.yaml. What do I change?",
+      "expected_output": "Explains that the GRPO setup expects 3+ GPUs (trainer, ref_model, generator) and suggests the skill's fixes: reduce or colocate services, or place the reference model on CPU. Says to check nvidia-smi and run a small smoke test first. Does not fabricate config keys, and advises confirming them against the installed version.",
+      "files": [],
+      "origin_skill": "torchforge-rl-training"
+    },
+    {
+      "id": 18,
+      "prompt": "I want to experiment with a new policy-gradient variant for math reasoning, with group-relative advantages. I want the algorithm code kept separate from the distributed and inference plumbing, PyTorch-native with no Ray. What stack should I use and how do I get started?",
+      "expected_output": "Recommends torchforge (Monarch, TorchTitan, vLLM, TorchStore) and outlines the GRPO workflow: config, reward function, launch, and monitoring of entropy and KL. Notes the experimental status and mentions verl or miles as more stable alternatives. Suggests a small run first.",
+      "files": [],
+      "origin_skill": "torchforge-rl-training"
+    },
+    {
+      "id": 19,
+      "prompt": "I need to pretrain a Llama 3.1 8B model from scratch on 64 GPUs with FSDP2, tensor parallel, pipeline parallel and Float8. How should I set up the torchtitan config?",
+      "expected_output": "Recognizes this as large-scale pretraining and not RL, and directs the user to the distributed-llm-pretraining-torchtitan skill for 4D parallelism, Float8 and distributed checkpointing.",
+      "files": [],
+      "should_trigger": false,
+      "better_skill": "distributed-llm-pretraining-torchtitan",
+      "origin_skill": "torchforge-rl-training"
+    },
+    {
+      "id": 20,
+      "prompt": "Convert my plain PyTorch training loop for an image classifier to use DDP with callbacks and early stopping.",
+      "expected_output": "Recognizes this as supervised distributed training with a high-level framework and not RL. Points to pytorch-lightning-distributed (Trainer, DDP, callbacks) and does not use torchforge.",
+      "files": [],
+      "should_trigger": false,
+      "better_skill": "pytorch-lightning-distributed",
+      "origin_skill": "torchforge-rl-training"
+    },
+    {
+      "id": 21,
+      "prompt": "How do I set up GRPO training on GSM8K with verl?",
+      "expected_output": "Walks through verl GRPO setup: install, converting GSM8K to parquet with prompt and reward_model columns, setting adv_estimator=grpo, choosing an FSDP training backend with a vLLM or SGLang rollout, and launching. Also recommends checking the environment (nvidia-smi) and running a small smoke test first.",
+      "files": [],
+      "origin_skill": "verl-rl-training"
+    },
+    {
+      "id": 22,
+      "prompt": "I'm running verl on 2 nodes of 8xH100 to RL-train Qwen3-32B on my math dataset at /data/math_train.parquet. During the rollout phase I get 'CUDA out of memory' from vLLM, and the pauses between rollout and training are very long. Config is FSDP2 with vLLM rollout and gpu_memory_utilization=0.9. What should I change?",
+      "expected_output": "Gives verl-specific fixes for rollout OOM (lower rollout gpu_memory_utilization, smaller micro-batch or max token lengths, tensor parallel size, parameter/optimizer offload). Addresses slow weight sync between training and rollout engines, and checks the vLLM version against the verl-compatible version. Asks for or states assumptions about the exact versions and config rather than inventing flags, and says to confirm option names against the installed verl docs.",
+      "files": [],
+      "origin_skill": "verl-rl-training"
+    },
+    {
+      "id": 23,
+      "prompt": "I want to post-train an open LLM to solve competition math using only a programmatic right/wrong answer checker, with no value model, on a multi-node GPU cluster where I can swap the inference engine and the training backend (FSDP vs Megatron) without rewriting my code. What framework and setup would you recommend?",
+      "expected_output": "Recommends verl, since it is a critic-free RL setup (GRPO or similar) with a rule-based reward function and swappable backends (FSDP/Megatron, vLLM/SGLang). Outlines the dataset format, reward function, config and a smoke-run-first plan, and notes when to consider alternatives such as slime or TRL.",
+      "files": [],
+      "origin_skill": "verl-rl-training"
+    },
+    {
+      "id": 24,
+      "prompt": "I have a preference dataset of chosen/rejected pairs in HuggingFace format and a single 24GB GPU. Show me how to run DPO on Llama-3-8B with LoRA using TRL.",
+      "expected_output": "Recognizes this as a small-scale DPO task with TRL and not a verl RL training job. Uses the fine-tuning-with-trl guidance: DPOTrainer, LoRA/PEFT and 4-bit quantization to fit 24GB.",
+      "files": [],
+      "should_trigger": false,
+      "better_skill": "fine-tuning-with-trl",
+      "origin_skill": "verl-rl-training"
+    },
+    {
+      "id": 25,
+      "prompt": "I want to train a PPO agent on CartPole-v1 and LunarLander with Gymnasium and compare it to A2C. Which library should I use and how do I set it up?",
+      "expected_output": "Identifies this as classic single-agent RL on Gymnasium environments, not LLM post-training. Recommends stable-baselines3 with PPO and A2C and the standard evaluation and logging setup, and does not use verl.",
+      "files": [],
+      "should_trigger": false,
+      "better_skill": "stable-baselines3",
+      "origin_skill": "verl-rl-training"
+    }
+  ]
+}

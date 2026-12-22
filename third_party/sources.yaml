@@ -63,6 +63,20 @@ sources:
       0-autoresearch-skill: autoresearch
     # Folded into another skill (final name -> host); see third_party/aliases.yaml.
     merges:
+      qdrant-vector-search: vector-search
+      pinecone: vector-search
+      faiss: vector-search
+      chroma: vector-search
+      verl-rl-training: llm-rl-frameworks
+      torchforge-rl-training: llm-rl-frameworks
+      slime-rl-training: llm-rl-frameworks
+      openrlhf-training: llm-rl-frameworks
+      miles-rl-training: llm-rl-frameworks
+      model-pruning: llm-compression
+      quantizing-models-bitsandbytes: llm-compression
+      hqq-quantization: llm-compression
+      gptq: llm-compression
+      awq-quantization: llm-compression
       experiment-tracking-swanlab: experiment-tracking
       tensorboard: experiment-tracking
       mlflow: experiment-tracking

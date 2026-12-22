@@ -32,6 +32,20 @@ renamed:
   mlflow: experiment-tracking
   tensorboard: experiment-tracking
   experiment-tracking-swanlab: experiment-tracking
+  awq-quantization: llm-compression
+  gptq: llm-compression
+  hqq-quantization: llm-compression
+  quantizing-models-bitsandbytes: llm-compression
+  model-pruning: llm-compression
+  miles-rl-training: llm-rl-frameworks
+  openrlhf-training: llm-rl-frameworks
+  slime-rl-training: llm-rl-frameworks
+  torchforge-rl-training: llm-rl-frameworks
+  verl-rl-training: llm-rl-frameworks
+  chroma: vector-search
+  faiss: vector-search
+  pinecone: vector-search
+  qdrant-vector-search: vector-search
 
 deprecated:
   audiocraft-audio-generation: music and sound generation has negligible academic research demand; last upstream release 2024-06
