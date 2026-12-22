@@ -250,7 +250,17 @@ async function cmdUpdate(a: Args): Promise<number> {
     const names = Object.keys(lock.skills).filter((n) => resolveSkillName(src.catalog, n).entry !== undefined);
     const skills = selectSkills(src.catalog, { names });
     const mode = Object.values(lock.skills)[0]?.mode ?? "copy";
-    const r = installSkills(src, skills, dir, { mode, force: false, dryRun: Boolean(a.flags["dry-run"]), log });
+    const dryRun = Boolean(a.flags["dry-run"]);
+    const r = installSkills(src, skills, dir, { mode, force: false, dryRun, log });
+    // Retire the old managed copy once its replacement is in place (never on dry run or when the install was skipped).
+    const retired = names.filter((n) => {
+      const next = resolveSkillName(src.catalog, n).entry;
+      return next !== undefined && next.name !== n && !r.skipped.includes(next.name);
+    });
+    if (retired.length) {
+      const removed = uninstallSkills(dir, retired, dryRun);
+      if (removed.length) log(`${dir}: ${dryRun ? "would remove" : "removed"} retired ${removed.join(", ")}`);
+    }
     log(`${dir}: ${r.updated.length} updated to v${src.version}`);
   }
   return 0;
