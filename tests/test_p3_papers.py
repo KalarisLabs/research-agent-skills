@@ -128,3 +128,38 @@ def test_argument_map_bad(tmp_path: Path):
 
 def test_argument_map_usage_error():
     assert run("perspective-and-commentary/scripts/argument_map_check.py", "nope.csv").returncode == 2
+
+BRIEF_OK = """# Key messages
+
+Heat kills. The council should open cooling centres when the alert threshold is passed [S1].
+
+# What the evidence shows
+
+Cooling centres reduced visits to hospital in one study (Smith, 2020).
+
+# Recommendations
+
+1. The city council should open cooling centres when the alert threshold is passed [S1].
+"""
+
+
+def test_brief_check_pass(tmp_path: Path):
+    p = tmp_path / "b.md"
+    p.write_text(BRIEF_OK, encoding="utf-8")
+    r = run("policy-brief/scripts/brief_check.py", str(p), "--mode", "advocacy", "--max-words", "300", "--json")
+    assert r.returncode == 0, r.stdout
+
+
+def test_brief_check_fails(tmp_path: Path):
+    p = tmp_path / "b.md"
+    p.write_text("# Context\n\nThe WHO says 40% of people are at risk. We recommend action.\n", encoding="utf-8")
+    r = run("policy-brief/scripts/brief_check.py", str(p), "--mode", "impartial", "--json")
+    assert r.returncode == 1
+    codes = {f["code"] for f in json.loads(r.stdout)["findings"]}
+    assert {"no-summary", "recommendation-language", "number-no-source"} <= codes
+    assert run("policy-brief/scripts/brief_check.py", str(p), "--mode", "advocacy").returncode == 1
+
+
+def test_brief_check_usage_error(tmp_path: Path):
+    assert run("policy-brief/scripts/brief_check.py", str(tmp_path / "x.md"), "--mode", "impartial").returncode == 2
+    assert run("policy-brief/scripts/brief_check.py", str(tmp_path / "x.md")).returncode == 2

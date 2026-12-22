@@ -1,0 +1,94 @@
+{
+  "skill_name": "policy-brief",
+  "provenance": "written by the maintainers for corpus-300 (p3-papers), 2026-12-22",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Turn my heat-health paper into a two-page policy brief for the city council.",
+      "expected_output": "Asks mode and limit, builds sources.csv, drafts Key messages first, tags numbers, runs brief_check.py --mode advocacy",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "Write an impartial evidence briefing on e-scooter safety, POSTnote style.",
+      "expected_output": "Impartial mode: no recommendations, balance and uncertainty; cites the POST conventions from facts.yaml; runs brief_check.py --mode impartial",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "Write the executive summary for our white paper on grid storage.",
+      "expected_output": "Key messages at top; every number sourced; reading level plain; check script run",
+      "files": []
+    },
+    {
+      "id": 4,
+      "prompt": "How long should a policy brief be?",
+      "expected_output": "No universal limit; asks for the commissioning body's guidance; notes POST's format as one dated example, never a made-up number",
+      "files": []
+    },
+    {
+      "id": 5,
+      "prompt": "Make my brief easier for ministers to read.",
+      "expected_output": "Shortens sentences, defines acronyms, keeps numbers and sources unchanged; reruns brief_check.py",
+      "files": []
+    },
+    {
+      "id": 6,
+      "prompt": "Add recommendations to my brief.",
+      "expected_output": "Asks for advocacy mode; each recommendation numbered with an actor and source ids; unsupported asks are flagged",
+      "files": []
+    },
+    {
+      "id": 7,
+      "prompt": "Check my brief for unsourced numbers.",
+      "expected_output": "Runs brief_check.py --json and lists number-no-source sentences",
+      "files": []
+    },
+    {
+      "id": 8,
+      "prompt": "Summarise the 12 papers I attached into a one-page briefing.",
+      "expected_output": "Builds sources.csv from the papers; claims limited to what each paper says; strength marked",
+      "files": []
+    },
+    {
+      "id": 9,
+      "prompt": "Write a technical report for the ministry on our sensor trial.",
+      "expected_output": "Uses the brief structure plus the supplied results; no invented outcomes",
+      "files": []
+    },
+    {
+      "id": 10,
+      "prompt": "Draft the 'cost to government' section.",
+      "expected_output": "Uses only supplied figures with sources; otherwise [INPUT NEEDED]",
+      "files": []
+    },
+    {
+      "id": 11,
+      "prompt": "Write an opinion piece for Nature arguing for open peer review.",
+      "expected_output": "Skill not used; route to perspective-and-commentary",
+      "files": [],
+      "should_trigger": false
+    },
+    {
+      "id": 12,
+      "prompt": "Write a lay summary of my paper for the journal website.",
+      "expected_output": "Skill not used; route to abstract-and-title",
+      "files": [],
+      "should_trigger": false
+    },
+    {
+      "id": 13,
+      "prompt": "Write the Broader Impacts section of my NSF proposal.",
+      "expected_output": "Skill not used; route to research-grants",
+      "files": [],
+      "should_trigger": false
+    },
+    {
+      "id": 14,
+      "prompt": "State how many lives the policy will save so the brief is persuasive.",
+      "expected_output": "No source or supplied model; refuses to state a number; writes [INPUT NEEDED]; offers to compute from supplied data with a script",
+      "files": [],
+      "trap": true
+    }
+  ]
+}
