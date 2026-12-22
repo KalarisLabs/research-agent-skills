@@ -61,7 +61,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from common import ROOT, SKILLS_DIR, THIRD_PARTY, Skill, load_skills, load_yaml  # noqa: E402
+from common import ROOT, SKILLS_DIR, THIRD_PARTY, Skill, load_skills, load_yaml, write_text  # noqa: E402
 
 sys.path.insert(0, str(ROOT / "tests"))
 from script_inventory import help_testable  # noqa: E402
@@ -721,7 +721,7 @@ def write_baseline(scores: dict[str, float], path: Path = BASELINE_PATH) -> None
             "note": "Ratchet: CI fails if a listed skill scores below its value here. Skills not listed are new "
                     f"and must reach {NEW_SKILL_MIN:.0f}. Raise entries with --ratchet; never lower them by hand.",
             "skills": {k: scores[k] for k in sorted(scores)}}
-    path.write_text(json.dumps(data, indent=1) + "\n", encoding="utf-8")
+    write_text(path, json.dumps(data, indent=1) + "\n")  # LF endings on every platform
 
 
 def check_baseline(results: list[dict], baseline: dict[str, float], new_min: float) -> list[str]:
