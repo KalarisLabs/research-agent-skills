@@ -7,8 +7,10 @@ Usage:
   python transcribe.py interview01.wav --language en --diarize --min-speakers 2 --max-speakers 2 --out-dir transcripts
   python transcribe.py interview01.wav --diarize --dry-run          # print the command, run nothing
 
-Environment: HF_TOKEN (read token) is required for --diarize and is read from the environment only, never from argv
-output; the dry-run prints it masked.
+Environment: HF_TOKEN (read token) is required for --diarize. By default it stays in the environment, where
+huggingface_hub reads it, so it never appears in the process list. Some WhisperX versions only accept the token as
+`--hf_token`; pass --token-in-argv for those (the token is then visible to other users of the machine while the
+command runs). The dry-run always prints the token masked.
 
 Exit codes: 0 done (or dry-run), 1 whisperx ran and failed, 2 usage/prerequisite error (whisperx or ffmpeg missing,
 no token for --diarize, input missing). Install hints are printed on exit 2.
@@ -37,7 +39,8 @@ def build(a: argparse.Namespace, token: str | None) -> list[str]:
             cmd += ["--min_speakers", str(a.min_speakers)]
         if a.max_speakers:
             cmd += ["--max_speakers", str(a.max_speakers)]
-        cmd += ["--hf_token", token or ""]
+        if a.token_in_argv:
+            cmd += ["--hf_token", token or ""]
     return cmd
 
 
@@ -52,6 +55,8 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--out-dir", default="transcripts")
     ap.add_argument("--device", default="cpu", choices=["cpu", "cuda"])
     ap.add_argument("--compute-type", default="int8", help="int8 for CPU, float16 for CUDA")
+    ap.add_argument("--token-in-argv", action="store_true",
+                    help="pass HF_TOKEN as --hf_token (visible in the process list); only if your WhisperX needs it")
     ap.add_argument("--dry-run", action="store_true")
     a = ap.parse_args(argv)
 
@@ -76,7 +81,8 @@ def main(argv: list[str] | None = None) -> int:
         print("error: ffmpeg not found on PATH. Install ffmpeg first (e.g. winget install ffmpeg / apt install ffmpeg)", file=sys.stderr)
         return 2
     Path(a.out_dir).mkdir(parents=True, exist_ok=True)
-    return 0 if subprocess.run(cmd).returncode == 0 else 1
+    env = {**os.environ, "HF_TOKEN": token} if token else os.environ.copy()
+    return 0 if subprocess.run(cmd, env=env).returncode == 0 else 1
 
 
 if __name__ == "__main__":

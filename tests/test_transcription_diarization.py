@@ -96,4 +96,9 @@ def test_transcribe_dry_run_and_prereqs(tmp_path: Path):
         env={"HF_TOKEN": "secret123"},
     )
     assert r.returncode == 0 and "secret123" not in r.stdout and "--min_speakers 2" in r.stdout
-    assert run("transcribe.py", str(tmp_path / "x.txt")).returncode == 2
+    nonaudio = run("transcribe.py", str(tmp_path / "x.txt"))
+    assert nonaudio.returncode == 2
+    # The token stays in the environment unless the caller opts in to argv.
+    assert "--hf_token" not in r.stdout
+    opted_in = run("transcribe.py", str(a), "--diarize", "--token-in-argv", "--dry-run", env={"HF_TOKEN": "secret123"})
+    assert opted_in.returncode == 0 and "--hf_token ***" in opted_in.stdout and "secret123" not in opted_in.stdout

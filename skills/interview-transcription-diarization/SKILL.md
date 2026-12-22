@@ -114,7 +114,7 @@ the participant code from your recording log."
 
 - Gated models: the download fails with an access error until the logged-in user accepts the conditions on the model page (2026-12-22).
 - whisperx has an upper Python bound (<3.14 at verification); newer interpreters fail to install it (2026-12-22).
-- The `--hf_token` argument appears in process lists; on shared machines use a personal account and a read-only token (2026-12-22).
+- By default the token stays in the `HF_TOKEN` environment variable and is not placed on the command line. Only `--token-in-argv` passes `--hf_token`, which shows up in process lists; on shared machines avoid it, use a personal account and a read-only token (2026-12-22).
 - Diarization can split one person into two labels when audio level changes (2026-12-22).
 
 ## Related skills
