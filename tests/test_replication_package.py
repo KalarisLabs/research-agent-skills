@@ -138,3 +138,56 @@ def test_missing_output_after_rerun(tmp_path: Path):
 def test_bad_arguments(tmp_path: Path, args: list[str]):
     pkg = make_pkg(tmp_path)
     assert run(*[a.format(pkg=pkg) for a in args]).returncode == 2
+
+
+def test_command_that_builds_nothing_cannot_pass_with_copied_outputs(tmp_path: Path):
+    pkg = make_pkg(tmp_path)
+    ref = tmp_path / "ref" / "output"
+    ref.mkdir(parents=True)
+    (ref / "table1.csv").write_text("term,est\nx,0.5\n", encoding="utf-8")  # identical to the copied old output
+    r = run(str(pkg), "--run", f'"{sys.executable}" -c "pass"', "--expected-dir", str(tmp_path / "ref"), "--json", "-")
+    rep = json.loads(r.stdout)
+    assert r.returncode == 1 and rep["rerun"]["comparisons"] == [{"path": "output/table1.csv", "result": "missing"}]
+    assert (pkg / "output" / "table1.csv").is_file()  # the real package is untouched
+
+
+def test_listed_paths_must_stay_inside_the_package(tmp_path: Path):
+    outside = tmp_path / "outside.csv"
+    outside.write_text("a\n", encoding="utf-8")
+    readme = README.replace("`output/table1.csv`", f"`../outside.csv` `{outside.as_posix()}`")
+    r = run(str(make_pkg(tmp_path, readme)), "--json", "-")
+    codes = [f["code"] for f in json.loads(r.stdout)["findings"]]
+    assert r.returncode == 1 and codes.count("listed-file-outside-package") == 2
+
+
+@pytest.mark.skipif(sys.platform == "win32", reason="needs symlinks and POSIX process groups")
+def test_symlink_leaving_the_package_is_refused(tmp_path: Path):
+    pkg = make_pkg(tmp_path)
+    secret = tmp_path / "secret.txt"
+    secret.write_text("private", encoding="utf-8")
+    (pkg / "data" / "link.txt").symlink_to(secret)
+    static = run(str(pkg), "--json", "-")
+    assert static.returncode == 1
+    assert "symlink-outside-package" in {f["code"] for f in json.loads(static.stdout)["findings"]}
+    rerun = run(str(pkg), "--run", f'"{sys.executable}" code/main.py', "--json", "-")
+    assert rerun.returncode == 2 and "outside the package" in rerun.stderr
+    assert "private" not in rerun.stdout + rerun.stderr
+
+
+@pytest.mark.skipif(sys.platform == "win32", reason="POSIX process groups")
+def test_timeout_also_stops_child_processes(tmp_path: Path):
+    pkg = make_pkg(tmp_path)
+    marker = tmp_path / "child_alive.txt"
+    (pkg / "code" / "child.py").write_text(
+        f"import pathlib, time\ntime.sleep(3)\npathlib.Path({str(marker)!r}).write_text('x')\n", encoding="utf-8"
+    )
+    (pkg / "code" / "parent.py").write_text(
+        "import subprocess, sys, time\nsubprocess.Popen([sys.executable, 'code/child.py'])\ntime.sleep(30)\n",
+        encoding="utf-8",
+    )
+    r = run(str(pkg), "--run", f'"{sys.executable}" code/parent.py', "--timeout", "1", "--json", "-")
+    assert json.loads(r.stdout)["rerun"]["status"] == "timeout"
+    import time
+
+    time.sleep(4)
+    assert not marker.exists(), "child process survived the timeout"
