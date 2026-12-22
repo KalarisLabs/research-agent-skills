@@ -12,14 +12,25 @@ from common import SKILLS_DIR
 
 SKILL = SKILLS_DIR / "reproducibility-statement"
 CFF = SKILL / "scripts" / "cff_tool.py"
-META = {"title": "My Research Software", "authors": [{"family": "Doe", "given": "Jane", "orcid": "0000-0002-1825-0097",
-                                                       "affiliation": "Example University"}, {"name": "Example Lab"}],
-        "version": "1.2.0", "date_released": "2026-12-01", "doi": "10.5281/zenodo.123456", "license": "MIT",
-        "repository_code": "https://github.com/example/repo", "keywords": ["reproducibility", "stats"]}
+META = {
+    "title": "My Research Software",
+    "authors": [
+        {"family": "Doe", "given": "Jane", "orcid": "0000-0002-1825-0097", "affiliation": "Example University"},
+        {"name": "Example Lab"},
+    ],
+    "version": "1.2.0",
+    "date_released": "2026-12-01",
+    "doi": "10.5281/zenodo.123456",
+    "license": "MIT",
+    "repository_code": "https://github.com/example/repo",
+    "keywords": ["reproducibility", "stats"],
+}
 
 
 def run(*args: str) -> subprocess.CompletedProcess:
-    return subprocess.run([sys.executable, str(CFF), *args], capture_output=True, text=True, encoding="utf-8", timeout=60)
+    return subprocess.run(
+        [sys.executable, str(CFF), *args], capture_output=True, text=True, encoding="utf-8", timeout=60
+    )
 
 
 def make(tmp: Path, meta: dict) -> subprocess.CompletedProcess:
@@ -40,9 +51,17 @@ def test_make_then_validate_roundtrip(tmp_path: Path):
     assert {f["code"] for f in rep["findings"]} <= {"license-unchecked"}
 
 
-@pytest.mark.parametrize("change", [{"title": ""}, {"authors": []}, {"doi": "https://doi.org/10.1/x"},
-                                    {"date_released": "2026-13-45"}, {"title": "TODO name"},
-                                    {"authors": [{"family": "Doe", "orcid": "0000-0002-1825-0098"}]}])
+@pytest.mark.parametrize(
+    "change",
+    [
+        {"title": ""},
+        {"authors": []},
+        {"doi": "https://doi.org/10.1/x"},
+        {"date_released": "2026-13-45"},
+        {"title": "TODO name"},
+        {"authors": [{"family": "Doe", "orcid": "0000-0002-1825-0098"}]},
+    ],
+)
 def test_make_refuses_invalid_metadata(tmp_path: Path, change: dict):
     r = make(tmp_path, {**META, **change})
     assert r.returncode == 1 and not (tmp_path / "CITATION.cff").exists()
@@ -50,8 +69,11 @@ def test_make_refuses_invalid_metadata(tmp_path: Path, change: dict):
 
 def test_validate_handwritten_file_errors(tmp_path: Path):
     f = tmp_path / "CITATION.cff"
-    f.write_text('cff-version: 1.1.0\ntitle: x\nauthors:\n  - given-names: Jane\ndate-released: 2026-02-30\n'
-                 'doi: https://doi.org/10.5281/z\nlicense: not an id\n', encoding="utf-8")
+    f.write_text(
+        "cff-version: 1.1.0\ntitle: x\nauthors:\n  - given-names: Jane\ndate-released: 2026-02-30\n"
+        "doi: https://doi.org/10.5281/z\nlicense: not an id\n",
+        encoding="utf-8",
+    )
     r = run("validate", str(f), "--json", "-")
     codes = {x["code"] for x in json.loads(r.stdout)["findings"]}
     assert r.returncode == 1
@@ -60,9 +82,11 @@ def test_validate_handwritten_file_errors(tmp_path: Path):
 
 def test_validate_minimal_example_from_guide(tmp_path: Path):
     f = tmp_path / "CITATION.cff"
-    f.write_text('authors:\n  - family-names: Druskat\n    given-names: Stephan\ncff-version: 1.2.0\n'
-                 'message: "If you use this software, please cite it using these metadata."\ntitle: "My Research Software"\n',
-                 encoding="utf-8")
+    f.write_text(
+        "authors:\n  - family-names: Druskat\n    given-names: Stephan\ncff-version: 1.2.0\n"
+        'message: "If you use this software, please cite it using these metadata."\ntitle: "My Research Software"\n',
+        encoding="utf-8",
+    )
     assert run("validate", str(f)).returncode == 0
     assert run("validate", str(f), "--require-doi").returncode == 1
 

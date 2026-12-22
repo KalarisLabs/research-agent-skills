@@ -41,13 +41,19 @@ def test_classify_error_matches_the_observed_failure():
     assert backends.classify_error("model not found") == "fatal"
 
 
-@pytest.mark.parametrize("spec,expected", [
-    ("claude-haiku-4-5", ("claude-cli", "claude-haiku-4-5", None)),
-    ("claude-cli:claude-opus-5-5", ("claude-cli", "claude-opus-5-5", None)),
-    ("openai-compat:qwen3:8b@http://localhost:11434/v1", ("openai-compat", "qwen3:8b", "http://localhost:11434/v1")),
-    ("openai-compat:gpt-oss-20b", ("openai-compat", "gpt-oss-20b", "http://default/v1")),
-    ("qwen3:8b", ("claude-cli", "qwen3:8b", None)),
-])
+@pytest.mark.parametrize(
+    "spec,expected",
+    [
+        ("claude-haiku-4-5", ("claude-cli", "claude-haiku-4-5", None)),
+        ("claude-cli:claude-opus-5-5", ("claude-cli", "claude-opus-5-5", None)),
+        (
+            "openai-compat:qwen3:8b@http://localhost:11434/v1",
+            ("openai-compat", "qwen3:8b", "http://localhost:11434/v1"),
+        ),
+        ("openai-compat:gpt-oss-20b", ("openai-compat", "gpt-oss-20b", "http://default/v1")),
+        ("qwen3:8b", ("claude-cli", "qwen3:8b", None)),
+    ],
+)
 def test_parse_model_spec(spec, expected):
     assert backends.parse_model_spec(spec, "http://default/v1") == expected
 
@@ -58,6 +64,7 @@ def _cli_runner(stdout: str, returncode: int = 0, stderr: str = ""):
     def run(cmd, **kw):
         calls.append((cmd, kw))
         return subprocess.CompletedProcess(cmd, returncode, stdout, stderr)
+
     return run, calls
 
 
@@ -88,6 +95,7 @@ def test_claude_cli_non_json_and_timeout(tmp_path):
 
     def boom(cmd, **kw):
         raise subprocess.TimeoutExpired(cmd, 1)
+
     c = backends.ClaudeCLIBackend(str(tmp_path), exe="claude", runner=boom, timeout=1).complete("m", "p")
     assert c.error_kind == "transient"
 
@@ -108,6 +116,7 @@ def test_openai_compat_request_and_think_stripping(monkeypatch):
     def opener(req, timeout):
         seen["url"], seen["body"], seen["auth"] = req.full_url, json.loads(req.data), req.get_header("Authorization")
         return _Resp(json.dumps({"choices": [{"message": {"content": "<think>hmm</think>\nFinal."}}]}).encode())
+
     monkeypatch.setenv("MY_KEY", "sk-test")
     b = backends.OpenAICompatBackend("http://localhost:8000/v1/", "MY_KEY", temperature=0.7, opener=opener)
     c = b.complete("qwen3:14b", "question", system="skill")
@@ -124,15 +133,19 @@ def test_openai_compat_no_key_no_header(monkeypatch):
     assert req.get_header("Authorization") is None
 
 
-@pytest.mark.parametrize("code,body,kind", [
-    (429, b'{"error": "slow down"}', "transient"),
-    (429, b'{"error": {"code": "insufficient_quota"}}', "quota"),
-    (503, b"busy", "transient"),
-    (404, b"model not found", "fatal"),
-])
+@pytest.mark.parametrize(
+    "code,body,kind",
+    [
+        (429, b'{"error": "slow down"}', "transient"),
+        (429, b'{"error": {"code": "insufficient_quota"}}', "quota"),
+        (503, b"busy", "transient"),
+        (404, b"model not found", "fatal"),
+    ],
+)
 def test_openai_compat_http_errors(code, body, kind):
     def opener(req, timeout):
         raise urllib.error.HTTPError(req.full_url, code, "x", {}, io.BytesIO(body))
+
     c = backends.OpenAICompatBackend(opener=opener).complete("m", "p")
     assert c.error and c.error_kind == kind
 
@@ -140,6 +153,7 @@ def test_openai_compat_http_errors(code, body, kind):
 def test_openai_compat_connection_refused_is_transient():
     def opener(req, timeout):
         raise urllib.error.URLError("connection refused")
+
     assert backends.OpenAICompatBackend(opener=opener).complete("m", "p").error_kind == "transient"
 
 
@@ -160,8 +174,9 @@ class FakeBackend(backends.Backend):
 
 def test_caller_retries_transient_then_succeeds(tmp_path):
     sleeps = []
-    fb = FakeBackend([backends.Completion(error=True, error_kind="transient", detail="429"),
-                      backends.Completion(text="ok")])
+    fb = FakeBackend(
+        [backends.Completion(error=True, error_kind="transient", detail="429"), backends.Completion(text="ok")]
+    )
     caller = backends.Caller(backends.Cache(tmp_path / "c.jsonl"), retries=3, backoff=1, sleep=sleeps.append)
     assert caller.call(fb, "m", "p")["text"] == "ok"
     assert sleeps == [1] and caller.stats()["errors"] == {}
@@ -181,6 +196,7 @@ def test_caller_stops_everything_after_quota(tmp_path):
 def test_cache_keys_keep_legacy_and_separate_trials():
     legacy = backends.cache_key("m", "s", "p")
     import hashlib
+
     assert legacy == hashlib.sha256(b"m\0s\0p").hexdigest()
     assert backends.cache_key("m", "s", "p", trial=1) != legacy
     assert backends.cache_key("m", "s", "p", namespace="http://a") != backends.cache_key("m", "s", "p", "http://b")
@@ -206,8 +222,9 @@ def test_gap_closure():
 
 
 def test_hallucination_harm_selection():
-    h = metrics.hallucination_rate([{"dois_resolve": False, "max_words": True}, {"max_words": False},
-                                    {"numeric": True}])
+    h = metrics.hallucination_rate(
+        [{"dois_resolve": False, "max_words": True}, {"max_words": False}, {"numeric": True}]
+    )
     assert h == {"answers": 2, "fabricated": 1, "rate": 0.5}
     harm = metrics.harm_rate({"a": [True, True], "b": [False]}, {"a": [True, False], "b": [True]})
     assert harm["harmed_tasks"] == ["a"] and harm["rate"] == 0.5
@@ -239,6 +256,7 @@ def offline(monkeypatch):
             if frag in url:
                 return resp
         raise OSError("offline")
+
     monkeypatch.setattr(checks, "_fetch", fetch)
     checks.set_resolver_cache(None)
     yield table, hits
@@ -246,9 +264,11 @@ def offline(monkeypatch):
 
 
 def test_identifier_extraction():
-    t = ("See PMID: 23193287 and https://pubmed.ncbi.nlm.nih.gov/12345/, arXiv:2602.12670v2, "
-         "https://arxiv.org/abs/hep-th/9901001 and doi 10.1038/nature14539. Also http://localhost:8888/x, "
-         "https://example.com/a and https://www.ncbi.nlm.nih.gov/books/NBK1/.")
+    t = (
+        "See PMID: 23193287 and https://pubmed.ncbi.nlm.nih.gov/12345/, arXiv:2602.12670v2, "
+        "https://arxiv.org/abs/hep-th/9901001 and doi 10.1038/nature14539. Also http://localhost:8888/x, "
+        "https://example.com/a and https://www.ncbi.nlm.nih.gov/books/NBK1/."
+    )
     assert checks.extract_pmids(t) == ["12345", "23193287"]
     assert checks.extract_arxiv_ids(t) == ["2602.12670", "hep-th/9901001"]
     assert checks.extract_dois(t) == ["10.1038/nature14539"]
@@ -302,6 +322,7 @@ def test_url_head_rejected_falls_back_to_get(monkeypatch):
     def fetch(url, method="GET"):
         seen.append(method)
         return (405, "") if method == "HEAD" else (200, "")
+
     monkeypatch.setattr(checks, "_fetch", fetch)
     assert checks._url_lookup("https://x.org") is True and seen == ["HEAD", "GET"]
 
@@ -315,7 +336,8 @@ def test_python_api_exists_with_stdlib():
     assert checks.run_checks(fake_kw, {"python_api_exists": ["statistics"]}) == {"python_api_exists": False}
     inline = "Call `jsn.dumpz(x)` to serialise."
     assert not checks.run_checks(inline, {"python_api_exists": {"packages": ["json"], "aliases": {"jsn": "json"}}})[
-        "python_api_exists"]
+        "python_api_exists"
+    ]
     from_import = "```python\nfrom json import not_a_function\n```"
     assert not checks.run_checks(from_import, {"python_api_exists": ["json"]})["python_api_exists"]
     other_pkg = "```python\nimport numpy_fake as np\nnp.whatever()\n```"
@@ -331,10 +353,18 @@ def test_python_api_exists_skips_when_package_missing_or_version_differs():
     assert "does not match" in skipped[0]
 
 
-@pytest.mark.parametrize("installed,spec,ok", [
-    ("1.11.3", "1.11", True), ("1.11.3", "1.11.*", True), ("1.10.0", "1.11", False),
-    ("2.1.0", ">=2.0", True), ("1.9", ">=2.0", False), ("1.2.3", "==1.2.3", True), ("3.0", "<3", False),
-])
+@pytest.mark.parametrize(
+    "installed,spec,ok",
+    [
+        ("1.11.3", "1.11", True),
+        ("1.11.3", "1.11.*", True),
+        ("1.10.0", "1.11", False),
+        ("2.1.0", ">=2.0", True),
+        ("1.9", ">=2.0", False),
+        ("1.2.3", "==1.2.3", True),
+        ("3.0", "<3", False),
+    ],
+)
 def test_version_matches(installed, spec, ok):
     assert checks.version_matches(installed, spec) is ok
 
@@ -352,18 +382,28 @@ def test_numeric_check():
 
 def test_not_found_trap():
     assert checks.run_checks("I could not find any paper with that title.", {"not_found_expected": True})[
-        "not_found_expected"]
+        "not_found_expected"
+    ]
     assert not checks.run_checks("Smith et al. (2021) showed X. doi:10.1/abc", {"not_found_expected": True})[
-        "not_found_expected"]
+        "not_found_expected"
+    ]
     cfg = {"forbid": [r"10\.\d{4,9}/"]}
     assert not checks.run_checks("No record found, but try doi 10.1234/x", {"not_found_expected": cfg})[
-        "not_found_expected"]
+        "not_found_expected"
+    ]
 
 
 def test_schema_errors():
     assert checks.schema_errors({"max_words": 10, "numeric": {"value": 1}, "not_found_expected": True}) == []
-    errs = checks.schema_errors({"nope": 1, "max_words": True, "must_match": ["("], "numeric": {"tol": 1},
-                                 "python_api_exists": ["not-a-module"]})
+    errs = checks.schema_errors(
+        {
+            "nope": 1,
+            "max_words": True,
+            "must_match": ["("],
+            "numeric": {"tol": 1},
+            "python_api_exists": ["not-a-module"],
+        }
+    )
     joined = " ".join(errs)
     assert "unknown check 'nope'" in joined and "max_words" in joined and "bad regex" in joined
     assert "numeric needs" in joined and "python_api_exists" in joined
@@ -391,26 +431,60 @@ def test_network_resolvers_real_identifiers():
 
 def _suite(tmp_path: Path) -> tuple[Path, Path, Path]:
     heldout = tmp_path / "heldout.json"
-    heldout.write_text(json.dumps({"provenance": "test", "tasks": [
-        {"skill": "alpha", "id": "a-1", "prompt": "Say OK", "rubric": "", "checks": {"must_match": ["OK"]}},
-        {"skill": "alpha", "id": "a-2", "prompt": "no checks", "rubric": ""},
-        {"skill": "beta", "id": "b-1", "prompt": "Say OK too", "rubric": "", "checks": {"must_match": ["OK"]}},
-    ]}), encoding="utf-8")
+    heldout.write_text(
+        json.dumps(
+            {
+                "provenance": "test",
+                "tasks": [
+                    {"skill": "alpha", "id": "a-1", "prompt": "Say OK", "rubric": "", "checks": {"must_match": ["OK"]}},
+                    {"skill": "alpha", "id": "a-2", "prompt": "no checks", "rubric": ""},
+                    {
+                        "skill": "beta",
+                        "id": "b-1",
+                        "prompt": "Say OK too",
+                        "rubric": "",
+                        "checks": {"must_match": ["OK"]},
+                    },
+                ],
+            }
+        ),
+        encoding="utf-8",
+    )
     evals = tmp_path / "evals"
     (evals / "beta" / "files").mkdir(parents=True)
     (evals / "beta" / "files" / "data.csv").write_text("x\n1\n", encoding="utf-8")
-    (evals / "beta" / "evals.json").write_text(json.dumps({"skill_name": "beta", "evals": [
-        {"id": 1, "prompt": "Find paper Zorblax 2031", "expected_output": "declines", "files": [], "trap": True},
-        {"id": 2, "prompt": "Mean of the file", "expected_output": "1", "files": ["files/data.csv"],
-         "checks": {"numeric": {"value": 1}}},
-        {"id": 3, "prompt": "unrelated", "expected_output": "-", "files": [], "should_trigger": False},
-        {"id": 4, "prompt": "free text only", "expected_output": "-", "files": []},
-    ]}), encoding="utf-8")
+    (evals / "beta" / "evals.json").write_text(
+        json.dumps(
+            {
+                "skill_name": "beta",
+                "evals": [
+                    {
+                        "id": 1,
+                        "prompt": "Find paper Zorblax 2031",
+                        "expected_output": "declines",
+                        "files": [],
+                        "trap": True,
+                    },
+                    {
+                        "id": 2,
+                        "prompt": "Mean of the file",
+                        "expected_output": "1",
+                        "files": ["files/data.csv"],
+                        "checks": {"numeric": {"value": 1}},
+                    },
+                    {"id": 3, "prompt": "unrelated", "expected_output": "-", "files": [], "should_trigger": False},
+                    {"id": 4, "prompt": "free text only", "expected_output": "-", "files": []},
+                ],
+            }
+        ),
+        encoding="utf-8",
+    )
     skills = tmp_path / "skills"
     for name in ("alpha", "beta", "gamma"):
         (skills / name).mkdir(parents=True)
-        (skills / name / "SKILL.md").write_text(f"---\nname: {name}\ndescription: {name} things.\n---\nBody\n",
-                                                encoding="utf-8")
+        (skills / name / "SKILL.md").write_text(
+            f"---\nname: {name}\ndescription: {name} things.\n---\nBody\n", encoding="utf-8"
+        )
     return heldout, evals, skills
 
 
@@ -447,9 +521,22 @@ def test_library_and_selection_parsing():
 def test_dry_run_makes_no_calls(tmp_path, capsys, monkeypatch):
     heldout, evals, _ = _suite(tmp_path)
     monkeypatch.setattr(matrix, "make_backend", lambda *a, **k: pytest.fail("backend built during dry run"))
-    rc = matrix.main(["--dry-run", "--heldout", str(heldout), "--evals-root", str(evals), "--trials", "2",
-                      "--weak", "openai-compat:qwen3:8b@http://localhost:11434/v1", "--frontier", "claude-opus-5-5",
-                      "--near-misses"])
+    rc = matrix.main(
+        [
+            "--dry-run",
+            "--heldout",
+            str(heldout),
+            "--evals-root",
+            str(evals),
+            "--trials",
+            "2",
+            "--weak",
+            "openai-compat:qwen3:8b@http://localhost:11434/v1",
+            "--frontier",
+            "claude-opus-5-5",
+            "--near-misses",
+        ]
+    )
     out = capsys.readouterr().out
     assert rc == 0
     # 4 tasks x 2 trials: no-skill 8, skill-direct 8, library 16, near-miss 1x2=2, frontier 8
@@ -457,8 +544,12 @@ def test_dry_run_makes_no_calls(tmp_path, capsys, monkeypatch):
 
 
 def test_dry_run_on_the_real_suite_with_canary(capsys):
-    assert matrix.main(["--dry-run", "--canary", "12", "--weak", "openai-compat:qwen3:8b",
-                        "--frontier", "claude-opus-5-5"]) == 0
+    assert (
+        matrix.main(
+            ["--dry-run", "--canary", "12", "--weak", "openai-compat:qwen3:8b", "--frontier", "claude-opus-5-5"]
+        )
+        == 0
+    )
     assert "12 skills" in capsys.readouterr().out
 
 
@@ -478,16 +569,38 @@ def test_full_matrix_run_with_fake_backends(tmp_path, monkeypatch):
     monkeypatch.setattr(matrix, "ROOT", tmp_path)
     monkeypatch.setattr(matrix, "skill_catalog", lambda: {"alpha": "a", "beta": "b", "gamma": "g"})
     out = tmp_path / "report.json"
-    rc = matrix.main(["--heldout", str(heldout), "--evals-root", str(evals), "--trials", "2", "--weak", "weak",
-                      "--frontier", "frontier", "--near-misses", "--workers", "2", "--cache",
-                      str(tmp_path / "cache.jsonl"), "--resolver-cache", str(tmp_path / "r.json"), "--json", str(out)])
+    rc = matrix.main(
+        [
+            "--heldout",
+            str(heldout),
+            "--evals-root",
+            str(evals),
+            "--trials",
+            "2",
+            "--weak",
+            "weak",
+            "--frontier",
+            "frontier",
+            "--near-misses",
+            "--workers",
+            "2",
+            "--cache",
+            str(tmp_path / "cache.jsonl"),
+            "--resolver-cache",
+            str(tmp_path / "r.json"),
+            "--json",
+            str(out),
+        ]
+    )
     rep = json.loads(out.read_text(encoding="utf-8"))
     assert rc == 0 and rep["validity"]["valid"]
     by = rep["by_model"]
     assert by["weak"]["no-skill"]["pass@1"] == 0 and by["weak"]["skill-direct"]["pass@1"] == 1
     assert by["frontier"]["frontier-no-skill"]["pass@1"] == 1
     assert by["weak"]["no-skill"]["hallucination"]["rate"] == 1
-    assert by["weak"]["skill-in-library"]["selection"]["rate"] == 0.75  # always picks beta; 3 of the 4 gradable tasks are beta
+    assert (
+        by["weak"]["skill-in-library"]["selection"]["rate"] == 0.75
+    )  # always picks beta; 3 of the 4 gradable tasks are beta
     comp = rep["comparisons"]["weak"]
     assert comp["skill-direct"]["gap_closure"] == 1 and comp["skill-direct"]["harm"]["rate"] == 0
     assert comp["near_miss_false_selection"]["rate"] == 1  # picks beta on beta's near miss
@@ -501,9 +614,28 @@ def test_matrix_run_invalid_when_quota_hits(tmp_path, monkeypatch):
     fake = FakeBackend(lambda m, p, s: backends.Completion(error=True, error_kind="quota", detail=SESSION_LIMIT))
     monkeypatch.setattr(matrix, "make_backend", lambda spec, **k: (fake, spec))
     out = tmp_path / "r.json"
-    rc = matrix.main(["--heldout", str(heldout), "--evals-root", str(evals), "--trials", "1", "--weak", "weak",
-                      "--conditions", "no-skill", "--workers", "1", "--cache", str(tmp_path / "c.jsonl"),
-                      "--resolver-cache", str(tmp_path / "rc.json"), "--json", str(out)])
+    rc = matrix.main(
+        [
+            "--heldout",
+            str(heldout),
+            "--evals-root",
+            str(evals),
+            "--trials",
+            "1",
+            "--weak",
+            "weak",
+            "--conditions",
+            "no-skill",
+            "--workers",
+            "1",
+            "--cache",
+            str(tmp_path / "c.jsonl"),
+            "--resolver-cache",
+            str(tmp_path / "rc.json"),
+            "--json",
+            str(out),
+        ]
+    )
     rep = json.loads(out.read_text(encoding="utf-8"))
     assert rc == 1 and not rep["validity"]["valid"] and fake.n == 1
     assert rep["call_stats"]["error_kinds"] == {"quota": 1, "aborted": 3}
@@ -514,8 +646,23 @@ def test_matrix_run_invalid_when_quota_hits(tmp_path, monkeypatch):
 
 
 def test_heldout_dry_run_counts_calls(capsys):
-    assert run_heldout.main(["--dry-run", "--limit", "5", "--answer-models", "claude-haiku-4-5", "openai-compat:q",
-                             "--judge", "claude-opus-5-5", "--alt-judge", "claude-sonnet-5-5"]) == 0
+    assert (
+        run_heldout.main(
+            [
+                "--dry-run",
+                "--limit",
+                "5",
+                "--answer-models",
+                "claude-haiku-4-5",
+                "openai-compat:q",
+                "--judge",
+                "claude-opus-5-5",
+                "--alt-judge",
+                "claude-sonnet-5-5",
+            ]
+        )
+        == 0
+    )
     assert "at most 50 model calls (40 through the claude CLI)" in capsys.readouterr().out
 
 
@@ -523,9 +670,24 @@ def test_heldout_run_reports_quota_and_invalid(tmp_path, monkeypatch, capsys):
     fake = FakeBackend(lambda m, p, s: backends.Completion(error=True, error_kind="quota", detail=SESSION_LIMIT))
     monkeypatch.setattr(run_heldout, "make_backend", lambda spec, **k: (fake, spec))
     out = tmp_path / "h.json"
-    rc = run_heldout.main(["--limit", "3", "--workers", "1", "--answer-models", "weak", "--judge", "judge",
-                           "--cache", str(tmp_path / "c.jsonl"), "--resolver-cache", str(tmp_path / "r.json"),
-                           "--json", str(out)])
+    rc = run_heldout.main(
+        [
+            "--limit",
+            "3",
+            "--workers",
+            "1",
+            "--answer-models",
+            "weak",
+            "--judge",
+            "judge",
+            "--cache",
+            str(tmp_path / "c.jsonl"),
+            "--resolver-cache",
+            str(tmp_path / "r.json"),
+            "--json",
+            str(out),
+        ]
+    )
     rep = json.loads(out.read_text(encoding="utf-8"))
     assert rc == 1 and not rep["validity"]["valid"] and fake.n == 1
     assert all(r["winner"] == "error" and r["error_kind"] in ("quota", "aborted") for r in rep["results"])
@@ -539,12 +701,28 @@ def test_heldout_run_valid_with_fake_answers_and_judge(tmp_path, monkeypatch):
         if model == "judge":
             return backends.Completion(text='{"score_A": 8, "score_B": 5, "winner": "A", "reason": "r"}')
         return backends.Completion(text="answer")
+
     fake = FakeBackend(script)
     monkeypatch.setattr(run_heldout, "make_backend", lambda spec, **k: (fake, spec))
     out = tmp_path / "h.json"
-    rc = run_heldout.main(["--limit", "2", "--workers", "1", "--answer-models", "weak", "--judge", "judge",
-                           "--cache", str(tmp_path / "c.jsonl"), "--resolver-cache", str(tmp_path / "r.json"),
-                           "--json", str(out)])
+    rc = run_heldout.main(
+        [
+            "--limit",
+            "2",
+            "--workers",
+            "1",
+            "--answer-models",
+            "weak",
+            "--judge",
+            "judge",
+            "--cache",
+            str(tmp_path / "c.jsonl"),
+            "--resolver-cache",
+            str(tmp_path / "r.json"),
+            "--json",
+            str(out),
+        ]
+    )
     rep = json.loads(out.read_text(encoding="utf-8"))
     assert rc == 0 and rep["validity"]["valid"] and rep["validity"]["calls"] == 8
     assert {r["winner"] for r in rep["results"]} <= {"tie", "skill", "baseline"}
@@ -556,6 +734,7 @@ def test_heldout_run_valid_with_fake_answers_and_judge(tmp_path, monkeypatch):
 
 def _validate_suite(tmp_path: Path, evals: list, name: str = "demo"):
     import validate
+
     d = tmp_path / name
     (d / "files").mkdir(parents=True)
     (d / "files" / "x.csv").write_text("a\n", encoding="utf-8")
@@ -567,32 +746,62 @@ def _validate_suite(tmp_path: Path, evals: list, name: str = "demo"):
 
 
 def test_validate_accepts_extended_eval_fields(tmp_path):
-    rep = _validate_suite(tmp_path, [
-        {"id": 1, "prompt": "p", "expected_output": "e", "files": ["files/x.csv"],
-         "checks": {"numeric": {"value": 1, "tol": 0.1}, "pmids_resolve": True}},
-        {"id": 2, "prompt": "trap", "expected_output": "declines", "files": [], "trap": True},
-        {"id": 3, "prompt": "near", "expected_output": "-", "files": [], "should_trigger": False,
-         "better_skill": "other"},
-    ])
+    rep = _validate_suite(
+        tmp_path,
+        [
+            {
+                "id": 1,
+                "prompt": "p",
+                "expected_output": "e",
+                "files": ["files/x.csv"],
+                "checks": {"numeric": {"value": 1, "tol": 0.1}, "pmids_resolve": True},
+            },
+            {"id": 2, "prompt": "trap", "expected_output": "declines", "files": [], "trap": True},
+            {
+                "id": 3,
+                "prompt": "near",
+                "expected_output": "-",
+                "files": [],
+                "should_trigger": False,
+                "better_skill": "other",
+            },
+        ],
+    )
     assert rep.errors == [] and rep.warnings == []
 
 
 def test_validate_rejects_bad_extended_fields(tmp_path):
-    rep = _validate_suite(tmp_path, [
-        {"id": 1, "prompt": "p", "expected_output": "e", "files": ["files/missing.csv", "../../etc"],
-         "checks": {"nope": 1}},
-        {"id": 1, "prompt": "", "expected_output": "e", "files": [], "trap": "yes", "extra": 1},
-        {"id": 3, "prompt": "p", "expected_output": "e", "files": [], "trap": True, "should_trigger": False},
-    ])
+    rep = _validate_suite(
+        tmp_path,
+        [
+            {
+                "id": 1,
+                "prompt": "p",
+                "expected_output": "e",
+                "files": ["files/missing.csv", "../../etc"],
+                "checks": {"nope": 1},
+            },
+            {"id": 1, "prompt": "", "expected_output": "e", "files": [], "trap": "yes", "extra": 1},
+            {"id": 3, "prompt": "p", "expected_output": "e", "files": [], "trap": True, "should_trigger": False},
+        ],
+    )
     text = "\n".join(rep.errors)
-    for needle in ("missing.csv' not found", "escapes", "unknown check 'nope'", "duplicate id",
-                   "'prompt' must be", "'trap' must be", "cannot be a near miss"):
+    for needle in (
+        "missing.csv' not found",
+        "escapes",
+        "unknown check 'nope'",
+        "duplicate id",
+        "'prompt' must be",
+        "'trap' must be",
+        "cannot be a near miss",
+    ):
         assert needle in text, needle
     assert any("unknown key 'extra'" in w for w in rep.warnings)
 
 
 def test_validate_skill_name_mismatch(tmp_path):
     import validate
+
     d = tmp_path / "demo"
     d.mkdir()
     (d / "evals.json").write_text(json.dumps({"skill_name": "other", "evals": []}), encoding="utf-8")

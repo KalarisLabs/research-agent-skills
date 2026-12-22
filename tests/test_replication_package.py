@@ -35,13 +35,16 @@ Run `python code/main.py`.
 |---|---|---|
 | Table 1 | `code/main.py` | `output/table1.csv` |
 """
-MAIN = ("import pathlib\npathlib.Path('output').mkdir(exist_ok=True)\n"
-        "pathlib.Path('output/table1.csv').write_text('term,est\\nx,0.5000000001\\n')\n")
+MAIN = (
+    "import pathlib\npathlib.Path('output').mkdir(exist_ok=True)\n"
+    "pathlib.Path('output/table1.csv').write_text('term,est\\nx,0.5000000001\\n')\n"
+)
 
 
 def run(*args: str) -> subprocess.CompletedProcess:
-    return subprocess.run([sys.executable, str(RERUN), *args], capture_output=True, text=True, encoding="utf-8",
-                          timeout=120)
+    return subprocess.run(
+        [sys.executable, str(RERUN), *args], capture_output=True, text=True, encoding="utf-8", timeout=120
+    )
 
 
 def make_pkg(root: Path, readme: str = README) -> Path:
@@ -66,7 +69,9 @@ def test_complete_package_passes_static(tmp_path: Path):
 
 
 def test_missing_pieces_reported(tmp_path: Path):
-    pkg = make_pkg(tmp_path, README.replace("## Dataset list", "## Misc").replace("`output/table1.csv`", "`output/gone.csv`"))
+    pkg = make_pkg(
+        tmp_path, README.replace("## Dataset list", "## Misc").replace("`output/table1.csv`", "`output/gone.csv`")
+    )
     (pkg / "LICENSE").unlink()
     (pkg / "code" / "main.py").rename(pkg / "code" / "analysis.py")
     r = run(str(pkg), "--json", "-")
@@ -101,7 +106,9 @@ def test_rerun_detects_difference(tmp_path: Path):
     ref = tmp_path / "ref" / "output"
     ref.mkdir(parents=True)
     (ref / "table1.csv").write_text("term,est\nx,0.9\n", encoding="utf-8")
-    r = run(str(pkg), "--run", f'"{sys.executable}" code/main.py', "--expected-dir", str(tmp_path / "ref"), "--json", "-")
+    r = run(
+        str(pkg), "--run", f'"{sys.executable}" code/main.py', "--expected-dir", str(tmp_path / "ref"), "--json", "-"
+    )
     assert r.returncode == 1
     assert json.loads(r.stdout)["rerun"]["comparisons"][0]["result"] == "different"
 
@@ -110,7 +117,9 @@ def test_rerun_failures(tmp_path: Path):
     pkg = make_pkg(tmp_path)
     bad = run(str(pkg), "--run", f'"{sys.executable}" -c "raise SystemExit(3)"', "--json", "-")
     assert bad.returncode == 1 and json.loads(bad.stdout)["rerun"]["status"] == "command_failed"
-    slow = run(str(pkg), "--run", f'"{sys.executable}" -c "import time; time.sleep(30)"', "--timeout", "1", "--json", "-")
+    slow = run(
+        str(pkg), "--run", f'"{sys.executable}" -c "import time; time.sleep(30)"', "--timeout", "1", "--json", "-"
+    )
     assert slow.returncode == 1 and json.loads(slow.stdout)["rerun"]["status"] == "timeout"
     missing = run(str(pkg), "--run", "definitely-not-a-binary-xyz", "--json", "-")
     assert missing.returncode == 1 and json.loads(missing.stdout)["rerun"]["status"] == "cannot_start"

@@ -13,7 +13,9 @@ S = SKILLS_DIR / "qualitative-coding" / "scripts"
 
 
 def run(script: str, *args: str) -> subprocess.CompletedProcess:
-    return subprocess.run([sys.executable, str(S / script), *args], capture_output=True, text=True, encoding="utf-8", timeout=60)
+    return subprocess.run(
+        [sys.executable, str(S / script), *args], capture_output=True, text=True, encoding="utf-8", timeout=60
+    )
 
 
 TRANSCRIPT = """[00:00:01] Interviewer: How did the clinic visits feel?
@@ -33,12 +35,14 @@ def make(tmp_path: Path, rows: str) -> tuple[Path, Path]:
 
 
 def test_verify_quotes(tmp_path: Path):
-    rows = ('Alienation,p01.txt,"I felt invisible to the system",P01\n'
-            'Tech,p01.txt,"it kept logging me out",P01\n'
-            'Alienation,p01.txt,"I felt invisible to the whole system",P01\n'
-            'Tech,p01.txt,"the app never worked at all for me",P01\n'
-            'Tech,p01.txt,"How did the clinic visits feel",P01\n'
-            'Other,p01.txt,"My daughter helped [...] logging me out",P01\n')
+    rows = (
+        'Alienation,p01.txt,"I felt invisible to the system",P01\n'
+        'Tech,p01.txt,"it kept logging me out",P01\n'
+        'Alienation,p01.txt,"I felt invisible to the whole system",P01\n'
+        'Tech,p01.txt,"the app never worked at all for me",P01\n'
+        'Tech,p01.txt,"How did the clinic visits feel",P01\n'
+        'Other,p01.txt,"My daughter helped [...] logging me out",P01\n'
+    )
     c, t = make(tmp_path, rows)
     book = tmp_path / "cb.csv"
     book.write_text("code,definition\nAlienation,x\nTech,y\n", encoding="utf-8")

@@ -14,12 +14,15 @@ import import_upstream as imp
 import pytest
 import yaml
 
-GOOD = ("Plan and run a reproducible analysis of a dataset with documented steps and checks, covering input "
-        "validation, the statistical workflow and a methods paragraph. Use when the user asks to analyse data end "
-        "to end, validate inputs, or write the methods section for a paper.")
+GOOD = (
+    "Plan and run a reproducible analysis of a dataset with documented steps and checks, covering input "
+    "validation, the statistical workflow and a methods paragraph. Use when the user asks to analyse data end "
+    "to end, validate inputs, or write the methods section for a paper."
+)
 
 
 # --- generate_skill_data -------------------------------------------------------------------------------------------
+
 
 def test_valid_description_accepts_a_good_one_and_names_each_problem():
     assert gen.valid_description(GOOD) == []
@@ -69,8 +72,12 @@ def _skill(name: str):
 
 
 def test_adapted_names_reads_the_manifest(monkeypatch, tmp_path):
-    (tmp_path / "upstream-manifest.json").write_text(json.dumps({"skills": [
-        {"name": "a", "rewrite_status": "imported"}, {"name": "b", "rewrite_status": "original"}]}), encoding="utf-8")
+    (tmp_path / "upstream-manifest.json").write_text(
+        json.dumps(
+            {"skills": [{"name": "a", "rewrite_status": "imported"}, {"name": "b", "rewrite_status": "original"}]}
+        ),
+        encoding="utf-8",
+    )
     monkeypatch.setattr(gen, "THIRD_PARTY", tmp_path)
     assert gen.adapted_names() == {"a"}
 
@@ -97,8 +104,10 @@ def test_cmd_evals_writes_suites_and_rejects_incomplete_ones(monkeypatch, tmp_pa
     monkeypatch.setattr(gen, "ROOT", tmp_path)
     monkeypatch.setattr(gen, "load_skills", lambda: [_skill("alpha"), _skill("beta")])
     monkeypatch.setattr(gen, "tfidf_overlap", lambda skills, t: [("alpha", "beta", 0.5)])
-    good = {"evals": [{"prompt": f"p{i}", "expected_output": "e"} for i in range(3)]
-            + [{"prompt": "near", "expected_output": "e", "should_trigger": False, "better_skill": "beta"}]}
+    good = {
+        "evals": [{"prompt": f"p{i}", "expected_output": "e"} for i in range(3)]
+        + [{"prompt": "near", "expected_output": "e", "should_trigger": False, "better_skill": "beta"}]
+    }
     bad = {"evals": [{"prompt": "only one", "expected_output": "e"}]}
     monkeypatch.setattr(gen, "claude", lambda prompt, model: json.dumps(good if "Skill name: alpha" in prompt else bad))
     args = argparse.Namespace(model="m", workers=1, skills=None, force=False)
@@ -117,6 +126,7 @@ def test_cmd_evals_writes_suites_and_rejects_incomplete_ones(monkeypatch, tmp_pa
 
 
 # --- import_upstream -----------------------------------------------------------------------------------------------
+
 
 def _git(cwd, *args):
     return subprocess.run(["git", *args], cwd=cwd, check=True, capture_output=True, text=True).stdout.strip()
@@ -158,8 +168,13 @@ def test_checkout_from_source_dir_verifies_the_pinned_commit(tmp_path):
 def test_discover_final_name_and_category(tmp_path):
     repo = tmp_path / "up"
     _upstream_repo(repo)
-    source = {"id": "up", "layout": "nested", "root": "skills", "include_glob": "[an]*",
-              "renames": {"alpha": "alpha-renamed"}}
+    source = {
+        "id": "up",
+        "layout": "nested",
+        "root": "skills",
+        "include_glob": "[an]*",
+        "renames": {"alpha": "alpha-renamed"},
+    }
     found = imp.discover(source, repo)
     assert [rel for rel, _ in found] == ["alpha", "nested/beta"]
     assert imp.final_name(source, "alpha", found[0][1]) == "alpha-renamed"
@@ -196,11 +211,22 @@ def _import_env(monkeypatch, tmp_path, *, old_skills=None, extra_source=None):
     ref = _upstream_repo(repo)
     tp = tmp_path / "third_party"
     tp.mkdir()
-    source = {"id": "up", "repo": str(repo), "ref": ref, "layout": "nested", "root": "skills",
-              "exclude": {"skip-me": "not wanted"}, "copyright": "c", "license_file": "l", **(extra_source or {})}
+    source = {
+        "id": "up",
+        "repo": str(repo),
+        "ref": ref,
+        "layout": "nested",
+        "root": "skills",
+        "exclude": {"skip-me": "not wanted"},
+        "copyright": "c",
+        "license_file": "l",
+        **(extra_source or {}),
+    }
     (tp / "sources.yaml").write_text(yaml.safe_dump({"sources": [source]}), encoding="utf-8")
-    (tp / "categories.yaml").write_text(yaml.safe_dump(
-        {"assign": {"research-writing": ["alpha"]}, "by_prefix": {"nested": "data-science"}}), encoding="utf-8")
+    (tp / "categories.yaml").write_text(
+        yaml.safe_dump({"assign": {"research-writing": ["alpha"]}, "by_prefix": {"nested": "data-science"}}),
+        encoding="utf-8",
+    )
     skills_dir = tmp_path / "skills"
     skills_dir.mkdir()
     manifest = tp / "upstream-manifest.json"
@@ -224,13 +250,18 @@ def test_main_imports_skills_and_writes_the_provenance_manifest(monkeypatch, tmp
     assert sorted(p.name for p in skills_dir.iterdir()) == ["alpha", "beta"]  # skip-me is excluded
     data = json.loads(manifest.read_text(encoding="utf-8"))
     assert [(s["name"], s["category"], s["rewrite_status"]) for s in data["skills"]] == [
-        ("alpha", "research-writing", "imported"), ("beta", "data-science", "imported")]
+        ("alpha", "research-writing", "imported"),
+        ("beta", "data-science", "imported"),
+    ]
     assert enriched == ["alpha", "beta"] and "imported 2 skills" in capsys.readouterr().out
 
 
 def test_main_keeps_protected_originals_and_removes_stale_imports(monkeypatch, tmp_path, capsys):
-    skills_dir, manifest, _ = _import_env(monkeypatch, tmp_path, old_skills=[
-        {"name": "alpha", "rewrite_status": "original"}, {"name": "gone", "rewrite_status": "imported"}])
+    skills_dir, manifest, _ = _import_env(
+        monkeypatch,
+        tmp_path,
+        old_skills=[{"name": "alpha", "rewrite_status": "original"}, {"name": "gone", "rewrite_status": "imported"}],
+    )
     (skills_dir / "alpha").mkdir()
     (skills_dir / "alpha" / "SKILL.md").write_text("original, hand-written\n", encoding="utf-8")
     (skills_dir / "gone").mkdir()
@@ -238,7 +269,9 @@ def test_main_keeps_protected_originals_and_removes_stale_imports(monkeypatch, t
     assert (skills_dir / "alpha" / "SKILL.md").read_text(encoding="utf-8") == "original, hand-written\n"
     assert not (skills_dir / "gone").exists() and "removed stale skill gone" in capsys.readouterr().out
     assert {s["name"]: s["rewrite_status"] for s in json.loads(manifest.read_text(encoding="utf-8"))["skills"]} == {
-        "alpha": "original", "beta": "imported"}
+        "alpha": "original",
+        "beta": "imported",
+    }
 
 
 def test_main_refuses_name_collisions_with_original_skills(monkeypatch, tmp_path):
@@ -256,9 +289,14 @@ def test_main_rejects_invalid_names(monkeypatch, tmp_path):
 
 def test_main_records_merged_skills_without_copying_them(monkeypatch, tmp_path, capsys):
     skills_dir, manifest, enriched = _import_env(
-        monkeypatch, tmp_path, extra_source={"merges": {"beta": "alpha"}},
-        old_skills=[{"name": "alpha", "rewrite_status": "original", "retains_upstream_content": True},
-                    {"name": "beta", "rewrite_status": "imported"}])
+        monkeypatch,
+        tmp_path,
+        extra_source={"merges": {"beta": "alpha"}},
+        old_skills=[
+            {"name": "alpha", "rewrite_status": "original", "retains_upstream_content": True},
+            {"name": "beta", "rewrite_status": "imported"},
+        ],
+    )
     (skills_dir / "alpha").mkdir()
     (skills_dir / "alpha" / "SKILL.md").write_text("router\n", encoding="utf-8")
     imp.main()
@@ -271,22 +309,35 @@ def test_main_records_merged_skills_without_copying_them(monkeypatch, tmp_path, 
 
 
 def test_main_excludes_by_final_name(monkeypatch, tmp_path):
-    skills_dir, manifest, _ = _import_env(monkeypatch, tmp_path, extra_source={"exclude": {"skip-me": "x", "beta": "deprecated"}})
+    skills_dir, manifest, _ = _import_env(
+        monkeypatch, tmp_path, extra_source={"exclude": {"skip-me": "x", "beta": "deprecated"}}
+    )
     imp.main()
     assert sorted(p.name for p in skills_dir.iterdir()) == ["alpha"]
 
 
 def test_notices_credit_merged_hosts_and_retained_rewrites(tmp_path, monkeypatch):
     import build_catalog as bc
+
     lic = tmp_path / "LIC.txt"
     lic.write_text("MIT text", encoding="utf-8")
     monkeypatch.setattr(bc, "ROOT", tmp_path)
-    manifest = {"sources": [{"id": "up", "repo": "https://github.com/o/r.git", "ref": "0" * 40, "copyright": "(c) X",
-                             "license_file": "LIC.txt"}],
-                "skills": [{"name": "a", "source": "up", "rewrite_status": "merged", "merged_into": "host"},
-                           {"name": "b", "source": "up", "rewrite_status": "original",
-                            "retains_upstream_content": True},
-                           {"name": "c", "source": "up", "rewrite_status": "original"}]}
+    manifest = {
+        "sources": [
+            {
+                "id": "up",
+                "repo": "https://github.com/o/r.git",
+                "ref": "0" * 40,
+                "copyright": "(c) X",
+                "license_file": "LIC.txt",
+            }
+        ],
+        "skills": [
+            {"name": "a", "source": "up", "rewrite_status": "merged", "merged_into": "host"},
+            {"name": "b", "source": "up", "rewrite_status": "original", "retains_upstream_content": True},
+            {"name": "c", "source": "up", "rewrite_status": "original"},
+        ],
+    }
     text = bc.build_notices(manifest)
     assert "`host`" in text and "`b`" in text and "`c`" not in text.split("Folded")[0].split("Skills")[-1]
     assert "`a` -> `host`" in text

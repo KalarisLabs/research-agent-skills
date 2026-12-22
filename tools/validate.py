@@ -36,23 +36,57 @@ MAX_FILE_BYTES = 2 * 1024 * 1024
 MAX_SKILL_BYTES = 15 * 1024 * 1024
 STRUCTURED_METADATA_KEYS = {"openclaw"}  # harness-specific nested metadata
 TEXT_EXT = {
-    ".md", ".txt", ".py", ".lean", ".json", ".yaml", ".yml", ".toml", ".csv", ".tsv", ".tex", ".sty", ".cls",
-    ".bst", ".bib", ".sh", ".js", ".mjs", ".ts", ".html", ".css", ".r", ".jl", ".sql", ".ipynb",
-    ".mplstyle", ".cfg", ".ini", ".xml", ".xsd", ".svg",
+    ".md",
+    ".txt",
+    ".py",
+    ".lean",
+    ".json",
+    ".yaml",
+    ".yml",
+    ".toml",
+    ".csv",
+    ".tsv",
+    ".tex",
+    ".sty",
+    ".cls",
+    ".bst",
+    ".bib",
+    ".sh",
+    ".js",
+    ".mjs",
+    ".ts",
+    ".html",
+    ".css",
+    ".r",
+    ".jl",
+    ".sql",
+    ".ipynb",
+    ".mplstyle",
+    ".cfg",
+    ".ini",
+    ".xml",
+    ".xsd",
+    ".svg",
 }
 BINARY_EXT = {".png", ".jpg", ".jpeg", ".gif", ".pdf", ".webp"}
 EXTENSIONLESS_OK = {"LICENSE", "Makefile", ".gitignore", "NOTICE"}
 LINK_RE = re.compile(r"\[[^\]]*\]\(([^)\s]+)(?:\s+\"[^\"]*\")?\)")
-GENERIC_USERS = (r"(?:user|username|you|your_?username|me|name|runner|ubuntu|ec2-user|root|jovyan|"
-                 r"dnanexus|unsloth)\b")
-ABS_PATH_RE = re.compile(rf"(?<![\w/.])(?:[A-Za-z]:\\Users\\(?!{GENERIC_USERS})[^\\\s]+|"
-                         rf"/home/(?!{GENERIC_USERS})[a-z][\w-]+/|/Users/(?!{GENERIC_USERS})[A-Za-z][\w-]+/)", re.I)
+GENERIC_USERS = (
+    r"(?:user|username|you|your_?username|me|name|runner|ubuntu|ec2-user|root|jovyan|"
+    r"dnanexus|unsloth)\b"
+)
+ABS_PATH_RE = re.compile(
+    rf"(?<![\w/.])(?:[A-Za-z]:\\Users\\(?!{GENERIC_USERS})[^\\\s]+|"
+    rf"/home/(?!{GENERIC_USERS})[a-z][\w-]+/|/Users/(?!{GENERIC_USERS})[A-Za-z][\w-]+/)",
+    re.I,
+)
 CODE_RE = re.compile(r"```.*?```|~~~.*?~~~|`[^`\n]*`", re.S)
 
 
 @dataclass
 class Report:
     """Report."""
+
     errors: list[str] = field(default_factory=list)
     warnings: list[str] = field(default_factory=list)
 
@@ -110,13 +144,25 @@ def check_eval_floor(skill_dir: Path, rep: Report, originals: set[str], baseline
     near = sum(1 for e in evals if isinstance(e, dict) and e.get("should_trigger") is False)
     if len(evals) >= MIN_EVALS and near >= MIN_NEAR_MISSES:
         return
-    msg = (f"has {len(evals)} evals / {near} near-misses; "
-           f"script-backed skills need >= {MIN_EVALS} / >= {MIN_NEAR_MISSES}")
+    msg = (
+        f"has {len(evals)} evals / {near} near-misses; script-backed skills need >= {MIN_EVALS} / >= {MIN_NEAR_MISSES}"
+    )
     (rep.warn if sid in baseline else rep.err)(sid, msg)
 
 
-EVAL_KEYS = {"id", "prompt", "expected_output", "files", "should_trigger", "better_skill", "follow_up", "checks", "near_miss", "origin_skill",
-             "trap"}
+EVAL_KEYS = {
+    "id",
+    "prompt",
+    "expected_output",
+    "files",
+    "should_trigger",
+    "better_skill",
+    "follow_up",
+    "checks",
+    "near_miss",
+    "origin_skill",
+    "trap",
+}
 _CHECKS_MOD = None
 
 
@@ -240,15 +286,15 @@ def check_frontmatter(skill_dir: Path, meta: dict, rep: Report, categories: set[
             rep.err(sid, f"metadata.{required} is required")
     check_lifecycle_metadata(sid, md, rep, skill_dir.parent)
     if not str(md.get("tags", "")).strip():
-        rep.warn(sid, "metadata.tags is empty (comma-separated search tags; "
-                      "adapted skills: third_party/tag-overrides.yaml)")
+        rep.warn(
+            sid, "metadata.tags is empty (comma-separated search tags; adapted skills: third_party/tag-overrides.yaml)"
+        )
 
 
 STATUSES = ("active", "deprecated")
 
 
-def check_lifecycle_metadata(sid: str, md: dict, rep: Report, skills_root: Path,
-                             today: dt.date | None = None) -> None:
+def check_lifecycle_metadata(sid: str, md: dict, rep: Report, skills_root: Path, today: dt.date | None = None) -> None:
     """Check the skill-standard lifecycle keys: last-reviewed, review-interval-days, status, superseded-by."""
     today = today or dt.date.today()
     reviewed = md.get("last-reviewed")
@@ -334,8 +380,14 @@ def check_files(skill_dir: Path, rep: Report) -> None:
         rep.err(sid, f"skill folder is {total // 1024 // 1024} MiB (max {MAX_SKILL_BYTES // 1024 // 1024} MiB)")
 
 
-def validate_skill(skill_dir: Path, rep: Report, categories: set[str], baseline: set[str],
-                   originals: set[str] | None = None, eval_baseline: set[str] | None = None) -> None:
+def validate_skill(
+    skill_dir: Path,
+    rep: Report,
+    categories: set[str],
+    baseline: set[str],
+    originals: set[str] | None = None,
+    eval_baseline: set[str] | None = None,
+) -> None:
     """Validate skill."""
     sid = skill_dir.name
     skill_md = skill_dir / "SKILL.md"

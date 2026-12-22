@@ -12,20 +12,34 @@ from common import SKILLS_DIR
 
 SCRIPT = SKILLS_DIR / "thesis-proposal" / "scripts" / "timeline_check.py"
 
-PLAN = {"aims": ["A1", "A2"],
-        "milestones": [{"id": "M1", "name": "Proposal defense", "start": "2027-03-01", "end": "2027-03-01"},
-                       {"id": "M2", "name": "Ch1", "start": "2027-04-01", "end": "2027-09-30", "covers": ["A1"]},
-                       {"id": "M3", "name": "Ch2", "start": "2027-10-01", "end": "2028-03-31", "covers": ["A2"]},
-                       {"id": "M4", "name": "Final defense", "start": "2028-10-01", "end": "2028-10-01"}],
-        "depends_on": [["M1", "M2"], ["M2", "M3"]],
-        "rules": [{"rule": "gap between proposal and final defense", "before": "M1", "after": "M4", "min_gap_days": 180,
-                   "source": "handbook 4.2", "quote": "The final defense may take place no sooner than six months after the proposal."}]}
+PLAN = {
+    "aims": ["A1", "A2"],
+    "milestones": [
+        {"id": "M1", "name": "Proposal defense", "start": "2027-03-01", "end": "2027-03-01"},
+        {"id": "M2", "name": "Ch1", "start": "2027-04-01", "end": "2027-09-30", "covers": ["A1"]},
+        {"id": "M3", "name": "Ch2", "start": "2027-10-01", "end": "2028-03-31", "covers": ["A2"]},
+        {"id": "M4", "name": "Final defense", "start": "2028-10-01", "end": "2028-10-01"},
+    ],
+    "depends_on": [["M1", "M2"], ["M2", "M3"]],
+    "rules": [
+        {
+            "rule": "gap between proposal and final defense",
+            "before": "M1",
+            "after": "M4",
+            "min_gap_days": 180,
+            "source": "handbook 4.2",
+            "quote": "The final defense may take place no sooner than six months after the proposal.",
+        }
+    ],
+}
 
 
 def run(tmp: Path, plan: dict) -> subprocess.CompletedProcess:
     p = tmp / "p.json"
     p.write_text(json.dumps(plan), encoding="utf-8")
-    return subprocess.run([sys.executable, str(SCRIPT), str(p)], capture_output=True, text=True, encoding="utf-8", timeout=30)
+    return subprocess.run(
+        [sys.executable, str(SCRIPT), str(p)], capture_output=True, text=True, encoding="utf-8", timeout=30
+    )
 
 
 def test_pass(tmp_path: Path):

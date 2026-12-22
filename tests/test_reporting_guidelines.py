@@ -14,24 +14,33 @@ SCRIPT = SKILLS_DIR / "reporting-guidelines-checker" / "scripts" / "checklist_ma
 
 
 def run(*args: str) -> subprocess.CompletedProcess:
-    return subprocess.run([sys.executable, str(SCRIPT), *args], capture_output=True, text=True, encoding="utf-8", timeout=60)
+    return subprocess.run(
+        [sys.executable, str(SCRIPT), *args], capture_output=True, text=True, encoding="utf-8", timeout=60
+    )
 
 
 def checklist(n: int) -> str:
-    return "\n".join(f"{i}a. placeholder item\n{i}b. placeholder sub" if i % 2 else f"{i}. placeholder item" for i in range(1, n + 1))
+    return "\n".join(
+        f"{i}a. placeholder item\n{i}b. placeholder sub" if i % 2 else f"{i}. placeholder item" for i in range(1, n + 1)
+    )
 
 
 def test_init_counts(tmp_path: Path):
     ok = tmp_path / "c30.txt"
     ok.write_text(checklist(30), encoding="utf-8")
-    assert run("init", "--guideline", "consort2025", "--checklist", str(ok), "--out", str(tmp_path / "m.csv")).returncode == 0
+    assert (
+        run("init", "--guideline", "consort2025", "--checklist", str(ok), "--out", str(tmp_path / "m.csv")).returncode
+        == 0
+    )
     bad = tmp_path / "c20.txt"
     bad.write_text(checklist(20), encoding="utf-8")
     r = run("init", "--guideline", "consort2025", "--checklist", str(bad), "--out", str(tmp_path / "m2.csv"))
     assert r.returncode == 1 and "expected top-level items" in r.stdout
     empty = tmp_path / "e.txt"
     empty.write_text("no ids here", encoding="utf-8")
-    assert run("init", "--guideline", "care", "--checklist", str(empty), "--out", str(tmp_path / "m3.csv")).returncode == 2
+    assert (
+        run("init", "--guideline", "care", "--checklist", str(empty), "--out", str(tmp_path / "m3.csv")).returncode == 2
+    )
 
 
 def test_check_catches_fabricated_quote(tmp_path: Path):
@@ -60,6 +69,8 @@ def test_check_clean_pass(tmp_path: Path):
     ms = tmp_path / "paper.md"
     ms.write_text("Alpha beta.\n", encoding="utf-8")
     m = tmp_path / "m.csv"
-    m.write_text("item,status,location,quote\n" + "\n".join(f"{i},not_reported,," for i in range(1, 14)) + "\n", encoding="utf-8")
+    m.write_text(
+        "item,status,location,quote\n" + "\n".join(f"{i},not_reported,," for i in range(1, 14)) + "\n", encoding="utf-8"
+    )
     assert run("check", "--guideline", "care", str(m), "--manuscript", str(ms)).returncode == 0
     assert run("check", "--guideline", "care", str(tmp_path / "missing.csv")).returncode == 2

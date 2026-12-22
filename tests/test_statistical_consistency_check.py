@@ -25,12 +25,21 @@ spec.loader.exec_module(D)
 
 
 def run(script, *args, stdin=None):
-    return subprocess.run([sys.executable, str(SCRIPTS / script), *map(str, args)], capture_output=True, text=True, input=stdin)
+    return subprocess.run(
+        [sys.executable, str(SCRIPTS / script), *map(str, args)], capture_output=True, text=True, input=stdin
+    )
 
 
-@pytest.mark.parametrize("fn,args,expected", [
-    (D.t_sf2, (2.20, 28), 0.0362254848), (D.f_sf, (3.10, 2, 45), 0.0547907743), (D.chi2_sf, (5.0, 3), 0.1717971443),
-    (D.r_sf2, (0.35, 48), 0.0127154451), (D.norm_sf2, (1.96,), 0.0499957903)])
+@pytest.mark.parametrize(
+    "fn,args,expected",
+    [
+        (D.t_sf2, (2.20, 28), 0.0362254848),
+        (D.f_sf, (3.10, 2, 45), 0.0547907743),
+        (D.chi2_sf, (5.0, 3), 0.1717971443),
+        (D.r_sf2, (0.35, 48), 0.0127154451),
+        (D.norm_sf2, (1.96,), 0.0499957903),
+    ],
+)
 def test_distributions_match_scipy(fn, args, expected):
     assert fn(*args) == pytest.approx(expected, rel=1e-7)
 
@@ -64,12 +73,16 @@ def test_grimmer_accepts_a_real_sample(tmp_path):
 
 def test_grimmer_respects_scale_bounds():
     # mean 2.0 on a 1-3 scale with n=10 cannot have SD 5
-    assert run("grim_check.py", "--mean", "2.0", "--sd", "5.00", "--n", "10", "--min", "1", "--max", "3").returncode == 1
+    assert (
+        run("grim_check.py", "--mean", "2.0", "--sd", "5.00", "--n", "10", "--min", "1", "--max", "3").returncode == 1
+    )
 
 
 def test_stats_check_flags_and_decision_error(tmp_path):
     f = tmp_path / "m.txt"
-    f.write_text("t(28) = 2.20, p = .04. t(28) = 2.20, p = .01. F(2, 45) = 3.10, p < .05. chi2(3) = 5.00, p = .17. r(48) = .35, p = .01.\n")
+    f.write_text(
+        "t(28) = 2.20, p = .04. t(28) = 2.20, p = .01. F(2, 45) = 3.10, p < .05. chi2(3) = 5.00, p = .17. r(48) = .35, p = .01.\n"
+    )
     p = run("stats_check.py", f, "--json")
     r = json.loads(p.stdout)
     assert p.returncode == 1 and r["n_checked"] == 5 and r["n_inconsistent"] == 2 and r["n_decision_errors"] == 1
@@ -95,7 +108,9 @@ def test_stats_check_nothing_found(tmp_path):
 
 def test_trace_numbers(tmp_path):
     m = tmp_path / "m.md"
-    m.write_text("We found a mean of 4.52 (SD = 1.20; see Smith, 2019 [12]). The effect was 12.5% larger, p = .031. Cohen's d was 0.80.\n")
+    m.write_text(
+        "We found a mean of 4.52 (SD = 1.20; see Smith, 2019 [12]). The effect was 12.5% larger, p = .031. Cohen's d was 0.80.\n"
+    )
     o = tmp_path / "o.json"
     o.write_text('{"mean": 4.5213, "sd": 1.2, "ratio": 0.125, "p": 0.0312}')
     p = run("trace_numbers.py", m, "--outputs", o, "--json")

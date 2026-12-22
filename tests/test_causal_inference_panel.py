@@ -24,7 +24,9 @@ def run(script, *args):
     return subprocess.run([sys.executable, str(SCRIPTS / script), *map(str, args)], capture_output=True, text=True)
 
 
-@pytest.mark.parametrize("x,k,p", [(3.84, 1, 0.05), (5.99, 2, 0.05), (11.07, 5, 0.05), (1.0, 10, 0.99982788), (30.0, 10, 8.566412e-4)])
+@pytest.mark.parametrize(
+    "x,k,p", [(3.84, 1, 0.05), (5.99, 2, 0.05), (11.07, 5, 0.05), (1.0, 10, 0.99982788), (30.0, 10, 8.566412e-4)]
+)
 def test_chi2_sf(x, k, p):
     assert pt.chi2_sf(x, k) == pytest.approx(p, rel=2e-3 if p == 0.05 else 1e-6)
 
@@ -59,7 +61,11 @@ def test_panel_blocking_problems(tmp_path):
     f.write_text("unit,year,treated\na,1,0\na,1,0\nb,1,0\nb,2,0\n")
     p = run("panel_check.py", f, "--unit", "unit", "--time", "year", "--treat", "treated", "--json")
     r = json.loads(p.stdout)
-    assert p.returncode == 1 and any("duplicate" in m for m in r["problems"]) and any("no treated" in m for m in r["problems"])
+    assert (
+        p.returncode == 1
+        and any("duplicate" in m for m in r["problems"])
+        and any("no treated" in m for m in r["problems"])
+    )
 
 
 def test_panel_non_absorbing_and_no_never_treated(tmp_path):
@@ -82,7 +88,11 @@ def test_pretrend_flat_passes_and_drift_fails(tmp_path):
     drift.write_text("event_time,coef,se\n-4,-0.6,0.1\n-3,-0.4,0.1\n-2,-0.2,0.1\n-1,0,0\n0,0.5,0.1\n")
     p = run("pretrend_check.py", drift)
     r = json.loads(p.stdout)
-    assert p.returncode == 1 and r["pre_trend_slope"] == pytest.approx(0.2, abs=1e-9) and "does not establish" in r["caution"]
+    assert (
+        p.returncode == 1
+        and r["pre_trend_slope"] == pytest.approx(0.2, abs=1e-9)
+        and "does not establish" in r["caution"]
+    )
 
 
 def test_pretrend_exact_wald_with_vcov(tmp_path):

@@ -93,5 +93,6 @@ select = ["E", "F", "W", "I", "B", "UP", "S"]
 ignore = ["S603", "S607", "S101", "S310"]
 
 [tool.ruff.lint.per-file-ignores]
-"tests/*" = ["S"]
+"tests/*" = ["S", "E501"]  # long literal fixtures (abstracts, manuscripts) are legitimate in tests
+"tools/build_sitemap.py" = ["E501"]
 "tools/generate_benchmark_graphics.py" = ["E501"]

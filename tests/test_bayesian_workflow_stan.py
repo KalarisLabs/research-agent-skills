@@ -56,7 +56,11 @@ def test_ebfmi_known_values():
 
 def write_chain(path, lp, theta, divergent=0, treedepth=3, energy=None, warmup=None):
     r = random.Random(len(theta))
-    lines = ["# stan_version_major = 2", "# max_depth = 10", "lp__,accept_stat__,stepsize__,treedepth__,n_leapfrog__,divergent__,energy__,theta"]
+    lines = [
+        "# stan_version_major = 2",
+        "# max_depth = 10",
+        "lp__,accept_stat__,stepsize__,treedepth__,n_leapfrog__,divergent__,energy__,theta",
+    ]
     for i, t in enumerate(theta):
         e = energy[i] if energy else r.gauss(0, 1)
         d = divergent if i == 0 else 0
@@ -66,7 +70,9 @@ def write_chain(path, lp, theta, divergent=0, treedepth=3, energy=None, warmup=N
 
 
 def run(*paths, extra=()):
-    return subprocess.run([sys.executable, str(SCRIPT), *map(str, paths), "--json", *extra], capture_output=True, text=True)
+    return subprocess.run(
+        [sys.executable, str(SCRIPT), *map(str, paths), "--json", *extra], capture_output=True, text=True
+    )
 
 
 def test_gate_pass_and_fail(tmp_path):

@@ -1,11 +1,11 @@
-﻿"""Deprecation and alias support in the catalog build and the Python installer."""
+"""Deprecation and alias support in the catalog build and the Python installer."""
 
 from __future__ import annotations
 
-import pytest
-
 import build_catalog
-from common import Skill, load_yaml, ROOT
+import pytest
+from common import ROOT, Skill, load_yaml
+
 from research_agent_skills.catalog import Catalog
 
 
@@ -32,10 +32,13 @@ def test_alias_to_live_skill_ok(tmp_path):
     assert build_catalog.load_aliases(skills, p) == {"old": "new"}
 
 
-@pytest.mark.parametrize("text,msg", [
-    ("aliases:\n  old: missing\n", "unknown skill"),
-    ("aliases:\n  new: new\n", "still a skill"),
-])
+@pytest.mark.parametrize(
+    "text,msg",
+    [
+        ("aliases:\n  old: missing\n", "unknown skill"),
+        ("aliases:\n  new: new\n", "still a skill"),
+    ],
+)
 def test_bad_alias_rejected(tmp_path, text, msg):
     with pytest.raises(ValueError, match=msg):
         build_catalog.load_aliases([_skill("new")], _aliases_file(tmp_path, text))
@@ -55,12 +58,15 @@ def test_lifecycle_fields():
     assert build_catalog.lifecycle(b, known) == {}
 
 
-@pytest.mark.parametrize("md", [
-    {"status": "retired"},
-    {"superseded-by": "b"},                                   # target without deprecated status
-    {"status": "deprecated", "superseded-by": "nope"},        # unknown target
-    {"status": "deprecated", "superseded-by": "a"},           # points at itself (deprecated)
-])
+@pytest.mark.parametrize(
+    "md",
+    [
+        {"status": "retired"},
+        {"superseded-by": "b"},  # target without deprecated status
+        {"status": "deprecated", "superseded-by": "nope"},  # unknown target
+        {"status": "deprecated", "superseded-by": "a"},  # points at itself (deprecated)
+    ],
+)
 def test_lifecycle_rejects_bad_metadata(md):
     a, b = _skill("a", **md), _skill("b")
     with pytest.raises(ValueError):
@@ -82,8 +88,13 @@ def test_index_carries_status_and_aliases(monkeypatch):
 
 def _catalog() -> Catalog:
     sk = lambda n, **kw: {"name": n, "category": "x", **kw}  # noqa: E731
-    return Catalog({"categories": [{"id": "x", "count": 3}], "aliases": {"gone": "new"},
-                    "skills": [sk("new"), sk("old", status="deprecated", superseded_by="new"), sk("other")]})
+    return Catalog(
+        {
+            "categories": [{"id": "x", "count": 3}],
+            "aliases": {"gone": "new"},
+            "skills": [sk("new"), sk("old", status="deprecated", superseded_by="new"), sk("other")],
+        }
+    )
 
 
 def test_install_resolves_alias_and_deprecated():

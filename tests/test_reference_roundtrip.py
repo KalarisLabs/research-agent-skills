@@ -1,4 +1,4 @@
-﻿"""Offline tests for skills/reference-manager-interop/scripts/check_roundtrip.py."""
+"""Offline tests for skills/reference-manager-interop/scripts/check_roundtrip.py."""
 
 from __future__ import annotations
 
@@ -18,8 +18,9 @@ BIB = """@article{a1, author={van der Berg, Jan and Smith, A.}, title={Drought l
 
 
 def run(script, *args):
-    r = subprocess.run([sys.executable, str(script), *map(str, args)], capture_output=True, text=True,
-                       encoding="utf-8", timeout=60)
+    r = subprocess.run(
+        [sys.executable, str(script), *map(str, args)], capture_output=True, text=True, encoding="utf-8", timeout=60
+    )
     return r.returncode, r.stdout, r.stderr
 
 

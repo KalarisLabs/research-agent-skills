@@ -10,8 +10,10 @@ from pathlib import Path
 from common import SKILLS_DIR
 
 SCRIPT = SKILLS_DIR / "abstract-and-title" / "scripts" / "check_abstract.py"
-SOURCE = ("Cluster-randomized trial in 36 senior centers; 612 adults aged 65+. Mean difference -2.1 "
-          "(95% CI -3.4 to -0.8) on the UCLA Loneliness Scale at 12 weeks. Depression did not differ.")
+SOURCE = (
+    "Cluster-randomized trial in 36 senior centers; 612 adults aged 65+. Mean difference -2.1 "
+    "(95% CI -3.4 to -0.8) on the UCLA Loneliness Scale at 12 weeks. Depression did not differ."
+)
 
 
 def run(tmp_path: Path, draft: str, *args: str, source: str | None = SOURCE) -> tuple[int, dict]:
@@ -31,11 +33,13 @@ def codes(rep: dict) -> set[str]:
 
 
 def test_clean_structured_abstract_passes(tmp_path):
-    draft = ("Background: Loneliness is common in older adults.\n"
-             "Methods: A cluster-randomized trial in 36 senior centers enrolled 612 adults.\n"
-             "Results: Loneliness fell more with walking groups (mean difference \u22122.1, 95% CI \u22123.4 to \u22120.8). "
-             "Depression did not differ.\n"
-             "Conclusions: Peer-led walking groups may reduce loneliness.")
+    draft = (
+        "Background: Loneliness is common in older adults.\n"
+        "Methods: A cluster-randomized trial in 36 senior centers enrolled 612 adults.\n"
+        "Results: Loneliness fell more with walking groups (mean difference \u22122.1, 95% CI \u22123.4 to \u22120.8). "
+        "Depression did not differ.\n"
+        "Conclusions: Peer-led walking groups may reduce loneliness."
+    )
     code, rep = run(tmp_path, draft, "--max-words", "250", "--headings", "Background,Methods,Results,Conclusions")
     assert code == 0, rep
     assert "untraceable-number" not in codes(rep)
@@ -70,8 +74,9 @@ def test_highlights_line_limits(tmp_path):
 def test_title_word_limit_and_req_file(tmp_path):
     req = tmp_path / "req.yaml"
     req.write_text("per_line_max_words: 5\n", encoding="utf-8")
-    code, rep = run(tmp_path, "Short title here\nA title that is clearly far too long for this", "--req", str(req),
-                    source=None)
+    code, rep = run(
+        tmp_path, "Short title here\nA title that is clearly far too long for this", "--req", str(req), source=None
+    )
     assert code == 1 and "line-too-many-words" in codes(rep)
 
 
@@ -81,6 +86,7 @@ def test_thousands_separator_matches(tmp_path):
 
 
 def test_bad_input_exits_2(tmp_path):
-    r = subprocess.run([sys.executable, str(SCRIPT), str(tmp_path / "missing.txt")], capture_output=True, text=True,
-                       timeout=60)
+    r = subprocess.run(
+        [sys.executable, str(SCRIPT), str(tmp_path / "missing.txt")], capture_output=True, text=True, timeout=60
+    )
     assert r.returncode == 2

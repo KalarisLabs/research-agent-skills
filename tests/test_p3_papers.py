@@ -9,19 +9,27 @@ from pathlib import Path
 
 from common import SKILLS_DIR
 
-GOOD_TABLE = (SKILLS_DIR / "registered-reports" / "assets" / "design_table_example.csv")
+GOOD_TABLE = SKILLS_DIR / "registered-reports" / "assets" / "design_table_example.csv"
 
 BAD_TABLE = """id,question,hypothesis,sampling_plan,analysis_plan,rationale,interpretation,theory
 H1,Q?,X affects Y,enough people,looks at it,,If significant it is confirmed,
 """
 
-SECTIONS = ["Summary", "Statement of need", "State of the field", "Software design",
-            "Research impact statement", "AI usage disclosure", "Acknowledgements"]
+SECTIONS = [
+    "Summary",
+    "Statement of need",
+    "State of the field",
+    "Software design",
+    "Research impact statement",
+    "AI usage disclosure",
+    "Acknowledgements",
+]
 
 
 def run(script: str, *args: str) -> subprocess.CompletedProcess:
-    return subprocess.run([sys.executable, str(SKILLS_DIR / script), *args], capture_output=True, text=True,
-                          encoding="utf-8", timeout=60)
+    return subprocess.run(
+        [sys.executable, str(SKILLS_DIR / script), *args], capture_output=True, text=True, encoding="utf-8", timeout=60
+    )
 
 
 def test_design_table_good():
@@ -44,8 +52,10 @@ def test_design_table_stage2_drift(tmp_path: Path):
     s1.write_text(GOOD_TABLE.read_text(encoding="utf-8"), encoding="utf-8")
     s2 = tmp_path / "s2.csv"
     lines = GOOD_TABLE.read_text(encoding="utf-8").splitlines()
-    s2.write_text("\n".join([lines[0] + ",results"] + [ln + ",supported" for ln in lines[1:]]).replace("N = 120", "N = 90"),
-                  encoding="utf-8")
+    s2.write_text(
+        "\n".join([lines[0] + ",results"] + [ln + ",supported" for ln in lines[1:]]).replace("N = 120", "N = 90"),
+        encoding="utf-8",
+    )
     r = run("registered-reports/scripts/check_design_table.py", str(s2), "--stage", "2", "--stage1", str(s1), "--json")
     assert r.returncode == 1
     assert "changed-after-ipa" in {f["code"] for f in json.loads(r.stdout)["findings"]}
@@ -55,7 +65,11 @@ def test_design_table_usage_error():
     assert run("registered-reports/scripts/check_design_table.py", "missing.csv").returncode == 2
 
 
-def _paper(words: int, drop: str | None = None, ai: str = "Claude Code 4.1 wrote the unit tests; the authors reviewed and validated all output.") -> str:
+def _paper(
+    words: int,
+    drop: str | None = None,
+    ai: str = "Claude Code 4.1 wrote the unit tests; the authors reviewed and validated all output.",
+) -> str:
     body = "---\ntitle: 'x'\ntags:\n  - a\nauthors:\n  - name: A\naffiliations:\n  - name: U\ndate: 1 Jan 2026\nbibliography: paper.bib\n---\n\n"
     filler = "The package reads spectra and fits peaks for chemists [@smith2020]. " * 4
     per = max(1, words // 6)
@@ -106,7 +120,8 @@ def test_inventory(tmp_path: Path):
     assert run("data-and-software-papers/scripts/inventory_from_repo.py", str(d)).returncode == 0
     assert run("data-and-software-papers/scripts/inventory_from_repo.py", str(d / "nope")).returncode == 2
 
-PERSPECTIVE_MAP = (SKILLS_DIR / "perspective-and-commentary" / "assets" / "argument_map_example.csv")
+
+PERSPECTIVE_MAP = SKILLS_DIR / "perspective-and-commentary" / "assets" / "argument_map_example.csv"
 
 
 def test_argument_map_good():
@@ -116,10 +131,13 @@ def test_argument_map_good():
 
 def test_argument_map_bad(tmp_path: Path):
     p = tmp_path / "m.csv"
-    p.write_text("id,kind,text,source,supports,status\n"
-                 "P0,position,We should do X. It is good. It is cheap. It is fast.,none,,verified\n"
-                 "P1,premise,Studies show it works.,none,P0,verified\n"
-                 "C1,counter,Critics might say no.,none,P0,verified\n", encoding="utf-8")
+    p.write_text(
+        "id,kind,text,source,supports,status\n"
+        "P0,position,We should do X. It is good. It is cheap. It is fast.,none,,verified\n"
+        "P1,premise,Studies show it works.,none,P0,verified\n"
+        "C1,counter,Critics might say no.,none,P0,verified\n",
+        encoding="utf-8",
+    )
     r = run("perspective-and-commentary/scripts/argument_map_check.py", str(p), "--json")
     assert r.returncode == 1
     codes = {f["code"] for f in json.loads(r.stdout)["findings"]}
@@ -128,6 +146,7 @@ def test_argument_map_bad(tmp_path: Path):
 
 def test_argument_map_usage_error():
     assert run("perspective-and-commentary/scripts/argument_map_check.py", "nope.csv").returncode == 2
+
 
 BRIEF_OK = """# Key messages
 
@@ -163,6 +182,7 @@ def test_brief_check_fails(tmp_path: Path):
 def test_brief_check_usage_error(tmp_path: Path):
     assert run("policy-brief/scripts/brief_check.py", str(tmp_path / "x.md"), "--mode", "impartial").returncode == 2
     assert run("policy-brief/scripts/brief_check.py", str(tmp_path / "x.md")).returncode == 2
+
 
 HCI_OK = """# Abstract
 
@@ -211,14 +231,40 @@ def test_search_log_roundtrip(tmp_path: Path):
     (tmp_path / "sources").mkdir()
     (tmp_path / "sources" / "a.json").write_text("{}", encoding="utf-8")
     base = ["literature-review/scripts/search_log.py"]
-    r = run(*base, "add", str(log), "--database", "PubMed", "--query", '"x" AND "y"', "--date", "2026-12-01",
-            "--n-results", "10", "--raw-file", "sources/a.json")
+    r = run(
+        *base,
+        "add",
+        str(log),
+        "--database",
+        "PubMed",
+        "--query",
+        '"x" AND "y"',
+        "--date",
+        "2026-12-01",
+        "--n-results",
+        "10",
+        "--raw-file",
+        "sources/a.json",
+    )
     assert r.returncode == 0, r.stderr
     r = run(*base, "check", str(log), "--min-databases", "2", "--json")
     assert r.returncode == 1
     assert "too-few-databases" in {f["code"] for f in json.loads(r.stdout)["findings"]}
-    run(*base, "add", str(log), "--database", "arXiv", "--query", "q", "--date", "2026-12-02", "--n-results", "5",
-        "--raw-file", "sources/missing.json")
+    run(
+        *base,
+        "add",
+        str(log),
+        "--database",
+        "arXiv",
+        "--query",
+        "q",
+        "--date",
+        "2026-12-02",
+        "--n-results",
+        "5",
+        "--raw-file",
+        "sources/missing.json",
+    )
     r = run(*base, "check", str(log), "--min-databases", "2", "--json")
     assert "raw-file-missing" in {f["code"] for f in json.loads(r.stdout)["findings"]}
     (tmp_path / "sources" / "missing.json").write_text("{}", encoding="utf-8")
@@ -228,5 +274,19 @@ def test_search_log_roundtrip(tmp_path: Path):
 
 def test_search_log_usage_errors(tmp_path: Path):
     assert run("literature-review/scripts/search_log.py", "check", str(tmp_path / "none.jsonl")).returncode == 2
-    assert run("literature-review/scripts/search_log.py", "add", str(tmp_path / "l"), "--database", "x", "--query", "q",
-               "--date", "yesterday", "--n-results", "1").returncode == 2
+    assert (
+        run(
+            "literature-review/scripts/search_log.py",
+            "add",
+            str(tmp_path / "l"),
+            "--database",
+            "x",
+            "--query",
+            "q",
+            "--date",
+            "yesterday",
+            "--n-results",
+            "1",
+        ).returncode
+        == 2
+    )

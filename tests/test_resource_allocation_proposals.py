@@ -11,17 +11,23 @@ from common import SKILLS_DIR
 
 SCRIPT = SKILLS_DIR / "resource-allocation-proposals" / "scripts" / "su_budget.py"
 
-HPC = {"mode": "hpc", "resource": "test", "charge_factor": {"value": 1.0, "unit": "SU/core-hour", "source": "policy page"},
-       "benchmarks": [{"label": "n1", "cores": 128, "wall_hours": 10.0}, {"label": "n2", "cores": 256, "wall_hours": 5.5}],
-       "production": {"runs": 100, "cores": 256, "wall_hours_per_run": 5.5, "benchmark_label": "n2"},
-       "margin": {"value": 0.2, "source": "queue variability"}, "stated_total_su": 168960}
+HPC = {
+    "mode": "hpc",
+    "resource": "test",
+    "charge_factor": {"value": 1.0, "unit": "SU/core-hour", "source": "policy page"},
+    "benchmarks": [{"label": "n1", "cores": 128, "wall_hours": 10.0}, {"label": "n2", "cores": 256, "wall_hours": 5.5}],
+    "production": {"runs": 100, "cores": 256, "wall_hours_per_run": 5.5, "benchmark_label": "n2"},
+    "margin": {"value": 0.2, "source": "queue variability"},
+    "stated_total_su": 168960,
+}
 
 
 def run(tmp: Path, d: dict, *extra: str) -> subprocess.CompletedProcess:
     p = tmp / "r.json"
     p.write_text(json.dumps(d), encoding="utf-8")
-    return subprocess.run([sys.executable, str(SCRIPT), str(p), *extra], capture_output=True, text=True,
-                          encoding="utf-8", timeout=30)
+    return subprocess.run(
+        [sys.executable, str(SCRIPT), str(p), *extra], capture_output=True, text=True, encoding="utf-8", timeout=30
+    )
 
 
 def test_hpc_pass(tmp_path: Path):
@@ -55,8 +61,11 @@ def test_hpc_stated_mismatch(tmp_path: Path):
 
 
 def test_telescope(tmp_path: Path):
-    d = {"mode": "telescope", "targets": [{"name": "A", "exposure_s": 3000, "overhead_s": 600, "visits": 2, "etc_run_id": "E1"}],
-         "stated_total_hours": 2.0}
+    d = {
+        "mode": "telescope",
+        "targets": [{"name": "A", "exposure_s": 3000, "overhead_s": 600, "visits": 2, "etc_run_id": "E1"}],
+        "stated_total_hours": 2.0,
+    }
     assert run(tmp_path, d).returncode == 0
     d["targets"][0].pop("etc_run_id")
     assert run(tmp_path, d).returncode == 1

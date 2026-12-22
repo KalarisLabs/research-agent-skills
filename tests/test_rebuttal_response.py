@@ -36,8 +36,9 @@ GOOD = """### R1.1
 
 
 def run(tmp_path: Path, *args: str) -> subprocess.CompletedProcess:
-    return subprocess.run([sys.executable, str(SCRIPT), *args], capture_output=True, text=True, encoding="utf-8",
-                          timeout=60)
+    return subprocess.run(
+        [sys.executable, str(SCRIPT), *args], capture_output=True, text=True, encoding="utf-8", timeout=60
+    )
 
 
 def files(tmp_path: Path, response: str) -> tuple[Path, Path, Path]:
@@ -65,7 +66,9 @@ def test_good_response_passes(tmp_path):
 
 
 def test_missing_comment_invented_number_and_bare_no_change_fail(tmp_path):
-    bad = GOOD.replace("### R2.2", "### R9.9").replace("added this as a limitation", "added a power analysis (power 0.81)")
+    bad = GOOD.replace("### R2.2", "### R9.9").replace(
+        "added this as a limitation", "added a power analysis (power 0.81)"
+    )
     bad = bad.replace("No change: the cited work studies a different population and outcome.", "No change: fine.")
     rv, rs, fc = files(tmp_path, bad)
     r = run(tmp_path, "check", str(rs), "--reviews", str(rv), "--facts", str(fc), "--json")
@@ -87,7 +90,9 @@ def test_reviewer_comment_style_ids(tmp_path):
     rv = tmp_path / "r.txt"
     rv.write_text("Reviewer 2, Comment 3: 'Address the missing data.'\n", encoding="utf-8")
     rs = tmp_path / "s.md"
-    rs.write_text("Reviewer 2, Comment 3\nResponse: We have added an analysis.\nChange: Section 2.1.\n", encoding="utf-8")
+    rs.write_text(
+        "Reviewer 2, Comment 3\nResponse: We have added an analysis.\nChange: Section 2.1.\n", encoding="utf-8"
+    )
     r = run(tmp_path, "check", str(rs), "--reviews", str(rv), "--json")
     assert r.returncode == 0, r.stdout
 

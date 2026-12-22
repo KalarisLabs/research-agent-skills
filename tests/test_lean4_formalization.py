@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 import importlib.util
-import json
 import shutil
 import sys
 
@@ -94,9 +93,11 @@ def test_parse_build_log(bg):
 
 
 def test_parse_axioms_log(bg):
-    log = ("'a' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
-           "'b' depends on axioms: [sorryAx]\n'c' does not depend on any axioms\n"
-           "'d' depends on axioms:\n  [propext, Foo.ax]\n")
+    log = (
+        "'a' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+        "'b' depends on axioms: [sorryAx]\n'c' does not depend on any axioms\n"
+        "'d' depends on axioms:\n  [propext, Foo.ax]\n"
+    )
     p = bg.parse_axioms_log(log)
     assert p["checked"] == 4
     assert p["nonstandard"] == {"b": ["sorryAx"], "d": ["Foo.ax"]}

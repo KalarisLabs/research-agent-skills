@@ -24,7 +24,20 @@ def run(*args):
 
 
 def test_power_matches_noncentral_t_and_type1_error():
-    p = run("--effect", 0.4, "--icc", 0.05, "--cluster-size", 20, "--clusters-per-arm", 20, "--sims", 1500, "--check-null", "--json")
+    p = run(
+        "--effect",
+        0.4,
+        "--icc",
+        0.05,
+        "--cluster-size",
+        20,
+        "--clusters-per-arm",
+        20,
+        "--sims",
+        1500,
+        "--check-null",
+        "--json",
+    )
     assert p.returncode == 0, p.stderr
     r = json.loads(p.stdout)
     assert r["results"][0]["power"] == pytest.approx(0.9765, abs=0.02)
@@ -45,7 +58,12 @@ def test_design_effect_formula_by_simulation():
 
 
 def test_target_not_reached_exits_1():
-    assert run("--effect", 0.1, "--icc", 0.1, "--cluster-size", 5, "--clusters-per-arm", 3, "--sims", 200, "--target", 0.8).returncode == 1
+    assert (
+        run(
+            "--effect", 0.1, "--icc", 0.1, "--cluster-size", 5, "--clusters-per-arm", 3, "--sims", 200, "--target", 0.8
+        ).returncode
+        == 1
+    )
 
 
 def test_usage_errors():

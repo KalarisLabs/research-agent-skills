@@ -14,16 +14,40 @@ SCRIPT = SKILLS_DIR / "citation-verification" / "scripts" / "verify_citations.py
 HTTP_PREFIX = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi"
 
 # Shapes observed on 2026-12-22 from the live APIs.
-PUBMED_OK = {"result": {"uids": ["23193287"], "23193287": {
-    "uid": "23193287", "pubdate": "2013 Jan", "source": "Nucleic Acids Res", "title": "GenBank.",
-    "authors": [{"name": "Benson DA", "authtype": "Author"}],
-    "pubtype": ["Journal Article"], "articleids": [{"idtype": "pubmed", "value": "23193287"},
-                                                     {"idtype": "doi", "value": "10.1093/nar/gks1195"}]}}}
-PUBMED_RETRACTED = {"result": {"uids": ["1"], "1": {
-    "uid": "1", "pubdate": "2026 Oct", "source": "Cureus", "title": "Prevalence of tandem spinal stenosis.",
-    "authors": [{"name": "Ali MM"}], "pubtype": ["Journal Article", "Retracted Publication"], "articleids": []}}}
-PUBMED_MISSING = {"result": {"uids": ["31553353"], "31553353": {"uid": "31553353",
-                                                                "error": "cannot get document summary"}}}
+PUBMED_OK = {
+    "result": {
+        "uids": ["23193287"],
+        "23193287": {
+            "uid": "23193287",
+            "pubdate": "2013 Jan",
+            "source": "Nucleic Acids Res",
+            "title": "GenBank.",
+            "authors": [{"name": "Benson DA", "authtype": "Author"}],
+            "pubtype": ["Journal Article"],
+            "articleids": [
+                {"idtype": "pubmed", "value": "23193287"},
+                {"idtype": "doi", "value": "10.1093/nar/gks1195"},
+            ],
+        },
+    }
+}
+PUBMED_RETRACTED = {
+    "result": {
+        "uids": ["1"],
+        "1": {
+            "uid": "1",
+            "pubdate": "2026 Oct",
+            "source": "Cureus",
+            "title": "Prevalence of tandem spinal stenosis.",
+            "authors": [{"name": "Ali MM"}],
+            "pubtype": ["Journal Article", "Retracted Publication"],
+            "articleids": [],
+        },
+    }
+}
+PUBMED_MISSING = {
+    "result": {"uids": ["31553353"], "31553353": {"uid": "31553353", "error": "cannot get document summary"}}
+}
 ARXIV_OK = b"""<?xml version='1.0' encoding='UTF-8'?>
 <feed xmlns="http://www.w3.org/2005/Atom"><entry><id>http://arxiv.org/abs/1706.03762v7</id>
 <title>Attention Is All You Need</title><published>2017-06-12T17:57:34Z</published>
@@ -77,8 +101,16 @@ class FakeResp(io.BytesIO):
 
 def test_arxiv_id_verified(vc, monkeypatch):
     monkeypatch.setattr(vc.urllib.request, "urlopen", lambda req, timeout=0: FakeResp(ARXIV_OK))
-    res = vc.check_entry({"_key": "k", "eprint": "1706.03762", "archiveprefix": "arXiv",
-                          "title": "Attention is all you need", "author": "Vaswani, A", "year": "2017"})
+    res = vc.check_entry(
+        {
+            "_key": "k",
+            "eprint": "1706.03762",
+            "archiveprefix": "arXiv",
+            "title": "Attention is all you need",
+            "author": "Vaswani, A",
+            "year": "2017",
+        }
+    )
     assert res["status"] == "verified"
 
 
@@ -99,9 +131,18 @@ def test_title_prefix_retraction_signal(vc):
 
 
 def test_updated_by_shape_from_live_crossref(vc):
-    rec = {"title": ["RETRACTED: X"], "updated-by": [
-        {"DOI": "10.1177/17588359211061903", "type": "retraction", "label": "Retraction", "source": "retraction-watch"},
-        {"DOI": "10.1177/17588359211061903", "type": "retraction", "label": "Retraction", "source": "publisher"}]}
+    rec = {
+        "title": ["RETRACTED: X"],
+        "updated-by": [
+            {
+                "DOI": "10.1177/17588359211061903",
+                "type": "retraction",
+                "label": "Retraction",
+                "source": "retraction-watch",
+            },
+            {"DOI": "10.1177/17588359211061903", "type": "retraction", "label": "Retraction", "source": "publisher"},
+        ],
+    }
     got = vc.crossref_notices(rec)
     assert [n["source"] for n in got] == ["retraction-watch", "publisher"]  # no extra title-prefix duplicate
 
@@ -109,7 +150,9 @@ def test_updated_by_shape_from_live_crossref(vc):
 def test_gate_contract(vc, tmp_path):
     ok = vc.gate_report([{"key": "a", "status": "verified"}, {"key": "b", "status": "found-add-doi"}])
     assert ok["gate"] == "pass" and ok["checked"] == 2 and ok["schema_version"] == 1
-    bad = vc.gate_report([{"key": "a", "status": "verified"}, {"key": "b", "status": "error", "problems": ["rate limit"]}])
+    bad = vc.gate_report(
+        [{"key": "a", "status": "verified"}, {"key": "b", "status": "error", "problems": ["rate limit"]}]
+    )
     assert bad["gate"] == "fail" and bad["blocking"][0]["key"] == "b" and bad["counts"] == {"verified": 1, "error": 1}
     assert vc.gate_report([])["gate"] == "fail"
 
