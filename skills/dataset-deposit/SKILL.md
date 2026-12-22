@@ -5,7 +5,7 @@ license: MIT
 compatibility: Python 3.11+ standard library. Dry run is offline. Optional sandbox draft needs network access to sandbox.zenodo.org and a sandbox-only token in the environment variable ZENODO_SANDBOX_TOKEN. Publishing and production use are manual and out of scope.
 metadata:
   version: '1.0'
-  category: data-science-and-ml
+  category: reproducibility-and-research-software
   maintainer: Kalaris Labs
   last-reviewed: '2026-12-22'
   review-interval-days: '90'

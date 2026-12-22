@@ -110,6 +110,22 @@ categories:
       - ["Results violate known physical limits", "Check units, boundary conditions and solver tolerances before reporting."]
     rules:
       - "Report uncertainties and numerical tolerances with every quantitative result."
+  mathematics-and-formal-methods:
+    check: "Confirm the prover and library versions (toolchain file, lockfile) and that the project builds from a clean checkout."
+    small: "Check one small lemma end to end with the real checker before formalising the main result."
+    validate: "Accept a proof only when the checker reports no errors and no placeholder (`sorry`, `admit`, new axioms) remains."
+    failures:
+      - ["The checker rejects a proof step", "Fix the step or report it as unproved; never mark it done on the strength of an unchecked argument."]
+    rules:
+      - "State exactly which statement was machine-checked and which hypotheses were assumed; a checked statement that differs from the claim is not a proof of the claim."
+  reproducibility-and-research-software:
+    check: "Confirm the OS, language and package versions, the scheduler or container runtime, and where inputs and outputs live."
+    small: "Run a minimal or smoke-test job and compare its output to a known result before the full run."
+    validate: "Re-run from a clean environment and compare outputs (checksums or tolerances); record the exact commands and versions used."
+    failures:
+      - ["A rerun gives different numbers", "Report the difference with seeds, versions and hardware; never describe the result as reproduced."]
+    rules:
+      - "Never claim a result is reproducible without a recorded, re-run command and its comparison."
   lab-automation:
     check: "Confirm the instrument or platform model, API version, credentials and whether a simulator is available."
     small: "Simulate the protocol or run it with water or dummy labware before using real samples."

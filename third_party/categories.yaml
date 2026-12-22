@@ -14,6 +14,8 @@ categories:
   chemistry-and-drug-discovery: "Cheminformatics, molecular modelling, protein design and pharmacology"
   clinical-and-health: "Clinical research, medical imaging, pathology and health data"
   physical-sciences: "Physics, astronomy, quantum computing, materials and earth science"
+  mathematics-and-formal-methods: "Proof assistants, formal verification and machine-checked mathematics"
+  reproducibility-and-research-software: "Computational environments, HPC jobs, replication packages, dataset deposits and reproducibility statements"
   lab-automation: "Lab platforms, ELNs, liquid handlers and manufacturing integrations"
   research-automation: "Autonomous research loops, agent harnesses and research artifacts"
   ml-training: "Model architectures, tokenization, fine-tuning, post-training, distributed training, optimization"

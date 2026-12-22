@@ -5,7 +5,7 @@ license: MIT
 compatibility: Python 3.11+ standard library for scripts/cff_tool.py (CITATION.cff make and validate, offline). No other runtime dependencies.
 metadata:
   version: "1.1"
-  category: research-writing
+  category: reproducibility-and-research-software
   maintainer: Kalaris Labs
   author: Kalaris Labs (Sayan Chowdhury)
   last-reviewed: '2026-12-22'

@@ -5,7 +5,7 @@ license: MIT
 compatibility: Python 3.11+ standard library only. Reads nvidia-smi, nvcc, git, uv, conda, docker, Rscript if present; each is optional. No network, no credentials.
 metadata:
   version: '1.0'
-  category: data-science-and-ml
+  category: reproducibility-and-research-software
   maintainer: Kalaris Labs
   last-reviewed: '2026-12-22'
   review-interval-days: '180'

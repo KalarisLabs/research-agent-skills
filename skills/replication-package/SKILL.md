@@ -5,7 +5,7 @@ license: MIT
 compatibility: Python 3.11+ standard library for rerun_check.py. The package's own software (R, Stata, Python, Julia, MATLAB) is needed only for the rerun and is run by the user's command, not installed by this skill. No network, no credentials.
 metadata:
   version: '1.0'
-  category: data-science-and-ml
+  category: reproducibility-and-research-software
   maintainer: Kalaris Labs
   last-reviewed: '2026-12-22'
   review-interval-days: '90'

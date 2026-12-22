@@ -5,7 +5,7 @@ license: MIT
 compatibility: Python 3.9+ standard library for the scripts. Lean 4 via elan (lake on PATH) is required to build; without it the scripts exit 2 and the work cannot be called proved. Network needed only to install Lean and download the Mathlib cache.
 metadata:
   version: '1.0'
-  category: physical-sciences
+  category: mathematics-and-formal-methods
   maintainer: Kalaris Labs
   last-reviewed: '2026-12-22'
   review-interval-days: '90'

@@ -5,7 +5,7 @@ license: MIT
 compatibility: Python 3.11+ standard library for scripts; no Slurm needed to generate or parse. Submitting (sbatch) and reading accounting (sacct) happen on the user's cluster login node. No network or credentials.
 metadata:
   version: '1.0'
-  category: data-science-and-ml
+  category: reproducibility-and-research-software
   maintainer: Kalaris Labs
   last-reviewed: '2026-12-22'
   review-interval-days: '180'

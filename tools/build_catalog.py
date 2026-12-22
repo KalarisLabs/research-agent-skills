@@ -97,7 +97,8 @@ DIRECTORY_GROUPS = [
     ("Academic writing", "Papers, theses, citations, literature reviews and journal formats.",
      ["research-writing", "journal-formats", "literature-review"]),
     ("Research methods", "Research design, data sources, knowledge retrieval and automation.",
-     ["ideation-and-design", "knowledge-and-rag", "scientific-databases", "research-automation"]),
+     ["ideation-and-design", "knowledge-and-rag", "scientific-databases", "research-automation",
+      "reproducibility-and-research-software"]),
     ("Machine learning", "Data science, model training, evaluation and deployment.",
      ["data-science-and-ml", "ml-training", "ml-evaluation-and-safety", "ml-inference-and-ops"]),
     ("Artificial intelligence", "Language models, agents and multimodal research.",
@@ -110,6 +111,8 @@ DIRECTORY_GROUPS = [
      ["clinical-and-health"]),
     ("Physics", "Physics, astronomy, quantum and materials science.",
      ["physical-sciences"]),
+    ("Mathematics", "Proof assistants and machine-checked mathematics.",
+     ["mathematics-and-formal-methods"]),
     ("Figures and slides", "Scientific visualization, schematics and presentations.",
      ["visualization-and-presentation"]),
 ]
