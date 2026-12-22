@@ -4,7 +4,31 @@
 
 # Research Agent Skills: AI agent skills for scientific research
 
+### Turn your AI agents into academic researchers and co-scientists
+
 **Agent skills that help AI coding agents do real research work: find and verify papers, write grant proposals and papers, run statistics, and get through ethics review.**
+
+**Works with**
+
+<table>
+<tr>
+<td align="center" width="96"><img src="PUBLIC/harnesses/claude.svg" width="32" height="32" alt="Claude Code logo" /><br /><sub><b>Claude Code</b></sub></td>
+<td align="center" width="96"><picture><source media="(prefers-color-scheme: dark)" srcset="PUBLIC/harnesses/codex-dark.svg" /><img src="PUBLIC/harnesses/codex-light.svg" width="32" height="32" alt="OpenAI Codex logo" /></picture><br /><sub><b>Codex</b></sub></td>
+<td align="center" width="96"><picture><source media="(prefers-color-scheme: dark)" srcset="PUBLIC/harnesses/cursor-dark.svg" /><img src="PUBLIC/harnesses/cursor-light.svg" width="32" height="32" alt="Cursor logo" /></picture><br /><sub><b>Cursor</b></sub></td>
+<td align="center" width="96"><img src="PUBLIC/harnesses/gemini.svg" width="32" height="32" alt="Gemini CLI logo" /><br /><sub><b>Gemini CLI</b></sub></td>
+<td align="center" width="96"><picture><source media="(prefers-color-scheme: dark)" srcset="PUBLIC/harnesses/copilot-dark.svg" /><img src="PUBLIC/harnesses/copilot-light.svg" width="32" height="32" alt="GitHub Copilot logo" /></picture><br /><sub><b>GitHub Copilot</b></sub></td>
+<td align="center" width="96"><picture><source media="(prefers-color-scheme: dark)" srcset="PUBLIC/harnesses/opencode-dark.svg" /><img src="PUBLIC/harnesses/opencode-light.svg" width="32" height="32" alt="OpenCode logo" /></picture><br /><sub><b>OpenCode</b></sub></td>
+<td align="center" width="96"><picture><source media="(prefers-color-scheme: dark)" srcset="PUBLIC/harnesses/windsurf-dark.svg" /><img src="PUBLIC/harnesses/windsurf-light.svg" width="32" height="32" alt="Windsurf logo" /></picture><br /><sub><b>Windsurf</b></sub></td>
+</tr>
+</table>
+
+<sub>and any other agent that reads the open <a href="https://agentskills.io">Agent Skills</a> format</sub>
+
+**Install in any agent with one command**
+
+```bash
+npx skills add kalarislabs/research-agent-skills
+```
 
 [![Skills](https://img.shields.io/badge/skills-250-165d74)](#skill-catalog-find-a-skill-for-your-research-stage-or-field)
 [![Version 2.0.0](https://img.shields.io/badge/version-2.0.0-165d74)](RELEASE_NOTES/v2.0.0.md)
@@ -25,6 +49,17 @@ folder with step-by-step instructions, reference notes and small tested scripts.
 your task needs it. Maintained by [Kalaris Labs](https://github.com/KalarisLabs), released under the MIT license.
 
 You do not need to be a software engineer. If you can ask your agent a question in plain English, you can use these skills.
+
+### What your agent can do with these skills
+
+With the skills installed, your agent works like a careful research assistant that checks its own work. It is strongest at:
+
+- **Finding and checking the literature.** Searching PubMed, arXiv, OpenAlex and other databases, running systematic reviews, and confirming that every citation is real.
+- **Writing grant and research proposals.** NIH, NSF, ERC, fellowships, thesis proposals and compute or telescope time, built around each funder's current rules.
+- **Planning studies.** Power analysis, preregistration, ethics (IRB) applications and data management plans.
+- **Analysing data honestly.** Statistics with assumption checks, mixed models, Bayesian workflows, causal inference, meta-analysis and field-specific tools for biology, chemistry, medicine, physics and machine learning.
+- **Writing papers for the right venue.** Research articles, registered reports, data and software papers, reviews, perspectives and policy briefs, with the reporting guideline your field expects.
+- **Getting through review.** Pre-submission checks, responses to reviewers, and replication packages that other people can rerun.
 
 ## Contents
 
