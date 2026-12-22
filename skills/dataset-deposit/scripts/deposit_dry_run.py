@@ -26,6 +26,7 @@ import os
 import re
 import sys
 import urllib.error
+import urllib.parse
 import urllib.request
 from pathlib import Path
 
@@ -43,6 +44,24 @@ def _secret_re() -> re.Pattern[str]:
     lines = [ln.strip() for ln in SECRET_NAMES_FILE.read_text(encoding="utf-8").splitlines()]
     return re.compile("(^|/)(" + "|".join(ln for ln in lines if ln and not ln.startswith("#")) + ")$", re.I)
 
+
+
+class _NoRedirect(urllib.request.HTTPRedirectHandler):
+    """Never follow a redirect: the bearer token and file bytes must not leave the sandbox host."""
+
+    def redirect_request(self, req, fp, code, msg, headers, newurl):  # type: ignore[no-untyped-def]
+        return None
+
+
+_default_opener = urllib.request.build_opener(_NoRedirect()).open
+
+
+def _require_sandbox_url(url: str, what: str) -> str:
+    """Return `url` if it is https on the sandbox host; otherwise raise ValueError."""
+    parts, ref = urllib.parse.urlsplit(url), urllib.parse.urlsplit(SANDBOX)
+    if parts.scheme != "https" or parts.hostname != ref.hostname or parts.port not in (None, 443):
+        raise ValueError(f"refused: {what} {url!r} is not on {SANDBOX}")
+    return url.rstrip("/")
 
 
 def _utf8() -> None:
@@ -64,8 +83,10 @@ def collect(paths: list[str]) -> list[tuple[Path, str]]:
     out: list[tuple[Path, str]] = []
     for raw in paths:
         p = Path(raw)
-        if p.is_dir():
-            for f in sorted(x for x in p.rglob("*") if x.is_file()):
+        if p.is_symlink():
+            out.append((p, p.name))  # kept so plan() reports it; links are never deposited
+        elif p.is_dir():
+            for f in sorted(x for x in p.rglob("*") if x.is_symlink() or x.is_file()):
                 out.append((f, f.relative_to(p.parent).as_posix()))
         elif p.is_file():
             out.append((p, p.name))
@@ -83,6 +104,9 @@ def plan(files: list[tuple[Path, str]], metadata: dict, max_files: int, max_byte
     entries, seen, total = [], set(), 0
     secret_re = _secret_re()
     for path, name in files:
+        if path.is_symlink():  # a link can point at a private file outside the deposit folder
+            add("error", "symlink", f"{name} is a symbolic link; copy the real file into the deposit folder instead")
+            continue
         size = path.stat().st_size
         total += size
         if name in seen:
@@ -124,10 +148,14 @@ def _call(opener, method: str, url: str, token: str, body: bytes | None, content
     return json.loads(raw) if raw else {}
 
 
-def live_sandbox(files: list[tuple[Path, str]], metadata: dict, token: str, opener=urllib.request.urlopen) -> dict:
+def live_sandbox(files: list[tuple[Path, str]], metadata: dict, token: str, opener=_default_opener) -> dict:
     """Create a DRAFT deposition on the sandbox, set metadata, upload files. Never publishes."""
+    for path, name in files:
+        if path.is_symlink():
+            raise ValueError(f"refused: {name} is a symbolic link")
     dep = _call(opener, "POST", f"{SANDBOX}/api/deposit/depositions", token, b"{}", "application/json")
-    dep_id, bucket = dep["id"], dep["links"]["bucket"]
+    dep_id = dep["id"]
+    bucket = _require_sandbox_url(dep["links"]["bucket"], "bucket URL returned by the deposition")
     _call(opener, "PUT", f"{SANDBOX}/api/deposit/depositions/{dep_id}", token,
           json.dumps(metadata if "metadata" in metadata else {"metadata": metadata}).encode("utf-8"), "application/json")
     for path, name in files:
@@ -136,7 +164,7 @@ def live_sandbox(files: list[tuple[Path, str]], metadata: dict, token: str, open
             "prereserved_doi": (dep.get("metadata", {}).get("prereserve_doi") or {}).get("doi")}
 
 
-def main(argv: list[str] | None = None, opener=urllib.request.urlopen) -> int:
+def main(argv: list[str] | None = None, opener=_default_opener) -> int:
     _utf8()
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("--metadata", required=True, help="Zenodo metadata JSON (from build_datacite.py --zenodo)")

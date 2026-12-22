@@ -90,10 +90,13 @@ def test_validation_errors(tmp_path: Path, change: dict, code: str):
 
 def test_errors_write_no_outputs_and_bad_input(tmp_path: Path):
     out = tmp_path / "dc.json"
-    assert run(BUILD, str(write(tmp_path, {**META, "title": ""})), "--datacite", str(out)).returncode == 1
+    bad_title = run(BUILD, str(write(tmp_path, {**META, "title": ""})), "--datacite", str(out))
+    assert bad_title.returncode == 1
     assert not out.exists()
-    assert run(BUILD, str(tmp_path / "missing.json"), "--check").returncode == 2
-    assert run(BUILD, str(write(tmp_path, META))).returncode == 2
+    missing = run(BUILD, str(tmp_path / "missing.json"), "--check")
+    assert missing.returncode == 2
+    no_action = run(BUILD, str(write(tmp_path, META)))
+    assert no_action.returncode == 2
 
 
 def test_zenodo_readiness_flags(tmp_path: Path):
@@ -153,10 +156,12 @@ def test_dry_run_flags_secrets_limits_and_metadata(tmp_path: Path):
 
 def test_refuses_production_host_and_missing_token(tmp_path: Path):
     args = ["--metadata", str(zenodo_meta(tmp_path)), "--files", str(make_files(tmp_path))]
-    assert run(DRY, *args, "--host", "https://zenodo.org").returncode == 2
+    prod = run(DRY, *args, "--host", "https://zenodo.org")
+    assert prod.returncode == 2
     r = run(DRY, *args, "--sandbox-live")
     assert r.returncode == 2 and "ZENODO_SANDBOX_TOKEN" in r.stderr
-    assert run(DRY, "--metadata", "nope.json", "--files", str(tmp_path)).returncode == 2
+    missing_meta = run(DRY, "--metadata", "nope.json", "--files", str(tmp_path))
+    assert missing_meta.returncode == 2
 
 
 def test_live_path_with_fake_opener_never_publishes(tmp_path: Path, monkeypatch):
@@ -213,3 +218,73 @@ def test_live_path_with_fake_opener_never_publishes(tmp_path: Path, monkeypatch)
         "https://sandbox.zenodo.org/api/files/abc/data/a.csv",
     ]
     assert not any("publish" in url for _, url in calls)
+
+
+def _import_deposit():
+    sys.path.insert(0, str(SKILL / "scripts"))
+    import deposit_dry_run as d
+
+    return d
+
+
+def test_ordinary_research_file_names_are_not_mistaken_for_secrets():
+    d = _import_deposit()
+    rx = d._secret_re()
+    for fine in ("data/conversations.csv", "universal_survey.csv", "data/tokenized_corpus.jsonl",
+                 "tokens_per_doc.csv", "private_beta_feedback.csv", "secretary_notes.txt", "README.md"):
+        assert not rx.search(fine), fine
+    for blocked in ("id_rsa", "home/.ssh/id_ed25519.pub", ".env", "data/.git/config", "server.pem", "db_password.txt",
+                    "aws-credentials.json", "config/secrets.yaml", "access_token.txt", "token.json", "my_private_key.txt"):
+        assert rx.search(blocked), blocked
+
+
+def test_symlinks_are_refused_in_plan_and_live(tmp_path: Path):
+    d = _import_deposit()
+    secret = tmp_path / "outside" / "id_data"
+    secret.parent.mkdir()
+    secret.write_text("private", encoding="utf-8")
+    folder = tmp_path / "deposit"
+    folder.mkdir()
+    link = folder / "results.csv"
+    try:
+        link.symlink_to(secret)
+    except (OSError, NotImplementedError):
+        pytest.skip("symlinks not available on this platform")
+    files = d.collect([str(folder)])
+    assert [name for _, name in files] == ["deposit/results.csv"]
+    rep = d.plan(files, {"metadata": {k: "x" for k in d.REQUIRED_META}}, 100, 10**6)
+    assert not rep["ok"] and "symlink" in {f["code"] for f in rep["findings"]}
+    with pytest.raises(ValueError, match="symbolic link"):
+        d.live_sandbox(files, {}, "tok", opener=lambda *a, **k: pytest.fail("no request may be sent"))
+
+
+@pytest.mark.parametrize("bucket", ["https://evil.example.net/api/files/x", "http://sandbox.zenodo.org/api/files/x",
+                                    "https://sandbox.zenodo.org.evil.net/api/files/x"])
+def test_live_upload_refuses_off_sandbox_bucket_url(tmp_path: Path, bucket: str):
+    d = _import_deposit()
+    f = tmp_path / "a.csv"
+    f.write_text("x\n", encoding="utf-8")
+    sent: list[str] = []
+
+    class Resp(io.BytesIO):
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *a):
+            return False
+
+    def opener(req, timeout=0):
+        sent.append(req.full_url)
+        return Resp(json.dumps({"id": 1, "links": {"bucket": bucket}}).encode())
+
+    with pytest.raises(ValueError, match="not on https://sandbox.zenodo.org"):
+        d.live_sandbox([(f, "a.csv")], {"title": "t"}, "tok", opener=opener)
+    assert sent == ["https://sandbox.zenodo.org/api/deposit/depositions"]  # nothing uploaded, no token sent elsewhere
+
+
+def test_default_opener_does_not_follow_redirects():
+    import urllib.request
+
+    d = _import_deposit()
+    req = urllib.request.Request("https://sandbox.zenodo.org/x")
+    assert d._NoRedirect().redirect_request(req, None, 302, "Found", {}, "https://evil.example.net/") is None
