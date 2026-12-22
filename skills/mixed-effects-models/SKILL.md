@@ -84,7 +84,11 @@ Do not stop until step 6 passes.
 
 ## Verification gate
 
-`python scripts/check_design.py data.csv --group <g> --json` exits 0, and `python scripts/fit_lmm.py ... --json` exits 0 (converged, non-singular). If the final fit is still singular, rerun the fit script with its `--allow-singular` option and list the singularity under "Not checked". `uv run python -m pytest -q tests/test_mixed_effects_models.py` passes (reproduces lme4's published sleepstudy output). Max 2 fix-and-rerun loops, then report what still fails.
+`python scripts/check_design.py data.csv --group <g> --json` exits 0.
+
+`python scripts/fit_lmm.py ... --json` exits 0 (converged, non-singular). If the final fit is still singular, add the `--allow-singular` option to that fit command and list the singularity under "Not checked".
+
+`uv run python -m pytest -q tests/test_mixed_effects_models.py` passes (reproduces lme4's published sleepstudy output). Max 2 fix-and-rerun loops, then report what still fails.
 
 ## Output contract
 
