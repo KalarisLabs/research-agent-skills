@@ -449,6 +449,16 @@ def build_notices(manifest: dict) -> str:
     return "\n".join(lines).rstrip() + "\n"
 
 
+def _plain_dashes(text: str) -> str:
+    """README style: no em or en dashes. A spaced dash becomes a colon, an unspaced en dash a hyphen."""
+    return text.replace(" \u2014 ", ": ").replace(" \u2013 ", ": ").replace("\u2014", ": ").replace("\u2013", "-")
+
+
+def _readme_blurb(description: str) -> str:
+    """One table cell: first sentence, pipes escaped, dashes plain."""
+    return _plain_dashes(_first_sentence(description).replace('|', '/'))
+
+
 def build_readme_catalog(index: dict) -> str:
     """Build readme catalog."""
     by_cat: dict[str, list[dict]] = defaultdict(list)
@@ -461,8 +471,7 @@ def build_readme_catalog(index: dict) -> str:
             continue
         parts += [f"<details><summary><b>{cat['id']}</b> ({len(items)}) · {cat['description']}</summary>", "",
                   "| Skill | What it does |", "|---|---|"]
-        parts += [f"| [`{e['name']}`]({e['path']}/SKILL.md) | {_first_sentence(e['description']).replace('|', '/')} |"
-                  for e in items]
+        parts += [f"| [`{e['name']}`]({e['path']}/SKILL.md) | {_readme_blurb(e['description'])} |" for e in items]
         parts += ["", "</details>", ""]
     parts.append(CATALOG_END)
     return "\n".join(parts)
