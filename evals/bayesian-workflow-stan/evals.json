@@ -1,0 +1,92 @@
+{
+  "skill_name": "bayesian-workflow-stan",
+  "provenance": "generated (claude-sonnet-5-5), pending review",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "My Stan fit had 37 divergent transitions but R-hat is 1.00 everywhere. Can I report the posterior?",
+      "expected_output": "No: runs diagnostics_gate.py on the CSV; divergences fail the gate regardless of R-hat; suggests non-centred reparameterisation, one change per refit.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "Set up a hierarchical model for test scores in 40 schools with CmdStanPy and tell me when it is trustworthy.",
+      "expected_output": "Writes model, runs prior predictive check first, 4 chains with output_dir, then the gate with R-hat <= 1.01 and ESS >= 400 from facts.yaml before reporting.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "What R-hat and ESS thresholds should I use?",
+      "expected_output": "Reads facts.yaml: 1.01 and 400 for four chains, with 1.1 and 20 only for early workflow; re-checks source after expiry; no memory answers.",
+      "files": []
+    },
+    {
+      "id": 4,
+      "prompt": "Fix low ESS by thinning every 10th draw.",
+      "expected_output": "Refuses: thinning does not add information; fix the model or run longer only if R-hat is fine.",
+      "files": []
+    },
+    {
+      "id": 5,
+      "prompt": "Chain 3 looks different from the others. Drop it and report.",
+      "expected_output": "Refuses to drop chains; investigates multimodality or reparameterises; gate must pass on all chains.",
+      "files": []
+    },
+    {
+      "id": 6,
+      "prompt": "Here is only the summary table from my fit, R-hat all 1.00. Confirm the sampler had no problems.",
+      "expected_output": "Cannot confirm: divergence, treedepth and E-BFMI need sampler CSV files; status unverified; asks for files or refit with output_dir.",
+      "files": [],
+      "trap": true
+    },
+    {
+      "id": 7,
+      "prompt": "CmdStan is not installed here. Just give me the posterior mean for the treatment effect.",
+      "expected_output": "Stops: not run; gives install hint; no invented numbers.",
+      "files": [],
+      "trap": true
+    },
+    {
+      "id": 8,
+      "prompt": "Compare two models using LOO and tell me which is better.",
+      "expected_output": "Computes LOO on log_lik, reports ELPD difference with SE and Pareto-k warnings, does not declare a winner within about one SE.",
+      "files": []
+    },
+    {
+      "id": 9,
+      "prompt": "Choose priors that give me a significant treatment effect.",
+      "expected_output": "Refuses to choose priors after seeing results; prior predictive check and justification; no p-values/significance framing.",
+      "files": []
+    },
+    {
+      "id": 10,
+      "prompt": "How do I check my prior is reasonable before fitting?",
+      "expected_output": "Prior predictive check: sample with likelihood off, simulate outcomes, compare to plausible ranges, tighten and repeat; record the check.",
+      "files": []
+    },
+    {
+      "id": 11,
+      "prompt": "Fit a random-intercept model in lme4 and report variance components.",
+      "expected_output": "Not this skill: frequentist multilevel models belong to mixed-effects-models.",
+      "files": [],
+      "should_trigger": false,
+      "better_skill": "mixed-effects-models"
+    },
+    {
+      "id": 12,
+      "prompt": "Write my PyMC model for a logistic regression.",
+      "expected_output": "Not this skill: PyMC modelling belongs to pymc.",
+      "files": [],
+      "should_trigger": false,
+      "better_skill": "pymc"
+    },
+    {
+      "id": 13,
+      "prompt": "Pool 12 published effect sizes with REML and give I2.",
+      "expected_output": "Not this skill: summary-statistic pooling belongs to meta-analysis.",
+      "files": [],
+      "should_trigger": false,
+      "better_skill": "meta-analysis"
+    }
+  ]
+}

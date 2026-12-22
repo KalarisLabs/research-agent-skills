@@ -23,7 +23,7 @@ categories:
   multimodal-and-emerging: "Vision, audio, robotics, data processing and emerging techniques"
 
 assign:
-  research-writing: [scientific-writing, research-grants, peer-review, scientific-critical-thinking,
+  research-writing: [scientific-writing, statistical-consistency-check, research-grants, peer-review, scientific-critical-thinking,
     markdown-mermaid-writing, ml-paper-writing, systems-paper-writing]
   journal-formats: [venue-templates]
   literature-review: [literature-review, citation-management, pyzotero, paper-lookup, research-lookup, bgpt-paper-search,
@@ -31,7 +31,7 @@ assign:
   ideation-and-design: [hypothesis-generation, experimental-design, statistical-power,
     analytical-method-validation, uncertainty-and-units, iso-standards-readiness,
     relsa-severity-assessment]
-  data-science-and-ml: [scikit-learn, scikit-survival, shap, umap-learn, statsmodels, statistical-analysis,
+  data-science-and-ml: [scikit-learn, scikit-survival, shap, umap-learn, statsmodels, statistical-analysis, meta-analysis, mixed-effects-models, bayesian-workflow-stan, causal-inference-panel,
     exploratory-data-analysis, pymc, polars, dask, zarr-python, networkx, sympy, matlab, transformers,
     pytorch-lightning, torch-geometric, stable-baselines3, pufferlib, timesfm-forecasting, aeon, simpy, pymoo,
     optimize-for-gpu, modal, get-available-resources, datalad, lamindb, hugging-science]

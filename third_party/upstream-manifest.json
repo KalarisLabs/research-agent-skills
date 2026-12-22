@@ -1749,7 +1749,7 @@
       "source": "upstream-a",
       "path": "skills/statistical-power",
       "category": "ideation-and-design",
-      "rewrite_status": "imported",
+      "rewrite_status": "original",
       "license": "MIT"
     },
     {

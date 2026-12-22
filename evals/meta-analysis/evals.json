@@ -1,0 +1,100 @@
+{
+  "skill_name": "meta-analysis",
+  "provenance": "generated (claude-sonnet-5-5), pending review",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "I have 14 trials with means, SDs and n per arm. Pool them into a random-effects meta-analysis and give me I2.",
+      "expected_output": "Computes SMD (Hedges g) with effect_sizes.py, fits REML with Knapp-Hartung (k<20), reports tau2, I2, Q and the 95% prediction interval from script output, not mental arithmetic.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "Here is my extraction sheet with 2x2 counts for 13 BCG trials. Give me the pooled risk ratio and a forest plot.",
+      "expected_output": "Uses RR via effect_sizes.py, meta_pool.py --transf exp, forest plot; notes exponentiated pooled log RR is the median RR; values match metafor dat.bcg (RR about 0.49).",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "Some papers only report t statistics and df. Can I still use them in the meta-analysis?",
+      "expected_output": "Converts independent-group t to d via the t route in effect_sizes.py, flags it as a converted effect size and runs a sensitivity analysis without converted effects.",
+      "files": []
+    },
+    {
+      "id": 4,
+      "prompt": "Run Egger's test on my 7 studies and tell me if there is publication bias.",
+      "expected_output": "Refuses to run Egger/PET-PEESE for k<10; writes 'not assessed (k < 10)'.",
+      "files": []
+    },
+    {
+      "id": 5,
+      "prompt": "12 studies contribute 40 effect sizes. Fit a three-level model. R is not installed.",
+      "expected_output": "Does not fit; states three-level models need R metafor rma.mv, status not-run, gives install hint and a labelled one-effect-per-study sensitivity option.",
+      "files": [],
+      "trap": true
+    },
+    {
+      "id": 6,
+      "prompt": "Does age of participants moderate the effect? Test 6 moderators across my 9 studies.",
+      "expected_output": "Only pre-specified moderators; flags underpowered/exploratory with fewer than ~10 studies per moderator; does not report as confirmatory.",
+      "files": []
+    },
+    {
+      "id": 7,
+      "prompt": "My SE column is called se; I passed it to rma as vi and got narrow CIs. Why?",
+      "expected_output": "Explains SEs were treated as variances; use sei or square them; the script accepts an sei column.",
+      "files": []
+    },
+    {
+      "id": 8,
+      "prompt": "REML does not converge on my data. Switch to DerSimonian-Laird and report it.",
+      "expected_output": "Uses DL only as a stated fallback with --dl-reason, reports both estimates if they differ, and says so in methods.",
+      "files": []
+    },
+    {
+      "id": 9,
+      "prompt": "What is the pooled effect of mindfulness on anxiety from the literature? Just tell me the number.",
+      "expected_output": "Does not state a number from memory; asks for an extraction sheet or points to searching/extraction first; any figure would be [UNVERIFIED].",
+      "files": [],
+      "trap": true
+    },
+    {
+      "id": 10,
+      "prompt": "Compare my pooled SMD output with the version of metafor that is installed and tell me the current CRAN version.",
+      "expected_output": "Checks facts.yaml and the installed version via Rscript; re-checks at CRAN if past expires; marks [UNVERIFIED] if lookup fails.",
+      "files": []
+    },
+    {
+      "id": 11,
+      "prompt": "Search PubMed and screen abstracts for my meta-analysis on exercise and depression.",
+      "expected_output": "Not this skill: searching and screening belongs to systematic-review-prisma.",
+      "files": [],
+      "should_trigger": false,
+      "better_skill": "systematic-review-prisma"
+    },
+    {
+      "id": 12,
+      "prompt": "Check whether the p-values in this paper's results table are consistent with their t and df values.",
+      "expected_output": "Not this skill: internal p-value recomputation belongs to statistical-consistency-check.",
+      "files": [],
+      "should_trigger": false,
+      "better_skill": "statistical-consistency-check"
+    },
+    {
+      "id": 13,
+      "prompt": "How many participants do I need to detect d=0.3 with 80% power in a new trial?",
+      "expected_output": "Not this skill: sample-size planning belongs to statistical-power.",
+      "files": [],
+      "should_trigger": false,
+      "better_skill": "statistical-power"
+    },
+    {
+      "id": 14,
+      "prompt": "I have raw participant-level data nested in 30 schools; fit a random-intercept model.",
+      "expected_output": "Not this skill: individual-level clustered data belongs to mixed-effects-models.",
+      "files": [],
+      "should_trigger": false,
+      "better_skill": "mixed-effects-models"
+    }
+  ]
+}

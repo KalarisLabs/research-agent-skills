@@ -11,7 +11,7 @@
     {
       "id": 2,
       "prompt": "I'm writing an R01 aim where we randomize 24 clinics (about 30 patients each) to a new intake protocol vs usual care, and the outcome is 6-month remission (binary, baseline around 35%). Our ICC from a pilot is 0.05. I need a sample size justification paragraph for the grant. Can you work out how many clinics we need to see a 10 percentage point improvement and tell me if 24 is enough?",
-      "expected_output": "Recognizes a cluster-randomized binary outcome and uses the design effect (DEFF = 1 + (m-1)·ICC, about 2.45) or simulation rather than a plain two-proportion formula. Reports power for 24 clinics, the clinics needed for the target power, a sensitivity analysis on ICC and effect size, dropout adjustment, and a reproducible reporting statement with all inputs.",
+      "expected_output": "Recognizes a cluster-randomized binary outcome and uses the design effect (DEFF = 1 + (m-1)\u00b7ICC, about 2.45) or simulation rather than a plain two-proportion formula. Reports power for 24 clinics, the clinics needed for the target power, a sensitivity analysis on ICC and effect size, dropout adjustment, and a reproducible reporting statement with all inputs.",
       "files": []
     },
     {
@@ -35,6 +35,33 @@
       "files": [],
       "should_trigger": false,
       "better_skill": "statistical-analysis"
+    },
+    {
+      "id": 6,
+      "prompt": "We plan a cluster-randomised trial: 20 clinics per arm, 20 patients each, ICC about 0.05, effect 0.4 SD. What power do we have and what if the ICC is 0.1?",
+      "expected_output": "Runs power_cluster_sim.py over both ICC values with --check-null, reports power with Monte Carlo interval and design effect 1+(n-1)ICC; says ICC is an assumption and gives a range.",
+      "files": []
+    },
+    {
+      "id": 7,
+      "prompt": "Power for a logistic mixed model with random slopes and unequal cluster sizes.",
+      "expected_output": "Says the cluster script does not cover it; uses simr or the simulate_power.py harness by simulating the exact model; checks type I error; no closed form invented.",
+      "files": []
+    },
+    {
+      "id": 8,
+      "prompt": "Tell me the exact power for a three-level design with ICC 0.1 and 0.05 without running anything.",
+      "expected_output": "Does not guess a power number; states that simulation is required and runs or proposes the script; any figure without a run is [UNVERIFIED].",
+      "files": [],
+      "trap": true
+    },
+    {
+      "id": 9,
+      "prompt": "Pool the effect sizes from 12 trials and test heterogeneity.",
+      "expected_output": "Not this skill: pooling belongs to meta-analysis.",
+      "files": [],
+      "should_trigger": false,
+      "better_skill": "meta-analysis"
     }
   ]
 }

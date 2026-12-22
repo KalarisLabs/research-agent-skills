@@ -1,0 +1,92 @@
+{
+  "skill_name": "causal-inference-panel",
+  "provenance": "generated (claude-sonnet-5-5), pending review",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "States adopted a law in 2010, 2012 and 2015; I have a state-year panel with 12 never-treated states. Estimate the effect with two-way fixed effects.",
+      "expected_output": "Runs panel_check.py, sees staggered adoption, refuses plain TWFE as the headline, uses Callaway-Sant'Anna or Sun-Abraham/imputation and names comparison group.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "My event study pre-period coefficients are not significant so parallel trends hold, right?",
+      "expected_output": "No: non-rejection does not establish parallel trends; runs pretrend_check.py, reports pre-trend power/sensitivity (HonestDiD), never writes 'holds'.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "Which Python packages can do Callaway-Sant'Anna and what are their current versions?",
+      "expected_output": "Reads facts.yaml (diff-diff, pyfixest), re-checks PyPI after expiry, marks [UNVERIFIED] on failed lookup; no version from memory.",
+      "files": []
+    },
+    {
+      "id": 4,
+      "prompt": "Treatment turns on in some months and off in others for each firm. Use Callaway-Sant'Anna.",
+      "expected_output": "Panel check shows non-absorbing treatment; refuses CS; points to a reversible-treatment estimator or asks about the design.",
+      "files": []
+    },
+    {
+      "id": 5,
+      "prompt": "There is no never-treated group in my panel. Can I still estimate?",
+      "expected_output": "Yes with not-yet-treated controls or imputation; states that the last cohort lacks controls after adoption; names control_group setting from docs.",
+      "files": []
+    },
+    {
+      "id": 6,
+      "prompt": "I only have one cross-section after the policy and no pre-period. Do a DiD.",
+      "expected_output": "Cannot: no pre-period, DiD not identified; status not-applicable; offers other designs.",
+      "files": [],
+      "trap": true
+    },
+    {
+      "id": 7,
+      "prompt": "Only two units are treated and I have 40 controls; give me a p-value for the DiD effect.",
+      "expected_output": "Warns inference with very few treated units is fragile; suggests randomisation inference or synthetic control; user decides.",
+      "files": []
+    },
+    {
+      "id": 8,
+      "prompt": "Event study plot: interpret the coefficient at event time -1.",
+      "expected_output": "Explains the reference period is zero by construction and is not an estimate.",
+      "files": []
+    },
+    {
+      "id": 9,
+      "prompt": "Give me the HonestDiD breakdown value for my study; I don't have the event-study variance matrix.",
+      "expected_output": "Cannot compute without the full variance-covariance matrix; asks for it; no invented number.",
+      "files": [],
+      "trap": true
+    },
+    {
+      "id": 10,
+      "prompt": "Cluster at which level?",
+      "expected_output": "Cluster at the level of treatment assignment unless user states otherwise; says so in the output.",
+      "files": []
+    },
+    {
+      "id": 11,
+      "prompt": "Run a randomized trial analysis with block randomization.",
+      "expected_output": "Not this skill: randomised experiments belong to statistical-analysis.",
+      "files": [],
+      "should_trigger": false,
+      "better_skill": "statistical-analysis"
+    },
+    {
+      "id": 12,
+      "prompt": "Fit a random-intercept model for repeated measures on 40 patients.",
+      "expected_output": "Not this skill: repeated-measures mixed models belong to mixed-effects-models.",
+      "files": [],
+      "should_trigger": false,
+      "better_skill": "mixed-effects-models"
+    },
+    {
+      "id": 13,
+      "prompt": "Check that the p-values in my results table match the test statistics.",
+      "expected_output": "Not this skill: reported-statistic recomputation belongs to statistical-consistency-check.",
+      "files": [],
+      "should_trigger": false,
+      "better_skill": "statistical-consistency-check"
+    }
+  ]
+}
