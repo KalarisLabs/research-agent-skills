@@ -70,7 +70,12 @@ jobs:
       - name: pip-audit (tooling lockfile)
         run: |
           uv export --locked --no-hashes --format requirements-txt --no-emit-project > /tmp/requirements.txt
-          uvx pip-audit==2.10.1 -r /tmp/requirements.txt --strict
+          # Time-boxed ignore: Pillow 13.0.0 is the newest release and is itself the last affected version
+          # (GHSA-rr9w-vmjp-9cg9 / CVE-2026-137940: ImageMath INT32_MIN / -1 crash). No fix exists yet. Pillow is only a
+          # transitive dev dependency of matplotlib and this repo never calls ImageMath. Remove the ignore and bump
+          # pillow as soon as a fixed release ships.
+          uvx pip-audit==2.10.1 -r /tmp/requirements.txt --strict \
+            --ignore-vuln GHSA-rr9w-vmjp-9cg9 --ignore-vuln CVE-2026-137940
       - name: npm audit (CLI, production + dev)
         working-directory: cli
         run: |
