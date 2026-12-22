@@ -74,3 +74,15 @@ research-agent-skills.local
 
 # XML namespaces (identifiers, never fetched)
 graphml.graphdrawing.org
+
+# Prior-art, grant, trial and patent search (novelty-prior-art-check)
+semanticscholar.org
+reporter.nih.gov
+cordis.europa.eu
+clinicaltrials.gov
+lens.org
+patents.google.com
+
+# Lean / Mathlib lemma search (lean4-formalization)
+lean-lang.org
+leansearch.net
