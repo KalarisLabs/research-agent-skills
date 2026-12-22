@@ -753,6 +753,9 @@ Grouped by category and generated from [`catalog/skills.json`](catalog/skills.js
 
 <!-- catalog:end -->
 
+## Upgrading to 2.0
+
+Version 2.0 consolidates the library from 283 to 250 skills. 80 skills were renamed, folded into a successor or deprecated. `research-agent-skills install <old-name>` still works: it installs the successor and prints a notice (deprecated skills fail with the reason). The full old-name to new-skill table is in the [2.0.0 changelog](CHANGELOG.md#200---2026-12-22). Reinstall to pick up the new layout; remove old folders you installed by hand.
 ## Sponsor and community
 
 Documentation hosting is sponsored by **[Mintlify](https://mintlify.com)**.

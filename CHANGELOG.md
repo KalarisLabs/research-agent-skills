@@ -10,11 +10,30 @@ https://github.com/KalarisLabs/research-agent-skills/security/advisories.
 
 ## [Unreleased]
 
+## [2.0.0] - 2026-12-22
+
+Major release: the library is consolidated from 283 to 250 skills. 80 skills were renamed, folded into a
+successor or deprecated, so installing or referencing an old name can behave differently. See **Breaking changes**.
+
+### Added
+47 new skills (the library now has 250):
+- **Statistics and data science:** ayesian-workflow-stan, causal-inference-panel, mixed-effects-models, meta-analysis, -tidyverse-analysis
+- **Research writing and funding:** data-and-software-papers, data-management-sharing-plan, ellowship-applications, under-opportunity-search, hci-paper-writing, perspective-and-commentary, policy-brief, qualitative-coding, egistered-reports, esource-allocation-proposals, statistical-consistency-check, 	hesis-proposal
+- **Clinical, ethics and open science:** deidentification-anonymization, irb-ethics-application, eporting-guidelines-checker, preregistration-osf, 
+ovelty-prior-art-check
+- **Reproducibility and research software:** dataset-deposit, environment-capture, hpc-slurm, eplication-package; maths: lean4-formalization
+- **Router skills replacing tool families:** document-to-text, 	okenizers, llm-serving, experiment-tracking, llm-compression, llm-rl-frameworks, ector-search, esearch-ideation, llm-app-frameworks, structured-llm-output, cloud-gpu-orchestration, llm-finetuning-frontends, llm-pretraining-at-scale, efficient-sequence-architectures, llm-guardrails, llm-observability, web-research-apis, ision-language-models, obot-vla-policies
+- **Other:** interview-transcription-diarization
+- Quality baseline entries for all 47 new skills (	ools/quality_baseline.json); no existing entry was lowered.
+
 ### Changed
 - Added two categories, `mathematics-and-formal-methods` (`lean4-formalization`) and `reproducibility-and-research-software` (`environment-capture`, `hpc-slurm`, `replication-package`, `dataset-deposit`, `reproducibility-statement`).
 - Static quality now uses rubric v2 (`docs/maintainers/skill-standard.md`) with a ratchet baseline (`tools/quality_baseline.json`); results and the README chart were regenerated (mean 47.1 over 250 skills; the older 95.x figures used rubric v1).
 - Consolidated the library from 283 entries down to 222 (wave 0); the new skills of waves 1 and 3 then bring the library to 250. Merged skills keep their content as `references/<former-skill>.md` (scripts under `scripts/<former-skill>/`). Thirteen existing skills absorbed duplicates and narrow neighbours (`modal`, `pytorch-lightning`, `geomaster`, `hypothesis-generation`, `peer-review`, `gtars`, `lab-hardware-cad`, `clinical-reports`, `llama-cpp`, `fine-tuning-with-trl`, `evaluating-llms-harness`, `generate-image`, `scientific-slides`), and 19 router skills replace tool families (`document-to-text`, `tokenizers`, `llm-serving`, `experiment-tracking`, `llm-compression`, `llm-rl-frameworks`, `vector-search`, `research-ideation`, `llm-app-frameworks`, `structured-llm-output`, `cloud-gpu-orchestration`, `llm-finetuning-frontends`, `llm-pretraining-at-scale`, `efficient-sequence-architectures`, `llm-guardrails`, `llm-observability`, `web-research-apis`, `vision-language-models`, `robot-vla-policies`). Old install names resolve through `third_party/aliases.yaml`.
 - Deprecated `market-research-reports`, `dhdna-profiler`, `autogpt-agents`, `pi-agent`, `paperzilla`, `vaex` and `audiocraft-audio-generation`.
+
+### Removed / deprecated
+- 73 skills were folded into a successor and 7 were deprecated without one (see the table below).
 
 ### Security
 - Hardened the eight skills that failed their skills.sh partner audits: `autoresearch`, `literature-review`,
@@ -25,6 +44,98 @@ https://github.com/KalarisLabs/research-agent-skills/security/advisories.
   `third_party/patches/post-0101-security-audit-hardening.patch`; the review is in
   `security/skills-sh-audit-review-2026-12-17.md`.
 
+### Breaking changes / migration
+- Skill names listed below no longer exist as folders under skills/. Their content lives in the successor skill.
+- `research-agent-skills install <old-name>` (npm CLI and Python CLI) resolves the old name through 	hird_party/aliases.yaml, installs the successor and prints a notice. Deprecated names fail with the reason.
+- Update any prompt, config or script that names an old skill directly.
+
+| Old name | Now | Notes |
+|---|---|---|
+| `modal-serverless-gpu` | `modal` | folded in; see the successor's `references/` |
+| `pytorch-lightning-distributed` | `pytorch-lightning` | folded in; see the successor's `references/` |
+| `liteparse` | `document-to-text` | folded in; see the successor's `references/` |
+| `markitdown` | `document-to-text` | folded in; see the successor's `references/` |
+| `huggingface-tokenizers` | `tokenizers` | folded in; see the successor's `references/` |
+| `sentencepiece` | `tokenizers` | folded in; see the successor's `references/` |
+| `geopandas` | `geomaster` | folded in; see the successor's `references/` |
+| `hypogenic` | `hypothesis-generation` | folded in; see the successor's `references/` |
+| `scholar-evaluation` | `peer-review` | folded in; see the successor's `references/` |
+| `geniml` | `gtars` | folded in; see the successor's `references/` |
+| `fictiv` | `lab-hardware-cad` | folded in; see the successor's `references/` |
+| `treatment-plans` | `clinical-reports` | folded in; see the successor's `references/` |
+| `gguf-quantization` | `llama-cpp` | folded in; see the successor's `references/` |
+| `grpo-rl-training` | `fine-tuning-with-trl` | folded in; see the successor's `references/` |
+| `simpo-training` | `fine-tuning-with-trl` | folded in; see the successor's `references/` |
+| `nemo-evaluator-sdk` | `evaluating-llms-harness` | folded in; see the successor's `references/` |
+| `infographics` | `generate-image` | folded in; see the successor's `references/` |
+| `stable-diffusion-image-generation` | `generate-image` | folded in; see the successor's `references/` |
+| `presenting-conference-talks` | `scientific-slides` | folded in; see the successor's `references/` |
+| `serving-llms-vllm` | `llm-serving` | folded in; see the successor's `references/` |
+| `sglang` | `llm-serving` | folded in; see the successor's `references/` |
+| `tensorrt-llm` | `llm-serving` | folded in; see the successor's `references/` |
+| `weights-and-biases` | `experiment-tracking` | folded in; see the successor's `references/` |
+| `mlflow` | `experiment-tracking` | folded in; see the successor's `references/` |
+| `tensorboard` | `experiment-tracking` | folded in; see the successor's `references/` |
+| `experiment-tracking-swanlab` | `experiment-tracking` | folded in; see the successor's `references/` |
+| `awq-quantization` | `llm-compression` | folded in; see the successor's `references/` |
+| `gptq` | `llm-compression` | folded in; see the successor's `references/` |
+| `hqq-quantization` | `llm-compression` | folded in; see the successor's `references/` |
+| `quantizing-models-bitsandbytes` | `llm-compression` | folded in; see the successor's `references/` |
+| `model-pruning` | `llm-compression` | folded in; see the successor's `references/` |
+| `miles-rl-training` | `llm-rl-frameworks` | folded in; see the successor's `references/` |
+| `openrlhf-training` | `llm-rl-frameworks` | folded in; see the successor's `references/` |
+| `slime-rl-training` | `llm-rl-frameworks` | folded in; see the successor's `references/` |
+| `torchforge-rl-training` | `llm-rl-frameworks` | folded in; see the successor's `references/` |
+| `verl-rl-training` | `llm-rl-frameworks` | folded in; see the successor's `references/` |
+| `chroma` | `vector-search` | folded in; see the successor's `references/` |
+| `faiss` | `vector-search` | folded in; see the successor's `references/` |
+| `pinecone` | `vector-search` | folded in; see the successor's `references/` |
+| `qdrant-vector-search` | `vector-search` | folded in; see the successor's `references/` |
+| `brainstorming-research-ideas` | `research-ideation` | folded in; see the successor's `references/` |
+| `scientific-brainstorming` | `research-ideation` | folded in; see the successor's `references/` |
+| `creative-thinking-for-research` | `research-ideation` | folded in; see the successor's `references/` |
+| `consciousness-council` | `research-ideation` | folded in; see the successor's `references/` |
+| `langchain` | `llm-app-frameworks` | folded in; see the successor's `references/` |
+| `llamaindex` | `llm-app-frameworks` | folded in; see the successor's `references/` |
+| `crewai-multi-agent` | `llm-app-frameworks` | folded in; see the successor's `references/` |
+| `guidance` | `structured-llm-output` | folded in; see the successor's `references/` |
+| `outlines` | `structured-llm-output` | folded in; see the successor's `references/` |
+| `instructor` | `structured-llm-output` | folded in; see the successor's `references/` |
+| `lambda-labs-gpu-cloud` | `cloud-gpu-orchestration` | folded in; see the successor's `references/` |
+| `skypilot-multi-cloud-orchestration` | `cloud-gpu-orchestration` | folded in; see the successor's `references/` |
+| `training-llms-megatron` | `llm-pretraining-at-scale` | folded in; see the successor's `references/` |
+| `distributed-llm-pretraining-torchtitan` | `llm-pretraining-at-scale` | folded in; see the successor's `references/` |
+| `axolotl` | `llm-finetuning-frontends` | folded in; see the successor's `references/` |
+| `llama-factory` | `llm-finetuning-frontends` | folded in; see the successor's `references/` |
+| `unsloth` | `llm-finetuning-frontends` | folded in; see the successor's `references/` |
+| `implementing-llms-litgpt` | `llm-finetuning-frontends` | folded in; see the successor's `references/` |
+| `mamba-architecture` | `efficient-sequence-architectures` | folded in; see the successor's `references/` |
+| `rwkv-architecture` | `efficient-sequence-architectures` | folded in; see the successor's `references/` |
+| `llamaguard` | `llm-guardrails` | folded in; see the successor's `references/` |
+| `prompt-guard` | `llm-guardrails` | folded in; see the successor's `references/` |
+| `nemo-guardrails` | `llm-guardrails` | folded in; see the successor's `references/` |
+| `langsmith-observability` | `llm-observability` | folded in; see the successor's `references/` |
+| `phoenix-observability` | `llm-observability` | folded in; see the successor's `references/` |
+| `exa-search` | `web-research-apis` | folded in; see the successor's `references/` |
+| `parallel-web` | `web-research-apis` | folded in; see the successor's `references/` |
+| `clip` | `vision-language-models` | folded in; see the successor's `references/` |
+| `blip-2-vision-language` | `vision-language-models` | folded in; see the successor's `references/` |
+| `llava` | `vision-language-models` | folded in; see the successor's `references/` |
+| `fine-tuning-openvla-oft` | `robot-vla-policies` | folded in; see the successor's `references/` |
+| `fine-tuning-serving-openpi` | `robot-vla-policies` | folded in; see the successor's `references/` |
+| `evaluating-cosmos-policy` | `robot-vla-policies` | folded in; see the successor's `references/` |
+| `audiocraft-audio-generation` | none | removed, no successor: music and sound generation has negligible academic research demand; last upstream release 2024-06 |
+| `autogpt-agents` | none | removed, no successor: consumer agent platform; no research workflow depends on it |
+| `dhdna-profiler` | none | removed, no successor: cognitive fingerprinting of authors has no validated research use and is an integrity risk |
+| `market-research-reports` | none | removed, no successor: business market sizing is outside the academic research scope |
+| `paperzilla` | none | removed, no successor: single commercial recommender; use paper-lookup for paper search |
+| `pi-agent` | none | removed, no successor: general coding harness, not a research skill |
+| `vaex` | none | removed, no successor: out-of-core DataFrames are covered by polars and dask |
+
+### Known limitations
+- The 47 new skills have **not yet been measured on the cross-model eval matrix**. Their static quality scores (rubric v2, all at or above 80) and trigger routing are checked, but task outcomes are not.
+- Some facts inside skills are marked [UNVERIFIED] where no primary source could be checked; treat them as leads, not facts.
+- The R, CmdStan, Lean and WhisperX code paths have not been run locally. Their scripts are tested only as far as the available tooling allows.
 ## [1.2.0] - 2026-11-16
 
 This release makes the skills do what their descriptions say. Every claim a `SKILL.md` makes about a script is
