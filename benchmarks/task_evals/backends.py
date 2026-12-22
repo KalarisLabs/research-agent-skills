@@ -158,8 +158,16 @@ class OpenAICompatBackend(Backend):
         self.temperature, self.max_tokens, self.opener = temperature, max_tokens, opener
 
     def cache_namespace(self) -> str:
-        """Base URL, so the same model name on two servers is cached separately."""
-        return self.base_url
+        """Base URL plus any explicit sampling settings, so changing them never reuses older answers.
+
+        Unset settings add nothing, which keeps existing cache keys valid.
+        """
+        ns = self.base_url
+        if self.temperature is not None:
+            ns += f"|t={self.temperature}"
+        if self.max_tokens is not None:
+            ns += f"|m={self.max_tokens}"
+        return ns
 
     def build_request(self, model: str, prompt: str, system: str = "") -> urllib.request.Request:
         """The HTTP request for one chat completion."""

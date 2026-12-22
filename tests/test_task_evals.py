@@ -263,6 +263,37 @@ def offline(monkeypatch):
     checks.set_resolver_cache(None)
 
 
+def _fake_dns(monkeypatch, mapping):
+    """Resolve hosts from `mapping` {host: ip} instead of the network."""
+
+    def getaddrinfo(host, port, *args, **kwargs):
+        if host not in mapping:
+            raise OSError("dns failure")
+        return [(2, 1, 6, "", (mapping[host], port))]
+
+    monkeypatch.setattr(checks.socket, "getaddrinfo", getaddrinfo)
+
+
+def test_resolver_refuses_hosts_that_resolve_to_private_addresses(monkeypatch):
+    _fake_dns(monkeypatch, {"internal.corp.example.org": "10.0.0.5", "meta.attacker.test": "169.254.169.254",
+                            "ok.example.org": "93.184.216.34"})
+    checks._assert_public_url("https://ok.example.org/x")
+    for bad in ("http://internal.corp.example.org/x", "http://meta.attacker.test/latest", "file:///etc/passwd",
+                "http://localhost:8000/"):
+        with pytest.raises(OSError):
+            checks._assert_public_url(bad)
+
+
+def test_resolver_rechecks_redirect_targets(monkeypatch):
+    _fake_dns(monkeypatch, {"public.org": "93.184.216.34", "private.org": "192.168.1.10"})
+    handler = checks._PublicRedirects()
+    req = checks.urllib.request.Request("https://public.org/start")
+    with pytest.raises(OSError):
+        handler.redirect_request(req, None, 302, "Found", {}, "http://private.org/admin")
+    ok = handler.redirect_request(req, None, 302, "Found", {}, "https://public.org/next")
+    assert ok is not None and ok.full_url == "https://public.org/next"
+
+
 def test_identifier_extraction():
     t = (
         "See PMID: 23193287 and https://pubmed.ncbi.nlm.nih.gov/12345/, arXiv:2602.12670v2, "
@@ -808,3 +839,11 @@ def test_validate_skill_name_mismatch(tmp_path):
     rep = validate.Report()
     validate.check_eval_suite(d / "evals.json", "demo", rep)
     assert "must be 'demo'" in rep.errors[0]
+
+
+def test_openai_compat_cache_namespace_includes_sampling_settings():
+    plain = backends.OpenAICompatBackend("http://x/v1/")
+    assert plain.cache_namespace() == "http://x/v1"
+    warm = backends.OpenAICompatBackend("http://x/v1", temperature=0.7)
+    capped = backends.OpenAICompatBackend("http://x/v1", temperature=0.7, max_tokens=256)
+    assert len({plain.cache_namespace(), warm.cache_namespace(), capped.cache_namespace()}) == 3

@@ -49,6 +49,7 @@ import ipaddress
 import json
 import os
 import re
+import socket
 import sys
 import threading
 import urllib.error
@@ -110,7 +111,38 @@ class ResolverCache:
 
 
 _CACHE = ResolverCache(os.environ.get("TASK_EVALS_RESOLVER_CACHE"))
-_OPENER: Callable[..., object] = urllib.request.urlopen
+
+
+def _assert_public_url(url: str) -> None:
+    """Raise OSError unless every address the URL's host resolves to is a global (public) one.
+
+    Model answers are untrusted: a hostname can resolve to a private address, and a public URL can redirect to one.
+    (A DNS answer can still change between this check and the request; the resolver only runs on a benchmark host.)
+    """
+    parts = urllib.parse.urlsplit(url)
+    if parts.scheme not in ("http", "https") or not parts.hostname:
+        raise OSError(f"refusing non-http(s) URL: {url!r}")
+    port = parts.port or (443 if parts.scheme == "https" else 80)
+    for info in socket.getaddrinfo(parts.hostname, port, type=socket.SOCK_STREAM):
+        if not ipaddress.ip_address(info[4][0].split("%")[0]).is_global:
+            raise OSError(f"refusing to fetch non-public address for {parts.hostname}")
+
+
+class _PublicRedirects(urllib.request.HTTPRedirectHandler):
+    """Re-check the destination of every redirect."""
+
+    def redirect_request(self, req, fp, code, msg, headers, newurl):  # type: ignore[no-untyped-def]
+        _assert_public_url(urllib.parse.urljoin(req.full_url, newurl))
+        return super().redirect_request(req, fp, code, msg, headers, newurl)
+
+
+def _public_open(req: urllib.request.Request, timeout: float | None = None):  # type: ignore[no-untyped-def]
+    """urlopen that refuses non-public destinations, including after redirects."""
+    _assert_public_url(req.full_url)
+    return urllib.request.build_opener(_PublicRedirects()).open(req, timeout=timeout)
+
+
+_OPENER: Callable[..., object] = _public_open
 
 
 def set_resolver_cache(path: str | Path | None) -> None:
