@@ -1,14 +1,4 @@
----
-name: tensorrt-llm
-description: Optimizes LLM inference with NVIDIA TensorRT for maximum throughput and lowest latency. Use for production deployment on NVIDIA GPUs (A100/H100), when you need 10-100x faster inference than PyTorch, or for serving models with quantization (FP8/INT4), in-flight batching, and multi-GPU scaling.
-license: MIT
-metadata:
-  version: 1.0.0
-  category: ml-inference-and-ops
-  maintainer: Kalaris Labs
-  tags: Inference Serving, TensorRT-LLM, NVIDIA, Inference Optimization, High Throughput, Low Latency, Production, FP8, INT4, In-Flight Batching, Multi-GPU
-  dependencies: tensorrt-llm, torch
----
+<!-- Folded from the former `tensorrt-llm` skill. Paths below are relative to the skill root. -->
 
 # TensorRT-LLM
 
@@ -176,9 +166,9 @@ outputs = llm.generate(
 
 ## References
 
-- **[Optimization Guide](references/optimization.md)** - Quantization, batching, KV cache tuning
-- **[Multi-GPU Setup](references/multi-gpu.md)** - Tensor/pipeline parallelism, multi-node
-- **[Serving Guide](references/serving.md)** - Production deployment, monitoring, autoscaling
+- **[Optimization Guide](tensorrt-llm/optimization.md)** - Quantization, batching, KV cache tuning
+- **[Multi-GPU Setup](tensorrt-llm/multi-gpu.md)** - Tensor/pipeline parallelism, multi-node
+- **[Serving Guide](tensorrt-llm/serving.md)** - Production deployment, monitoring, autoscaling
 
 ## Resources
 

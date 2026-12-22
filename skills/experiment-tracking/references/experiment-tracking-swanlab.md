@@ -1,14 +1,4 @@
----
-name: experiment-tracking-swanlab
-description: Tracks ML experiments with SwanLab, an open-source tool covering swanlab.init, config and metric logging, scalar charts, and media logging (images, audio, text, GIFs, point clouds, molecules), in cloud, local (mode="local" with swanlab[dashboard]), or self-hosted setups. Includes integrations for PyTorch, Transformers, PyTorch Lightning, and Fastai. Use when logging metrics and hyperparameters for training runs, comparing runs across seeds, checkpoints, or hyperparameters, running an offline or self-hosted dashboard instead of managed SaaS, logging media alongside scalars, or adding tracking callbacks to a Transformers, Lightning, or Fastai training loop. Not for other trackers such as Weights & Biases or MLflow.
-license: MIT
-metadata:
-  version: 1.0.0
-  category: ml-inference-and-ops
-  maintainer: Kalaris Labs
-  tags: MLOps, SwanLab, Experiment Tracking, Open Source, Visualization, PyTorch, Transformers, PyTorch Lightning, Fastai, Self-Hosted
-  dependencies: swanlab>=0.7.11, pillow>=9.0.0, soundfile>=0.12.0
----
+<!-- Folded from the former `experiment-tracking-swanlab` skill. Paths below are relative to the skill root. -->
 
 # SwanLab: Open-Source Experiment Tracking
 
@@ -197,24 +187,24 @@ import swanlab
 
 # Image
 image = np.random.randint(0, 255, (224, 224, 3), dtype=np.uint8)
-swanlab.log({"examples/image": swanlab.Image(image, caption="Augmented sample")})
+swanlab.log({"examples/experiment-tracking-swanlab/image": swanlab.Image(image, caption="Augmented sample")})
 
 # Audio
 wave = np.sin(np.linspace(0, 8 * np.pi, 16000)).astype("float32")
-swanlab.log({"examples/audio": swanlab.Audio(wave, sample_rate=16000)})
+swanlab.log({"examples/experiment-tracking-swanlab/audio": swanlab.Audio(wave, sample_rate=16000)})
 
 # Text
-swanlab.log({"examples/text": swanlab.Text("Training notes for this run.")})
+swanlab.log({"examples/experiment-tracking-swanlab/text": swanlab.Text("Training notes for this run.")})
 
 # GIF video
-swanlab.log({"examples/video": swanlab.Video("predictions.gif", caption="Validation rollout")})
+swanlab.log({"examples/experiment-tracking-swanlab/video": swanlab.Video("predictions.gif", caption="Validation rollout")})
 
 # Point cloud
 points = np.random.rand(128, 3).astype("float32")
-swanlab.log({"examples/point_cloud": swanlab.Object3D(points, caption="Point cloud sample")})
+swanlab.log({"examples/experiment-tracking-swanlab/point_cloud": swanlab.Object3D(points, caption="Point cloud sample")})
 
 # Molecule
-swanlab.log({"examples/molecule": swanlab.Molecule.from_smiles("CCO", caption="Ethanol")})
+swanlab.log({"examples/experiment-tracking-swanlab/molecule": swanlab.Molecule.from_smiles("CCO", caption="Ethanol")})
 ```
 
 ```python
@@ -229,7 +219,7 @@ line.set_global_opts(
 swanlab.log({"charts/loss_curve": line})
 ```
 
-See [references/visualization.md](references/visualization.md) for more chart and media patterns.
+See [references/experiment-tracking-swanlab/visualization.md](experiment-tracking-swanlab/visualization.md) for more chart and media patterns.
 
 ### 5. Local and Self-Hosted Workflows
 
@@ -288,7 +278,7 @@ trainer = Trainer(
 trainer.train()
 ```
 
-See [references/integrations.md](references/integrations.md) for callback-based setups and additional framework patterns.
+See [references/experiment-tracking-swanlab/integrations.md](experiment-tracking-swanlab/integrations.md) for callback-based setups and additional framework patterns.
 
 ### PyTorch Lightning
 
@@ -330,7 +320,7 @@ learn.fit(
 )
 ```
 
-See [references/integrations.md](references/integrations.md) for fuller framework examples.
+See [references/experiment-tracking-swanlab/integrations.md](experiment-tracking-swanlab/integrations.md) for fuller framework examples.
 
 ## Best Practices
 
@@ -392,8 +382,8 @@ run.finish()
 
 ### 5. Keep Advanced Patterns in References
 
-- Use [references/visualization.md](references/visualization.md) for advanced chart and media patterns
-- Use [references/integrations.md](references/integrations.md) for callback-based and framework-specific integration details
+- Use [references/experiment-tracking-swanlab/visualization.md](experiment-tracking-swanlab/visualization.md) for advanced chart and media patterns
+- Use [references/experiment-tracking-swanlab/integrations.md](experiment-tracking-swanlab/integrations.md) for callback-based and framework-specific integration details
 
 ## Resources
 
@@ -404,8 +394,8 @@ run.finish()
 
 ## See Also
 
-- [references/integrations.md](references/integrations.md) - Framework-specific examples
-- [references/visualization.md](references/visualization.md) - Charts and media logging patterns
+- [references/experiment-tracking-swanlab/integrations.md](experiment-tracking-swanlab/integrations.md) - Framework-specific examples
+- [references/experiment-tracking-swanlab/visualization.md](experiment-tracking-swanlab/visualization.md) - Charts and media logging patterns
 
 ## Agent operating procedure
 

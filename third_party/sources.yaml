@@ -63,6 +63,13 @@ sources:
       0-autoresearch-skill: autoresearch
     # Folded into another skill (final name -> host); see third_party/aliases.yaml.
     merges:
+      experiment-tracking-swanlab: experiment-tracking
+      tensorboard: experiment-tracking
+      mlflow: experiment-tracking
+      weights-and-biases: experiment-tracking
+      tensorrt-llm: llm-serving
+      sglang: llm-serving
+      serving-llms-vllm: llm-serving
       presenting-conference-talks: scientific-slides
       stable-diffusion-image-generation: generate-image
       nemo-evaluator-sdk: evaluating-llms-harness

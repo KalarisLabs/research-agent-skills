@@ -25,6 +25,13 @@ renamed:
   infographics: generate-image
   stable-diffusion-image-generation: generate-image
   presenting-conference-talks: scientific-slides
+  serving-llms-vllm: llm-serving
+  sglang: llm-serving
+  tensorrt-llm: llm-serving
+  weights-and-biases: experiment-tracking
+  mlflow: experiment-tracking
+  tensorboard: experiment-tracking
+  experiment-tracking-swanlab: experiment-tracking
 
 deprecated:
   audiocraft-audio-generation: music and sound generation has negligible academic research demand; last upstream release 2024-06

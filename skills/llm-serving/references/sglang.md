@@ -1,14 +1,4 @@
----
-name: sglang
-description: Fast structured generation and serving for LLMs with RadixAttention prefix caching. Use for JSON/regex outputs, constrained decoding, agentic workflows with tool calls, or when you need 5× faster inference than vLLM with prefix sharing. Powers 300,000+ GPUs at xAI, AMD, NVIDIA, and LinkedIn.
-license: MIT
-metadata:
-  version: 1.0.0
-  category: ml-inference-and-ops
-  maintainer: Kalaris Labs
-  tags: Inference Serving, SGLang, Structured Generation, RadixAttention, Prefix Caching, Constrained Decoding, Agents, JSON Output, Fast Inference, Production Scale
-  dependencies: sglang, torch, transformers
----
+<!-- Folded from the former `sglang` skill. Paths below are relative to the skill root. -->
 
 # SGLang
 
@@ -430,9 +420,9 @@ response = client.chat.completions.create(
 
 ## References
 
-- **[Structured Generation Guide](references/structured-generation.md)** - JSON schemas, regex, grammars, validation
-- **[RadixAttention Deep Dive](references/radix-attention.md)** - How it works, optimization, benchmarks
-- **[Production Deployment](references/deployment.md)** - Multi-GPU, monitoring, autoscaling
+- **[Structured Generation Guide](sglang/structured-generation.md)** - JSON schemas, regex, grammars, validation
+- **[RadixAttention Deep Dive](sglang/radix-attention.md)** - How it works, optimization, benchmarks
+- **[Production Deployment](sglang/deployment.md)** - Multi-GPU, monitoring, autoscaling
 
 ## Resources
 

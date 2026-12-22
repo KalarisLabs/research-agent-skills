@@ -1,14 +1,4 @@
----
-name: mlflow
-description: Tracks machine learning experiments and manages model lifecycles with MLflow, covering mlflow.log_param, log_metric and log_artifact, autologging for scikit-learn, PyTorch Lightning, XGBoost and HuggingFace Transformers, the Model Registry with versions and stage transitions, run searching, and local or cloud model serving. Use when logging parameters, metrics and artifacts for training runs, comparing runs across experiments, registering and promoting model versions from Staging to Production, serving a logged model for inference, or reproducing an experiment from an MLflow project. Not for hyperparameter-sweep dashboards or general data versioning; use a dedicated tool for those.
-license: MIT
-metadata:
-  version: 1.0.0
-  category: ml-inference-and-ops
-  maintainer: Kalaris Labs
-  tags: MLOps, MLflow, Experiment Tracking, Model Registry, ML Lifecycle, Deployment, Model Versioning, PyTorch, TensorFlow, Scikit-Learn, HuggingFace
-  dependencies: mlflow, sqlalchemy, boto3
----
+<!-- Folded from the former `mlflow` skill. Paths below are relative to the skill root. -->
 
 # MLflow: ML Lifecycle Management Platform
 
@@ -227,11 +217,11 @@ with mlflow.start_run():
 
 ## Autologging
 
-Details, code examples and parameter tables: [references/autologging.md](references/autologging.md). Read it when this step applies.
+Details, code examples and parameter tables: [references/mlflow/autologging.md](mlflow/autologging.md). Read it when this step applies.
 
 ## Model Registry
 
-Details, code examples and parameter tables: [references/model-registry-2.md](references/model-registry-2.md). Read it when this step applies.
+Details, code examples and parameter tables: [references/mlflow/model-registry-2.md](mlflow/model-registry-2.md). Read it when this step applies.
 
 ## Searching Runs
 
@@ -270,7 +260,7 @@ runs = client.search_runs(
 
 ## Integration Examples
 
-Details, code examples and parameter tables: [references/integration-examples.md](references/integration-examples.md). Read it when this step applies.
+Details, code examples and parameter tables: [references/mlflow/integration-examples.md](mlflow/integration-examples.md). Read it when this step applies.
 
 ## Best Practices
 
@@ -410,9 +400,9 @@ mlflow.set_tracking_uri("http://localhost:5000")
 
 ## See Also
 
-- `references/tracking.md` - Comprehensive tracking guide
-- `references/model-registry.md` - Model lifecycle management
-- `references/deployment.md` - Production deployment patterns
+- `references/mlflow/tracking.md` - Comprehensive tracking guide
+- `references/mlflow/model-registry.md` - Model lifecycle management
+- `references/mlflow/deployment.md` - Production deployment patterns
 
 ## Agent operating procedure
 

@@ -1,14 +1,4 @@
----
-name: weights-and-biases
-description: 'Logs and tracks machine learning experiments with Weights & Biases (W&B, wandb): metrics, hyperparameters, checkpoints, sweeps, artifacts with lineage, model registry, custom charts and shareable reports. Includes integrations for PyTorch, HuggingFace Transformers, PyTorch Lightning and Keras/TensorFlow. Use when logging training runs and comparing them across configurations, running automated hyperparameter sweeps, versioning datasets and models as artifacts, registering model versions, or sharing results with a team workspace. Use when setting up wandb.init for offline or unstable-connection training. Not for general data versioning outside ML runs.'
-license: MIT
-metadata:
-  version: 1.0.0
-  category: ml-inference-and-ops
-  maintainer: Kalaris Labs
-  tags: MLOps, Weights And Biases, WandB, Experiment Tracking, Hyperparameter Tuning, Model Registry, Collaboration, Real-Time Visualization, PyTorch, TensorFlow, HuggingFace
-  dependencies: wandb
----
+<!-- Folded from the former `weights-and-biases` skill. Paths below are relative to the skill root. -->
 
 # Weights & Biases: ML Experiment Tracking & MLOps
 
@@ -222,7 +212,7 @@ wandb.log_artifact(artifact)
 
 ## Hyperparameter Sweeps
 
-Details, code examples and parameter tables: [references/hyperparameter-sweeps.md](references/hyperparameter-sweeps.md). Read it when this step applies.
+Details, code examples and parameter tables: [references/weights-and-biases/hyperparameter-sweeps.md](weights-and-biases/hyperparameter-sweeps.md). Read it when this step applies.
 
 ## Artifacts
 
@@ -280,7 +270,7 @@ run.link_artifact(model_artifact, 'model-registry/production-models')
 
 ## Integration Examples
 
-Details, code examples and parameter tables: [references/integration-examples.md](references/integration-examples.md). Read it when this step applies.
+Details, code examples and parameter tables: [references/weights-and-biases/integration-examples.md](weights-and-biases/integration-examples.md). Read it when this step applies.
 
 ## Visualization & Analysis
 
@@ -422,9 +412,9 @@ print(f"Share this URL: {run.url}")
 
 ## See Also
 
-- `references/sweeps.md` - Comprehensive hyperparameter optimization guide
-- `references/artifacts.md` - Data and model versioning patterns
-- `references/integrations.md` - Framework-specific examples
+- `references/weights-and-biases/sweeps.md` - Comprehensive hyperparameter optimization guide
+- `references/weights-and-biases/artifacts.md` - Data and model versioning patterns
+- `references/weights-and-biases/integrations.md` - Framework-specific examples
 
 ## Agent operating procedure
 

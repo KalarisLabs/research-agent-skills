@@ -469,9 +469,8 @@
       "name": "experiment-tracking-swanlab",
       "source": "upstream-b",
       "path": "13-mlops/swanlab",
-      "category": "ml-inference-and-ops",
-      "rewrite_status": "imported",
-      "license": "MIT"
+      "rewrite_status": "merged",
+      "merged_into": "experiment-tracking"
     },
     {
       "name": "experimental-design",
@@ -971,9 +970,8 @@
       "name": "mlflow",
       "source": "upstream-b",
       "path": "13-mlops/mlflow",
-      "category": "ml-inference-and-ops",
-      "rewrite_status": "imported",
-      "license": "MIT"
+      "rewrite_status": "merged",
+      "merged_into": "experiment-tracking"
     },
     {
       "name": "modal",
@@ -1701,17 +1699,15 @@
       "name": "serving-llms-vllm",
       "source": "upstream-b",
       "path": "12-inference-serving/vllm",
-      "category": "ml-inference-and-ops",
-      "rewrite_status": "imported",
-      "license": "MIT"
+      "rewrite_status": "merged",
+      "merged_into": "llm-serving"
     },
     {
       "name": "sglang",
       "source": "upstream-b",
       "path": "12-inference-serving/sglang",
-      "category": "ml-inference-and-ops",
-      "rewrite_status": "imported",
-      "license": "MIT"
+      "rewrite_status": "merged",
+      "merged_into": "llm-serving"
     },
     {
       "name": "shap",
@@ -1835,17 +1831,15 @@
       "name": "tensorboard",
       "source": "upstream-b",
       "path": "13-mlops/tensorboard",
-      "category": "ml-inference-and-ops",
-      "rewrite_status": "imported",
-      "license": "MIT"
+      "rewrite_status": "merged",
+      "merged_into": "experiment-tracking"
     },
     {
       "name": "tensorrt-llm",
       "source": "upstream-b",
       "path": "12-inference-serving/tensorrt-llm",
-      "category": "ml-inference-and-ops",
-      "rewrite_status": "imported",
-      "license": "MIT"
+      "rewrite_status": "merged",
+      "merged_into": "llm-serving"
     },
     {
       "name": "tiledbvcf",
@@ -1978,9 +1972,8 @@
       "name": "weights-and-biases",
       "source": "upstream-b",
       "path": "13-mlops/weights-and-biases",
-      "category": "ml-inference-and-ops",
-      "rewrite_status": "imported",
-      "license": "MIT"
+      "rewrite_status": "merged",
+      "merged_into": "experiment-tracking"
     },
     {
       "name": "whisper",

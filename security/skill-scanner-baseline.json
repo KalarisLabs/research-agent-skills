@@ -14,6 +14,12 @@
     "citation-management|BEHAVIOR_ENV_VAR_EXFILTRATION|scripts/search_pubmed.py",
     "crewai-multi-agent|ACTIVE_DYNAMIC_EXECUTION|skill.md",
     "evaluating-llms-harness|ACTIVE_DYNAMIC_EXECUTION|skill.md",
+    "experiment-tracking|MDBLOCK_PYTHON_EVAL_EXEC|references/tensorboard/integration-examples.md",
+    "experiment-tracking|MDBLOCK_PYTHON_EVAL_EXEC|references/tensorboard/profiling.md",
+    "experiment-tracking|MDBLOCK_PYTHON_EVAL_EXEC|references/tensorboard/visualization.md",
+    "experiment-tracking|MDBLOCK_PYTHON_EVAL_EXEC|references/weights-and-biases/artifacts.md",
+    "experiment-tracking|MDBLOCK_PYTHON_EVAL_EXEC|references/weights-and-biases/integrations.md",
+    "experiment-tracking|MDBLOCK_PYTHON_EVAL_EXEC|references/weights-and-biases/sweeps.md",
     "fine-tuning-with-trl|COMMAND_INJECTION_EVAL|examples/grpo-rl-training/reward_functions_library.py",
     "generate-image|BEHAVIOR_CROSSFILE_ENV_VAR_EXFILTRATION|",
     "generate-image|BEHAVIOR_CROSSFILE_EXFILTRATION_CHAIN|",
@@ -74,14 +80,8 @@
     "segment-anything-model|MDBLOCK_PYTHON_EVAL_EXEC|references/advanced-usage.md",
     "statistical-power|RESOURCE_ABUSE_INFINITE_LOOP|scripts/simulate_power.py",
     "tamarind|CORRELATED_SENSITIVE_NETWORK_FLOW|skill.md",
-    "tensorboard|MDBLOCK_PYTHON_EVAL_EXEC|references/integration-examples.md",
-    "tensorboard|MDBLOCK_PYTHON_EVAL_EXEC|references/profiling.md",
-    "tensorboard|MDBLOCK_PYTHON_EVAL_EXEC|references/visualization.md",
     "unsloth|PIPELINE_TAINT_FLOW|references/llms-full.md",
     "unsloth|PIPELINE_TAINT_FLOW|references/llms-txt.md",
-    "waypoint-bio|MDBLOCK_PYTHON_EVAL_EXEC|references/python-api.md",
-    "weights-and-biases|MDBLOCK_PYTHON_EVAL_EXEC|references/artifacts.md",
-    "weights-and-biases|MDBLOCK_PYTHON_EVAL_EXEC|references/integrations.md",
-    "weights-and-biases|MDBLOCK_PYTHON_EVAL_EXEC|references/sweeps.md"
+    "waypoint-bio|MDBLOCK_PYTHON_EVAL_EXEC|references/python-api.md"
   ]
 }

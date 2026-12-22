@@ -1,14 +1,4 @@
----
-name: tensorboard
-description: 'Logs and views ML training data in TensorBoard using PyTorch SummaryWriter and TensorFlow/Keras callbacks: scalars, images, text, histograms, model graphs, embedding projector, hyperparameter tables, PR curves, and TensorFlow or PyTorch profiler traces. Use when plotting loss and accuracy curves during training, comparing multiple runs in one dashboard, inspecting weight and gradient distributions, projecting embeddings with PCA or t-SNE, tracking hyperparameter experiments, or finding performance bottlenecks in a training loop. Not for hosted experiment tracking with team collaboration; use a dedicated tracking service for that.'
-license: MIT
-metadata:
-  version: 1.0.0
-  category: ml-inference-and-ops
-  maintainer: Kalaris Labs
-  tags: MLOps, TensorBoard, Visualization, Training Metrics, Model Debugging, PyTorch, TensorFlow, Experiment Tracking, Performance Profiling
-  dependencies: tensorboard, torch, tensorflow
----
+<!-- Folded from the former `tensorboard` skill. Paths below are relative to the skill root. -->
 
 # TensorBoard: Visualization Toolkit for ML
 
@@ -248,11 +238,11 @@ model.fit(x, y, callbacks=[tensorboard_callback])
 
 ## Advanced Features
 
-Details, code examples and parameter tables: [references/advanced-features.md](references/advanced-features.md). Read it when this step applies.
+Details, code examples and parameter tables: [references/tensorboard/advanced-features.md](tensorboard/advanced-features.md). Read it when this step applies.
 
 ## Integration Examples
 
-Details, code examples and parameter tables: [references/integration-examples.md](references/integration-examples.md). Read it when this step applies.
+Details, code examples and parameter tables: [references/tensorboard/integration-examples.md](tensorboard/integration-examples.md). Read it when this step applies.
 
 ## Comparing Experiments
 
@@ -413,9 +403,9 @@ with profiler.profile(
 
 ## See Also
 
-- `references/visualization.md` - Comprehensive visualization guide
-- `references/profiling.md` - Performance profiling patterns
-- `references/integrations.md` - Framework-specific integration examples
+- `references/tensorboard/visualization.md` - Comprehensive visualization guide
+- `references/tensorboard/profiling.md` - Performance profiling patterns
+- `references/tensorboard/integrations.md` - Framework-specific integration examples
 
 ## Agent operating procedure
 
