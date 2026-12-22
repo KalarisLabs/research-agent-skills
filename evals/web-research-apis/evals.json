@@ -79,6 +79,20 @@
       "should_trigger": true,
       "better_skill": "exa-search",
       "origin_skill": "parallel-web"
+    },
+    {
+      "id": 11,
+      "prompt": "Find the DOI and journal for the paper titled 'Attention Is All You Need'.",
+      "expected_output": "Uses a scholarly metadata lookup (paper-lookup), not a paid web search API.",
+      "files": [],
+      "should_trigger": false
+    },
+    {
+      "id": 12,
+      "prompt": "Download the open-access full text of this paper from its DOI.",
+      "expected_output": "Uses a full-text acquisition skill with legal sources; no web search API is needed.",
+      "files": [],
+      "should_trigger": false
     }
   ]
 }

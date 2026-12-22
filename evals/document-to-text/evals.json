@@ -77,6 +77,20 @@
       "files": [],
       "should_trigger": false,
       "origin_skill": "markitdown"
+    },
+    {
+      "id": 11,
+      "prompt": "Merge these three PDF chapters into one file and add page numbers.",
+      "expected_output": "Uses a PDF editing skill (merge and stamp); no text or Markdown conversion is needed.",
+      "files": [],
+      "should_trigger": false
+    },
+    {
+      "id": 12,
+      "prompt": "Fill in the fields of this PDF application form for me.",
+      "expected_output": "Treats this as PDF form filling and uses the pdf skill; no extraction pipeline.",
+      "files": [],
+      "should_trigger": false
     }
   ]
 }
