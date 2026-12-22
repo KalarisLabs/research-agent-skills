@@ -63,6 +63,7 @@
     "paper-lookup|PIPELINE_TAINT_FLOW|scripts/jats_to_text.py",
     "paper-lookup|PIPELINE_TAINT_FLOW|scripts/openalex_abstract.py",
     "paper-lookup|PIPELINE_TAINT_FLOW|skill.md",
+    "novelty-prior-art-check|CORRELATED_SENSITIVE_NETWORK_FLOW|scripts/search_sources.py",
     "paperclip|CORRELATED_NETWORK_EXECUTION_FLOW|skill.md",
     "paperclip|PIPELINE_TAINT_FLOW|skill.md",
     "pytorch-lightning|MDBLOCK_PYTHON_EVAL_EXEC|references/pytorch-lightning-distributed/distributed.md",
