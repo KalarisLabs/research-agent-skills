@@ -116,7 +116,19 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ github.ref_name }}
         run: |
-          gh release create "$TAG" dist/* --repo "$GITHUB_REPOSITORY" --title "Research Agent Skills $TAG" --generate-notes --verify-tag
+          # A maintainer may have prepared a draft release with hand-written notes. If so, attach the
+          # assets and publish that draft; otherwise create the release from RELEASE_NOTES/<tag>.md
+          # when it exists, or from generated notes.
+          draft_id=$(gh api "repos/$GITHUB_REPOSITORY/releases" --paginate \
+            --jq "map(select(.draft and .tag_name == \"$TAG\")) | .[0].id // empty")
+          if [ -n "$draft_id" ]; then
+            gh release upload "$TAG" dist/* --repo "$GITHUB_REPOSITORY" --clobber
+            gh release edit "$TAG" --repo "$GITHUB_REPOSITORY" --draft=false --latest
+          elif [ -f "RELEASE_NOTES/$TAG.md" ]; then
+            gh release create "$TAG" dist/* --repo "$GITHUB_REPOSITORY" --title "Research Agent Skills $TAG" --notes-file "RELEASE_NOTES/$TAG.md" --verify-tag
+          else
+            gh release create "$TAG" dist/* --repo "$GITHUB_REPOSITORY" --title "Research Agent Skills $TAG" --generate-notes --verify-tag
+          fi
 
   npm:
     name: Publish CLI to npm
