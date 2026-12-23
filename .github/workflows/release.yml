@@ -5,7 +5,8 @@ name: Release
 #   * GitHub build-provenance attestation (SLSA) for the tarball, also attached
 #     as <name>.intoto.jsonl so verifiers (and OpenSSF Scorecard) can find it
 #   * Sigstore keyless signature bundle for SHA256SUMS
-#   * npm package `research-agent-skills` with provenance (trusted publishing / OIDC)
+#   * npm package `research-agent-skills` with provenance (trusted publishing / OIDC),
+#     only when the repository variable NPM_PUBLISH_ENABLED is 'true' (off by default)
 
 on:
   push:
@@ -133,8 +134,10 @@ jobs:
   npm:
     name: Publish CLI to npm
     needs: build
+    # Off by default: the project does not publish to npm. Set the repository
+    # variable NPM_PUBLISH_ENABLED to 'true' to turn it back on.
     if: >-
-      !cancelled() && needs.build.result == 'success'
+      !cancelled() && needs.build.result == 'success' && vars.NPM_PUBLISH_ENABLED == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     environment: npm
