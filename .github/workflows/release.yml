@@ -124,7 +124,7 @@ jobs:
             --jq "map(select(.draft and .tag_name == \"$TAG\")) | .[0].id // empty")
           if [ -n "$draft_id" ]; then
             gh release upload "$TAG" dist/* --repo "$GITHUB_REPOSITORY" --clobber
-            gh release edit "$TAG" --repo "$GITHUB_REPOSITORY" --draft=false --latest
+            gh release edit "$TAG" --repo "$GITHUB_REPOSITORY" --draft=false
           elif [ -f "RELEASE_NOTES/$TAG.md" ]; then
             gh release create "$TAG" dist/* --repo "$GITHUB_REPOSITORY" --title "Research Agent Skills $TAG" --notes-file "RELEASE_NOTES/$TAG.md" --verify-tag
           else
