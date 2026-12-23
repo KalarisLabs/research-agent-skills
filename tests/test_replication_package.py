@@ -191,3 +191,26 @@ def test_timeout_also_stops_child_processes(tmp_path: Path):
 
     time.sleep(4)
     assert not marker.exists(), "child process survived the timeout"
+
+
+@pytest.mark.skipif(sys.platform == "win32", reason="needs symlinks")
+def test_absolute_internal_symlink_cannot_mutate_original_outputs(tmp_path: Path):
+    pkg = make_pkg(tmp_path)
+    original = pkg / "output" / "table1.csv"
+    before = original.read_bytes()
+    (pkg / "linked-output").symlink_to(pkg / "output", target_is_directory=True)
+    ref = tmp_path / "ref" / "linked-output"
+    ref.mkdir(parents=True)
+    (ref / "table1.csv").write_bytes(before)
+    r = run(str(pkg), "--run", f'"{sys.executable}" -c "pass"', "--expected-dir", str(tmp_path / "ref"), "--json", "-")
+    assert original.exists() and original.read_bytes() == before
+    assert r.returncode == 2 and "outside the package" in r.stderr
+
+
+@pytest.mark.skipif(sys.platform == "win32", reason="needs symlinks")
+def test_relative_internal_symlink_remains_usable_in_the_copy(tmp_path: Path):
+    pkg = make_pkg(tmp_path)
+    (pkg / "data" / "relative.csv").symlink_to("in.csv")
+    cmd = f'"{sys.executable}" -c "from pathlib import Path; assert Path(\'data/relative.csv\').read_text() == Path(\'data/in.csv\').read_text()"'
+    r = run(str(pkg), "--run", cmd, "--json", "-")
+    assert r.returncode == 0, r.stdout + r.stderr
