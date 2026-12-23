@@ -13,6 +13,8 @@ cli/dist/
 
 # Tooling caches
 .cache/
+.cloudflare/
+.wrangler/
 site/
 dist/
 reports/
