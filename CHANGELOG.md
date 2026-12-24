@@ -16,7 +16,7 @@ https://github.com/KalarisLabs/research-agent-skills/security/advisories.
 - A press kit (`docs/press.md`) with descriptions, images, checked numbers and their limits.
 
 ### Changed
-- New README banner, social card and docs image: a wordmark in the Kalaris Labs letter style with the Kalaris mark.
+- The README banner is now a transparent wordmark for light and dark themes. The social card and docs image match it.
 - Shorter README with a new headline. The full skill tables stay in `docs/skills/`, the charts moved to `benchmarks/README.md`, and five
   answers moved to `docs/faq.md`. The prompt for agents now lists skills first and installs only the chosen ones.
 - `LICENSE` holds only the MIT text so that GitHub can detect it. Third-party notices stay in `THIRD_PARTY_NOTICES.md`.

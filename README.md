@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="PUBLIC/research-agent-skills-banner.webp" alt="Research Agent Skills by Kalaris Labs. Make your agent your favorite co-scientist." width="100%" />
+<picture><source media="(prefers-color-scheme: dark)" srcset="PUBLIC/research-agent-skills-wordmark-dark.svg" /><img src="PUBLIC/research-agent-skills-wordmark-light.svg" alt="Research Agent Skills" width="560" /></picture>
 
 # Research Agent Skills: AI agent skills for scientific research
 
@@ -198,7 +198,7 @@ reviewed. The skills.sh tool collects anonymous install counts.
 Yes, under the MIT license. Some skills describe third-party software or include publisher templates with their own
 [licenses](THIRD_PARTY_NOTICES.md).
 
-More answers, including NIH grants, ethics applications and renamed skills: [full FAQ](docs/faq.md).
+More answers, including NIH grants, ethics applications and renamed skills: [full FAQ](https://docs.kalarislabs.com/research-agent-skills/faq).
 
 <details>
 <summary><b>In other languages: 简体中文, Español, Português, Deutsch, Français, 日本語, 한국어, हिन्दी</b></summary>

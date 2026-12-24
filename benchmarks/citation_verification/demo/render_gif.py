@@ -56,10 +56,10 @@ def fit(draw: ImageDraw.ImageDraw, text: str, face: ImageFont.FreeTypeFont, widt
 
 
 def reason(result: dict) -> str:
-    """Return the script's own first finding, without the machine detail in trailing brackets."""
+    """Return the script's own first finding, without the similarity score or notice DOI in brackets."""
     if not result["problems"]:
         return "DOI, title, year and first author match the record"
-    return re.sub(r"\s*\((?:similarity|notice DOI).*$", "", result["problems"][0])
+    return re.sub(r"\s*\((?:similarity [\d.]+|notice DOI .*, source [\w-]+)\)", "", result["problems"][0])
 
 
 def frame(entries: list[dict], results: list[dict], typed: int, done: int, checking: bool, end: bool) -> Image.Image:
@@ -100,7 +100,7 @@ def main(argv: list[str] | None = None) -> int:
     args = ap.parse_args(argv)
     entries = parse_bib((HERE / "refs.bib").read_text(encoding="utf-8"))
     results = json.loads((HERE / "report.json").read_text(encoding="utf-8"))
-    if [e["_key"] for e in entries] != [r["key"] for r in results]:
+    if [(e["_key"], e["title"], e["doi"]) for e in entries] != [(r["key"], r["title"], r["doi"]) for r in results]:
         print("error: report.json does not match refs.bib; rerun verify_citations.py", file=sys.stderr)
         return 2
 

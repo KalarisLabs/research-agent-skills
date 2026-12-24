@@ -11,7 +11,7 @@ Everything here may be quoted or reused with a link to the [repository](https://
 
 **One line**
 
-> Research Agent Skills: 250 free agent skills that help Claude Code, Codex, Cursor and other AI agents do scientific research, from catching fake citations to writing papers.
+> Research Agent Skills: 250 agent skills that help Claude Code, Codex, Cursor and other AI agents do scientific research, from catching fake citations to writing papers. Free and open source.
 
 **Short paragraph**
 
@@ -38,8 +38,7 @@ published research. None of that has been tested.
 
 - [Demo GIF, 1200 x 675](https://raw.githubusercontent.com/KalarisLabs/research-agent-skills/main/PUBLIC/citation-verification-demo.gif): the citation checker finds an invented DOI, a DOI for the wrong paper and a retracted paper. The results come from a real run, with the pacing edited.
 - [Social card, 1280 x 640](https://raw.githubusercontent.com/KalarisLabs/research-agent-skills/main/PUBLIC/social-preview.png)
-- [Banner](https://raw.githubusercontent.com/KalarisLabs/research-agent-skills/main/PUBLIC/research-agent-skills-banner.webp)
-- [Wordmark, SVG](https://raw.githubusercontent.com/KalarisLabs/research-agent-skills/main/PUBLIC/research-agent-skills-wordmark.svg)
+- Wordmark, transparent SVG: [for light backgrounds](https://raw.githubusercontent.com/KalarisLabs/research-agent-skills/main/PUBLIC/research-agent-skills-wordmark-light.svg), [for dark backgrounds](https://raw.githubusercontent.com/KalarisLabs/research-agent-skills/main/PUBLIC/research-agent-skills-wordmark-dark.svg)
 
 ## Links and contact
 
