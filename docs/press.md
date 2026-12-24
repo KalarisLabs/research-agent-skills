@@ -15,7 +15,7 @@ Everything here may be quoted or reused with a link to the [repository](https://
 
 **Short paragraph**
 
-> Research Agent Skills is a free, MIT-licensed library of 250 skills for AI agents. The skills cover literature reviews, citation checks, statistics, grant proposals and journal formatting. They use the open Agent Skills format, so they work in Claude Code, Codex, Cursor, Gemini CLI, GitHub Copilot, OpenCode, Windsurf and other compatible agents.
+> Research Agent Skills is a free, MIT-licensed library of 250 skills for AI agents. The skills cover literature reviews, citation checks, statistics, grant proposals and journal formatting. They use the open Agent Skills format, so they work in Claude Code, Codex, Cursor, Antigravity, GitHub Copilot, Kiro, OpenCode, Windsurf, Factory Droid and other compatible agents.
 
 **Install command**
 

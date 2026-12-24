@@ -9,7 +9,7 @@ description: Answers about using AI agent skills for academic research, includin
 
 Folders of instructions (`SKILL.md`), references and scripts that an AI agent loads when a task needs them.
 They follow the open [Agent Skills specification](https://agentskills.io) and work in Claude Code, Codex, Cursor,
-Gemini CLI, GitHub Copilot, OpenCode, Windsurf and Claude.ai.
+Antigravity, GitHub Copilot, Kiro, OpenCode, Windsurf, Factory Droid, Gemini CLI and Claude.ai.
 
 ### Can AI write my research paper?
 

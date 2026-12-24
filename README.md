@@ -1,14 +1,12 @@
 <div align="center">
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="PUBLIC/research-agent-skills-wordmark-dark.svg" /><img src="PUBLIC/research-agent-skills-wordmark-light.svg" alt="Research Agent Skills" width="560" /></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="PUBLIC/research-agent-skills-wordmark-dark.svg" /><img src="PUBLIC/research-agent-skills-wordmark-light.svg" alt="Research Agent Skills" width="640" /></picture>
 
-# Research Agent Skills: AI agent skills for scientific research
+# AI agent skills for scientific research
 
 **Research agent skills for all academic work, from catching fake citations to reviewing literature, writing research grants and papers, and making your agent your favorite researcher and co-scientist.**
 
-```bash
-npx skills add KalarisLabs/research-agent-skills
-```
+<br />
 
 [![Skills](https://img.shields.io/badge/skills-250-165d74)](#skill-catalog)
 [![License: MIT](https://img.shields.io/badge/license-MIT-165d74)](LICENSE)
@@ -16,29 +14,61 @@ npx skills add KalarisLabs/research-agent-skills
 [![GitHub stars](https://img.shields.io/github/stars/KalarisLabs/research-agent-skills?style=flat&logo=github&label=stars&color=165d74)](https://github.com/KalarisLabs/research-agent-skills)
 [![skills.sh installs](https://img.shields.io/endpoint?url=https%3A%2F%2Fskills.sh%2Fapi%2Fbadge%2Fkalarislabs%2Fresearch-agent-skills&label=skills.sh%20installs&color=165d74)](https://skills.sh/kalarislabs/research-agent-skills)
 
-[Browse skills](https://skills.kalarislabs.com) · [Install](#install) · [Demo](#demo-catching-a-fake-citation) · [Results](#measured-results) · [Docs](https://docs.kalarislabs.com/research-agent-skills) · [FAQ](#faq)
+[Browse skills](https://skills.kalarislabs.com) &nbsp;·&nbsp; [Install](#install) &nbsp;·&nbsp; [Demo](#demo-catching-a-fake-citation) &nbsp;·&nbsp; [Results](#measured-results) &nbsp;·&nbsp; [Docs](https://docs.kalarislabs.com/research-agent-skills) &nbsp;·&nbsp; [FAQ](#faq)
+
+<br />
+
+### Install in any agent harness
+
+```bash
+npx skills add KalarisLabs/research-agent-skills
+```
 
 <table>
 <tr>
-<td align="center" width="96"><img src="PUBLIC/harnesses/claude.svg" width="32" height="32" alt="Claude Code logo" /><br /><sub><b>Claude Code</b></sub></td>
-<td align="center" width="96"><picture><source media="(prefers-color-scheme: dark)" srcset="PUBLIC/harnesses/codex-dark.svg" /><img src="PUBLIC/harnesses/codex-light.svg" width="32" height="32" alt="OpenAI Codex logo" /></picture><br /><sub><b>Codex</b></sub></td>
-<td align="center" width="96"><picture><source media="(prefers-color-scheme: dark)" srcset="PUBLIC/harnesses/cursor-dark.svg" /><img src="PUBLIC/harnesses/cursor-light.svg" width="32" height="32" alt="Cursor logo" /></picture><br /><sub><b>Cursor</b></sub></td>
-<td align="center" width="96"><img src="PUBLIC/harnesses/gemini.svg" width="32" height="32" alt="Gemini CLI logo" /><br /><sub><b>Gemini CLI</b></sub></td>
-<td align="center" width="96"><picture><source media="(prefers-color-scheme: dark)" srcset="PUBLIC/harnesses/copilot-dark.svg" /><img src="PUBLIC/harnesses/copilot-light.svg" width="32" height="32" alt="GitHub Copilot logo" /></picture><br /><sub><b>GitHub Copilot</b></sub></td>
-<td align="center" width="96"><picture><source media="(prefers-color-scheme: dark)" srcset="PUBLIC/harnesses/opencode-dark.svg" /><img src="PUBLIC/harnesses/opencode-light.svg" width="32" height="32" alt="OpenCode logo" /></picture><br /><sub><b>OpenCode</b></sub></td>
-<td align="center" width="96"><picture><source media="(prefers-color-scheme: dark)" srcset="PUBLIC/harnesses/windsurf-dark.svg" /><img src="PUBLIC/harnesses/windsurf-light.svg" width="32" height="32" alt="Windsurf logo" /></picture><br /><sub><b>Windsurf</b></sub></td>
+<td align="center" width="150"><br /><img src="PUBLIC/harnesses/claude.svg" width="36" height="36" alt="Claude Code logo" /><br /><br /><b>Claude Code</b><br /><br /></td>
+<td align="center" width="150"><br /><picture><source media="(prefers-color-scheme: dark)" srcset="PUBLIC/harnesses/codex-dark.svg" /><img src="PUBLIC/harnesses/codex-light.svg" width="36" height="36" alt="Codex logo" /></picture><br /><br /><b>Codex</b><br /><br /></td>
+<td align="center" width="150"><br /><picture><source media="(prefers-color-scheme: dark)" srcset="PUBLIC/harnesses/cursor-dark.svg" /><img src="PUBLIC/harnesses/cursor-light.svg" width="36" height="36" alt="Cursor logo" /></picture><br /><br /><b>Cursor</b><br /><br /></td>
+<td align="center" width="150"><br /><picture><source media="(prefers-color-scheme: dark)" srcset="PUBLIC/harnesses/antigravity-dark.svg" /><img src="PUBLIC/harnesses/antigravity-light.svg" width="36" height="36" alt="Antigravity logo" /></picture><br /><br /><b>Antigravity</b><br /><br /></td>
+<td align="center" width="150"><br /><picture><source media="(prefers-color-scheme: dark)" srcset="PUBLIC/harnesses/copilot-dark.svg" /><img src="PUBLIC/harnesses/copilot-light.svg" width="36" height="36" alt="GitHub Copilot logo" /></picture><br /><br /><b>GitHub Copilot</b><br /><br /></td>
+</tr>
+<tr>
+<td align="center" width="150"><br /><img src="PUBLIC/harnesses/kiro.svg" width="36" height="36" alt="Kiro logo" /><br /><br /><b>Kiro</b><br /><br /></td>
+<td align="center" width="150"><br /><picture><source media="(prefers-color-scheme: dark)" srcset="PUBLIC/harnesses/opencode-dark.svg" /><img src="PUBLIC/harnesses/opencode-light.svg" width="36" height="36" alt="OpenCode logo" /></picture><br /><br /><b>OpenCode</b><br /><br /></td>
+<td align="center" width="150"><br /><picture><source media="(prefers-color-scheme: dark)" srcset="PUBLIC/harnesses/windsurf-dark.svg" /><img src="PUBLIC/harnesses/windsurf-light.svg" width="36" height="36" alt="Windsurf logo" /></picture><br /><br /><b>Windsurf</b><br /><br /></td>
+<td align="center" width="150"><br /><picture><source media="(prefers-color-scheme: dark)" srcset="PUBLIC/harnesses/factory-dark.svg" /><img src="PUBLIC/harnesses/factory-light.svg" width="36" height="36" alt="Factory Droid logo" /></picture><br /><br /><b>Factory Droid</b><br /><br /></td>
+<td align="center" width="150"><br /><a href="#install"><b>Any other<br />harness</b></a><br /><br /></td>
 </tr>
 </table>
 
-<sub>and any other agent that reads the open <a href="https://agentskills.io">Agent Skills</a> format</sub>
+<sub>Works with any agent that reads the open <a href="https://agentskills.io">Agent Skills</a> format.</sub>
 
 </div>
+
+<br />
 
 Research Agent Skills is a free, open-source library of **<!-- count -->250+<!-- /count --> agent skills** for academic and scientific
 research. Each skill is a folder with step-by-step instructions, reference notes and, where useful, small scripts. Your
 agent opens a skill only when your task needs it. You ask in plain language and do not need to write code.
 
 It is maintained by [Kalaris Labs](https://github.com/KalarisLabs) under the MIT license.
+
+<br />
+
+## Demo: catching a fake citation
+
+<img src="PUBLIC/citation-verification-demo.gif" width="100%" alt="Animated demo of the citation-verification skill checking four references: one is verified, one has a DOI that does not exist, one has a DOI that points to a different paper, and one has been retracted." />
+
+Four references go in, and one is safe to cite. The results come from a real run against live databases, with the pacing
+edited. See the [input and full report](benchmarks/citation_verification/demo/).
+
+```bash
+npx skills add KalarisLabs/research-agent-skills --skill citation-verification
+```
+
+Then ask your agent: *"Check every reference in refs.bib."*
+
+<br />
 
 ## What problems does it solve?
 
@@ -53,6 +83,8 @@ It is maintained by [Kalaris Labs](https://github.com/KalarisLabs) under the MIT
 
 It does not run your experiments, submit anything for you, or replace your judgement. You stay the author and are
 responsible for every claim.
+
+<br />
 
 ## What can I ask my AI agent to do?
 
@@ -71,6 +103,8 @@ responsible for every claim.
 Step-by-step guides: [research paper](docs/guides/write-a-research-paper.md) ·
 [thesis or dissertation](docs/guides/thesis-and-dissertation.md) · [systematic review](docs/guides/systematic-review.md)
 
+<br />
+
 ## Install
 
 You need [Node.js](https://nodejs.org) 18 or newer. No account is needed. Run this in your project folder, then pick your
@@ -84,7 +118,7 @@ npx skills add KalarisLabs/research-agent-skills
 |---|---|
 | See every skill first | `npx skills add KalarisLabs/research-agent-skills --list` |
 | Install one skill | `npx skills add KalarisLabs/research-agent-skills --skill citation-verification` |
-| Install for one agent | add `--agent claude-code`, `codex`, `cursor`, `gemini-cli`, `github-copilot`, `opencode` or `windsurf` |
+| Install for one agent | add `--agent` and its name: `claude-code`, `codex`, `cursor`, `antigravity`, `github-copilot`, `kiro-cli`, `opencode`, `windsurf`, `droid` |
 | Install for all my projects | add `--global` |
 | Update later | `npx skills update` |
 
@@ -123,6 +157,8 @@ some skill metadata differ between agents. This project has no npm package: `npx
 Full guide: [installation](docs/getting-started/installation.md). Upgrading from 1.x? Some skills were renamed or merged:
 see the [2.0 migration table](RELEASE_NOTES/v2.0.0.md#full-old-name-to-new-skill-table).
 
+<br />
+
 ## How does it avoid made-up citations and numbers?
 
 1. **Look it up.** Skills say which facts to check, such as a DOI, a page limit or a deadline, and where to check them.
@@ -133,6 +169,8 @@ see the [2.0 migration table](RELEASE_NOTES/v2.0.0.md#full-old-name-to-new-skill
 These rules come from the [skill standard](docs/maintainers/skill-standard.md). The 47 skills new in 2.0 and ten rewritten
 ones follow it, and older skills are being updated. A script can confirm that a paper exists and matches its record. It
 cannot tell whether the paper supports your sentence, so read the sources that matter.
+
+<br />
 
 ## Skill catalog
 
@@ -148,10 +186,17 @@ Search every skill at **[skills.kalarislabs.com](https://skills.kalarislabs.com)
 | AI and machine learning research | [`ml-paper-writing`](skills/ml-paper-writing/SKILL.md), [`pytorch-fsdp2`](skills/pytorch-fsdp2/SKILL.md), [`evaluating-llms-harness`](skills/evaluating-llms-harness/SKILL.md) | [ML training](catalog/lists/ml-training.txt) |
 | Mathematics | [`lean4-formalization`](skills/lean4-formalization/SKILL.md), [`sympy`](skills/sympy/SKILL.md) | [Mathematics and formal methods](catalog/lists/mathematics-and-formal-methods.txt) |
 
-**All categories:** [research writing](docs/skills/index.md#research-writing) · [journal formats](docs/skills/index.md#journal-formats) · [literature review](docs/skills/index.md#literature-review) · [ideation and design](docs/skills/index.md#ideation-and-design) · [data science and ml](docs/skills/index.md#data-science-and-ml) · [visualization and presentation](docs/skills/index.md#visualization-and-presentation) · [knowledge and rag](docs/skills/index.md#knowledge-and-rag) · [scientific databases](docs/skills/index.md#scientific-databases) · [life sciences](docs/skills/index.md#life-sciences) · [chemistry and drug discovery](docs/skills/index.md#chemistry-and-drug-discovery) · [clinical and health](docs/skills/index.md#clinical-and-health) · [physical sciences](docs/skills/index.md#physical-sciences) · [mathematics and formal methods](docs/skills/index.md#mathematics-and-formal-methods) · [reproducibility and research software](docs/skills/index.md#reproducibility-and-research-software) · [lab automation](docs/skills/index.md#lab-automation) · [research automation](docs/skills/index.md#research-automation) · [ml training](docs/skills/index.md#ml-training) · [ml evaluation and safety](docs/skills/index.md#ml-evaluation-and-safety) · [ml inference and ops](docs/skills/index.md#ml-inference-and-ops) · [llm applications](docs/skills/index.md#llm-applications) · [multimodal and emerging](docs/skills/index.md#multimodal-and-emerging)
+<details>
+<summary><b>All 21 categories</b></summary>
+
+[research writing](docs/skills/index.md#research-writing) · [journal formats](docs/skills/index.md#journal-formats) · [literature review](docs/skills/index.md#literature-review) · [ideation and design](docs/skills/index.md#ideation-and-design) · [data science and ml](docs/skills/index.md#data-science-and-ml) · [visualization and presentation](docs/skills/index.md#visualization-and-presentation) · [knowledge and rag](docs/skills/index.md#knowledge-and-rag) · [scientific databases](docs/skills/index.md#scientific-databases) · [life sciences](docs/skills/index.md#life-sciences) · [chemistry and drug discovery](docs/skills/index.md#chemistry-and-drug-discovery) · [clinical and health](docs/skills/index.md#clinical-and-health) · [physical sciences](docs/skills/index.md#physical-sciences) · [mathematics and formal methods](docs/skills/index.md#mathematics-and-formal-methods) · [reproducibility and research software](docs/skills/index.md#reproducibility-and-research-software) · [lab automation](docs/skills/index.md#lab-automation) · [research automation](docs/skills/index.md#research-automation) · [ml training](docs/skills/index.md#ml-training) · [ml evaluation and safety](docs/skills/index.md#ml-evaluation-and-safety) · [ml inference and ops](docs/skills/index.md#ml-inference-and-ops) · [llm applications](docs/skills/index.md#llm-applications) · [multimodal and emerging](docs/skills/index.md#multimodal-and-emerging)
+
+</details>
 
 **Journals and venues:** Nature Portfolio, Science, Cell Press, PLOS, IEEE, ACM, Elsevier, Springer LNCS, APA 7, arXiv,
 NeurIPS, ICML, ICLR, ACL and AAAI.
+
+<br />
 
 ## Measured results
 
@@ -169,6 +214,8 @@ The 47 new skills have no task-outcome results yet, and no study with real resea
 [a whole-brain fruit fly simulation](https://github.com/KalarisLabs/fly-brain-resuscitation) from preregistered hypotheses
 to a 30-page preprint. The citation checks caught 2 DOIs that pointed to the wrong papers. It is one case by the team that
 wrote the skills, not a controlled test. [Read the case study](docs/guides/case-study-fly-brain.md).
+
+<br />
 
 ## FAQ
 
@@ -218,11 +265,15 @@ The skills are written in English. Your agent can answer in your own language.
 
 </details>
 
+<br />
+
 ## Security
 
 Skills are instructions and code that run with your agent's permissions, so review them before use. Every pull request
 runs a prompt-injection linter, the Cisco AI Defense skill scanner, CodeQL, Semgrep, Bandit and secret scanning. Releases
 are checksummed and signed. Report a vulnerability through [SECURITY.md](SECURITY.md).
+
+<br />
 
 ## Documentation and contributing
 
@@ -232,6 +283,20 @@ are checksummed and signed. Report a vulnerability through [SECURITY.md](SECURIT
 - **Contribute a skill for your field:** start with [CONTRIBUTING.md](CONTRIBUTING.md). For help, see [SUPPORT.md](SUPPORT.md).
 
 Documentation hosting is sponsored by [Mintlify](https://mintlify.com).
+
+<br />
+
+## Star history
+
+If this saves you time, please star the repository so other researchers can find it.
+
+<div align="center">
+
+<a href="https://star-history.com/#KalarisLabs/research-agent-skills&Date"><picture><source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=KalarisLabs/research-agent-skills&type=Date&theme=dark" /><img src="https://api.star-history.com/svg?repos=KalarisLabs/research-agent-skills&type=Date" alt="Star history chart: GitHub stars of KalarisLabs/research-agent-skills over time" width="85%" /></picture></a>
+
+</div>
+
+<br />
 
 ## Cite this project
 
@@ -246,24 +311,20 @@ Documentation hosting is sponsored by [Mintlify](https://mintlify.com).
 }
 ```
 
+<br />
+
 ## License
 
 [MIT](LICENSE), copyright 2026 Kalaris Labs. Some skills are adapted from third-party MIT-licensed projects, credited in
 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
-## Demo: catching a fake citation
+<br />
+<br />
 
-<img src="PUBLIC/citation-verification-demo.gif" width="100%" alt="Animated demo of the citation-verification skill checking four references: one is verified, one has a DOI that does not exist, one has a DOI that points to a different paper, and one has been retracted." />
+<div align="center">
 
-Four references go in, and one is safe to cite. The results come from a real run against live databases, with the pacing
-edited. See the [input and full report](benchmarks/citation_verification/demo/).
+<a href="https://kalarislabs.com"><picture><source media="(prefers-color-scheme: dark)" srcset="PUBLIC/kalaris-labs-wordmark-dark.png" /><img src="PUBLIC/kalaris-labs-wordmark-light.png" alt="Kalaris Labs" width="260" /></picture></a>
 
-```bash
-npx skills add KalarisLabs/research-agent-skills --skill citation-verification
-```
+<sub>Created and maintained by <a href="https://kalarislabs.com/team/sayan-chowdhury">Sayan Chowdhury</a> at Kalaris Labs</sub>
 
-Then ask your agent: *"Check every reference in refs.bib."*
-
-If this saves you time, please star the repository so other researchers can find it.
-
-<sub>Created and maintained by [Sayan Chowdhury](https://kalarislabs.com/team/sayan-chowdhury) at [Kalaris Labs](https://kalarislabs.com).</sub>
+</div>

@@ -17,6 +17,7 @@ https://github.com/KalarisLabs/research-agent-skills/security/advisories.
 
 ### Changed
 - The README banner is now a transparent wordmark for light and dark themes. The social card and docs image match it.
+- README layout: more spacing, the demo near the top, a larger agent list (Antigravity, Kiro and Factory Droid added), the star history chart and the Kalaris Labs wordmark at the end.
 - Shorter README with a new headline. The full skill tables stay in `docs/skills/`, the charts moved to `benchmarks/README.md`, and five
   answers moved to `docs/faq.md`. The prompt for agents now lists skills first and installs only the chosen ones.
 - `LICENSE` holds only the MIT text so that GitHub can detect it. Third-party notices stay in `THIRD_PARTY_NOTICES.md`.
