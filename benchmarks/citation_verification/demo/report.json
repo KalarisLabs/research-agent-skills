@@ -1,0 +1,42 @@
+[
+  {
+    "key": "lecun2015",
+    "doi": "10.1038/nature14539",
+    "title": "Deep learning",
+    "status": "verified",
+    "problems": [],
+    "suggestion": null
+  },
+  {
+    "key": "okafor2024",
+    "doi": "10.1038/s42256-024-99999-9",
+    "title": "A unified thermodynamic theory of transformer overfitting in low-resource glaciology",
+    "status": "doi-not-found",
+    "problems": [
+      "DOI 10.1038/s42256-024-99999-9 does not resolve in Crossref, DataCite or OpenAlex"
+    ],
+    "suggestion": null
+  },
+  {
+    "key": "jumper2021",
+    "doi": "10.1038/nature14539",
+    "title": "Highly accurate protein structure prediction with AlphaFold",
+    "status": "mismatch",
+    "problems": [
+      "DOI points to a different work: 'Deep learning' (similarity 0.14)",
+      "year 2021 but record says 2015",
+      "first author 'jumper' but record says 'lecun'"
+    ],
+    "suggestion": null
+  },
+  {
+    "key": "wakefield1998",
+    "doi": "10.1016/S0140-6736(97)11096-0",
+    "title": "Ileal-lymphoid-nodular hyperplasia, non-specific colitis, and pervasive developmental disorder in children",
+    "status": "retracted",
+    "problems": [
+      "RETRACTED: record carries a retraction notice (notice DOI 10.1016/s0140-6736(10)60175-4, source retraction-watch); do not cite as support"
+    ],
+    "suggestion": null
+  }
+]

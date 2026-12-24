@@ -10,6 +10,19 @@ https://github.com/KalarisLabs/research-agent-skills/security/advisories.
 
 ## [Unreleased]
 
+### Added
+- A demo GIF of `citation-verification` in the README, rendered from a committed report by
+  `benchmarks/citation_verification/demo/render_gif.py`.
+- A press kit (`docs/press.md`) with descriptions, images, checked numbers and their limits.
+
+### Changed
+- Shorter README. The full skill tables stay in `docs/skills/`, the charts moved to `benchmarks/README.md`, and five
+  answers moved to `docs/faq.md`. The prompt for agents now lists skills first and installs only the chosen ones.
+- `LICENSE` holds only the MIT text so that GitHub can detect it. Third-party notices stay in `THIRD_PARTY_NOTICES.md`.
+
+### Fixed
+- The README reported an older citation benchmark (18 references). It now matches the committed 21-reference result.
+
 ## [2.0.0] - 2026-12-22
 
 Major release: the library goes from 283 to 250 skills. 80 skills were renamed, folded into a successor or removed, so

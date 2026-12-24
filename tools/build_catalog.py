@@ -10,7 +10,7 @@ Outputs (all committed except docs pages):
     skills.sh.json                    skills.sh repository page groupings
     skills/research-agent-skills/references/catalog.md  bundled offline skill index
     THIRD_PARTY_NOTICES.md            upstream copyright + license notices for imported skills
-    README.md                         skill catalog tables between <!-- catalog:start/end --> markers
+    README.md                         skill count (and catalog tables, if <!-- catalog:start/end --> markers exist)
     docs/skills/*.md                  (with --docs) one page per skill for the documentation site
 
 Usage:

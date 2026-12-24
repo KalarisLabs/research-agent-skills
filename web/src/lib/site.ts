@@ -10,7 +10,7 @@ export const skillInstall = (name: string) => `${INSTALL} --skill ${name}`;
 export const uvxInstall = (name: string) => `uvx research-agent-skills install ${name}`;
 
 export const AGENT_PROMPT =
-  'Use the skills in "https://github.com/kalarislabs/research-agent-skills" that are relevant to the current task. Run `npx skills add "https://github.com/kalarislabs/research-agent-skills"` and select the relevant skills, then follow their instructions.';
+  "Set up research skills from https://github.com/KalarisLabs/research-agent-skills for my current task.\n1. Run: npx skills add KalarisLabs/research-agent-skills --list\n2. Pick only the skills that fit the task and tell me which ones you chose.\n3. Run: npx skills add KalarisLabs/research-agent-skills --skill <skill-names> --yes\n4. Read each installed SKILL.md and follow it.\nIf you cannot run commands, read https://raw.githubusercontent.com/KalarisLabs/research-agent-skills/main/llms.txt and open the SKILL.md you need.";
 
 /** Agent harnesses the skills install into. `mono` marks draw in currentColor and invert in dark mode. */
 export const AGENTS = [

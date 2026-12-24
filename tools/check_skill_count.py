@@ -31,6 +31,7 @@ FILES = [
     "docs/getting-started/quickstart.md",
     "docs/getting-started/index.md",
     "docs/guides/by-field.md",
+    "docs/press.md",
     "benchmarks/README.md",
     "benchmarks/security_eval/run.py",
     "tools/generate_benchmark_graphics.py",
