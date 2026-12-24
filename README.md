@@ -1,10 +1,10 @@
 <div align="center">
 
-<img src="PUBLIC/research-agent-skills-banner.webp" alt="Research Agent Skills: open-source agent skills for scientific research by Kalaris Labs" width="100%" />
+<img src="PUBLIC/research-agent-skills-banner.webp" alt="Research Agent Skills by Kalaris Labs. Make your agent your favorite co-scientist." width="100%" />
 
 # Research Agent Skills: AI agent skills for scientific research
 
-**Catch fake citations, review the literature, analyze data, and write papers and grants with the AI agent you already use.**
+**Research agent skills for all academic work, from catching fake citations to reviewing literature, writing research grants and papers, and making your agent your favorite researcher and co-scientist.**
 
 ```bash
 npx skills add KalarisLabs/research-agent-skills
