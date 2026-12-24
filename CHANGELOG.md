@@ -16,7 +16,7 @@ https://github.com/KalarisLabs/research-agent-skills/security/advisories.
 - A press kit (`docs/press.md`) with descriptions, images, checked numbers and their limits.
 
 ### Changed
-- The README banner is now a transparent wordmark for light and dark themes. The social card and docs image match it.
+- The README banner is now a transparent wordmark for light and dark themes. The docs image matches it, and `PUBLIC/social-preview.png` is removed.
 - README layout: more spacing, the demo near the top, a larger agent list (Antigravity, Kiro and Factory Droid added), the star history chart and the Kalaris Labs wordmark at the end.
 - Shorter README with a new headline. The full skill tables stay in `docs/skills/`, the charts moved to `benchmarks/README.md`, and five
   answers moved to `docs/faq.md`. The prompt for agents now lists skills first and installs only the chosen ones.

@@ -37,7 +37,6 @@ published research. None of that has been tested.
 ## Images
 
 - [Demo GIF, 1200 x 675](https://raw.githubusercontent.com/KalarisLabs/research-agent-skills/main/PUBLIC/citation-verification-demo.gif): the citation checker finds an invented DOI, a DOI for the wrong paper and a retracted paper. The results come from a real run, with the pacing edited.
-- [Social card, 1280 x 640](https://raw.githubusercontent.com/KalarisLabs/research-agent-skills/main/PUBLIC/social-preview.png)
 - Wordmark, transparent SVG: [for light backgrounds](https://raw.githubusercontent.com/KalarisLabs/research-agent-skills/main/PUBLIC/research-agent-skills-wordmark-light.svg), [for dark backgrounds](https://raw.githubusercontent.com/KalarisLabs/research-agent-skills/main/PUBLIC/research-agent-skills-wordmark-dark.svg)
 
 ## Links and contact
