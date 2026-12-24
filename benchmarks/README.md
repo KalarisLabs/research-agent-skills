@@ -16,6 +16,33 @@ skills whose correctness can be checked mechanically.
 Results are committed in [`results/`](https://github.com/KalarisLabs/research-agent-skills/blob/main/benchmarks/results). Model-based numbers are **pilots**: small samples and a
 small model, so treat them as indicative. Rerun with larger models and samples before quoting them.
 
+### Charts
+
+Drawn from the committed results. CI fails if a chart drifts from its data.
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/KalarisLabs/research-agent-skills/main/PUBLIC/benchmarks/task-outcomes-dark.svg" /><img src="https://raw.githubusercontent.com/KalarisLabs/research-agent-skills/main/PUBLIC/benchmarks/task-outcomes-light.svg" alt="Dumbbell chart: judge score per task with and without the skill. The skill wins 21 of 23 tasks, mean 7.4 versus 4.3." width="100%" /></picture>
+
+<table>
+<tr>
+<td width="50%"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/KalarisLabs/research-agent-skills/main/PUBLIC/benchmarks/slop-dark.svg" /><img src="https://raw.githubusercontent.com/KalarisLabs/research-agent-skills/main/PUBLIC/benchmarks/slop-light.svg" alt="Bar chart: mean slop index 0.8 with the unslop skill, 5.0 without it, 2.9 for human abstracts. 83 percent lower with the skill." width="100%" /></picture></td>
+<td width="50%"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/KalarisLabs/research-agent-skills/main/PUBLIC/benchmarks/citations-dark.svg" /><img src="https://raw.githubusercontent.com/KalarisLabs/research-agent-skills/main/PUBLIC/benchmarks/citations-light.svg" alt="Bar chart: citation-verification results by reference type." width="100%" /></picture></td>
+</tr>
+<tr>
+<td width="50%"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/KalarisLabs/research-agent-skills/main/PUBLIC/benchmarks/routing-dark.svg" /><img src="https://raw.githubusercontent.com/KalarisLabs/research-agent-skills/main/PUBLIC/benchmarks/routing-light.svg" alt="Grouped bars: on a random sample of 99 prompts an LLM router picks the right skill in its top 3 for 96 percent with no false triggers, versus 77 percent and 4 percent false triggers for keyword routing." width="100%" /></picture></td>
+<td width="50%"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/KalarisLabs/research-agent-skills/main/PUBLIC/benchmarks/quality-dark.svg" /><img src="https://raw.githubusercontent.com/KalarisLabs/research-agent-skills/main/PUBLIC/benchmarks/quality-light.svg" alt="Histogram of static quality scores on rubric v2: 57 of 250 skills reach 80, mean 47.2." width="100%" /></picture></td>
+</tr>
+</table>
+
+### Not measured yet
+
+- The 47 new skills have **not** been tested on the cross-model task-eval matrix, which compares a weak model with and
+  without a skill against a stronger model. The tool exists ([`benchmarks/task_evals/matrix.py`](https://github.com/KalarisLabs/research-agent-skills/blob/main/benchmarks/task_evals/matrix.py)),
+  but no full cross-model run has been done. Their quality scores and routing are checked. Their task outcomes are not.
+- Task-outcome results come from one small model and cover 26 original skills only.
+- No study with real researchers has been done.
+- The R, CmdStan, Lean and WhisperX code paths have not been run locally.
+- Some facts inside skills are marked `[UNVERIFIED]` because no primary source could be checked. Treat them as leads.
+
 ### 1. Static quality rubric
 
 Rubric v2 (docs/maintainers/skill-standard.md; the v1 numbers of earlier releases are not comparable).

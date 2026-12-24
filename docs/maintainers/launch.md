@@ -5,7 +5,7 @@ and can get the repository delisted. Usefulness, visibility in academic channels
 
 ## Repository settings (GitHub → About)
 
-- **Description:** `AI agent skills for academic writing & scientific research: papers, theses, systematic reviews (PRISMA), journal formatting, citation verification, no AI slop. Claude Code, Codex, Cursor, Gemini CLI.`
+- **Description:** `250 AI agent skills for scientific research: catch fake citations, run literature reviews, analyze data, and write papers and grants. Works with Claude Code, Codex, Cursor, Gemini CLI, Copilot and any Agent Skills agent.`
 - **Website:** https://docs.kalarislabs.com/research-agent-skills (live Mintlify project page).
 - **Topics (max 20):** `agent-skills` `claude-code` `codex` `ai-agents` `academic-writing` `scientific-writing` `research-paper` `thesis` `literature-review` `systematic-review` `prisma` `citation` `latex` `zotero` `peer-review` `bioinformatics` `open-science` `research-tools` `llm` `claude-skills`
 - Social preview image (1280×640): upload `PUBLIC/social-preview.png` in **Settings → General → Social preview**.

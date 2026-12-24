@@ -79,7 +79,7 @@ uv sync
 uv run tools/validate.py skills/my-skill
 uv run tools/lint_injection.py skills/my-skill
 uv run tools/skill_scorecard.py skills/my-skill  # previews your PR scorecard locally
-uv run tools/build_catalog.py          # regenerates marketplace, catalog, README tables, llms.txt
+uv run tools/build_catalog.py          # regenerates marketplace, catalog, README skill counts, llms.txt
 uv run python -m pytest -q
 ```
 
