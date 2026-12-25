@@ -19,7 +19,8 @@ pip install research-agent-skills
 research-agent-skills --help
 ```
 
-Skill names from 1.x still work. The installer uses the successor and prints a notice.
+Skills that were renamed or merged in 2.0 still install under their old names: the installer uses the successor and prints a
+notice. Seven skills were removed without a successor, and installing one of them shows the reason.
 
 ## Links
 
