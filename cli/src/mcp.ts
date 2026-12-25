@@ -28,7 +28,7 @@ interface JsonRpcResponse {
 export const TOOLS = [
   {
     name: "search_skills",
-    description: "Search 280+ scientific research agent skills by keywords, domains, or categories.",
+    description: "Search 250 scientific research agent skills by keywords, domains, or categories.",
     inputSchema: {
       type: "object",
       properties: {

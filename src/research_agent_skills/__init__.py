@@ -1,6 +1,6 @@
 """Research Agent Skills Python Package & CLI.
 
-280+ open-source skills that turn Claude Code, Codex, Cursor, Gemini CLI,
+250 open-source skills that turn Claude Code, Codex, Cursor, Gemini CLI,
 Antigravity, and GitHub Copilot into careful research assistants.
 """
 
