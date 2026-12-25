@@ -10,22 +10,7 @@ https://github.com/KalarisLabs/research-agent-skills/security/advisories.
 
 ## [Unreleased]
 
-### Added
-- A demo GIF of `citation-verification` in the README, rendered from a committed report by
-  `benchmarks/citation_verification/demo/render_gif.py`.
-- A press kit (`docs/press.md`) with descriptions, images, checked numbers and their limits.
-
-### Changed
-- The README banner is now a transparent wordmark for light and dark themes. The docs image matches it, and `PUBLIC/social-preview.png` is removed.
-- README layout: more spacing, the demo near the top, a larger agent list (Antigravity, Kiro and Factory Droid added), the star history chart and the Kalaris Labs wordmark at the end.
-- Shorter README with a new headline. The full skill tables stay in `docs/skills/`, the charts moved to `benchmarks/README.md`, and five
-  answers moved to `docs/faq.md`. The prompt for agents now lists skills first and installs only the chosen ones.
-- `LICENSE` holds only the MIT text so that GitHub can detect it. Third-party notices stay in `THIRD_PARTY_NOTICES.md`.
-
-### Fixed
-- The README reported an older citation benchmark (18 references). It now matches the committed 21-reference result.
-
-## [2.0.0] - 2026-12-22
+## [2.0.0] - 2026-12-25
 
 Major release: the library goes from 283 to 250 skills. 80 skills were renamed, folded into a successor or removed, so
 installing or referencing an old name can behave differently. See **Breaking changes / migration**.
@@ -44,11 +29,19 @@ Detailed notes: [RELEASE_NOTES/v2.0.0.md](RELEASE_NOTES/v2.0.0.md).
 - Two categories: `mathematics-and-formal-methods` and `reproducibility-and-research-software`.
 - Skill standard v2 (`docs/maintainers/skill-standard.md`), `references/facts.yaml` for time-sensitive facts, and the checks `tools/check_volatile_facts.py` (weekly source check), `tools/staleness_scan.py` (report only) and `tools/claim_audit.py`.
 - Task-eval matrix (`benchmarks/task_evals/matrix.py`) to compare a weak model with and without skills against a stronger model. It is not run in CI.
+- A demo GIF of `citation-verification` in the README, rendered from a committed report by
+  `benchmarks/citation_verification/demo/render_gif.py`.
+- A press kit (`docs/press.md`) with descriptions, images, checked numbers and their limits.
 
 ### Changed
 - Consolidated the library: 73 skills were folded into 32 successors (13 existing skills and the 19 router skills above). Folded content is kept as `references/<former-skill>.md`, and scripts under `scripts/<former-skill>/`. Old install names resolve through `third_party/aliases.yaml`.
 - Rewrote ten skills to the v2 standard: abstract-and-title, arxiv-submission, literature-review, ml-paper-writing, paper-corpus-rag, rebuttal-and-response-to-reviewers, reference-manager-interop, research-grants, scientific-writing, systems-paper-writing. Extended citation-verification with a verification section, an output contract and `facts.yaml`.
 - Static quality now uses rubric v2 with a ratchet baseline (`tools/quality_baseline.json`): no skill may score below its entry, and new skills must reach 80. Results and the README chart were regenerated (mean 47.2 over 250 skills). The older 95.x figures used rubric v1 and are not comparable.
+- The README banner is now a transparent wordmark for light and dark themes. The docs image matches it, and `PUBLIC/social-preview.png` is removed.
+- README layout: more spacing, the demo near the top, a larger agent list (Antigravity, Kiro and Factory Droid added), the star history chart and the Kalaris Labs wordmark at the end.
+- Shorter README with a new headline. The full skill tables stay in `docs/skills/`, the charts moved to `benchmarks/README.md`, and five
+  answers moved to `docs/faq.md`. The prompt for agents now lists skills first and installs only the chosen ones.
+- `LICENSE` holds only the MIT text so that GitHub can detect it. Third-party notices stay in `THIRD_PARTY_NOTICES.md`.
 
 ### Removed
 - 7 skills were removed without a successor: market-research-reports, dhdna-profiler, autogpt-agents, pi-agent, paperzilla, vaex, audiocraft-audio-generation (reasons in the table below).
@@ -165,6 +158,9 @@ Detailed notes: [RELEASE_NOTES/v2.0.0.md](RELEASE_NOTES/v2.0.0.md).
 - Some facts inside skills are marked [UNVERIFIED] where no primary source could be checked; treat them as leads, not facts.
 - The R, CmdStan, Lean and WhisperX code paths have not been run locally. Their scripts are tested only as far as the available tooling allows.
 - Most of the 203 older skills are below the new quality bar of 80 (193 on the current scoring).
+
+### Fixed
+- The README reported an older citation benchmark (18 references). It now matches the committed 21-reference result.
 
 ## [1.2.0] - 2026-11-16
 

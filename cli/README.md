@@ -4,7 +4,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://github.com/KalarisLabs/research-agent-skills/blob/main/LICENSE)
 
 One-command installer for **[Research Agent Skills](https://github.com/KalarisLabs/research-agent-skills)**:
-280+ agent skills for academia, scientific research, research paper writing, journal formatting and literature review,
+250 agent skills for academia, scientific research, research paper writing, journal formatting and literature review,
 with auto-detection and zero-configuration support for Claude Science, Open Science, T3 Code, Google Antigravity, Claude Code, Cursor, Codex, OpenHands, Aider, Goose, Windsurf and 10+ more harnesses.
 
 > **Not published to npm.** Install the skills with skills.sh instead:
