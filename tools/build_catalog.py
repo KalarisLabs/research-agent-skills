@@ -12,6 +12,7 @@ Outputs (all committed except docs pages):
     web/public/_redirects             website redirects from former skill pages
     skills/research-agent-skills/references/catalog.md  bundled offline skill index
     THIRD_PARTY_NOTICES.md            upstream copyright + license notices for imported skills
+    skills/THIRD_PARTY_NOTICES.md, skills/LICENSE  copies that ship with marketplace bundles
     README.md                         skill count (and catalog tables, if <!-- catalog:start/end --> markers exist)
     docs/skills/*.md                  (with --docs) one page per skill for the documentation site
 
@@ -742,6 +743,9 @@ def main(argv: list[str] | None = None) -> int:
         ROOT / "web" / "public" / "_redirects": build_web_redirects(index),
         ROOT / "skills" / "research-agent-skills" / "references" / "catalog.md": build_collection_reference(index),
         ROOT / "THIRD_PARTY_NOTICES.md": build_notices(manifest),
+        # Claude Code installs only skills/ for a marketplace bundle, so the license texts must travel with it.
+        ROOT / "skills" / "THIRD_PARTY_NOTICES.md": build_notices(manifest),
+        ROOT / "skills" / "LICENSE": (ROOT / "LICENSE").read_text(encoding="utf-8"),
         ROOT / "llms.txt": build_llms_txt(index),
         ROOT / "docs" / "llms.txt": build_llms_txt(index),
         ROOT / "llms-full.txt": build_llms_full_txt(index),
