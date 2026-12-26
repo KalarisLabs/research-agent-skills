@@ -2,6 +2,7 @@
 
 Outputs (all committed except docs pages):
     .claude-plugin/marketplace.json   Claude Code plugin marketplace (one plugin per category + bundles)
+    .claude-plugin/plugin.json        Claude Code manifest for the full collection (required by the plugin directory)
     plugin.json                       Agent Plugins 1.0 manifest (Codex, Cursor, Copilot, gh skill)
     .codex-plugin/plugin.json         Codex plugin manifest (read by the awesome-codex-plugins catalog and Codex)
     catalog/skills.json               machine-readable index used by the CLI and docs
@@ -267,11 +268,15 @@ def _top_tags(names: list[str], index: dict, limit: int = 8) -> list[str]:
 
 
 def _plugin_entry(name: str, description: str, skill_names: list[str], index: dict) -> dict:
-    """Handle plugin entry."""
+    """Build one marketplace bundle.
+
+    The source is `./skills`, not `./`: a bundle that shares a folder with .claude-plugin/plugin.json either fails to
+    load (`strict: false`) or gains all skills (`strict: true`).
+    """
     return {"name": name, "description": description, "version": VERSION,
             "author": {"name": BRAND, "url": REPO_URL}, "homepage": DOCS_URL, "repository": REPO_URL,
             "license": "MIT", "category": "research", "keywords": _top_tags(skill_names, index),
-            "source": "./", "strict": False, "skills": [f"./skills/{n}" for n in skill_names]}
+            "source": "./skills", "strict": False, "skills": [f"./{n}" for n in skill_names]}
 
 
 def build_marketplace(index: dict) -> dict:
@@ -309,6 +314,17 @@ def build_plugin_manifest(index: dict) -> dict:
         "license": "MIT",
         "keywords": KEYWORDS,
     }
+
+
+def build_claude_manifest(index: dict) -> dict:
+    """Build the Claude Code manifest, which the plugin directory requires at .claude-plugin/plugin.json.
+
+    It lists no skills because Claude Code finds the `skills/` folder by default.
+    """
+    manifest = build_plugin_manifest(index)
+    manifest.pop(SCHEMA_KEY)
+    manifest["displayName"] = PROJECT_NAME
+    return manifest
 
 
 def build_codex_manifest(index: dict) -> dict:
@@ -714,6 +730,7 @@ def main(argv: list[str] | None = None) -> int:
 
     outputs: dict[Path, str] = {
         ROOT / ".claude-plugin" / "marketplace.json": _json(build_marketplace(index)),
+        ROOT / ".claude-plugin" / "plugin.json": _json(build_claude_manifest(index)),
         ROOT / "plugin.json": _json(build_plugin_manifest(index)),
         ROOT / ".codex-plugin" / "plugin.json": _json(build_codex_manifest(index)),
         ROOT / "catalog" / SKILLS_JSON: _json(index),

@@ -20,8 +20,20 @@ def test_marketplace_covers_every_skill_once_per_category():
     listed = [s.split("/")[-1] for p in category_plugins for s in p["skills"]]
     assert sorted(listed) == sorted(names)
     for p in market["plugins"]:
-        assert p["source"] == "./" and p["strict"] is False
-        assert all(s.startswith("./skills/") and ".." not in s for s in p["skills"])
+        # Not "./": Claude Code rejects a strict: false bundle that shares its folder with .claude-plugin/plugin.json.
+        assert p["source"] == "./skills" and p["strict"] is False
+        assert not (ROOT / p["source"] / ".claude-plugin").exists()
+        assert all(s.startswith("./") and (ROOT / p["source"] / s / "SKILL.md").is_file() for s in p["skills"])
+
+
+def test_claude_manifest_covers_the_whole_collection():
+    """Anthropic's plugin directory reads .claude-plugin/plugin.json from the submitted folder."""
+    manifest = json.loads((ROOT / ".claude-plugin" / "plugin.json").read_text(encoding="utf-8"))
+    for field in ("name", "displayName", "version", "description", "author", "license"):
+        assert manifest[field]
+    assert manifest["version"] == (ROOT / "VERSION").read_text(encoding="utf-8").strip()
+    # Claude Code finds skills/ by default, so listing components here would only duplicate them.
+    assert not {"skills", "commands", "agents", "hooks", "mcpServers"} & manifest.keys()
 
 
 def test_release_metadata_versions_match():
