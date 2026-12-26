@@ -31,3 +31,18 @@ def test_classify():
     assert audit.classify(ref, retracted, True) == ["retracted"]
     corrected = {"title": ["Deep learning for proteins"], "updated-by": [{"type": "correction", "DOI": "10.1/c"}]}
     assert audit.classify(ref, corrected, True) == []
+    withdrawn = {"title": ["Deep learning for proteins"], "updated-by": [{"type": "withdrawal", "DOI": "10.1/w"}]}
+    assert audit.classify(ref, withdrawn, True) == ["retracted"]
+
+
+def test_an_odd_number_of_references_is_split_without_losing_one(monkeypatch, capsys):
+    def works(query):
+        if "sample" not in query:
+            return [{"DOI": d.removeprefix("doi:"), "title": ["T"]} for d in query["filter"].split(",")]
+        prefix = query["filter"].split("prefix:")[1].split(",")[0]
+        refs = [{"DOI": f"10.1/{prefix}-{i}", "doi-asserted-by": "publisher"} for i in range(5)]
+        return [{"DOI": f"{prefix}/x", "posted": {"date-parts": [[2026, 9, 1]]}, "reference": refs}]
+    monkeypatch.setattr(audit, "crossref", works)
+    monkeypatch.setattr("sys.argv", ["run.py", "--refs", "3"])
+    assert audit.main() == 0
+    assert '"references": 2' in capsys.readouterr().out

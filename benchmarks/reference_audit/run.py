@@ -28,7 +28,7 @@ from datetime import UTC, date, datetime
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "skills" / "citation-verification" / "scripts"))
-from verify_citations import crossref_notices, http_json, norm, similarity  # noqa: E402
+from verify_citations import RETRACTION_TYPES, crossref_notices, http_json, norm, similarity  # noqa: E402
 
 API = "https://api.crossref.org/works"
 SERVERS = {"10.21203": "Research Square", "10.64898": "bioRxiv and medRxiv"}
@@ -36,21 +36,26 @@ TITLE_LOW = 0.60
 BATCH = 20
 SAMPLE = 40  # a preprint record carries its whole reference list, so large samples time out
 FIELDS = "DOI,title,updated-by"
-PAUSE = 0.5  # seconds between Crossref calls, to stay under its public rate limit
+PAUSE = 1.0  # Crossref allows one search per second, one at a time, without a contact address
 
 
-def crossref(query: dict) -> list[dict]:
-    """Query Crossref, waiting and retrying when it times out."""
+def lookup(url: str) -> dict | None:
+    """Fetch JSON, waiting and retrying on a timeout. Returns None when the record does not exist."""
     for attempt in range(4):
         try:
             time.sleep(PAUSE)
-            got = http_json(f"{API}?{urllib.parse.urlencode(query)}")
-            return got["message"]["items"] if got else []
+            return http_json(url)
         except TimeoutError:
             if attempt == 3:
                 raise
             time.sleep(5 * (attempt + 1))
-    return []
+    return None
+
+
+def crossref(query: dict) -> list[dict]:
+    """Return the works that match a Crossref query."""
+    got = lookup(f"{API}?{urllib.parse.urlencode(query)}")
+    return got["message"]["items"] if got else []
 
 
 def pick_references(preprints: list[dict], per_paper: int, limit: int, rng: random.Random) -> list[dict]:
@@ -77,8 +82,7 @@ def classify(ref: dict, record: dict | None, resolves: bool) -> list[str]:
     if record is None:
         return []
     problems = []
-    retractions = [n for n in crossref_notices(record) if "retract" in str(n.get("type", "")).lower()]
-    if retractions:
+    if any(n["type"] in RETRACTION_TYPES for n in crossref_notices(record)):
         problems.append("retracted")
     real = " ".join(record.get("title") or [])
     if ref["title"] and real:
@@ -90,7 +94,7 @@ def classify(ref: dict, record: dict | None, resolves: bool) -> list[str]:
 
 
 def fetch_records(dois: list[str]) -> dict[str, dict]:
-    """Fetch Crossref records in batches. A comma would split the filter, so such DOIs are fetched one at a time."""
+    """Fetch Crossref records in batches. A comma would split the filter, so a DOI with one is left as not found."""
     found: dict[str, dict] = {}
     plain = [d for d in dois if "," not in d]
     for i in range(0, len(plain), BATCH):
@@ -98,17 +102,20 @@ def fetch_records(dois: list[str]) -> dict[str, dict]:
         for item in crossref(query):
             found[item["DOI"].lower()] = item
         print(f"looked up {min(i + BATCH, len(plain))} of {len(plain)} DOIs", file=sys.stderr, flush=True)
-    for d in set(dois) - found.keys():
-        got = http_json(f"{API}/{urllib.parse.quote(d, safe='')}")
-        if got:
-            found[d] = got["message"]
     return found
 
 
-def resolves(doi: str) -> bool:
-    """Ask doi.org whether a DOI is registered with any agency, not only Crossref."""
-    got = http_json(f"https://doi.org/api/handles/{urllib.parse.quote(doi, safe='/')}")
-    return bool(got) and got.get("responseCode") == 1
+def settle(doi: str) -> tuple[bool | None, dict | None]:
+    """Decide a DOI that the batches missed: (registered with any agency, Crossref record). None means undecided."""
+    quoted = urllib.parse.quote(doi, safe="/")
+    try:
+        got = lookup(f"https://doi.org/api/handles/{quoted}")
+        if not got or got.get("responseCode") != 1:
+            return False, None
+        record = lookup(f"{API}/{urllib.parse.quote(doi, safe='')}")
+        return True, record["message"] if record else None
+    except (urllib.error.URLError, TimeoutError):
+        return None, None
 
 
 def main() -> int:
@@ -126,11 +133,11 @@ def main() -> int:
     refs: list[dict] = []
     rng = random.Random(args.seed)  # noqa: S311 - sampling, not cryptography
     try:
-        for prefix in SERVERS:
+        for n, prefix in enumerate(SERVERS):
             papers: dict[str, dict] = {}
             filters = (f"type:posted-content,has-references:true,prefix:{prefix},"
                        f"from-posted-date:{args.since},until-posted-date:{args.until}")
-            share = args.refs // len(SERVERS)
+            share = args.refs // len(SERVERS) + (n < args.refs % len(SERVERS))
             got: list[dict] = []
             for _ in range(12):
                 for item in crossref({"filter": filters, "sample": SAMPLE}):
@@ -142,9 +149,13 @@ def main() -> int:
                     break
             refs += got
         records = fetch_records(sorted({r["doi"] for r in refs}))
-        exists = {d: True for d in records}
-        for d in {r["doi"] for r in refs} - records.keys():
-            exists[d] = resolves(d)
+        exists: dict[str, bool | None] = {d: True for d in records}
+        missed = sorted({r["doi"] for r in refs} - records.keys())
+        for done, d in enumerate(missed, 1):
+            exists[d], record = settle(d)
+            if record:
+                records[d] = record
+            print(f"settled {done} of {len(missed)} DOIs", file=sys.stderr, flush=True)
     except (urllib.error.URLError, TimeoutError, TypeError) as exc:
         print(f"error: lookup failed: {exc}", file=sys.stderr)
         return 1
@@ -156,6 +167,8 @@ def main() -> int:
         group = [r for r in refs if r["paper"].startswith(prefix)]
         counts = {"doi-does-not-resolve": 0, "retracted": 0, "title-differs": 0}
         for r in group:
+            if exists[r["doi"]] is None:
+                continue
             record = records.get(r["doi"])
             for problem in classify(r, record, exists[r["doi"]]):
                 counts[problem] += 1
@@ -165,7 +178,7 @@ def main() -> int:
         summary["servers"][name] = {
             "preprints": len({r["paper"] for r in group}), "references": len(group),
             "with_title": sum(bool(r["title"]) for r in group),
-            "not_in_crossref": sum(r["doi"] not in records for r in group), "candidates": counts}
+            "undecided": sum(exists[r["doi"]] is None for r in group), "candidates": counts}
     print(json.dumps(summary, indent=2))
     for path, data in ((args.json, summary), (args.hits, hits)):
         if path:
