@@ -67,6 +67,21 @@ def test_failed_lookup_is_a_warning_and_never_counts_as_verified(repo, monkeypat
     assert "::warning" in out and "0 verified" in out and "2 undecided" in out
 
 
+def test_a_skipped_retraction_check_is_not_verified(repo, monkeypatch, capsys):
+    """Uses the skill's real wording, so a change there breaks this test instead of hiding the warning."""
+    verify = check.sys.modules["verify_citations"]
+
+    def down(_):
+        raise urllib.error.URLError("down")
+    monkeypatch.setattr(verify, "_lookup_doi", down)
+    best = {"doi": "10.1/x", "title": "A", "year": None, "first_author": "", "notices": []}
+    monkeypatch.setattr(check, "check_entry", lambda e: verify._classify_title_match(
+        {"key": e["_key"], "status": "", "problems": []}, dict(best), "A", "", ""))
+    assert check.main() == 0
+    out = capsys.readouterr().out
+    assert "0 verified" in out and "::warning" in out and "retraction check skipped" in out
+
+
 @pytest.mark.parametrize(("name", "value"), [
     ("INPUT_FILES", "../*.bib"), ("INPUT_FILES", "/etc/*.bib"), ("INPUT_FILES", "none/*.bib"),
     ("INPUT_FAIL_ON", "sometimes"), ("INPUT_BADGE_FILE", "../badge.json")])

@@ -183,7 +183,10 @@ def main() -> int:
     for path, data in ((args.json, summary), (args.hits, hits)):
         if path:
             Path(path).write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-    return 0 if len(refs) >= args.refs * 0.9 else 1
+    undecided = sum(exists[r["doi"]] is None for r in refs)
+    if undecided:
+        print(f"error: {undecided} lookups failed; run again before using these totals", file=sys.stderr)
+    return 1 if undecided or len(refs) < args.refs * 0.9 else 0
 
 
 if __name__ == "__main__":

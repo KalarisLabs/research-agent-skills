@@ -46,3 +46,14 @@ def test_an_odd_number_of_references_is_split_without_losing_one(monkeypatch, ca
     monkeypatch.setattr("sys.argv", ["run.py", "--refs", "3"])
     assert audit.main() == 0
     assert '"references": 2' in capsys.readouterr().out
+
+
+def test_a_failed_lookup_makes_the_audit_fail(monkeypatch, capsys):
+    refs = [{"DOI": "10.1/a", "doi-asserted-by": "publisher"}]
+    monkeypatch.setattr(audit, "crossref", lambda q: [] if "sample" not in q else [
+        {"DOI": q["filter"].split("prefix:")[1].split(",")[0] + "/x", "reference": refs}])
+    monkeypatch.setattr(audit, "settle", lambda doi: (None, None))
+    monkeypatch.setattr("sys.argv", ["run.py", "--refs", "2"])
+    assert audit.main() == 1
+    out = capsys.readouterr()
+    assert '"undecided": 1' in out.out and "lookups failed" in out.err

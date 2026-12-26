@@ -45,6 +45,8 @@ def check_file(path: Path) -> list[dict]:
             result = check_entry(entry)
         except (urllib.error.URLError, TimeoutError, json.JSONDecodeError, SyntaxError) as exc:
             result = {"key": entry.get("_key"), "status": "error", "problems": [f"lookup failed: {exc}"]}
+        if result["status"] in GOOD and any("retraction check skipped" in p for p in result.get("problems") or []):
+            result["status"] = "uncertain"  # the paper exists, but nobody checked whether it was retracted
         key = re.escape(str(result.get("key") or ""))
         at = re.search(r"^\s*@\w+\s*[{(]\s*" + key + r"\s*,", text, re.M) if key else None
         start = at.end() if at else 0
