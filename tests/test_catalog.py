@@ -26,6 +26,12 @@ def test_marketplace_covers_every_skill_once_per_category():
         assert all(s.startswith("./") and (ROOT / p["source"] / s / "SKILL.md").is_file() for s in p["skills"])
 
 
+def test_marketplace_bundles_ship_the_license_texts():
+    """Claude Code copies only a bundle's source folder, so the notices must be inside it."""
+    for name in ("LICENSE", "THIRD_PARTY_NOTICES.md"):
+        assert (ROOT / "skills" / name).read_bytes() == (ROOT / name).read_bytes()
+
+
 def test_claude_manifest_covers_the_whole_collection():
     """Anthropic's plugin directory reads .claude-plugin/plugin.json from the submitted folder."""
     manifest = json.loads((ROOT / ".claude-plugin" / "plugin.json").read_text(encoding="utf-8"))

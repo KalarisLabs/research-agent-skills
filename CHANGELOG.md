@@ -16,7 +16,7 @@ https://github.com/KalarisLabs/research-agent-skills/security/advisories.
 
 ### Changed
 - Marketplace bundles use `./skills` as their source, because Claude Code does not load a bundle that shares its folder
-  with a `plugin.json`. Bundle names and contents are the same.
+  with a `plugin.json`. Bundle names and skills are the same, and each bundle now carries the license notices.
 
 ### Fixed
 - skills.sh listed 330 skills because it keeps names that left the repository. `skills.sh.json` now redirects the 73
