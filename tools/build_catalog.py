@@ -7,7 +7,8 @@ Outputs (all committed except docs pages):
     catalog/skills.json               machine-readable index used by the CLI and docs
     catalog/graph.json                skills/categories knowledge graph (nodes + edges)
     catalog/graph.graphml             same graph as GraphML (Gephi, yEd, NetworkX, graph tools)
-    skills.sh.json                    skills.sh repository page groupings
+    skills.sh.json                    skills.sh groupings, plus redirects/hidden for former skill names
+    web/public/_redirects             website redirects from former skill pages
     skills/research-agent-skills/references/catalog.md  bundled offline skill index
     THIRD_PARTY_NOTICES.md            upstream copyright + license notices for imported skills
     README.md                         skill count (and catalog tables, if <!-- catalog:start/end --> markers exist)
@@ -332,6 +333,9 @@ def build_codex_manifest(index: dict) -> dict:
     return manifest
 
 
+SKILLS_SH_MAX_REDIRECTS = 200
+
+
 def build_skills_sh_config(index: dict) -> dict:
     """Build skills sh config."""
     category_ids = {c["id"] for c in index["categories"]}
@@ -352,8 +356,23 @@ def build_skills_sh_config(index: dict) -> dict:
     missing = {entry["name"] for entry in index["skills"]} - seen
     if missing:
         raise ValueError(f"skills.sh grouping omits: {', '.join(sorted(missing))}")
-    return {SCHEMA_KEY: "https://skills.sh/schemas/skills.sh.schema.json",
-            "notGrouped": "bottom", "groupings": groups}
+    config = {SCHEMA_KEY: "https://skills.sh/schemas/skills.sh.schema.json",
+              "notGrouped": "bottom", "groupings": groups}
+    # skills.sh keeps listing skills that left the repository. Redirects send an old name to its successor and merge
+    # the install counts; hidden retires names that have no successor. https://skills.sh/docs/customize
+    if index.get("removed"):
+        config["hidden"] = sorted(index["removed"])
+    if index.get("aliases"):
+        if len(index["aliases"]) > SKILLS_SH_MAX_REDIRECTS:
+            raise ValueError(f"skills.sh ignores redirect maps over {SKILLS_SH_MAX_REDIRECTS} entries")
+        config["redirects"] = dict(sorted(index["aliases"].items()))
+    return config
+
+
+def build_web_redirects(index: dict) -> str:
+    """Cloudflare `_redirects` rules so website links to a former skill page reach its successor."""
+    return "".join(f"/skills/{old}{slash} /skills/{new} 301\n"
+                   for old, new in sorted(index.get("aliases", {}).items()) for slash in ("", "/"))
 
 
 def build_collection_reference(index: dict) -> str:
@@ -534,9 +553,8 @@ def update_readme(readme: str, index: dict) -> str:
         pre, rest = readme.split(CATALOG_START, 1)
         _, post = rest.split(CATALOG_END, 1)
         readme = pre + build_readme_catalog(index) + post
-    count = len(index["skills"]) // 10 * 10
     readme = SKILLS_BADGE_RE.sub(rf"\g<1>{len(index['skills'])}\g<2>", readme)
-    return COUNT_RE.sub(f"<!-- count -->{count}+<!-- /count -->", readme)
+    return COUNT_RE.sub(f"<!-- count -->{len(index['skills'])}<!-- /count -->", readme)
 
 
 FIELD_PAGES = {
@@ -704,6 +722,7 @@ def main(argv: list[str] | None = None) -> int:
         ROOT / "catalog" / "graph.json": _json(graph),
         ROOT / "catalog" / "graph.graphml": graph_to_graphml(graph),
         ROOT / "skills.sh.json": _json(build_skills_sh_config(index)),
+        ROOT / "web" / "public" / "_redirects": build_web_redirects(index),
         ROOT / "skills" / "research-agent-skills" / "references" / "catalog.md": build_collection_reference(index),
         ROOT / "THIRD_PARTY_NOTICES.md": build_notices(manifest),
         ROOT / "llms.txt": build_llms_txt(index),

@@ -47,7 +47,7 @@ npx skills add KalarisLabs/research-agent-skills
 
 <br />
 
-Research Agent Skills is a free, open-source library of **<!-- count -->250+<!-- /count --> agent skills** for academic and scientific
+Research Agent Skills is a free, open-source library of **<!-- count -->250<!-- /count --> agent skills** for academic and scientific
 research. Each skill is a folder with step-by-step instructions, reference notes and, where useful, small scripts. Your
 agent opens a skill only when your task needs it. You ask in plain language and do not need to write code.
 
