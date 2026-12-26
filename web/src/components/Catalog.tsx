@@ -120,7 +120,7 @@ export default function Catalog({ initialData }: { initialData?: CatalogData }) 
     if (location.hash) history.replaceState(null, "", location.pathname + "#catalog");
   };
 
-  const total = data?.skills.length ?? 281;
+  const total = data?.skills.length ?? 0;
   const cats = data?.categories ?? [];
   const half = Math.ceil((cats.length + 1) / 2);
   const original = data?.skills.filter((s) => s.origin === "original").length ?? 0;

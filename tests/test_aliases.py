@@ -137,3 +137,16 @@ def test_repo_catalog_publishes_every_removed_name():
 def test_unknown_name_still_errors():
     with pytest.raises(ValueError, match="unknown skill"):
         _catalog().select(names=["nope"])
+
+
+def test_skills_sh_config_retires_every_old_name():
+    """skills.sh keeps old listings, so each former name must be redirected or hidden there."""
+    import json
+
+    data = load_yaml(ROOT / "third_party" / "aliases.yaml")
+    config = json.loads((ROOT / "skills.sh.json").read_text(encoding="utf-8"))
+    assert config["redirects"] == data["aliases"]
+    assert set(config["hidden"]) == set(data["deprecated"])
+    live = {p.parent.name for p in (ROOT / "skills").glob("*/SKILL.md")}
+    assert set(config["redirects"].values()) <= live
+    assert not live & (set(config["redirects"]) | set(config["hidden"]))

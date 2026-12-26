@@ -10,6 +10,12 @@ https://github.com/KalarisLabs/research-agent-skills/security/advisories.
 
 ## [Unreleased]
 
+### Fixed
+- skills.sh listed 330 skills because it keeps names that left the repository. `skills.sh.json` now redirects the 73
+  merged names to their successors and hides the 7 removed ones, both generated from `third_party/aliases.yaml`.
+- Website links to a merged skill's page now redirect to its successor.
+- Outdated totals and the old rubric v1 score on the website, and rounded totals in the README.
+
 ## [2.0.0] - 2026-12-25
 
 Major release: the library goes from 283 to 250 skills. 80 skills were renamed, folded into a successor or removed, so
