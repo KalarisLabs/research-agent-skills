@@ -2,11 +2,12 @@
 import Base from "@/layouts/Base.astro";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
+import catalog from "../../public/skills.json";
 ---
 
 <Base
   title="Page not found · Research Agent Skills"
-  description="The requested page could not be found. Explore our directory of 283 open-source Agent Skills for academic research."
+  description={`The requested page could not be found. Explore our directory of ${catalog.skills.length} open-source Agent Skills for academic research.`}
   path="404"
 >
   <div class="mx-auto max-w-[1200px] px-4 pt-24 pb-32 text-center sm:px-8 sm:pt-36">
