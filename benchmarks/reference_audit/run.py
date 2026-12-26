@@ -1,0 +1,177 @@
+#!/usr/bin/env python3
+"""Audit references in recent preprints: do the DOIs resolve, match the cited title, and avoid retracted papers?
+
+Samples preprints from Crossref (Research Square, bioRxiv, medRxiv), takes up to --per-paper references that carry a
+DOI supplied by the preprint server, and checks each one against Crossref and the doi.org handle service.
+
+Usage:
+    uv run benchmarks/reference_audit/run.py --refs 1000 --json summary.json --hits hits.json
+
+The summary holds totals only. The hits file lists each flagged reference for checking by hand; it can identify the
+preprint, so do not publish it. Every hit is a candidate, not a finding, until a person has checked it.
+
+Crossref draws the sample at random, so a second run gives a different sample and slightly different totals.
+Exit codes: 0 finished, 1 too few references or a lookup failed.
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import random
+import re
+import sys
+import time
+import urllib.error
+import urllib.parse
+from datetime import UTC, date, datetime
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "skills" / "citation-verification" / "scripts"))
+from verify_citations import crossref_notices, http_json, norm, similarity  # noqa: E402
+
+API = "https://api.crossref.org/works"
+SERVERS = {"10.21203": "Research Square", "10.64898": "bioRxiv and medRxiv"}
+TITLE_LOW = 0.60
+BATCH = 20
+SAMPLE = 40  # a preprint record carries its whole reference list, so large samples time out
+FIELDS = "DOI,title,updated-by"
+PAUSE = 0.5  # seconds between Crossref calls, to stay under its public rate limit
+
+
+def crossref(query: dict) -> list[dict]:
+    """Query Crossref, waiting and retrying when it times out."""
+    for attempt in range(4):
+        try:
+            time.sleep(PAUSE)
+            got = http_json(f"{API}?{urllib.parse.urlencode(query)}")
+            return got["message"]["items"] if got else []
+        except TimeoutError:
+            if attempt == 3:
+                raise
+            time.sleep(5 * (attempt + 1))
+    return []
+
+
+def pick_references(preprints: list[dict], per_paper: int, limit: int, rng: random.Random) -> list[dict]:
+    """Choose references whose DOI came from the preprint server, not from Crossref's own matching."""
+    picked = []
+    for paper in preprints:
+        refs = [r for r in paper.get("reference", []) if r.get("DOI") and r.get("doi-asserted-by") == "publisher"]
+        for r in rng.sample(refs, min(per_paper, len(refs))):
+            picked.append({"paper": paper["DOI"], "posted": _date(paper.get("posted")), "doi": r["DOI"].strip().lower(),
+                           "title": r.get("article-title", ""), "raw": r.get("unstructured", "")})
+    return picked[:limit]
+
+
+def _date(field: dict | None) -> str:
+    """Return a Crossref date as ISO text, padding a missing month or day with 1."""
+    parts = ((field or {}).get("date-parts") or [[None]])[0]
+    return date(*(list(parts) + [1, 1])[:3]).isoformat() if parts and parts[0] else ""
+
+
+def classify(ref: dict, record: dict | None, resolves: bool) -> list[str]:
+    """Return the problems found for one reference; an empty list means none."""
+    if not resolves:
+        return ["doi-does-not-resolve"]
+    if record is None:
+        return []
+    problems = []
+    retractions = [n for n in crossref_notices(record) if "retract" in str(n.get("type", "")).lower()]
+    if retractions:
+        problems.append("retracted")
+    real = " ".join(record.get("title") or [])
+    if ref["title"] and real:
+        cited, found = norm(ref["title"]), norm(real)
+        contained = cited in found or found in cited or found in norm(ref["raw"])
+        if not contained and similarity(ref["title"], real) < TITLE_LOW:
+            problems.append("title-differs")
+    return problems
+
+
+def fetch_records(dois: list[str]) -> dict[str, dict]:
+    """Fetch Crossref records in batches. A comma would split the filter, so such DOIs are fetched one at a time."""
+    found: dict[str, dict] = {}
+    plain = [d for d in dois if "," not in d]
+    for i in range(0, len(plain), BATCH):
+        query = {"filter": ",".join(f"doi:{d}" for d in plain[i:i + BATCH]), "rows": BATCH, "select": FIELDS}
+        for item in crossref(query):
+            found[item["DOI"].lower()] = item
+        print(f"looked up {min(i + BATCH, len(plain))} of {len(plain)} DOIs", file=sys.stderr, flush=True)
+    for d in set(dois) - found.keys():
+        got = http_json(f"{API}/{urllib.parse.quote(d, safe='')}")
+        if got:
+            found[d] = got["message"]
+    return found
+
+
+def resolves(doi: str) -> bool:
+    """Ask doi.org whether a DOI is registered with any agency, not only Crossref."""
+    got = http_json(f"https://doi.org/api/handles/{urllib.parse.quote(doi, safe='/')}")
+    return bool(got) and got.get("responseCode") == 1
+
+
+def main() -> int:
+    """Run the command-line interface."""
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--refs", type=int, default=1000)
+    ap.add_argument("--per-paper", type=int, default=5)
+    ap.add_argument("--since", default="2026-09-01")
+    ap.add_argument("--until", default="2026-12-20")
+    ap.add_argument("--seed", type=int, default=20261227, help="chooses references within a paper, not the papers")
+    ap.add_argument("--json", metavar="PATH")
+    ap.add_argument("--hits", metavar="PATH")
+    args = ap.parse_args()
+
+    refs: list[dict] = []
+    rng = random.Random(args.seed)  # noqa: S311 - sampling, not cryptography
+    try:
+        for prefix in SERVERS:
+            papers: dict[str, dict] = {}
+            filters = (f"type:posted-content,has-references:true,prefix:{prefix},"
+                       f"from-posted-date:{args.since},until-posted-date:{args.until}")
+            share = args.refs // len(SERVERS)
+            got: list[dict] = []
+            for _ in range(12):
+                for item in crossref({"filter": filters, "sample": SAMPLE}):
+                    base = re.sub(r"/v\d+$", "", item["DOI"])  # versions of one preprint count once
+                    papers.setdefault(base, item)
+                got = pick_references(list(papers.values()), args.per_paper, share, rng)
+                print(f"{SERVERS[prefix]}: {len(got)} references, {len(papers)} preprints", file=sys.stderr, flush=True)
+                if len(got) >= share:
+                    break
+            refs += got
+        records = fetch_records(sorted({r["doi"] for r in refs}))
+        exists = {d: True for d in records}
+        for d in {r["doi"] for r in refs} - records.keys():
+            exists[d] = resolves(d)
+    except (urllib.error.URLError, TimeoutError, TypeError) as exc:
+        print(f"error: lookup failed: {exc}", file=sys.stderr)
+        return 1
+
+    summary = {"checked_on": datetime.now(UTC).date().isoformat(), "posted_between": [args.since, args.until],
+               "per_paper_maximum": args.per_paper, "servers": {}}
+    hits = []
+    for prefix, name in SERVERS.items():
+        group = [r for r in refs if r["paper"].startswith(prefix)]
+        counts = {"doi-does-not-resolve": 0, "retracted": 0, "title-differs": 0}
+        for r in group:
+            record = records.get(r["doi"])
+            for problem in classify(r, record, exists[r["doi"]]):
+                counts[problem] += 1
+                notices = crossref_notices(record) if record else []
+                hits.append({**r, "problem": problem, "found_title": " ".join((record or {}).get("title") or []),
+                             "notices": notices})
+        summary["servers"][name] = {
+            "preprints": len({r["paper"] for r in group}), "references": len(group),
+            "with_title": sum(bool(r["title"]) for r in group),
+            "not_in_crossref": sum(r["doi"] not in records for r in group), "candidates": counts}
+    print(json.dumps(summary, indent=2))
+    for path, data in ((args.json, summary), (args.hits, hits)):
+        if path:
+            Path(path).write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    return 0 if len(refs) >= args.refs * 0.9 else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())
