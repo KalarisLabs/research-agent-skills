@@ -304,7 +304,7 @@ Use --list-databases to see all supported aliases.
     try:
         from bioservices import UniProt  # noqa: F401
     except ImportError as e:
-        print(f"Error: {e}. Install bioservices with: uv pip install bioservices==1.16.0", file=sys.stderr)
+        print(f"Error: {e}. Install bioservices with: uv pip install bioservices==1.16.1", file=sys.stderr)
         sys.exit(1)
 
     print("=" * 70)

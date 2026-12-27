@@ -797,7 +797,7 @@
       "category": "scientific-databases",
       "version": "1.4",
       "license": "GPLv3 license",
-      "compatibility": "Requires Python 3.9–3.12 and internet access to 40+ bioinformatics web APIs. NCBI BLAST requires a contact email (`NCBI_EMAIL` env var or explicit parameter).",
+      "compatibility": "Requires Python 3.10+ and internet access to 40+ bioinformatics web APIs. NCBI BLAST requires a contact email (`NCBI_EMAIL` env var or explicit parameter).",
       "tags": [
         "bioinformatics databases",
         "UniProt",
