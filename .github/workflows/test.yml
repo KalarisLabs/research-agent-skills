@@ -42,6 +42,27 @@ jobs:
       - name: Tests with the statement-coverage gate (tools/ >= 80%)
         run: uv run python -m pytest -q --cov
 
+  check-references-action:
+    name: Check references action
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      # One of the four demo references is real. `never` keeps an outage at a lookup service from failing this job.
+      - id: demo
+        uses: ./actions/check-references
+        with:
+          files: benchmarks/citation_verification/demo/*.bib
+          fail-on: never
+          badge-file: references.json
+      - env:
+          CHECKED: ${{ steps.demo.outputs.checked }}
+        run: test "$CHECKED" = 4 && cat references.json
+
   cli:
     name: CLI (${{ matrix.os }}, node ${{ matrix.node }})
     runs-on: ${{ matrix.os }}

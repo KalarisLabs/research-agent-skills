@@ -3,7 +3,7 @@
 Where Research Agent Skills is listed, where it is pending, and ready-to-paste submission text.
 Follow each list's rules exactly and submit one entry per list. Re-check this table monthly.
 
-Audit date: 2026-10-20. Repository created 2026-07-07; 50 stars at audit time.
+Statuses checked 2026-12-26. Star counts are from 2026-10-20. Repository created 2026-07-07.
 
 Every listing submits the **whole collection** as the full academic research lifecycle (literature and PRISMA
 reviews, hypotheses, experimental design, data analysis, paper writing, citation verification, journal submission
@@ -20,22 +20,32 @@ and peer review), never a single skill. PR descriptions and commits carry no AI 
 | SkillsMP | https://skillsmp.com | Crawls public GitHub `SKILL.md` files automatically; no submission |
 | Claude Code plugin marketplace | `/plugin marketplace add KalarisLabs/research-agent-skills` | Aggregators such as claudemarketplaces.com crawl `.claude-plugin/marketplace.json` |
 
-## Pull requests (open from the maintainer account)
+## Pull requests (from the maintainer account)
 
 | List | Stars | Section | Rules | Status |
 |---|---|---|---|---|
 | [InternScience/Awesome-Scientific-Skills](https://github.com/InternScience/Awesome-Scientific-Skills) | 569 | Skill Sources → Specialized Domain Tools | Table row with a stars column | [PR #20](https://github.com/InternScience/Awesome-Scientific-Skills/pull/20) open |
-| [BehiSecc/awesome-claude-skills](https://github.com/BehiSecc/awesome-claude-skills) | 10K | Scientific & Research Tools | Fork, edit, PR | [PR #986](https://github.com/BehiSecc/awesome-claude-skills/pull/986) open |
-| [heilcheng/awesome-agent-skills](https://github.com/heilcheng/awesome-agent-skills) | 6K | Community Skills → Skill Collections | ≥20 stars, README.md only, one additive line, agents must disclose | [PR #603](https://github.com/heilcheng/awesome-agent-skills/pull/603) open; merged in weekly batches |
-| [gmh5225/awesome-skills](https://github.com/gmh5225/awesome-skills) | 94 | Community Skills → Scientific & Research | Table row | [PR #104](https://github.com/gmh5225/awesome-skills/pull/104) open |
-| [junminhong/awesome-agent-skills](https://github.com/junminhong/awesome-agent-skills) | 18 | Skill Collections | `README.md` and `README_ZH.md` together; no counts; every commit Verified | [PR #86](https://github.com/junminhong/awesome-agent-skills/pull/86) open |
+| [BehiSecc/awesome-claude-skills](https://github.com/BehiSecc/awesome-claude-skills) | 10K | Scientific & Research Tools | Fork, edit, PR | [PR #986](https://github.com/BehiSecc/awesome-claude-skills/pull/986) merged |
+| [heilcheng/awesome-agent-skills](https://github.com/heilcheng/awesome-agent-skills) | 6K | Community Skills → Skill Collections | ≥20 stars, README.md only, one additive line, agents must disclose | [PR #603](https://github.com/heilcheng/awesome-agent-skills/pull/603) merged |
+| [gmh5225/awesome-skills](https://github.com/gmh5225/awesome-skills) | 94 | Community Skills → Scientific & Research | Table row | [PR #104](https://github.com/gmh5225/awesome-skills/pull/104) merged |
+| [junminhong/awesome-agent-skills](https://github.com/junminhong/awesome-agent-skills) | 18 | Skill Collections | `README.md` and `README_ZH.md` together; no counts; every commit Verified | [PR #86](https://github.com/junminhong/awesome-agent-skills/pull/86) merged |
 | [karanb192/awesome-claude-skills](https://github.com/karanb192/awesome-claude-skills) | 553 | Skill Collections | Alphabetical table, PR template | [PR #482](https://github.com/karanb192/awesome-claude-skills/pull/482) open |
 | [ComposioHQ/awesome-claude-skills](https://github.com/ComposioHQ/awesome-claude-skills) | 77K | Data & Analysis | Alphabetical, `*By [@owner]*` suffix; large backlog | [PR #2307](https://github.com/ComposioHQ/awesome-claude-skills/pull/2307) open |
-| [hashgraph-online/awesome-ai-plugins](https://github.com/hashgraph-online/awesome-ai-plugins) | 789 | Community Plugins → Agent Skills | Alphabetical; HOL source scan must score ≥80 | [PR #884](https://github.com/hashgraph-online/awesome-ai-plugins/pull/884) open; scan passed |
-| [hashgraph-online/awesome-codex-plugins](https://github.com/hashgraph-online/awesome-codex-plugins) | 1.4K | Community Plugins → Development & Workflow | Alphabetical; HOL source scan must score ≥80 | [PR #549](https://github.com/hashgraph-online/awesome-codex-plugins/pull/549) open |
-| [ai4s-research/awesome-ai-for-science](https://github.com/ai4s-research/awesome-ai-for-science) | 2K | Research Workbench & Plugins → Interactive Research Environments | Description ≤20 words | [PR #117](https://github.com/ai4s-research/awesome-ai-for-science/pull/117) open |
-| [AI4Scientist/awesome-autoresearch](https://github.com/AI4Scientist/awesome-autoresearch) | 171 | Skill Libraries & Extensions | Alphabetical, stars badge after the link | [PR #51](https://github.com/AI4Scientist/awesome-autoresearch/pull/51) open |
+| [hashgraph-online/awesome-ai-plugins](https://github.com/hashgraph-online/awesome-ai-plugins) | 789 | Community Plugins → Agent Skills | Alphabetical; HOL source scan must score ≥80 | [PR #884](https://github.com/hashgraph-online/awesome-ai-plugins/pull/884) merged |
+| [hashgraph-online/awesome-codex-plugins](https://github.com/hashgraph-online/awesome-codex-plugins) | 1.4K | Community Plugins → Development & Workflow | Alphabetical; HOL source scan must score ≥80 | [PR #549](https://github.com/hashgraph-online/awesome-codex-plugins/pull/549) merged |
+| [ai4s-research/awesome-ai-for-science](https://github.com/ai4s-research/awesome-ai-for-science) | 2K | Research Workbench & Plugins → Interactive Research Environments | Description ≤20 words | [PR #117](https://github.com/ai4s-research/awesome-ai-for-science/pull/117) merged |
+| [AI4Scientist/awesome-autoresearch](https://github.com/AI4Scientist/awesome-autoresearch) | 171 | Skill Libraries & Extensions | Alphabetical, stars badge after the link | [PR #51](https://github.com/AI4Scientist/awesome-autoresearch/pull/51) merged |
 | [composio-community/awesome-codex-skills](https://github.com/composio-community/awesome-codex-skills) | 17K | Data & Analysis | External entries prefixed `External repo:` | [PR #362](https://github.com/composio-community/awesome-codex-skills/pull/362) open |
+| [hanlulong/awesome-ai-for-economists](https://github.com/hanlulong/awesome-ai-for-economists) | 771 | Agent Skills for Economists | One skill (`causal-inference-panel`); ≤20 words, alphabetical, stars badge, state affiliation | [PR #65](https://github.com/hanlulong/awesome-ai-for-economists/pull/65) open |
+
+### Submitted by issue or form (2026-12-27)
+
+| Where | Status |
+|---|---|
+| [HelloGitHub](https://github.com/521xueweihan/HelloGitHub) | [Issue #5404](https://github.com/521xueweihan/HelloGitHub/issues/5404) open |
+| [ruanyf/weekly](https://github.com/ruanyf/weekly) | [Issue #16188](https://github.com/ruanyf/weekly/issues/16188) open |
+| [kael-odin/awesome-academic-research-skills](https://github.com/kael-odin/awesome-academic-research-skills) | [Issue #16](https://github.com/kael-odin/awesome-academic-research-skills/issues/16) open |
+| [AwesomeSkills](https://www.awesomeskills.dev/en/skill/kalarislabs-research-agent-skills) | Listed |
 
 ### Not eligible yet
 
@@ -102,15 +112,22 @@ Short description (≤160 characters):
 
 Lead with the measurable result, not adjectives. Follow each community's self-promotion rules.
 
-**Show HN title:** `Show HN: Agent skills that check every citation against Crossref before you submit`
+**Show HN title:** `Show HN: Find fake, wrong and retracted citations in a .bib file`
 
 **Show HN text:**
-> AI assistants are good at drafting papers and bad at references. We built 250 open-source Agent Skills for
-> research work. The one we use most, citation-verification, checks each entry in a .bib file against Crossref,
-> OpenAlex and arXiv and flags fabricated or mismatched references; on our labeled benchmark it caught every
-> fabricated and corrupted reference and passed every correct one. Other skills cover PRISMA systematic reviews,
-> journal formatting from current author guidelines, and analysis packages for biology, chemistry, medicine,
-> physics and ML. MIT licensed; works in Claude Code, Codex, Cursor and Gemini CLI.
+> I maintain this. AI assistants invent references that look real, and people cite retracted papers without knowing.
+> This script reads a .bib file and looks up every entry in Crossref, DataCite, OpenAlex, arXiv and PubMed. It
+> reports DOIs that do not exist, DOIs that belong to a different paper, wrong years or authors, and retractions.
+>
+> It is plain Python with no dependencies, no account and no API key. You can run it yourself, let an AI agent run it,
+> or add it to a paper's repository as a GitHub Action.
+>
+> On our 21 labeled references it passed all 11 correct ones and flagged all 10 bad ones. That is a small test that we
+> wrote ourselves. It cannot tell you whether a paper supports your claim, and books, reports and theses are often
+> missing from these databases, so it reports false alarms for them.
+>
+> It is one of 250 MIT-licensed skills for research work in the same repository. I would most like to see .bib files
+> where it gets the answer wrong.
 > https://github.com/KalarisLabs/research-agent-skills
 
 **Reddit (r/PhD, r/AskAcademia, r/GradSchool, r/LaTeX, r/bioinformatics, r/ClaudeAI):** adapt the Show HN text,

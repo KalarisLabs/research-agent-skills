@@ -1,0 +1,43 @@
+name: Check references
+description: Check every reference in your .bib files against Crossref, DataCite, OpenAlex, arXiv and PubMed.
+author: Kalaris Labs
+branding:
+  icon: check-circle
+  color: blue
+
+inputs:
+  files:
+    description: Glob patterns for the .bib files, one per line, relative to the repository root.
+    default: "**/*.bib"
+  fail-on:
+    description: "problems (wrong, missing or retracted references), retracted (only those), or never."
+    default: problems
+  badge-file:
+    description: Where to write the badge data. Leave empty to skip it.
+    default: ""
+  mailto:
+    description: Optional contact address sent to Crossref for its faster polite pool.
+    default: ""
+
+outputs:
+  checked:
+    description: Number of references checked.
+    value: ${{ steps.check.outputs.checked }}
+  verified:
+    description: Number of references that matched a record.
+    value: ${{ steps.check.outputs.verified }}
+  problems:
+    description: Number of wrong, missing or retracted references.
+    value: ${{ steps.check.outputs.problems }}
+
+runs:
+  using: composite
+  steps:
+    - id: check
+      shell: bash
+      env:
+        INPUT_FILES: ${{ inputs.files }}
+        INPUT_FAIL_ON: ${{ inputs.fail-on }}
+        INPUT_BADGE_FILE: ${{ inputs.badge-file }}
+        CROSSREF_MAILTO: ${{ inputs.mailto }}
+      run: python3 "$GITHUB_ACTION_PATH/check.py"

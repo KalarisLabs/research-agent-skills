@@ -141,3 +141,17 @@ def test_annotate_cli_rewrites_file(vc, tmp_path: Path, monkeypatch):
     monkeypatch.setattr("sys.argv", ["verify_citations.py", str(bib), "--annotate", "--delay", "0"])
     assert vc.main() == 1
     assert bib.read_text(encoding="utf-8").startswith("% UNVERIFIED (doi-not-found)")
+
+
+def test_contact_address_goes_to_crossref_only(vc, monkeypatch):
+    sent = {}
+
+    def urlopen(request, timeout):
+        sent[request.host] = request.get_header("User-agent")
+        raise urllib.error.HTTPError(request.full_url, 404, "Not Found", None, None)
+
+    monkeypatch.setenv("CROSSREF_MAILTO", "me@example.org")
+    monkeypatch.setattr(vc.urllib.request, "urlopen", urlopen)
+    for url in ("https://api.crossref.org/works/1", "https://api.openalex.org/works/1", "https://api.datacite.org/dois/1"):
+        assert vc.http_json(url) is None
+    assert [host for host, agent in sent.items() if "me@example.org" in agent] == ["api.crossref.org"]
