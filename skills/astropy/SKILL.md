@@ -28,6 +28,13 @@ Use astropy when tasks involve:
 - WCS transformations between pixel and world coordinates
 - Astronomical constants and calculations
 
+## When Not to Use This Skill
+
+Do not use this skill for tasks that do not require Astropy or astronomical data.
+
+- For general unit conversion or measurement uncertainty outside astronomy, use the uncertainty-and-units skill instead.
+- For general-purpose plotting that does not involve astronomical images or Astropy objects, use the matplotlib skill instead.
+
 ## Quick Start
 
 ```python
