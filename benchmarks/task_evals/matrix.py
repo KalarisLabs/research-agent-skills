@@ -457,11 +457,12 @@ def main(argv: list[str] | None = None) -> int:
         **summarize(rows, args, tasks), "results": sorted(shared_rows, key=lambda r: (r["model"], r["condition"],
                                                                                str(r["id"]), r["trial"])),
     }
-    print(f"\nvalidity: {'VALID' if validity['valid'] else 'INVALID - ' + validity['invalid_reason']}")
+    # The benchmark form asks for the output from "validity" on, so error text goes above that line.
     for kind, text in stats.get("error_samples", {}).items():
-        print(f"example of a {kind} error (not in the report): {text}")
-    if stats["abort_reason"]:
-        print(f"aborted: {stats['abort_reason']}")
+        print(f"example of a {kind} error (may be private, not in the report): {text}")
+    print(f"\nvalidity: {'VALID' if validity['valid'] else 'INVALID - ' + validity['invalid_reason']}")
+    if shared_stats["abort_reason"]:
+        print(f"aborted: {shared_stats['abort_reason']}")
     for spec, conds in report["by_model"].items():
         shown = [f"{c} {v['pass@1']:.0%}" for c, v in conds.items() if v["pass@1"] is not None]
         print(f"{spec} passed: " + ", ".join(shown))

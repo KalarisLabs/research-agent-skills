@@ -927,7 +927,9 @@ def test_matrix_report_leaves_out_error_text_but_prints_it(tmp_path, monkeypatch
                         "1", "--conditions", "no-skill", "skill-direct", "--json", str(out),
                         "--resolver-cache", str(tmp_path / "rc.json"), "--cache", str(tmp_path / "c.jsonl")]) == 1
     text = out.read_text(encoding="utf-8")
-    assert "gpu-7" not in text and "gpu-7" in capsys.readouterr().out
+    private, _, pasted = capsys.readouterr().out.partition("\nvalidity:")  # the form asks for the second part
+    assert "gpu-7" in private and "aborted: quota" in pasted
+    assert "gpu-7" not in text and "gpu-7" not in pasted
     assert json.loads(text)["call_stats"]["abort_reason"] == "quota exhausted on m"
     assert {r["error_kind"] for r in json.loads(text)["results"]} == {"quota"}
 
