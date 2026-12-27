@@ -184,3 +184,20 @@ def test_ranking_and_cli(om, tmp_path: Path):
     out = json.loads((tmp_path / "o.json").read_text(encoding="utf-8"))
     assert out["closest"]["title"] == "high" and out["verdict"] == "incremental"
     assert om.main([str(tmp_path / "missing.json")]) == 2
+
+
+@pytest.mark.parametrize("payload", ['[{"id": 1}]', "3", '"text"', "null"])
+def test_non_object_matrix_exits_2_without_traceback(om, tmp_path: Path, capsys, payload: str):
+    p = tmp_path / "m.json"
+    p.write_text(payload, encoding="utf-8")
+    assert om.main([str(p)]) == 2
+    err = capsys.readouterr().err
+    assert "expected a JSON object" in err and "Traceback" not in err
+
+
+def test_non_object_search_report_exits_2(om, tmp_path: Path, capsys):
+    (tmp_path / "hits.json").write_text("[]", encoding="utf-8")
+    p = tmp_path / "m.json"
+    p.write_text(json.dumps({"search_report": "hits.json"}), encoding="utf-8")
+    assert om.main([str(p)]) == 2
+    assert "expected a JSON object" in capsys.readouterr().err
