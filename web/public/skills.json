@@ -56,7 +56,7 @@
     {
       "id": "clinical-and-health",
       "description": "Clinical research, medical imaging, pathology and health data",
-      "count": 9
+      "count": 10
     },
     {
       "id": "physical-sciences",
@@ -618,6 +618,26 @@
         "endorsement"
       ],
       "path": "skills/arxiv-submission",
+      "has_scripts": true,
+      "origin": "original"
+    },
+    {
+      "name": "asiapacific-clinical-calculators",
+      "description": "Harmonize SI/US lab units and compute WHO Asia-Pacific BMI, CKD-EPI 2021 eGFR, FIB-4, Sampson-NIH 2020 LDL-C, and Nathan HbA1c eAG in synthetic or aggregate cohort studies. Use when harmonizing international clinical datasets, validating study calculators, or checking Asia-Pacific anthropometric strata. Not for patient care, bedside dosing, or survival plans; use clinical-decision-support or clinical-reports instead.",
+      "category": "clinical-and-health",
+      "version": "1.0",
+      "license": "MIT",
+      "compatibility": "Python 3.11+ standard library only; local files only; zero network calls.",
+      "tags": [
+        "clinical research",
+        "asia-pacific",
+        "lab units",
+        "bmi",
+        "egfr",
+        "fib-4",
+        "epidemiology"
+      ],
+      "path": "skills/asiapacific-clinical-calculators",
       "has_scripts": true,
       "origin": "original"
     },

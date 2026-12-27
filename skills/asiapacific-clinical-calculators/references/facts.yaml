@@ -1,0 +1,37 @@
+facts:
+  - key: wpro.bmi.overweight_obese_2000
+    value: "Overweight >= 23.0 kg/m^2, Obesity >= 25.0 kg/m^2"
+    source: https://iris.who.int/handle/10665/206936
+    quote: "The Asia-Pacific perspective: redefining obesity and its treatment (WHO WPRO/IASO/IOTF 2000): overweight >= 23.0 kg/m^2 and obesity >= 25.0 kg/m^2."
+    verified: 2026-12-27
+    expires: 2027-06-27
+  - key: ckdepi.creatinine.2021
+    value: "Race-free CKD-EPI 2021 Cr equation (Inker et al., NEJM 2021)"
+    source: https://www.nejm.org/doi/full/10.1056/NEJMoa2102953
+    quote: "New creatinine- and cystatin C-based equations to estimate GFR without race."
+    verified: 2026-12-27
+    expires: 2027-06-27
+  - key: sampson.ldl.2020_max_tg
+    value: "800 mg/dL maximum triglyceride bound"
+    source: https://jamanetwork.com/journals/jamacardiology/fullarticle/2762308
+    quote: "Sampson-NIH equation estimates LDL-C accurately across triglyceride levels up to 800 mg/dL."
+    verified: 2026-12-27
+    expires: 2027-06-27
+  - key: fib4.sterling.2006
+    value: "FIB-4 = (Age * AST) / (Platelets[10^9/L] * sqrt(ALT))"
+    source: https://pubmed.ncbi.nlm.nih.gov/16729309/
+    quote: "Development of a simple noninvasive index to predict significant fibrosis in patients with HIV/HCV coinfection."
+    verified: 2026-12-27
+    expires: 2027-06-27
+  - key: nathan.hba1c.eag_2008
+    value: "eAG(mg/dL) = 28.7 * A1c - 46.7"
+    source: https://pubmed.ncbi.nlm.nih.gov/18540046/
+    quote: "Translating the A1C assay into estimated average glucose values."
+    verified: 2026-12-27
+    expires: 2027-06-27
+  - key: healthvietnam.methodology_reference
+    value: "Health Vietnam open-license clinical calculator & MCP methodology specifications"
+    source: https://github.com/healthvietnam/healthvietnam.com
+    quote: "60 open-methodology browser-private clinical tools and zero-auth read-only MCP endpoints documented for educational and cohort research reproducibility."
+    verified: 2026-12-27
+    expires: 2027-06-27

@@ -1,6 +1,6 @@
 # Research Agent Skills
 
-> 250 open-source Agent Skills (SKILL.md) for academic research by Kalaris Labs: research paper and thesis writing without AI slop, journal formatting (Nature, Science, Cell, IEEE, ACM, Elsevier, Springer LNCS, PLOS, APA 7, arXiv), literature and systematic reviews (PRISMA 2020), citation verification, and 100+ scientific databases and analysis packages. Install: `npx skills add KalarisLabs/research-agent-skills` (skills.sh CLI; add `--all` for every skill or `--skill <name>` for specific ones). Not published as an npm package.
+> 251 open-source Agent Skills (SKILL.md) for academic research by Kalaris Labs: research paper and thesis writing without AI slop, journal formatting (Nature, Science, Cell, IEEE, ACM, Elsevier, Springer LNCS, PLOS, APA 7, arXiv), literature and systematic reviews (PRISMA 2020), citation verification, and 100+ scientific databases and analysis packages. Install: `npx skills add KalarisLabs/research-agent-skills` (skills.sh CLI; add `--all` for every skill or `--skill <name>` for specific ones). Not published as an npm package.
 
 ## Docs
 
@@ -208,6 +208,7 @@
 
 ## clinical-and-health
 
+- [asiapacific-clinical-calculators](https://raw.githubusercontent.com/KalarisLabs/research-agent-skills/main/skills/asiapacific-clinical-calculators/SKILL.md): Harmonize SI/US lab units and compute WHO Asia-Pacific BMI, CKD-EPI 2021 eGFR, FIB-4, Sampson-NIH 2020 LDL-C, and Nathan HbA1c eAG in synthetic or aggregate cohort studies.
 - [clinical-decision-support](https://raw.githubusercontent.com/KalarisLabs/research-agent-skills/main/skills/clinical-decision-support/SKILL.md): Prepare and validate research-only clinical decision-support evaluation, evidence-profile, cohort, survival, biomarker/model, privacy, and governance artifacts.
 - [clinical-reports](https://raw.githubusercontent.com/KalarisLabs/research-agent-skills/main/skills/clinical-reports/SKILL.md): Generates fail-closed draft JSON templates and runs local deterministic structure and consistency checks for clinical reports: CARE case reports, radiology, pathology and lab scaffolds, CONSORT 2025,…
 - [deidentification-anonymization](https://raw.githubusercontent.com/KalarisLabs/research-agent-skills/main/skills/deidentification-anonymization/SKILL.md): De-identify research data before sharing or analysis - redact direct identifiers from free text (interview transcripts, clinical notes, open survey answers) with a reviewable redaction log, check tab…
