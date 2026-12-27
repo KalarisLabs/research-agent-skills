@@ -37,6 +37,7 @@ and peer review), never a single skill. PR descriptions and commits carry no AI 
 | [AI4Scientist/awesome-autoresearch](https://github.com/AI4Scientist/awesome-autoresearch) | 171 | Skill Libraries & Extensions | Alphabetical, stars badge after the link | [PR #51](https://github.com/AI4Scientist/awesome-autoresearch/pull/51) merged |
 | [composio-community/awesome-codex-skills](https://github.com/composio-community/awesome-codex-skills) | 17K | Data & Analysis | External entries prefixed `External repo:` | [PR #362](https://github.com/composio-community/awesome-codex-skills/pull/362) open |
 | [hanlulong/awesome-ai-for-economists](https://github.com/hanlulong/awesome-ai-for-economists) | 771 | Agent Skills for Economists | One skill (`causal-inference-panel`); ≤20 words, alphabetical, stars badge, state affiliation | [PR #65](https://github.com/hanlulong/awesome-ai-for-economists/pull/65) open |
+| [Omni-Scientist/Awesome-AI-Scientist](https://github.com/Omni-Scientist/Awesome-AI-Scientist) | 96 | Libraries, skill packs and components | One sentence, code and website badges, license read from `LICENSE` | [PR #24](https://github.com/Omni-Scientist/Awesome-AI-Scientist/pull/24) open |
 
 ### Submitted by issue or form (2026-12-27)
 
@@ -52,7 +53,7 @@ and peer review), never a single skill. PR descriptions and commits carry no AI 
 | List | Stars | Why not now |
 |---|---|---|
 | [handsome-rich/Awesome-Auto-Research-Tools](https://github.com/handsome-rich/Awesome-Auto-Research-Tools) | 1.2K | Requires 500+ stars |
-| [JackyST0/awesome-agent-skills](https://github.com/JackyST0/awesome-agent-skills) | 650 | Requires 64+ stars |
+| [JackyST0/awesome-agent-skills](https://github.com/JackyST0/awesome-agent-skills) | 650 | Requires 512+ stars, checked by a bot that closes the pull request (rule read 2026-12-27) |
 | [VoltAgent/awesome-agent-skills](https://github.com/VoltAgent/awesome-agent-skills) | 36K | One skill per entry; needs proven adoption |
 | [libukai/awesome-agent-skills](https://github.com/libukai/awesome-agent-skills), [jqueryscript/awesome-claude-code](https://github.com/jqueryscript/awesome-claude-code), [RoggeOhta/awesome-codex-cli](https://github.com/RoggeOhta/awesome-codex-cli) | 0.5–5K | No external PRs merged recently |
 | [quemsah/awesome-claude-plugins](https://github.com/quemsah/awesome-claude-plugins) | 1.4K | Auto-generated ranking, no submissions |
