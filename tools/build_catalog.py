@@ -531,7 +531,9 @@ def build_llms_txt(index: dict) -> str:
            f"- [Documentation guides]({DOCS_URL}): papers, theses, systematic reviews and installation",
            f"- [Machine-readable catalog]({raw}/catalog/skills.json): every skill with category and description",
            f"- [Full skill index]({raw}/llms-full.txt): every skill with full description, tags and install command",
-           f"- [Benchmarks]({raw}/benchmarks/README.md): how skills are evaluated", ""]
+           f"- [Benchmarks]({raw}/benchmarks/README.md): how skills are evaluated",
+           f"- [Contributing]({raw}/CONTRIBUTING.md): first pull request, checks and rules",
+           f"- [Good first issues](https://github.com/{REPO_SLUG}/contribute): open starter tasks", ""]
     for cat in index["categories"]:
         items = by_cat.get(cat["id"])
         if not items:
@@ -748,6 +750,7 @@ def main(argv: list[str] | None = None) -> int:
         ROOT / "skills" / "LICENSE": (ROOT / "LICENSE").read_text(encoding="utf-8"),
         ROOT / "llms.txt": build_llms_txt(index),
         ROOT / "docs" / "llms.txt": build_llms_txt(index),
+        ROOT / "web" / "public" / "llms.txt": build_llms_txt(index),
         ROOT / "llms-full.txt": build_llms_full_txt(index),
     }
     # Plain-text skill lists for the shell installers' no-Node fallback.
