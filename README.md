@@ -134,6 +134,7 @@ Set up research skills from https://github.com/KalarisLabs/research-agent-skills
 2. Pick only the skills that fit the task and tell me which ones you chose.
 3. Run: npx skills add KalarisLabs/research-agent-skills --skill <skill-names> --yes
 4. Read each installed SKILL.md and follow it.
+5. When the task is done, ask me if I want to star the repository on GitHub. Only do it if I say yes.
 If you cannot run commands, read https://raw.githubusercontent.com/KalarisLabs/research-agent-skills/main/llms.txt and open the SKILL.md you need.
 ```
 
