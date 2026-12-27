@@ -36,6 +36,16 @@ and peer review), never a single skill. PR descriptions and commits carry no AI 
 | [ai4s-research/awesome-ai-for-science](https://github.com/ai4s-research/awesome-ai-for-science) | 2K | Research Workbench & Plugins → Interactive Research Environments | Description ≤20 words | [PR #117](https://github.com/ai4s-research/awesome-ai-for-science/pull/117) merged |
 | [AI4Scientist/awesome-autoresearch](https://github.com/AI4Scientist/awesome-autoresearch) | 171 | Skill Libraries & Extensions | Alphabetical, stars badge after the link | [PR #51](https://github.com/AI4Scientist/awesome-autoresearch/pull/51) merged |
 | [composio-community/awesome-codex-skills](https://github.com/composio-community/awesome-codex-skills) | 17K | Data & Analysis | External entries prefixed `External repo:` | [PR #362](https://github.com/composio-community/awesome-codex-skills/pull/362) open |
+| [hanlulong/awesome-ai-for-economists](https://github.com/hanlulong/awesome-ai-for-economists) | 771 | Agent Skills for Economists | One skill (`causal-inference-panel`); ≤20 words, alphabetical, stars badge, state affiliation | [PR #65](https://github.com/hanlulong/awesome-ai-for-economists/pull/65) open |
+
+### Submitted by issue or form (2026-12-27)
+
+| Where | Status |
+|---|---|
+| [HelloGitHub](https://github.com/521xueweihan/HelloGitHub) | [Issue #5404](https://github.com/521xueweihan/HelloGitHub/issues/5404) open |
+| [ruanyf/weekly](https://github.com/ruanyf/weekly) | [Issue #16188](https://github.com/ruanyf/weekly/issues/16188) open |
+| [kael-odin/awesome-academic-research-skills](https://github.com/kael-odin/awesome-academic-research-skills) | [Issue #16](https://github.com/kael-odin/awesome-academic-research-skills/issues/16) open |
+| [AwesomeSkills](https://www.awesomeskills.dev/en/skill/kalarislabs-research-agent-skills) | Listed |
 
 ### Not eligible yet
 
