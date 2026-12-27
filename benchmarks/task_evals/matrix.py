@@ -382,6 +382,14 @@ def _commit() -> str | None:
         return None
 
 
+def _task_options(args: argparse.Namespace) -> list[str]:
+    """Options that made this run use other tasks than the repository's full set. Names only: a path can be private."""
+    used = {"--heldout": args.heldout.resolve() != HELDOUT.resolve(),
+            "--evals-root": args.evals_root.resolve() != (ROOT / "evals").resolve(),
+            "--limit": bool(args.limit), "--canary": bool(args.canary)}
+    return [name for name, changed in used.items() if changed]
+
+
 def main(argv: list[str] | None = None) -> int:
     """Plan or run the matrix."""
     args = _parse_args(argv)
@@ -424,6 +432,7 @@ def main(argv: list[str] | None = None) -> int:
     validity = run_validity(sum(stats["calls"].values()), sum(stats["errors"].values()), args.max_error_rate)
     report = {
         "date": datetime.now(UTC).date().isoformat(), "commit": _commit(),
+        "task_options": _task_options(args),
         "suite": "heldout.json + evals/*/evals.json items with checks", "weak": args.weak, "frontier": args.frontier,
         "conditions": args.conditions, "trials": args.trials, "library_size": args.library_size,
         "tasks": len(tasks), "skipped_tasks": skipped, "validity": validity, "call_stats": stats,

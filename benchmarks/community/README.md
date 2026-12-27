@@ -50,6 +50,7 @@ uv run python -m pytest -q tests/test_community_benchmarks.py
 - Name the file `<skill>--<model>.json`, in lower case.
 - Send the file the tool wrote. Do not edit it, and do not leave out runs because the skill lost.
 - Run on an unchanged copy of `main`. The tool records the commit, and marks it `-dirty` if skills or evals were changed.
+- Run all tasks of the skill: do not use `--limit`, `--canary`, `--heldout` or `--evals-root`.
 - A run with more than 5% failed calls is not valid. Run it again; finished answers are cached.
 - The file holds pass or fail for each task, not the model's answers. Look through it before you share it.
 

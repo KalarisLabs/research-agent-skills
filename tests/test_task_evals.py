@@ -849,6 +849,13 @@ def test_openai_compat_cache_namespace_includes_sampling_settings():
     assert len({plain.cache_namespace(), warm.cache_namespace(), capped.cache_namespace()}) == 3
 
 
+def test_matrix_names_options_that_change_the_tasks_but_not_their_paths(tmp_path):
+    assert matrix._task_options(matrix._parse_args(["--weak", "m"])) == []
+    args = matrix._parse_args(["--weak", "m", "--heldout", str(tmp_path / "h.json"), "--evals-root", str(tmp_path),
+                               "--canary", "2"])
+    assert matrix._task_options(args) == ["--heldout", "--evals-root", "--canary"]
+
+
 def test_matrix_report_says_when_and_on_which_commit_it_ran(tmp_path, monkeypatch, capsys):
     class Fake:
         def __init__(self, *args, **kwargs):
@@ -868,4 +875,5 @@ def test_matrix_report_says_when_and_on_which_commit_it_ran(tmp_path, monkeypatc
                         "--resolver-cache", str(tmp_path / "rc.json"), "--cache", str(tmp_path / "c.jsonl")]) == 0
     report = json.loads(out.read_text(encoding="utf-8"))
     assert report["commit"] == "abc123" and len(report["date"]) == 10
+    assert report["task_options"] == ["--limit"]
     assert "openai-compat:m passed: no-skill 0%, skill-direct 100%" in capsys.readouterr().out
