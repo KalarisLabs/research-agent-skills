@@ -53,7 +53,7 @@ uv run python -m pytest -q tests/test_community_benchmarks.py
   tool were changed, even if you committed the change.
 - Run all tasks of the skill, with one model: do not use `--frontier`, `--limit`, `--canary`, `--heldout` or `--evals-root`.
 - A run with more than 5% failed calls is not valid. Run it again; finished answers are cached.
-- The file holds pass or fail for each task, not the model's answers. Look through it before you share it.
+- The file holds pass or fail for each task, not the model's answers or the text of errors. Look through it before you share it.
 
 ## How we use the results
 

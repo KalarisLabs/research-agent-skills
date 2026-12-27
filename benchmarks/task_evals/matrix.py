@@ -388,6 +388,14 @@ def _commit() -> str | None:
         return None
 
 
+def without_error_text(rows: list[dict], stats: dict) -> tuple[list[dict], dict]:
+    """Rows and call counts for the report. Error text stays in the terminal: a provider can put private data in it."""
+    shared = {k: v for k, v in stats.items() if k != "error_samples"}
+    if shared.get("abort_reason"):
+        shared["abort_reason"] = shared["abort_reason"].partition(":")[0]
+    return [{k: v for k, v in r.items() if k != "detail"} for r in rows], shared
+
+
 def _task_options(args: argparse.Namespace) -> list[str]:
     """Options that made this run use other tasks than the repository's full set. Names only: a path can be private."""
     used = {"--heldout": args.heldout.resolve() != HELDOUT.resolve(),
@@ -439,16 +447,19 @@ def main(argv: list[str] | None = None) -> int:
         commit = f"{(commit or 'unknown').removesuffix('-dirty')}-dirty"
     stats = caller.stats()
     validity = run_validity(sum(stats["calls"].values()), sum(stats["errors"].values()), args.max_error_rate)
+    shared_rows, shared_stats = without_error_text(rows, stats)
     report = {
         "date": datetime.now(UTC).date().isoformat(), "commit": commit,
         "task_options": _task_options(args),
         "suite": "heldout.json + evals/*/evals.json items with checks", "weak": args.weak, "frontier": args.frontier,
         "conditions": args.conditions, "trials": args.trials, "library_size": args.library_size,
-        "tasks": len(tasks), "skipped_tasks": skipped, "validity": validity, "call_stats": stats,
-        **summarize(rows, args, tasks), "results": sorted(rows, key=lambda r: (r["model"], r["condition"],
+        "tasks": len(tasks), "skipped_tasks": skipped, "validity": validity, "call_stats": shared_stats,
+        **summarize(rows, args, tasks), "results": sorted(shared_rows, key=lambda r: (r["model"], r["condition"],
                                                                                str(r["id"]), r["trial"])),
     }
     print(f"\nvalidity: {'VALID' if validity['valid'] else 'INVALID - ' + validity['invalid_reason']}")
+    for kind, text in stats.get("error_samples", {}).items():
+        print(f"example of a {kind} error (not in the report): {text}")
     if stats["abort_reason"]:
         print(f"aborted: {stats['abort_reason']}")
     for spec, conds in report["by_model"].items():

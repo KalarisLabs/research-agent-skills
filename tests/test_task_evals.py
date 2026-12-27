@@ -908,6 +908,30 @@ def test_matrix_marks_a_run_whose_skills_changed_halfway(tmp_path, monkeypatch):
     assert json.loads(out.read_text(encoding="utf-8"))["commit"] == "abc123-dirty"
 
 
+def test_matrix_report_leaves_out_error_text_but_prints_it(tmp_path, monkeypatch, capsys):
+    class Failing:
+        def __init__(self, *args, **kwargs):
+            pass
+
+        def call(self, *args, **kwargs):
+            return {"error": True, "error_kind": "quota", "detail": "gpu-7.internal says no"}
+
+        def stats(self):
+            return {"calls": {"m": 2}, "errors": {"m": 2}, "error_kinds": {"quota": 2},
+                    "error_samples": {"quota": "gpu-7.internal says no"}, "aborted": True,
+                    "abort_reason": "quota exhausted on m: gpu-7.internal says no"}
+
+    monkeypatch.setattr(matrix, "Caller", Failing)
+    out = tmp_path / "r.json"
+    assert matrix.main(["--weak", "openai-compat:m", "--skills", "citation-verification", "--limit", "1", "--trials",
+                        "1", "--conditions", "no-skill", "skill-direct", "--json", str(out),
+                        "--resolver-cache", str(tmp_path / "rc.json"), "--cache", str(tmp_path / "c.jsonl")]) == 1
+    text = out.read_text(encoding="utf-8")
+    assert "gpu-7" not in text and "gpu-7" in capsys.readouterr().out
+    assert json.loads(text)["call_stats"]["abort_reason"] == "quota exhausted on m"
+    assert {r["error_kind"] for r in json.loads(text)["results"]} == {"quota"}
+
+
 def test_unreachable_page_is_counted_but_not_named(monkeypatch):
     monkeypatch.setattr(checks, "_cached", lambda kind, ident, lookup: None)
     skipped = []
