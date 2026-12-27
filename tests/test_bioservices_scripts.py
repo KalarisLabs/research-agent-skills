@@ -16,9 +16,21 @@ ARGS = {
 }
 
 
-def _run(tmp_path, script, *args):
+NOT_INSTALLED = "raise ImportError(\"No module named 'bioservices'\")\n"
+# KEGG answers list/organism with HTTP 400. Releases before 1.16.1 then call split() on the error object.
+KEGG_REJECTS_ORGANISM_LIST = """
+version = "{version}"
+class HTTPResponseError: pass
+class KEGG:
+    def find(self, database, query):
+        return HTTPResponseError().split("\\n")
+UniChem = ChEBI = ChEMBL = None
+"""
+
+
+def _run(tmp_path, script, *args, module=NOT_INSTALLED):
     # This module hides a bioservices that is installed here.
-    (tmp_path / "bioservices.py").write_text("raise ImportError(\"No module named 'bioservices'\")\n", encoding="utf-8")
+    (tmp_path / "bioservices.py").write_text(module, encoding="utf-8")
     env = {**os.environ, "PYTHONPATH": str(tmp_path), "PYTHONIOENCODING": "utf-8"}
     return subprocess.run([sys.executable, str(script), *args], capture_output=True, text=True, encoding="utf-8",
                           timeout=60, cwd=tmp_path, env=env)
@@ -38,3 +50,19 @@ def test_a_real_run_without_bioservices_says_how_to_install_it(tmp_path, script)
     assert result.returncode == 1
     assert "uv pip install bioservices" in result.stderr
     assert "Traceback" not in result.stderr
+
+
+def test_compound_lookup_names_the_release_that_kegg_needs(tmp_path):
+    script = SKILLS / "bioservices" / "scripts" / "compound_cross_reference.py"
+    result = _run(tmp_path, script, "Geldanamycin", module=KEGG_REJECTS_ORGANISM_LIST.format(version="1.16.0"))
+    assert result.returncode == 1
+    assert "KEGG rejects the organism list request that bioservices 1.16.0 sends" in result.stdout
+    assert "uv pip install bioservices==1.16.1" in result.stdout
+
+
+def test_compound_lookup_does_not_blame_a_current_release(tmp_path):
+    script = SKILLS / "bioservices" / "scripts" / "compound_cross_reference.py"
+    result = _run(tmp_path, script, "Geldanamycin", module=KEGG_REJECTS_ORGANISM_LIST.format(version="1.16.1"))
+    assert result.returncode == 1
+    assert "'HTTPResponseError' object has no attribute 'split'" in result.stdout
+    assert "Upgrade" not in result.stdout

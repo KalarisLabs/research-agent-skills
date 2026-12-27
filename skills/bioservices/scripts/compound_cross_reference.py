@@ -23,8 +23,22 @@ for _ras_stream in (_ras_sys.stdout, _ras_sys.stderr):
     if hasattr(_ras_stream, "reconfigure"):
         _ras_stream.reconfigure(encoding="utf-8", errors="replace")
 
+import re
 import sys
 import argparse
+
+
+def outdated_kegg_client():
+    """Return the installed bioservices version if it is too old to search KEGG, else None.
+
+    Releases before 1.16.1 request KEGG's organism list before each search and
+    cannot handle the HTTP 400 that KEGG now answers.
+    """
+    import bioservices
+
+    version = str(getattr(bioservices, "version", ""))
+    numbers = tuple(int(n) for n in re.findall(r"\d+", version)[:3])
+    return version if numbers and numbers < (1, 16, 1) else None
 
 
 def search_kegg_compound(compound_name):
@@ -65,7 +79,12 @@ def search_kegg_compound(compound_name):
         return k, kegg_id
 
     except Exception as e:
-        print(f"✗ Error: {e}")
+        outdated = outdated_kegg_client()
+        if outdated and isinstance(e, AttributeError):
+            print(f"✗ Error: KEGG rejects the organism list request that bioservices {outdated} sends before a "
+                  "search. Upgrade with: uv pip install bioservices==1.16.1")
+        else:
+            print(f"✗ Error: {e}")
         return k, None
 
 
@@ -354,7 +373,7 @@ Examples:
     try:
         from bioservices import KEGG, UniChem, ChEBI, ChEMBL  # noqa: F401
     except ImportError as e:
-        print(f"Error: {e}. Install bioservices with: uv pip install bioservices==1.16.0", file=sys.stderr)
+        print(f"Error: {e}. Install bioservices with: uv pip install bioservices==1.16.1", file=sys.stderr)
         sys.exit(1)
 
     print("=" * 70)
