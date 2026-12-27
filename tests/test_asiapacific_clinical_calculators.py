@@ -47,12 +47,29 @@ def test_valid_calculations(tmp_path: Path) -> None:
     assert data["status"] == "verified"
     rec = data["records"][0]["results"]
     assert rec["unit_conversions"]["creatinine"]["converted"] == 1.0
+    assert rec["unit_conversions"]["glucose"]["converted"] == 100.0
+    assert rec["bmi"]["bmi"] == 23.38
     assert rec["bmi"]["wpro_2000"].startswith("overweight_at_risk")
     assert rec["bmi"]["who_global"].startswith("normal")
-    assert 74.0 <= rec["egfr_2021"]["egfr_ml_min_1_73m2"] <= 78.0
-    assert rec["fib4"]["fib4_score"] > 0
+    assert rec["egfr_2021"]["egfr_ml_min_1_73m2"] == 76.9
+    assert rec["fib4"]["fib4_score"] == 2.14
     assert rec["ldl_sampson"]["status"] == "verified"
+    assert rec["ldl_sampson"]["ldl_mg_dl"] == 132.6
     assert rec["hba1c_eag"]["eag_mg_dl"] == 165.7
+
+
+def test_invalid_edge_inputs_exit_two(tmp_path: Path) -> None:
+    bad_cases = [
+        {"egfr_2021": {"creatinine_mg_dl": 0, "age": 52, "sex": "female"}},
+        {"bmi_check": {"weight_kg": "NaN", "height_cm": 170}},
+        {"unit_conversions": [{"analyte": "glucose", "value": 5.55, "direction": "si_to_uss"}]},
+        {"label": "Alice Smith; MRN 12345", "bmi_check": {"weight_kg": 60, "height_cm": 170}},
+    ]
+    for idx, payload in enumerate(bad_cases):
+        p = tmp_path / f"bad_{idx}.json"
+        p.write_text(json.dumps(payload), encoding="utf-8")
+        res = run_cli(str(p))
+        assert res.returncode == 2, f"Case {idx} expected exit 2, got {res.returncode}: {res.stdout}"
 
 
 def test_over_tg_limit_exits_one(tmp_path: Path) -> None:

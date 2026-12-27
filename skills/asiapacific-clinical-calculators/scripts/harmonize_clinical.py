@@ -46,6 +46,23 @@ SI_TO_US_FACTORS: dict[str, tuple[float, str, str]] = {
 }
 
 
+def _finite_float(val: Any, field: str) -> float:
+    """Parse val as a finite float, rejecting NaN, Inf, booleans, and non-numeric values."""
+    if isinstance(val, bool):
+        raise ValueError(f"{field} must be numeric, not boolean.")
+    num = float(val)
+    if not math.isfinite(num):
+        raise ValueError(f"{field} must be a finite number.")
+    return num
+
+
+def _reject_label_phi(label: str) -> None:
+    """Reject labels that contain obvious personal identifier patterns."""
+    low = label.lower()
+    if "@" in label or any(tok in low for tok in ("mrn ", "mrn:", "ssn ", "ssn:", "patient:", "dob:")):
+        raise ValueError("label appears to contain personal identifier markers; use synthetic labels only.")
+
+
 def find_phi_keys(payload: Any) -> list[str]:
     """Detect forbidden personal identifier keys anywhere in a JSON payload."""
     found: set[str] = set()
@@ -82,6 +99,8 @@ def classify_bmi_wpro(bmi: float) -> dict[str, str]:
 
 def calc_egfr_2021(creatinine_mg_dl: float, age: float, sex: str) -> float:
     """Compute race-free CKD-EPI 2021 creatinine eGFR (mL/min/1.73 m^2)."""
+    if creatinine_mg_dl <= 0 or age <= 0:
+        raise ValueError("creatinine_mg_dl and age must be > 0.")
     sex_norm = sex.strip().lower()
     if sex_norm not in {"f", "female", "m", "male"}:
         raise ValueError(f"Unsupported sex value: {sex!r}")
@@ -101,8 +120,8 @@ def calc_egfr_2021(creatinine_mg_dl: float, age: float, sex: str) -> float:
 
 def calc_fib4(age: float, ast_u_l: float, alt_u_l: float, platelets_10e9_l: float) -> float:
     """Compute FIB-4 hepatic fibrosis research index."""
-    if alt_u_l <= 0 or platelets_10e9_l <= 0:
-        raise ValueError("ALT and platelet count must be > 0.")
+    if age <= 0 or ast_u_l < 0 or alt_u_l <= 0 or platelets_10e9_l <= 0:
+        raise ValueError("age, ALT, and platelet count must be > 0 and AST >= 0.")
     return (age * ast_u_l) / (platelets_10e9_l * math.sqrt(alt_u_l))
 
 
@@ -132,19 +151,29 @@ def calc_eag_nathan(hba1c_pct: float) -> dict[str, float]:
 
 def process_record(record: dict[str, Any]) -> tuple[dict[str, Any], bool]:
     """Run requested harmonizations/equations on one synthetic or aggregate record."""
-    out: dict[str, Any] = {"label": record.get("label", "unlabeled-sample"), "results": {}, "status": "verified"}
+    label = str(record.get("label", "unlabeled-sample"))
+    _reject_label_phi(label)
+    out: dict[str, Any] = {"label": label, "results": {}, "status": "verified"}
     has_failure = False
 
     if "unit_conversions" in record:
         conv_out: dict[str, Any] = {}
-        for item in record["unit_conversions"]:
+        for idx, item in enumerate(record["unit_conversions"]):
             analyte = str(item["analyte"]).strip().lower()
-            val = float(item["value"])
+            val = _finite_float(item["value"], f"unit_conversions[{idx}].value")
             direction = str(item.get("direction", "si_to_us")).strip().lower()
+            if direction not in {"si_to_us", "us_to_si"}:
+                raise ValueError(f"Unsupported conversion direction: {direction!r}; use 'si_to_us' or 'us_to_si'.")
             if analyte not in SI_TO_US_FACTORS:
                 conv_out[analyte] = {"status": "unverified", "reason": "unsupported analyte"}
                 has_failure = True
+                if out["status"] == "verified":
+                    out["status"] = "unverified"
                 continue
+            if analyte in conv_out:
+                raise ValueError(
+                    f"Duplicate analyte {analyte!r} in unit_conversions; split multiple samples into separate records."
+                )
             factor, si_u, us_u = SI_TO_US_FACTORS[analyte]
             converted = val * factor if direction == "si_to_us" else val / factor
             out_unit = us_u if direction == "si_to_us" else si_u
@@ -158,8 +187,8 @@ def process_record(record: dict[str, Any]) -> tuple[dict[str, Any], bool]:
 
     if "bmi_check" in record:
         b = record["bmi_check"]
-        w_kg = float(b["weight_kg"])
-        h_cm = float(b["height_cm"])
+        w_kg = _finite_float(b["weight_kg"], "weight_kg")
+        h_cm = _finite_float(b["height_cm"], "height_cm")
         if w_kg <= 0 or h_cm <= 0:
             raise ValueError("weight_kg and height_cm must be positive.")
         bmi = w_kg / ((h_cm / 100.0) ** 2)
@@ -167,17 +196,30 @@ def process_record(record: dict[str, Any]) -> tuple[dict[str, Any], bool]:
 
     if "egfr_2021" in record:
         e = record["egfr_2021"]
-        val = calc_egfr_2021(float(e["creatinine_mg_dl"]), float(e["age"]), str(e["sex"]))
+        val = calc_egfr_2021(
+            _finite_float(e["creatinine_mg_dl"], "creatinine_mg_dl"),
+            _finite_float(e["age"], "age"),
+            str(e["sex"]),
+        )
         out["results"]["egfr_2021"] = {"egfr_ml_min_1_73m2": round(val, 1), "status": "verified"}
 
     if "fib4" in record:
         f = record["fib4"]
-        val = calc_fib4(float(f["age"]), float(f["ast_u_l"]), float(f["alt_u_l"]), float(f["platelets_10e9_l"]))
+        val = calc_fib4(
+            _finite_float(f["age"], "age"),
+            _finite_float(f["ast_u_l"], "ast_u_l"),
+            _finite_float(f["alt_u_l"], "alt_u_l"),
+            _finite_float(f["platelets_10e9_l"], "platelets_10e9_l"),
+        )
         out["results"]["fib4"] = {"fib4_score": round(val, 2), "status": "verified"}
 
     if "ldl_sampson" in record:
         s = record["ldl_sampson"]
-        ldl_val, st = calc_ldl_sampson(float(s["tc_mg_dl"]), float(s["hdl_mg_dl"]), float(s["tg_mg_dl"]))
+        ldl_val, st = calc_ldl_sampson(
+            _finite_float(s["tc_mg_dl"], "tc_mg_dl"),
+            _finite_float(s["hdl_mg_dl"], "hdl_mg_dl"),
+            _finite_float(s["tg_mg_dl"], "tg_mg_dl"),
+        )
         if st != "verified":
             has_failure = True
             out["status"] = st
@@ -188,7 +230,8 @@ def process_record(record: dict[str, Any]) -> tuple[dict[str, Any], bool]:
 
     if "hba1c_eag" in record:
         h = record["hba1c_eag"]
-        out["results"]["hba1c_eag"] = {"status": "verified", **calc_eag_nathan(float(h["hba1c_pct"]))}
+        eag_res = calc_eag_nathan(_finite_float(h["hba1c_pct"], "hba1c_pct"))
+        out["results"]["hba1c_eag"] = {"status": "verified", **eag_res}
 
     if not out["results"]:
         out["status"] = "not-applicable"

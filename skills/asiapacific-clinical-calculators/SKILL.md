@@ -105,7 +105,7 @@ Input (`sample.json`):
 {"label": "synthetic-cohort-1", "bmi_check": {"weight_kg": 66, "height_cm": 168}, "egfr_2021": {"creatinine_mg_dl": 0.9, "age": 52, "sex": "female"}}
 ```
 
-Command -> Output: running `python scripts/harmonize_clinical.py sample.json --json report.json` exits `0` -> outputs BMI `23.38` (`overweight_at_risk (23.0-24.9)` under WPRO 2000 vs `normal (18.5-24.9)` under global WHO) and CKD-EPI 2021 eGFR `75.9` mL/min/1.73 m^2 (`verified`).
+Command -> Output: running `python scripts/harmonize_clinical.py sample.json --json report.json` exits `0` -> outputs BMI `23.38` (`overweight_at_risk (23.0-24.9)` under WPRO 2000 vs `normal (18.5-24.9)` under global WHO) and CKD-EPI 2021 eGFR `76.9` mL/min/1.73 m^2 (`verified`).
 
 Unverified / boundary case: passing `{"label": "high-tg", "ldl_sampson": {"tc_mg_dl": 260, "hdl_mg_dl": 38, "tg_mg_dl": 950}}` exits `1` -> outputs `status: over-tg-limit` with `ldl_mg_dl: null` (cannot compute past `800 mg/dL`).
 
