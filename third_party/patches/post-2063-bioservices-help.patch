@@ -1,0 +1,187 @@
+diff --git a/skills/bioservices/scripts/batch_id_converter.py b/skills/bioservices/scripts/batch_id_converter.py
+--- a/skills/bioservices/scripts/batch_id_converter.py
++++ b/skills/bioservices/scripts/batch_id_converter.py
+@@ -38,7 +38,6 @@ import sys
+ import argparse
+ import csv
+ import time
+-from bioservices import UniProt
+
+
+ # Common database code mappings
+@@ -98,6 +97,8 @@ def read_ids_from_file(filename):
+
+ def batch_convert(ids, from_db, to_db, chunk_size=100, delay=0.5):
+     """Convert IDs with automatic chunking and error handling."""
++    from bioservices import UniProt
++
+     print(f"\nConverting {len(ids)} IDs:")
+     print(f"  From: {from_db}")
+     print(f"  To: {to_db}")
+@@ -300,6 +301,12 @@ Use --list-databases to see all supported aliases.
+         list_common_databases()
+         sys.exit(0)
+
++    try:
++        from bioservices import UniProt  # noqa: F401
++    except ImportError as e:
++        print(f"Error: {e}. Install bioservices with: uv pip install bioservices==1.16.0", file=sys.stderr)
++        sys.exit(1)
++
+     print("=" * 70)
+     print("BIOSERVICES: Batch Identifier Converter")
+     print("=" * 70)
+diff --git a/skills/bioservices/scripts/compound_cross_reference.py b/skills/bioservices/scripts/compound_cross_reference.py
+--- a/skills/bioservices/scripts/compound_cross_reference.py
++++ b/skills/bioservices/scripts/compound_cross_reference.py
+@@ -25,11 +25,12 @@ for _ras_stream in (_ras_sys.stdout, _ras_sys.stderr):
+
+ import sys
+ import argparse
+-from bioservices import KEGG, UniChem, ChEBI, ChEMBL
+
+
+ def search_kegg_compound(compound_name):
+     """Search KEGG for compound by name."""
++    from bioservices import KEGG
++
+     print(f"\n{'='*70}")
+     print("STEP 1: KEGG Compound Search")
+     print(f"{'='*70}")
+@@ -158,6 +159,8 @@ def get_kegg_info(kegg, kegg_id):
+
+ def get_chembl_id(kegg_id):
+     """Map KEGG ID to ChEMBL via UniChem."""
++    from bioservices import UniChem
++
+     print(f"\n{'='*70}")
+     print("STEP 3: ChEMBL Mapping (via UniChem)")
+     print(f"{'='*70}")
+@@ -183,6 +186,8 @@ def get_chembl_id(kegg_id):
+
+ def get_chebi_info(chebi_id):
+     """Retrieve ChEBI compound information."""
++    from bioservices import ChEBI
++
+     print(f"\n{'='*70}")
+     print("STEP 4: ChEBI Details")
+     print(f"{'='*70}")
+@@ -233,6 +238,8 @@ def get_chebi_info(chebi_id):
+
+ def get_chembl_info(chembl_id):
+     """Retrieve ChEMBL compound information."""
++    from bioservices import ChEMBL
++
+     print(f"\n{'='*70}")
+     print("STEP 5: ChEMBL Details")
+     print(f"{'='*70}")
+@@ -344,6 +351,12 @@ Examples:
+
+     args = parser.parse_args()
+
++    try:
++        from bioservices import KEGG, UniChem, ChEBI, ChEMBL  # noqa: F401
++    except ImportError as e:
++        print(f"Error: {e}. Install bioservices with: uv pip install bioservices==1.16.0", file=sys.stderr)
++        sys.exit(1)
++
+     print("=" * 70)
+     print("BIOSERVICES: Compound Cross-Database Search")
+     print("=" * 70)
+diff --git a/skills/bioservices/scripts/pathway_analysis.py b/skills/bioservices/scripts/pathway_analysis.py
+--- a/skills/bioservices/scripts/pathway_analysis.py
++++ b/skills/bioservices/scripts/pathway_analysis.py
+@@ -33,7 +33,6 @@ import os
+ import argparse
+ import csv
+ from collections import Counter
+-from bioservices import KEGG
+
+
+ def get_all_pathways(kegg, organism):
+@@ -264,6 +263,12 @@ Organism codes:
+
+     args = parser.parse_args()
+
++    try:
++        from bioservices import KEGG
++    except ImportError as e:
++        print(f"Error: {e}. Install bioservices with: uv pip install bioservices==1.16.0", file=sys.stderr)
++        sys.exit(1)
++
+     print("=" * 70)
+     print("BIOSERVICES: KEGG Pathway Network Analysis")
+     print("=" * 70)
+diff --git a/skills/bioservices/scripts/protein_analysis_workflow.py b/skills/bioservices/scripts/protein_analysis_workflow.py
+--- a/skills/bioservices/scripts/protein_analysis_workflow.py
++++ b/skills/bioservices/scripts/protein_analysis_workflow.py
+@@ -32,15 +32,6 @@ import re
+ import sys
+ import time
+ import argparse
+-from bioservices import UniProt, KEGG, NCBIblast, QuickGO
+-
+-try:
+-    # PSICQUIC is not shipped by every bioservices release (it is absent from
+-    # 1.16.0). Importing it unconditionally would take the whole workflow down
+-    # over one optional step, so degrade instead.
+-    from bioservices import PSICQUIC
+-except ImportError:  # pragma: no cover - depends on the installed release
+-    PSICQUIC = None
+
+ _EMAIL_RE = re.compile(r"^[^@\s]+@[^@\s]+\.[^@\s]+$")
+
+@@ -55,6 +46,8 @@ def resolve_ncbi_email(cli_email=None):
+
+ def search_protein(query):
+     """Search UniProt for protein and retrieve basic information."""
++    from bioservices import UniProt
++
+     print(f"\n{'='*70}")
+     print("STEP 1: UniProt Search")
+     print(f"{'='*70}")
+@@ -142,6 +135,8 @@ def retrieve_sequence(uniprot, uniprot_id):
+
+ def run_blast(sequence, email, skip=False):
+     """Run BLAST similarity search."""
++    from bioservices import NCBIblast
++
+     print(f"\n{'='*70}")
+     print("STEP 3: BLAST Similarity Search")
+     print(f"{'='*70}")
+@@ -273,7 +268,12 @@ def find_interactions(protein_query):
+     print("STEP 5: Protein-Protein Interactions")
+     print(f"{'='*70}")
+
+-    if PSICQUIC is None:
++    try:
++        # PSICQUIC is not shipped by every bioservices release (it is absent from
++        # 1.16.0). Importing it unconditionally would take the whole workflow down
++        # over one optional step, so degrade instead.
++        from bioservices import PSICQUIC
++    except ImportError:  # pragma: no cover - depends on the installed release
+         print("⊘ Skipped (this bioservices release does not ship PSICQUIC)")
+         return []
+
+@@ -319,6 +319,8 @@ def find_interactions(protein_query):
+
+ def get_go_annotations(uniprot_id):
+     """Retrieve GO annotations."""
++    from bioservices import QuickGO
++
+     print(f"\n{'='*70}")
+     print("STEP 6: Gene Ontology Annotations")
+     print(f"{'='*70}")
+@@ -398,6 +400,12 @@ Examples:
+
+     args = parser.parse_args()
+
++    try:
++        from bioservices import UniProt, KEGG, NCBIblast, QuickGO  # noqa: F401
++    except ImportError as e:
++        print(f"Error: {e}. Install bioservices with: uv pip install bioservices==1.16.0", file=sys.stderr)
++        sys.exit(1)
++
+     print("=" * 70)
+     print("BIOSERVICES: Complete Protein Analysis Workflow")
+     print("=" * 70)
