@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import importlib.util
 import random
+import urllib.error
 from pathlib import Path
 
 PATH = Path(__file__).resolve().parents[1] / "benchmarks" / "reference_audit" / "run.py"
@@ -57,3 +58,14 @@ def test_a_failed_lookup_makes_the_audit_fail(monkeypatch, capsys):
     assert audit.main() == 1
     out = capsys.readouterr()
     assert '"undecided": 1' in out.out and "lookups failed" in out.err
+
+
+def test_one_malformed_doi_does_not_lose_the_rest_of_its_batch(monkeypatch):
+    def works(query):
+        dois = [d.removeprefix("doi:") for d in query["filter"].split(",")]
+        if "10.1000/" in dois:
+            raise urllib.error.HTTPError("u", 400, "Bad Request", None, None)
+        return [{"DOI": d} for d in dois]
+    monkeypatch.setattr(audit, "crossref", works)
+    good = [f"10.1000/{i}" for i in range(6)]
+    assert sorted(audit.fetch_records([*good[:3], "10.1000/", *good[3:]])) == good

@@ -93,13 +93,23 @@ def classify(ref: dict, record: dict | None, resolves: bool) -> list[str]:
     return problems
 
 
+def fetch_batch(dois: list[str]) -> list[dict]:
+    """Fetch one batch. Crossref rejects a whole batch over one malformed DOI, so split it and leave that DOI out."""
+    try:
+        return crossref({"filter": ",".join(f"doi:{d}" for d in dois), "rows": BATCH, "select": FIELDS})
+    except urllib.error.HTTPError as exc:
+        if exc.code != 400:
+            raise
+    half = len(dois) // 2
+    return fetch_batch(dois[:half]) + fetch_batch(dois[half:]) if half else []
+
+
 def fetch_records(dois: list[str]) -> dict[str, dict]:
     """Fetch Crossref records in batches. A comma would split the filter, so a DOI with one is left as not found."""
     found: dict[str, dict] = {}
     plain = [d for d in dois if "," not in d]
     for i in range(0, len(plain), BATCH):
-        query = {"filter": ",".join(f"doi:{d}" for d in plain[i:i + BATCH]), "rows": BATCH, "select": FIELDS}
-        for item in crossref(query):
+        for item in fetch_batch(plain[i:i + BATCH]):
             found[item["DOI"].lower()] = item
         print(f"looked up {min(i + BATCH, len(plain))} of {len(plain)} DOIs", file=sys.stderr, flush=True)
     return found
