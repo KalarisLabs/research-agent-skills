@@ -95,10 +95,13 @@ def main(argv=None) -> int:
     a = ap.parse_args(argv)
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8")
+    if hasattr(sys.stdin, "reconfigure"):
+        sys.stdin.reconfigure(encoding="utf-8", errors="strict")
     try:
         text = sys.stdin.read() if a.file == "-" else open(a.file, encoding="utf-8").read()
     except UnicodeDecodeError:
-        print(f"error: {a.file} is not UTF-8; save it as UTF-8 and try again", file=sys.stderr)
+        src = "stdin" if a.file == "-" else a.file
+        print(f"error: {src} is not UTF-8; save it as UTF-8 and try again", file=sys.stderr)
         return 2
     except OSError as e:
         print(f"error: {e}", file=sys.stderr)
