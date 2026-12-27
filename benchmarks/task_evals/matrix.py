@@ -33,10 +33,12 @@ import argparse
 import json
 import random
 import re
+import subprocess
 import sys
 import tempfile
 from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor, as_completed
+from datetime import UTC, datetime
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -368,6 +370,18 @@ def select_tasks(args: argparse.Namespace) -> tuple[list[dict], dict]:
     return tasks, skipped
 
 
+def _commit() -> str | None:
+    """The commit the skills were read from, with "-dirty" if skills or evals have local changes. None without git."""
+    def git(*a: str) -> str:
+        return subprocess.run(["git", "-C", str(ROOT), *a], capture_output=True, text=True, check=True,
+                              timeout=20).stdout.strip()
+    try:
+        dirty = git("status", "--porcelain", "--", "skills", "evals", "benchmarks/task_evals")
+        return git("rev-parse", "HEAD") + ("-dirty" if dirty else "")
+    except (OSError, subprocess.SubprocessError):
+        return None
+
+
 def main(argv: list[str] | None = None) -> int:
     """Plan or run the matrix."""
     args = _parse_args(argv)
@@ -409,6 +423,7 @@ def main(argv: list[str] | None = None) -> int:
     stats = caller.stats()
     validity = run_validity(sum(stats["calls"].values()), sum(stats["errors"].values()), args.max_error_rate)
     report = {
+        "date": datetime.now(UTC).date().isoformat(), "commit": _commit(),
         "suite": "heldout.json + evals/*/evals.json items with checks", "weak": args.weak, "frontier": args.frontier,
         "conditions": args.conditions, "trials": args.trials, "library_size": args.library_size,
         "tasks": len(tasks), "skipped_tasks": skipped, "validity": validity, "call_stats": stats,
@@ -418,6 +433,9 @@ def main(argv: list[str] | None = None) -> int:
     print(f"\nvalidity: {'VALID' if validity['valid'] else 'INVALID - ' + validity['invalid_reason']}")
     if stats["abort_reason"]:
         print(f"aborted: {stats['abort_reason']}")
+    for spec, conds in report["by_model"].items():
+        shown = [f"{c} {v['pass@1']:.0%}" for c, v in conds.items() if v["pass@1"] is not None]
+        print(f"{spec} passed: " + ", ".join(shown))
     for spec, comp in report["comparisons"].items():
         print(f"{spec}: " + json.dumps({k: (v.get('gap_closure') if isinstance(v, dict) else v)
                                         for k, v in comp.items()}))

@@ -289,6 +289,7 @@ You do not need to be a programmer. Researchers who spot a wrong page limit or a
 |---|---|
 | 5 minutes | [Report an outdated fact](https://github.com/KalarisLabs/research-agent-skills/issues/new?template=outdated_fact.yml) or [suggest a skill](https://github.com/KalarisLabs/research-agent-skills/issues/new?template=skill_request.yml) |
 | An hour | Take a [good first issue](https://github.com/KalarisLabs/research-agent-skills/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22). Each one names the files, the steps and the check to run |
+| An AI agent or a local model | Let it [take on a small task with you](CONTRIBUTING.md#contribute-with-your-agent), or [test one skill with your model](benchmarks/community/README.md) |
 | Expertise in a field | Review a skill you know well: see [help wanted](https://github.com/KalarisLabs/research-agent-skills/issues?q=is%3Aissue+is%3Aopen+label%3A%22help+wanted%22) |
 | A result to share | Post it in [Show and tell](https://github.com/KalarisLabs/research-agent-skills/discussions/categories/show-and-tell) |
 

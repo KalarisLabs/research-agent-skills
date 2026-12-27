@@ -17,6 +17,9 @@ https://github.com/KalarisLabs/research-agent-skills/security/advisories.
   data for a dated badge.
 - `benchmarks/reference_audit`, a script that samples recent preprints and checks the DOIs in their reference lists.
 - Guides: how to check if a DOI is real, and which skills to use for a literature review.
+- `benchmarks/community`, where anyone can test one skill with their own model and share the result, with a checker and
+  an issue form. `matrix.py` now records the date and the commit of a run.
+- A prompt for contributing with your own agent, and rules for agents that contribute, in `CONTRIBUTING.md` and `AGENTS.md`.
 - A walkthrough for a first pull request, an issue form for outdated facts, and a contributor section in the README.
 
 ### Changed

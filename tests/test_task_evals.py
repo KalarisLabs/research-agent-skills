@@ -847,3 +847,25 @@ def test_openai_compat_cache_namespace_includes_sampling_settings():
     warm = backends.OpenAICompatBackend("http://x/v1", temperature=0.7)
     capped = backends.OpenAICompatBackend("http://x/v1", temperature=0.7, max_tokens=256)
     assert len({plain.cache_namespace(), warm.cache_namespace(), capped.cache_namespace()}) == 3
+
+
+def test_matrix_report_says_when_and_on_which_commit_it_ran(tmp_path, monkeypatch, capsys):
+    class Fake:
+        def __init__(self, *args, **kwargs):
+            pass
+
+        def call(self, backend, model, prompt, system, trial, label=None):
+            return {"error": False, "text": "2017 Crossref. I could not verify this." if system else "All fine."}
+
+        def stats(self):
+            return {"calls": {"m": 4}, "errors": {}, "abort_reason": None}
+
+    monkeypatch.setattr(matrix, "Caller", Fake)
+    monkeypatch.setattr(matrix, "_commit", lambda: "abc123")
+    out = tmp_path / "r.json"
+    assert matrix.main(["--weak", "openai-compat:m", "--skills", "citation-verification", "--limit", "1", "--trials", "1",
+                        "--conditions", "no-skill", "skill-direct", "--json", str(out),
+                        "--resolver-cache", str(tmp_path / "rc.json"), "--cache", str(tmp_path / "c.jsonl")]) == 0
+    report = json.loads(out.read_text(encoding="utf-8"))
+    assert report["commit"] == "abc123" and len(report["date"]) == 10
+    assert "openai-compat:m passed: no-skill 0%, skill-direct 100%" in capsys.readouterr().out

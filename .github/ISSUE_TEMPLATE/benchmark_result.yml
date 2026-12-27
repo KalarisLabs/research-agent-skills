@@ -1,0 +1,45 @@
+name: Benchmark result
+description: You tested a skill with your own model and want to share the result, good or bad.
+title: "Benchmark: <skill> with <model>"
+labels: [benchmark]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        The steps are in [Community benchmark runs](https://github.com/KalarisLabs/research-agent-skills/blob/main/benchmarks/community/README.md).
+        Results where the skill did not help are just as useful.
+  - type: input
+    id: skill
+    attributes:
+      label: Skill
+      placeholder: e.g. citation-verification
+    validations:
+      required: true
+  - type: input
+    id: model
+    attributes:
+      label: Model
+      description: The exact name and version.
+      placeholder: e.g. qwen3:8b with Ollama
+    validations:
+      required: true
+  - type: textarea
+    id: command
+    attributes:
+      label: Command
+      description: The command you ran. Do not include keys or private web addresses.
+      render: shell
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: Result
+      description: Paste the last lines of the output, from "validity" on, and attach the JSON file. Look through it first.
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Anything surprising?
+      description: For example, a task the skill made worse.

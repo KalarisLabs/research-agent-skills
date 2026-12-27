@@ -41,6 +41,24 @@ Stuck? Ask in the issue or in [Q&A](https://github.com/KalarisLabs/research-agen
 **No code needed:** report an [outdated fact](https://github.com/KalarisLabs/research-agent-skills/issues/new?template=outdated_fact.yml), correct a translation, or review
 a skill in your field.
 
+## Contribute with your agent
+
+Paste this into any agent that can run commands:
+
+```text
+Help me make one small contribution to https://github.com/KalarisLabs/research-agent-skills.
+1. Read AGENTS.md and CONTRIBUTING.md in that repository.
+2. Show me three open issues labelled "good first issue" or "benchmark" that nobody has taken and that suit what I know. Say what each one needs and whether it could cost money. Wait for me to choose.
+3. Do the work on a branch in my fork and run the checks the issue names.
+4. Show me the changes and the check results, and tell me what you are unsure about.
+5. Post a comment or open a pull request only after I say yes.
+```
+
+Your agent does the work, but the pull request is yours. Read it before you say yes, and be ready to answer questions about it.
+
+Have a model but little time? [Test one skill with it](benchmarks/community/README.md). It takes a few minutes, and a free local
+model is fine.
+
 ## Add a new skill
 
 1. Check `catalog/skills.json` for overlap. Improving an existing skill beats adding a near-duplicate.
