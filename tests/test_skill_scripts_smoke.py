@@ -41,3 +41,36 @@ def test_script_help_runs_offline(path):
 
 def test_inventory_is_meaningful():
     assert len(ALL) > 400 and len(HELP) > 250
+
+
+def test_flowio_help_runs_without_optional_dependencies():
+    path = SKILLS / "flowio" / "scripts" / "inspect_fcs.py"
+    assert path in HELP
+    isolated_env = {key: value for key, value in ENV.items() if key != "PYTHONPATH"}
+
+    help_result = subprocess.run(
+        [sys.executable, "-S", str(path), "--help"],
+        capture_output=True,
+        text=True,
+        encoding="utf-8",
+        errors="replace",
+        timeout=60,
+        cwd=path.parent,
+        env=isolated_env,
+    )
+    assert help_result.returncode == 0, help_result.stdout + help_result.stderr
+    assert "--stats" in help_result.stdout
+
+    run_result = subprocess.run(
+        [sys.executable, "-S", str(path), "missing.fcs"],
+        capture_output=True,
+        text=True,
+        encoding="utf-8",
+        errors="replace",
+        timeout=60,
+        cwd=path.parent,
+        env=isolated_env,
+    )
+    assert run_result.returncode == 2
+    assert "Install FlowIO" in run_result.stderr
+    assert "Traceback" not in run_result.stdout + run_result.stderr
