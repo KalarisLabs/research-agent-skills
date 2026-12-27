@@ -20,7 +20,7 @@ uv run benchmarks/task_evals/matrix.py --skills citation-verification --conditio
 **2. Run it**, with a local model (free) or a hosted one (may cost money):
 
 ```bash
-# Local, with Ollama running
+# Local, with Ollama running. A server on this computer is not sent any API key.
 uv run benchmarks/task_evals/matrix.py --skills citation-verification --conditions no-skill skill-direct \
   --weak openai-compat:qwen3:8b --json benchmarks/community/citation-verification--qwen3-8b.json
 
@@ -51,7 +51,7 @@ uv run python -m pytest -q tests/test_community_benchmarks.py
 - Send the file the tool wrote. Do not edit it, and do not leave out runs because the skill lost.
 - Run on an unchanged copy of `main`. The tool records the commit, and marks it `-dirty` if skills, evals or the
   tool were changed, even if you committed the change.
-- Run all tasks of the skill: do not use `--limit`, `--canary`, `--heldout` or `--evals-root`.
+- Run all tasks of the skill, with one model: do not use `--frontier`, `--limit`, `--canary`, `--heldout` or `--evals-root`.
 - A run with more than 5% failed calls is not valid. Run it again; finished answers are cached.
 - The file holds pass or fail for each task, not the model's answers. Look through it before you share it.
 

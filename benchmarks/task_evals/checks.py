@@ -474,8 +474,11 @@ def _slop():
 def _all_resolve(kind: str, ids: list[str], lookup: Callable[[str], bool | None], skipped: list[str] | None) -> bool:
     """False if any identifier is known not to exist; inconclusive ones are noted in `skipped`."""
     verdicts = {i: _cached(kind, i, lookup) for i in ids}
-    if skipped is not None:
-        skipped += [f"{kind}: {i} inconclusive" for i, v in verdicts.items() if v is None]
+    unknown = [i for i, v in verdicts.items() if v is None]
+    if skipped is not None and kind == "url" and unknown:
+        skipped.append(f"url: {len(unknown)} inconclusive")  # reports are shared, and an address can be private
+    elif skipped is not None:
+        skipped += [f"{kind}: {i} inconclusive" for i in unknown]
     return all(v is not False for v in verdicts.values())
 
 

@@ -1,13 +1,20 @@
 """Result files in benchmarks/community must be complete, valid runs with nothing private in them."""
 
 import copy
+import io
 import json
 import re
+import subprocess
+import sys
+import tarfile
 from pathlib import Path
 
 import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "benchmarks" / "task_evals"))
+import matrix  # noqa: E402
+
 FOLDER = ROOT / "benchmarks" / "community"
 FILES = sorted(FOLDER.glob("*.json"))
 CONDITIONS = {"no-skill", "skill-direct"}
@@ -23,14 +30,41 @@ def model_names(spec: str) -> list[str]:
     return [re.sub(r"[^a-z0-9._-]+", "-", m).strip("-") for m in (model.rsplit("/", 1)[-1], model)]
 
 
+def _git(*args: str) -> subprocess.CompletedProcess:
+    return subprocess.run(["git", "-C", str(ROOT), *args], capture_output=True, timeout=60)
+
+
+def tasks_at(commit: str, skill: str, folder: Path) -> set[str] | None:
+    """Ids of the tasks a skill had at a commit on main, so later changes never break an old file.
+
+    None if this clone has no full history. Raises LookupError if the commit is not on main.
+    """
+    if not re.fullmatch(r"[0-9a-f]{40}", commit):
+        raise LookupError(commit)
+    if _git("merge-base", "--is-ancestor", commit, "origin/main").returncode:
+        shallow = _git("rev-parse", "--is-shallow-repository").stdout.strip() != b"false"
+        if shallow or _git("rev-parse", "--verify", "origin/main").returncode:
+            return None
+        raise LookupError(commit)
+    files = _git("archive", "--format=tar", commit, "benchmarks/task_evals/heldout.json", f"evals/{skill}")
+    if files.returncode:  # the skill had no evals then
+        return set()
+    with tarfile.open(fileobj=io.BytesIO(files.stdout)) as tar:
+        tar.extractall(folder, filter="data")
+    tasks, _ = matrix.load_tasks(folder / "benchmarks" / "task_evals" / "heldout.json", folder / "evals")
+    return {t["id"] for t in tasks if t["skill"] == skill}
+
+
 def problems(name: str, report: dict) -> list[str]:
-    """Everything that stops a result file from being accepted."""
+    """Everything that stops a result file from being accepted, apart from the tasks at its commit."""
     out = []
     match = re.fullmatch(r"([a-z0-9-]+?)--([a-z0-9._-]+)\.json", name)
     if not match:
         out.append("name the file <skill>--<model>.json, in lower case")
+    if "commit" in report and not report["commit"]:
+        out.append("the commit is unknown; run 'git fetch origin main', then run the benchmark again")
     for key in ("date", "commit", "weak", "trials", "tasks", "validity", "results"):
-        if not report.get(key):
+        if not report.get(key) and not (key == "commit" and key in report):
             out.append(f"'{key}' is missing; send the file matrix.py wrote")
     if "task_options" not in report:
         out.append("'task_options' is missing; send the file matrix.py wrote")
@@ -52,26 +86,44 @@ def problems(name: str, report: dict) -> list[str]:
     skills = {r["skill"] for r in rows}
     if skills != {match[1]}:
         out.append(f"the file name says {match[1]} but the run covers {', '.join(sorted(skills))}")
-    if not (ROOT / "skills" / match[1] / "SKILL.md").exists():
-        out.append(f"there is no skill called {match[1]}")
+    if report.get("frontier") or any(r["model"] not in report["weak"] for r in rows):
+        out.append("the file has results for a second model; run it again without --frontier")
     for model in report["weak"]:
         seen = {(r["condition"], r["id"], r["trial"]) for r in rows if r["model"] == model}
         ids = {i for _, i, _ in seen}
         wanted = {(c, i, t) for c in CONDITIONS for i in ids for t in range(report["trials"])}
         if len(ids) != report["tasks"] or not wanted <= seen:
             out.append(f"{model}: results are missing; every task needs all its runs, with the skill and without it")
-    # skipped_checks may name a public page from the answer that could not be reached. Only its "https://" is allowed.
-    visible = {**report, "results": [
-        {**r, "skipped_checks": [re.sub(r"^url: https?://", "url: ", s) for s in r.get("skipped_checks", [])]}
-        for r in rows]}
-    if PRIVATE.search(json.dumps(visible)):
+    if PRIVATE.search(json.dumps(report)):
         out.append("the file contains a web address, a path, an email address or a key; use --base-url, not MODEL@URL")
     return out
 
 
 @pytest.mark.parametrize("path", FILES, ids=lambda p: p.stem)
-def test_community_result_is_acceptable(path):
-    assert problems(path.name, json.loads(path.read_text(encoding="utf-8"))) == []
+def test_community_result_is_acceptable(path, tmp_path):
+    report = json.loads(path.read_text(encoding="utf-8"))
+    assert problems(path.name, report) == []
+    try:
+        expected = tasks_at(report["commit"], path.name.split("--")[0], tmp_path)
+    except LookupError:
+        pytest.fail(f"commit {report['commit']} is not on main; run it on an unchanged copy of main")
+    if expected is not None:
+        assert {r["id"] for r in report["results"]} == expected, "the file must cover every task of the skill"
+
+
+def _has_history() -> bool:
+    return not _git("rev-parse", "--verify", "origin/main").returncode and \
+        _git("rev-parse", "--is-shallow-repository").stdout.strip() == b"false"
+
+
+@pytest.mark.skipif(not _has_history(), reason="needs origin/main and the full history")
+def test_tasks_come_from_the_recorded_commit(tmp_path):
+    commit = _git("rev-parse", "origin/main").stdout.decode().strip()
+    ids = tasks_at(commit, "citation-verification", tmp_path)
+    assert ids and all(isinstance(i, str) for i in ids)
+    assert tasks_at(commit, "no-such-skill", tmp_path) == set()
+    with pytest.raises(LookupError):
+        tasks_at("0" * 40, "citation-verification", tmp_path)
 
 
 def _report() -> dict:
@@ -87,6 +139,9 @@ def test_a_good_report_passes():
 
 @pytest.mark.parametrize(("change", "message"), [
     (lambda r: r.pop("commit"), "'commit' is missing"),
+    (lambda r: r.update(commit=None), "git fetch origin main"),
+    (lambda r: r.update(frontier="claude-opus-5-6"), "without --frontier"),
+    (lambda r: r["results"].append({**r["results"][0], "model": "x"}), "without --frontier"),
     (lambda r: r.update(commit="abc-dirty"), "unchanged copy"),
     (lambda r: r.update(validity={"valid": False}), "not valid"),
     (lambda r: r["validity"].update(errored_calls=1), "more than 5% failed calls"),  # valid under a raised limit
@@ -115,14 +170,14 @@ def test_bad_reports_are_explained(change, message):
 @pytest.mark.parametrize("field", ["detail", "skipped_checks"])
 def test_private_text_is_refused_in_every_field(field, secret):
     report = _report()
-    text = f"url: https://example.org/{secret} inconclusive" if field == "skipped_checks" else f"failed: {secret}"
+    text = f"failed: {secret}"
     report["results"][0][field] = [text] if field == "skipped_checks" else text
     assert any("web address" in p for p in problems("citation-verification--m.json", report))
 
 
-def test_a_public_page_that_could_not_be_reached_is_allowed():
+def test_a_page_that_could_not_be_reached_is_allowed_without_its_address():
     report = _report()
-    report["results"][0]["skipped_checks"] = ["url: https://example.org/paper?id=1 inconclusive"]
+    report["results"][0]["skipped_checks"] = ["url: 1 inconclusive"]
     assert problems("citation-verification--m.json", report) == []
 
 

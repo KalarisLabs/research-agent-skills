@@ -31,6 +31,7 @@ import tempfile
 import threading
 import time
 import urllib.error
+import urllib.parse
 import urllib.request
 from collections import Counter
 from collections.abc import Callable
@@ -40,6 +41,7 @@ from pathlib import Path
 BACKENDS = ("claude-cli", "openai-compat")
 DEFAULT_BASE_URL = "http://localhost:11434/v1"  # Ollama's OpenAI-compatible endpoint
 DEFAULT_API_KEY_ENV = "OPENAI_API_KEY"
+LOCAL_HOSTS = ("localhost", "127.0.0.1", "::1")
 
 # Order matters: a quota message often also says "limit", so quota is tested first.
 QUOTA_RE = re.compile(
@@ -149,11 +151,16 @@ class OpenAICompatBackend(Backend):
 
     name = "openai-compat"
 
-    def __init__(self, base_url: str = DEFAULT_BASE_URL, api_key_env: str = DEFAULT_API_KEY_ENV, timeout: int = 600,
+    def __init__(self, base_url: str = DEFAULT_BASE_URL, api_key_env: str | None = None, timeout: int = 600,
                  temperature: float | None = None, max_tokens: int | None = None,
                  opener: Callable[..., object] = urllib.request.urlopen):
-        """Store settings. `opener` is injectable so tests never open a socket."""
+        """Store settings. `opener` is injectable so tests never open a socket.
+
+        Without `api_key_env`, OPENAI_API_KEY is used, except for a server on this computer: it gets no key.
+        """
         self.base_url = base_url.rstrip("/")
+        if api_key_env is None and urllib.parse.urlsplit(self.base_url).hostname not in LOCAL_HOSTS:
+            api_key_env = DEFAULT_API_KEY_ENV
         self.api_key_env, self.timeout = api_key_env, timeout
         self.temperature, self.max_tokens, self.opener = temperature, max_tokens, opener
 
@@ -178,7 +185,7 @@ class OpenAICompatBackend(Backend):
         if self.max_tokens is not None:
             body["max_tokens"] = self.max_tokens
         headers = {"Content-Type": "application/json", "User-Agent": "research-agent-skills-benchmark/1.0"}
-        key = os.environ.get(self.api_key_env, "")
+        key = os.environ.get(self.api_key_env, "") if self.api_key_env else ""
         if key:
             headers["Authorization"] = f"Bearer {key}"
         return urllib.request.Request(f"{self.base_url}/chat/completions", data=json.dumps(body).encode("utf-8"),
@@ -222,7 +229,7 @@ def parse_model_spec(spec: str, default_base_url: str = DEFAULT_BASE_URL) -> tup
     return backend, model, url
 
 
-def make_backend(spec: str, *, base_url: str = DEFAULT_BASE_URL, api_key_env: str = DEFAULT_API_KEY_ENV,
+def make_backend(spec: str, *, base_url: str = DEFAULT_BASE_URL, api_key_env: str | None = None,
                  workdir: str | None = None, timeout: int | None = None, budget_usd: float | None = None,
                  temperature: float | None = None) -> tuple[Backend, str]:
     """Build the backend for a model spec. Returns (backend, model name to send)."""

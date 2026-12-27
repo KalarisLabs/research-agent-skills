@@ -133,6 +133,18 @@ def test_openai_compat_no_key_no_header(monkeypatch):
     assert req.get_header("Authorization") is None
 
 
+@pytest.mark.parametrize(("url", "env", "sent"), [
+    ("http://localhost:11434/v1", None, None),
+    ("http://127.0.0.1:8000/v1", None, None),
+    ("http://localhost:4000/v1", "OPENAI_API_KEY", "Bearer secret"),
+    ("https://api.example.org/v1", None, "Bearer secret"),
+])
+def test_a_local_server_gets_a_key_only_when_asked(monkeypatch, url, env, sent):
+    monkeypatch.setenv("OPENAI_API_KEY", "secret")
+    req = backends.OpenAICompatBackend(url, env).build_request("m", "p")
+    assert req.get_header("Authorization") == sent
+
+
 @pytest.mark.parametrize(
     "code,body,kind",
     [
@@ -872,7 +884,7 @@ def test_matrix_commit_is_the_one_on_main_unless_the_inputs_changed(tmp_path, mo
     monkeypatch.setattr(matrix, "ROOT", tmp_path)
     git("init", "-q")
     main = commit("skills/a/SKILL.md", "one")
-    assert matrix._commit() == main  # no origin/main to compare with
+    assert matrix._commit() is None  # no origin/main to compare with
     git("update-ref", "refs/remotes/origin/main", main)
     commit("benchmarks/community/result.json", "{}")
     assert matrix._commit() == main  # a branch that only adds a result file
@@ -881,6 +893,26 @@ def test_matrix_commit_is_the_one_on_main_unless_the_inputs_changed(tmp_path, mo
     git("reset", "-q", "--hard", main)
     (tmp_path / "skills" / "a" / "SKILL.md").write_text("three", encoding="utf-8")
     assert matrix._commit() == f"{main}-dirty"
+
+
+def test_matrix_marks_a_run_whose_skills_changed_halfway(tmp_path, monkeypatch):
+    commits = iter(["abc123", "abc123-dirty"])
+    monkeypatch.setattr(matrix, "_commit", lambda: next(commits))
+    monkeypatch.setattr(matrix, "run_trial", lambda c, b, a, spec, cond, task, i, cat: {
+        "model": spec, "condition": cond, "id": task["id"], "skill": task["skill"], "trial": i, "error": False,
+        "checks": {"x": True}, "passed": True})
+    out = tmp_path / "r.json"
+    matrix.main(["--weak", "openai-compat:m", "--skills", "citation-verification", "--limit", "1", "--trials", "1",
+                 "--conditions", "no-skill", "--json", str(out), "--resolver-cache", str(tmp_path / "rc.json"),
+                 "--cache", str(tmp_path / "c.jsonl")])
+    assert json.loads(out.read_text(encoding="utf-8"))["commit"] == "abc123-dirty"
+
+
+def test_unreachable_page_is_counted_but_not_named(monkeypatch):
+    monkeypatch.setattr(checks, "_cached", lambda kind, ident, lookup: None)
+    skipped = []
+    assert checks._all_resolve("url", ["http://10.0.0.5/a", "http://10.0.0.5/b"], None, skipped)
+    assert skipped == ["url: 2 inconclusive"]
 
 
 def test_matrix_report_says_when_and_on_which_commit_it_ran(tmp_path, monkeypatch, capsys):

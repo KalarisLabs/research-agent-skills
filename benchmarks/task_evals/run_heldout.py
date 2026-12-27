@@ -32,7 +32,7 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from backends import DEFAULT_API_KEY_ENV, DEFAULT_BASE_URL, Cache, Caller, make_backend, parse_model_spec  # noqa: E402
+from backends import DEFAULT_BASE_URL, Cache, Caller, make_backend, parse_model_spec  # noqa: E402
 from checks import run_checks, set_resolver_cache  # noqa: E402
 from metrics import MAX_ERROR_RATE, run_validity  # noqa: E402
 
@@ -172,7 +172,8 @@ def _parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     ap.add_argument("--workers", type=int, default=6)
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--base-url", default=DEFAULT_BASE_URL, help="default base URL for openai-compat specs")
-    ap.add_argument("--api-key-env", default=DEFAULT_API_KEY_ENV, help="env var holding the openai-compat API key")
+    ap.add_argument("--api-key-env", help="env var holding the openai-compat API key (default: OPENAI_API_KEY, or no "
+                    "key for a server on this computer)")
     ap.add_argument("--timeout", type=int, help="seconds per call")
     ap.add_argument("--retries", type=int, default=3, help="retries for transient errors (rate limit, timeout)")
     ap.add_argument("--max-error-rate", type=float, default=MAX_ERROR_RATE,
