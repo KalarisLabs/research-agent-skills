@@ -12,7 +12,9 @@ FOLDER = ROOT / "benchmarks" / "community"
 FILES = sorted(FOLDER.glob("*.json"))
 CONDITIONS = {"no-skill", "skill-direct"}
 MAX_ERROR_RATE = 0.05  # fixed here, because a run can raise its own limit with --max-error-rate
-PRIVATE = re.compile(r"https?://|/Users/|/home/|[A-Z]:\\\\|\bsk-[\w-]{8,}|[\w.+-]+@[\w-]+\.\w+")
+KEYS = (r"\b(?:sk-|gh[a-z]_|github_pat_|glpat-|hf_|gsk_|xai-|r8_|nvapi-|pplx-|xox[a-z]-)[\w-]{8,}|\bAIza[\w-]{20,}"
+        r"|\bAKIA[A-Z0-9]{12,}|\bBearer\s+[\w.~+/-]{8,}")
+PRIVATE = re.compile(r"https?://|/Users/|/home/|[A-Z]:\\\\|[\w.+-]+@[\w-]+\.\w+|" + KEYS)
 
 
 def problems(name: str, report: dict) -> list[str]:
@@ -48,8 +50,10 @@ def problems(name: str, report: dict) -> list[str]:
         wanted = {(c, i, t) for c in CONDITIONS for i in ids for t in range(report["trials"])}
         if len(ids) != report["tasks"] or not wanted <= seen:
             out.append(f"{model}: results are missing; every task needs all its runs, with the skill and without it")
-    # skipped_checks may name public pages that a check could not reach, so it is left out here.
-    visible = {**report, "results": [{k: v for k, v in r.items() if k != "skipped_checks"} for r in rows]}
+    # skipped_checks may name a public page from the answer that could not be reached. Only its "https://" is allowed.
+    visible = {**report, "results": [
+        {**r, "skipped_checks": [re.sub(r"^url: https?://", "url: ", s) for s in r.get("skipped_checks", [])]}
+        for r in rows]}
     if PRIVATE.search(json.dumps(visible)):
         out.append("the file contains a web address, a path, an email address or a key; use --base-url, not MODEL@URL")
     return out
@@ -90,6 +94,24 @@ def test_bad_reports_are_explained(change, message):
     report = copy.deepcopy(_report())
     change(report)
     assert any(message in p for p in problems("citation-verification--m.json", report))
+
+
+@pytest.mark.parametrize("secret", [
+    "sk-" + "a" * 12, "ghp_" + "a" * 12, "github_pat_" + "a" * 12, "hf_" + "a" * 12, "gsk_" + "a" * 12,
+    "AIza" + "a" * 30, "AKIA" + "A" * 16, "Bearer " + "a" * 12, "me@example.org", "/Users/someone/x",
+])
+@pytest.mark.parametrize("field", ["detail", "skipped_checks"])
+def test_private_text_is_refused_in_every_field(field, secret):
+    report = _report()
+    text = f"url: https://example.org/{secret} inconclusive" if field == "skipped_checks" else f"failed: {secret}"
+    report["results"][0][field] = [text] if field == "skipped_checks" else text
+    assert any("web address" in p for p in problems("citation-verification--m.json", report))
+
+
+def test_a_public_page_that_could_not_be_reached_is_allowed():
+    report = _report()
+    report["results"][0]["skipped_checks"] = ["url: https://example.org/paper?id=1 inconclusive"]
+    assert problems("citation-verification--m.json", report) == []
 
 
 def test_bad_file_name_is_explained():

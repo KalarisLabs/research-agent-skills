@@ -371,13 +371,23 @@ def select_tasks(args: argparse.Namespace) -> tuple[list[dict], dict]:
 
 
 def _commit() -> str | None:
-    """The commit the skills were read from, with "-dirty" if skills or evals have local changes. None without git."""
+    """The commit on main the skills were read from. None without git.
+
+    If skills, evals or this tool differ from main, committed or not, it is the current commit plus "-dirty".
+    Without an origin/main to compare with, only uncommitted changes count.
+    """
     def git(*a: str) -> str:
         return subprocess.run(["git", "-C", str(ROOT), *a], capture_output=True, text=True, check=True,
                               timeout=20).stdout.strip()
+    inputs = ("skills", "evals", "benchmarks/task_evals")
     try:
-        dirty = git("status", "--porcelain", "--", "skills", "evals", "benchmarks/task_evals")
-        return git("rev-parse", "HEAD") + ("-dirty" if dirty else "")
+        head = git("rev-parse", "HEAD")
+        try:
+            base = git("merge-base", "HEAD", "origin/main")
+        except subprocess.CalledProcessError:
+            base = head
+        changed = git("status", "--porcelain", "--", *inputs) or git("diff", "--name-only", base, "--", *inputs)
+        return f"{head}-dirty" if changed else base
     except (OSError, subprocess.SubprocessError):
         return None
 

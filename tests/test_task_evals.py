@@ -856,6 +856,33 @@ def test_matrix_names_options_that_change_the_tasks_but_not_their_paths(tmp_path
     assert matrix._task_options(args) == ["--heldout", "--evals-root", "--canary"]
 
 
+def test_matrix_commit_is_the_one_on_main_unless_the_inputs_changed(tmp_path, monkeypatch):
+    def git(*args):
+        return subprocess.run(["git", "-C", str(tmp_path), "-c", "user.name=t", "-c", "user.email=t@example.org",
+                               "-c", "commit.gpgsign=false", *args], capture_output=True, text=True, check=True).stdout.strip()
+
+    def commit(rel, text):
+        path = tmp_path / rel
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(text, encoding="utf-8")
+        git("add", "-A")
+        git("commit", "-qm", rel)
+        return git("rev-parse", "HEAD")
+
+    monkeypatch.setattr(matrix, "ROOT", tmp_path)
+    git("init", "-q")
+    main = commit("skills/a/SKILL.md", "one")
+    assert matrix._commit() == main  # no origin/main to compare with
+    git("update-ref", "refs/remotes/origin/main", main)
+    commit("benchmarks/community/result.json", "{}")
+    assert matrix._commit() == main  # a branch that only adds a result file
+    edited = commit("skills/a/SKILL.md", "two")
+    assert matrix._commit() == f"{edited}-dirty"  # a committed change to a skill
+    git("reset", "-q", "--hard", main)
+    (tmp_path / "skills" / "a" / "SKILL.md").write_text("three", encoding="utf-8")
+    assert matrix._commit() == f"{main}-dirty"
+
+
 def test_matrix_report_says_when_and_on_which_commit_it_ran(tmp_path, monkeypatch, capsys):
     class Fake:
         def __init__(self, *args, **kwargs):
