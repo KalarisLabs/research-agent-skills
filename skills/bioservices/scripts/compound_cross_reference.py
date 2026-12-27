@@ -409,7 +409,11 @@ Examples:
     kegg_info = get_kegg_info(kegg, kegg_id)
 
     # Step 3: Map to ChEMBL
-    chembl_id = get_chembl_id(kegg_info['chebi_id'] if kegg_info else None)
+    if kegg_info is None:
+        print("\n⊘ KEGG entry not read, so ChEMBL is not looked up")
+        chembl_id = None
+    else:
+        chembl_id = get_chembl_id(kegg_info['chebi_id'])
 
     # Step 4: Get ChEBI details
     chebi_info = None

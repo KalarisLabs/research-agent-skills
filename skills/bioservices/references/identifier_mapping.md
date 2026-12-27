@@ -298,9 +298,10 @@ print(result)
 ```python
 u = UniChem()
 # UniChem has no match for a KEGG ID: use the ChEBI ID of the KEGG entry
-res = u.get_compounds(chebi_id, "chebi")  # e.g. "CHEBI:5292" for KEGG C11222
-chembl_id = next((s["compoundId"] for s in res["compounds"][0]["sources"]
-                  if s["shortName"] == "chembl"), None)
+chebi_id = "CHEBI:5292"  # ChEBI ID of KEGG C11222
+res = u.get_compounds(chebi_id, "chebi")
+chembl_id = next((s["compoundId"] for c in res.get("compounds") or []
+                  for s in c["sources"] if s["shortName"] == "chembl"), None)
 print(f"ChEMBL: {chembl_id}")
 ```
 
