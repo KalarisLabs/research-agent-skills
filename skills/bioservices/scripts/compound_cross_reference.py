@@ -25,11 +25,12 @@ for _ras_stream in (_ras_sys.stdout, _ras_sys.stderr):
 
 import sys
 import argparse
-from bioservices import KEGG, UniChem, ChEBI, ChEMBL
 
 
 def search_kegg_compound(compound_name):
     """Search KEGG for compound by name."""
+    from bioservices import KEGG
+
     print(f"\n{'='*70}")
     print("STEP 1: KEGG Compound Search")
     print(f"{'='*70}")
@@ -158,6 +159,8 @@ def get_kegg_info(kegg, kegg_id):
 
 def get_chembl_id(kegg_id):
     """Map KEGG ID to ChEMBL via UniChem."""
+    from bioservices import UniChem
+
     print(f"\n{'='*70}")
     print("STEP 3: ChEMBL Mapping (via UniChem)")
     print(f"{'='*70}")
@@ -183,6 +186,8 @@ def get_chembl_id(kegg_id):
 
 def get_chebi_info(chebi_id):
     """Retrieve ChEBI compound information."""
+    from bioservices import ChEBI
+
     print(f"\n{'='*70}")
     print("STEP 4: ChEBI Details")
     print(f"{'='*70}")
@@ -233,6 +238,8 @@ def get_chebi_info(chebi_id):
 
 def get_chembl_info(chembl_id):
     """Retrieve ChEMBL compound information."""
+    from bioservices import ChEMBL
+
     print(f"\n{'='*70}")
     print("STEP 5: ChEMBL Details")
     print(f"{'='*70}")
@@ -343,6 +350,12 @@ Examples:
                        help="Output file for results (optional)")
 
     args = parser.parse_args()
+
+    try:
+        from bioservices import KEGG, UniChem, ChEBI, ChEMBL  # noqa: F401
+    except ImportError as e:
+        print(f"Error: {e}. Install bioservices with: uv pip install bioservices==1.16.0", file=sys.stderr)
+        sys.exit(1)
 
     print("=" * 70)
     print("BIOSERVICES: Compound Cross-Database Search")
