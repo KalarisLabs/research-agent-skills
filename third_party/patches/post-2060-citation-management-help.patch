@@ -1,0 +1,184 @@
+diff --git a/skills/citation-management/scripts/doi_to_bibtex.py b/skills/citation-management/scripts/doi_to_bibtex.py
+index c0294e3..0d05ce9 100644
+--- a/skills/citation-management/scripts/doi_to_bibtex.py
++++ b/skills/citation-management/scripts/doi_to_bibtex.py
+@@ -5,7 +5,6 @@ Quick utility to convert DOIs to BibTeX format using CrossRef API.
+ """
+ 
+ import sys
+-import requests
+ import argparse
+ import time
+ import json
+@@ -15,6 +14,14 @@ class DOIConverter:
+     """Convert DOIs to BibTeX entries using CrossRef API."""
+     
+     def __init__(self):
++        try:
++            import requests
++        except ModuleNotFoundError as exc:
++            if exc.name != "requests":
++                raise
++            raise SystemExit("Missing requests. Install it with: python -m pip install requests") from None
++
++        self._request_errors = requests.exceptions
+         self.session = requests.Session()
+         self.session.headers.update({
+             'User-Agent': 'DOIConverter/1.0 (Citation Management Tool; mailto:support@example.com)'
+@@ -62,10 +69,10 @@ class DOIConverter:
+                 print(f'Error: Failed to retrieve BibTeX for {doi} (status {response.status_code})', file=sys.stderr)
+                 return None
+                 
+-        except requests.exceptions.Timeout:
++        except self._request_errors.Timeout:
+             print(f'Error: Request timeout for DOI: {doi}', file=sys.stderr)
+             return None
+-        except requests.exceptions.RequestException as e:
++        except self._request_errors.RequestException as e:
+             print(f'Error: Request failed for {doi}: {e}', file=sys.stderr)
+             return None
+     
+diff --git a/skills/citation-management/scripts/extract_metadata.py b/skills/citation-management/scripts/extract_metadata.py
+index 156eccf..70060eb 100755
+--- a/skills/citation-management/scripts/extract_metadata.py
++++ b/skills/citation-management/scripts/extract_metadata.py
+@@ -6,7 +6,6 @@ Extract citation metadata from DOI, PMID, arXiv ID, or URL using various APIs.
+ 
+ import sys
+ import os
+-import requests
+ import argparse
+ import time
+ import re
+@@ -37,6 +36,14 @@ class MetadataExtractor:
+         Args:
+             email: Email for Entrez API (recommended for PubMed)
+         """
++        try:
++            import requests
++        except ModuleNotFoundError as exc:
++            if exc.name != "requests":
++                raise
++            raise SystemExit("Missing requests. Install it with: python -m pip install requests") from None
++
++        self._request_errors = requests.exceptions
+         self.session = requests.Session()
+         self.session.headers.update({
+             'User-Agent': 'MetadataExtractor/1.0 (Citation Management Tool)'
+@@ -503,7 +510,7 @@ class MetadataExtractor:
+ 
+             return self.extract_from_pmid(records[0]['pmid'])
+ 
+-        except (requests.exceptions.RequestException, ValueError) as e:
++        except (self._request_errors.RequestException, ValueError) as e:
+             print(f'Error resolving PMCID {pmcid}: {e}', file=sys.stderr)
+             return None
+ 
+@@ -537,7 +544,7 @@ class MetadataExtractor:
+             print(f'Error: No DOI found in page metadata for {url}', file=sys.stderr)
+             return None
+ 
+-        except requests.exceptions.RequestException as e:
++        except self._request_errors.RequestException as e:
+             print(f'Error fetching {url}: {e}', file=sys.stderr)
+             return None
+ 
+diff --git a/skills/citation-management/scripts/search_openalex.py b/skills/citation-management/scripts/search_openalex.py
+index 1c60789..194e710 100644
+--- a/skills/citation-management/scripts/search_openalex.py
++++ b/skills/citation-management/scripts/search_openalex.py
+@@ -23,8 +23,6 @@ import sys
+ import time
+ from typing import Dict, List, Optional
+ 
+-import requests
+-
+ sys.path.insert(0, str(__import__("pathlib").Path(__file__).resolve().parent))
+ 
+ from _common import (  # noqa: E402
+@@ -59,6 +57,14 @@ class OpenAlexSearcher:
+ 
+     def __init__(self, email: Optional[str] = None):
+         self.email = email or os.getenv('OPENALEX_EMAIL', '')
++        try:
++            import requests
++        except ModuleNotFoundError as exc:
++            if exc.name != "requests":
++                raise
++            raise SystemExit("Missing requests. Install it with: python -m pip install requests") from None
++
++        self._request_errors = requests.exceptions
+         self.session = requests.Session()
+         self.session.headers.update({
+             'User-Agent': 'OpenAlexSearcher/1.0 (Citation Management Tool)'
+@@ -112,7 +118,7 @@ class OpenAlexSearcher:
+                 response = self.session.get(API_URL, params=params, timeout=30)
+                 response.raise_for_status()
+                 payload = response.json()
+-            except requests.exceptions.RequestException as e:
++            except self._request_errors.RequestException as e:
+                 print(f'Error searching OpenAlex: {e}', file=sys.stderr)
+                 break
+             except ValueError as e:
+diff --git a/skills/citation-management/scripts/search_pubmed.py b/skills/citation-management/scripts/search_pubmed.py
+index f0bc118..246a1ec 100755
+--- a/skills/citation-management/scripts/search_pubmed.py
++++ b/skills/citation-management/scripts/search_pubmed.py
+@@ -7,7 +7,6 @@ Search PubMed using E-utilities API and export results.
+ import sys
+ import os
+ import re
+-import requests
+ import argparse
+ import json
+ import time
+@@ -38,6 +37,13 @@ class PubMedSearcher:
+         self.api_key = api_key or os.getenv('NCBI_API_KEY', '')
+         self.email = email or os.getenv('NCBI_EMAIL', '')
+         self.base_url = 'https://eutils.ncbi.nlm.nih.gov/entrez/eutils/'
++        try:
++            import requests
++        except ModuleNotFoundError as exc:
++            if exc.name != "requests":
++                raise
++            raise SystemExit("Missing requests. Install it with: python -m pip install requests") from None
++
+         self.session = requests.Session()
+         
+         # Rate limiting
+diff --git a/skills/citation-management/scripts/validate_citations.py b/skills/citation-management/scripts/validate_citations.py
+index 746c586..ad53d1d 100755
+--- a/skills/citation-management/scripts/validate_citations.py
++++ b/skills/citation-management/scripts/validate_citations.py
+@@ -6,7 +6,6 @@ Validate BibTeX files for accuracy, completeness, and format compliance.
+ 
+ import sys
+ import re
+-import requests
+ import argparse
+ import json
+ from typing import Dict, List, Tuple, Optional
+@@ -49,6 +48,14 @@ class CitationValidator:
+ 
+     def __init__(self):
+         """Initialise the instance."""
++        try:
++            import requests
++        except ModuleNotFoundError as exc:
++            if exc.name != "requests":
++                raise
++            raise SystemExit("Missing requests. Install it with: python -m pip install requests") from None
++
++        self._request_errors = requests.exceptions
+         self.session = requests.Session()
+         self.session.headers.update({
+             'User-Agent': 'CitationValidator/1.0 (Citation Management Tool)'
+@@ -235,7 +242,7 @@ class CitationValidator:
+             # evidence that the DOI is bad.
+             return True, None
+ 
+-        except requests.exceptions.RequestException:
++        except self._request_errors.RequestException:
+             return True, None
+     
+     def detect_duplicates(self, entries: List[Dict]) -> List[Dict]:
