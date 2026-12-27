@@ -133,6 +133,18 @@ def test_openai_compat_no_key_no_header(monkeypatch):
     assert req.get_header("Authorization") is None
 
 
+@pytest.mark.parametrize(("url", "env", "sent"), [
+    ("http://localhost:11434/v1", None, None),
+    ("http://127.0.0.1:8000/v1", None, None),
+    ("http://localhost:4000/v1", "OPENAI_API_KEY", "Bearer secret"),
+    ("https://api.example.org/v1", None, "Bearer secret"),
+])
+def test_a_local_server_gets_a_key_only_when_asked(monkeypatch, url, env, sent):
+    monkeypatch.setenv("OPENAI_API_KEY", "secret")
+    req = backends.OpenAICompatBackend(url, env).build_request("m", "p")
+    assert req.get_header("Authorization") == sent
+
+
 @pytest.mark.parametrize(
     "code,body,kind",
     [
@@ -847,3 +859,106 @@ def test_openai_compat_cache_namespace_includes_sampling_settings():
     warm = backends.OpenAICompatBackend("http://x/v1", temperature=0.7)
     capped = backends.OpenAICompatBackend("http://x/v1", temperature=0.7, max_tokens=256)
     assert len({plain.cache_namespace(), warm.cache_namespace(), capped.cache_namespace()}) == 3
+
+
+def test_matrix_names_options_that_change_the_tasks_but_not_their_paths(tmp_path):
+    assert matrix._task_options(matrix._parse_args(["--weak", "m"])) == []
+    args = matrix._parse_args(["--weak", "m", "--heldout", str(tmp_path / "h.json"), "--evals-root", str(tmp_path),
+                               "--canary", "2"])
+    assert matrix._task_options(args) == ["--heldout", "--evals-root", "--canary"]
+
+
+def test_matrix_commit_is_the_one_on_main_unless_the_inputs_changed(tmp_path, monkeypatch):
+    def git(*args):
+        return subprocess.run(["git", "-C", str(tmp_path), "-c", "user.name=t", "-c", "user.email=t@example.org",
+                               "-c", "commit.gpgsign=false", *args], capture_output=True, text=True, check=True).stdout.strip()
+
+    def commit(rel, text):
+        path = tmp_path / rel
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(text, encoding="utf-8")
+        git("add", "-A")
+        git("commit", "-qm", rel)
+        return git("rev-parse", "HEAD")
+
+    monkeypatch.setattr(matrix, "ROOT", tmp_path)
+    git("init", "-q")
+    main = commit("skills/a/SKILL.md", "one")
+    assert matrix._commit() is None  # no origin/main to compare with
+    git("update-ref", "refs/remotes/origin/main", main)
+    commit("benchmarks/community/result.json", "{}")
+    assert matrix._commit() == main  # a branch that only adds a result file
+    edited = commit("skills/a/SKILL.md", "two")
+    assert matrix._commit() == f"{edited}-dirty"  # a committed change to a skill
+    git("reset", "-q", "--hard", main)
+    (tmp_path / "skills" / "a" / "SKILL.md").write_text("three", encoding="utf-8")
+    assert matrix._commit() == f"{main}-dirty"
+
+
+def test_matrix_marks_a_run_whose_skills_changed_halfway(tmp_path, monkeypatch):
+    commits = iter(["abc123", "abc123-dirty"])
+    monkeypatch.setattr(matrix, "_commit", lambda: next(commits))
+    monkeypatch.setattr(matrix, "run_trial", lambda c, b, a, spec, cond, task, i, cat: {
+        "model": spec, "condition": cond, "id": task["id"], "skill": task["skill"], "trial": i, "error": False,
+        "checks": {"x": True}, "passed": True})
+    out = tmp_path / "r.json"
+    matrix.main(["--weak", "openai-compat:m", "--skills", "citation-verification", "--limit", "1", "--trials", "1",
+                 "--conditions", "no-skill", "--json", str(out), "--resolver-cache", str(tmp_path / "rc.json"),
+                 "--cache", str(tmp_path / "c.jsonl")])
+    assert json.loads(out.read_text(encoding="utf-8"))["commit"] == "abc123-dirty"
+
+
+def test_matrix_report_leaves_out_error_text_but_prints_it(tmp_path, monkeypatch, capsys):
+    class Failing:
+        def __init__(self, *args, **kwargs):
+            pass
+
+        def call(self, *args, **kwargs):
+            return {"error": True, "error_kind": "quota", "detail": "gpu-7.internal says no"}
+
+        def stats(self):
+            return {"calls": {"m": 2}, "errors": {"m": 2}, "error_kinds": {"quota": 2},
+                    "error_samples": {"quota": "gpu-7.internal says no"}, "aborted": True,
+                    "abort_reason": "quota exhausted on m: gpu-7.internal says no"}
+
+    monkeypatch.setattr(matrix, "Caller", Failing)
+    out = tmp_path / "r.json"
+    assert matrix.main(["--weak", "openai-compat:m", "--skills", "citation-verification", "--limit", "1", "--trials",
+                        "1", "--conditions", "no-skill", "skill-direct", "--json", str(out),
+                        "--resolver-cache", str(tmp_path / "rc.json"), "--cache", str(tmp_path / "c.jsonl")]) == 1
+    text = out.read_text(encoding="utf-8")
+    private, _, pasted = capsys.readouterr().out.partition("\nvalidity:")  # the form asks for the second part
+    assert "gpu-7" in private and "aborted: quota" in pasted
+    assert "gpu-7" not in text and "gpu-7" not in pasted
+    assert json.loads(text)["call_stats"]["abort_reason"] == "quota exhausted on m"
+    assert {r["error_kind"] for r in json.loads(text)["results"]} == {"quota"}
+
+
+def test_unreachable_page_is_counted_but_not_named(monkeypatch):
+    monkeypatch.setattr(checks, "_cached", lambda kind, ident, lookup: None)
+    skipped = []
+    assert checks._all_resolve("url", ["http://10.0.0.5/a", "http://10.0.0.5/b"], None, skipped)
+    assert skipped == ["url: 2 inconclusive"]
+
+
+def test_matrix_report_says_when_and_on_which_commit_it_ran(tmp_path, monkeypatch, capsys):
+    class Fake:
+        def __init__(self, *args, **kwargs):
+            pass
+
+        def call(self, backend, model, prompt, system, trial, label=None):
+            return {"error": False, "text": "2017 Crossref. I could not verify this." if system else "All fine."}
+
+        def stats(self):
+            return {"calls": {"m": 4}, "errors": {}, "abort_reason": None}
+
+    monkeypatch.setattr(matrix, "Caller", Fake)
+    monkeypatch.setattr(matrix, "_commit", lambda: "abc123")
+    out = tmp_path / "r.json"
+    assert matrix.main(["--weak", "openai-compat:m", "--skills", "citation-verification", "--limit", "1", "--trials", "1",
+                        "--conditions", "no-skill", "skill-direct", "--json", str(out),
+                        "--resolver-cache", str(tmp_path / "rc.json"), "--cache", str(tmp_path / "c.jsonl")]) == 0
+    report = json.loads(out.read_text(encoding="utf-8"))
+    assert report["commit"] == "abc123" and len(report["date"]) == 10
+    assert report["task_options"] == ["--limit"]
+    assert "openai-compat:m passed: no-skill 0%, skill-direct 100%" in capsys.readouterr().out

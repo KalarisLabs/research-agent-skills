@@ -33,6 +33,11 @@ Drawn from the committed results. CI fails if a chart drifts from its data.
 </tr>
 </table>
 
+### Help us measure
+
+Testing one skill with your own model takes a few minutes and can be free: see
+[Community benchmark runs](https://github.com/KalarisLabs/research-agent-skills/blob/main/benchmarks/community/README.md).
+
 ### Not measured yet
 
 - The 47 new skills have **not** been tested on the cross-model task-eval matrix, which compares a weak model with and
@@ -82,6 +87,12 @@ way. The two model-router rows below were measured on the earlier library of 283
 | BM25, all evals incl. generated (283 entries) | 1,388 | 0.51 | 0.66 | 0.06 |
 | BM25, random sample of all evals (seed 7) | 99 | 0.62 | 0.77 | 0.04 |
 | Claude Haiku 4.5 router, same sample | 99 | 0.92 | 0.96 | 0.00 |
+| BM25, reviewed evals, 250 skills, 2026-12-27 | 407 | 0.80 | 0.98 | 0.02 |
+| BM25, all evals, 250 skills, 2026-12-27 | 1,849 | 0.58 | 0.74 | 0.06 |
+
+The last two rows are the current library. They use more prompts, so they do not compare directly with the rows above. The
+model router has not been rerun on it. Reproduce them with `uv run tools/trigger_bench.py`, adding `--include-pending` for
+all evals.
 
 Every skill now has an eval suite in `evals/<skill>/evals.json`: 3 realistic prompts plus 1-2 near misses that name
 the better skill. Suites for adapted skills were generated from each skill's `SKILL.md` and are marked

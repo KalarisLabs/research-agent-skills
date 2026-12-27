@@ -532,7 +532,10 @@ def build_llms_txt(index: dict) -> str:
            f"- [Machine-readable catalog]({raw}/catalog/skills.json): every skill with category and description",
            f"- [Full skill index]({raw}/llms-full.txt): every skill with full description, tags and install command",
            f"- [Benchmarks]({raw}/benchmarks/README.md): how skills are evaluated",
-           f"- [Contributing]({raw}/CONTRIBUTING.md): first pull request, checks and rules",
+           f"- [Contributing]({raw}/CONTRIBUTING.md): first pull request, a prompt for contributing with your agent, "
+           "checks and rules",
+           f"- [Test a skill with your model]({raw}/benchmarks/community/README.md): run one benchmark and share "
+           "the result",
            f"- [Good first issues](https://github.com/{REPO_SLUG}/contribute): open starter tasks", ""]
     for cat in index["categories"]:
         items = by_cat.get(cat["id"])

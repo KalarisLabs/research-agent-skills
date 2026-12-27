@@ -33,14 +33,16 @@ import argparse
 import json
 import random
 import re
+import subprocess
 import sys
 import tempfile
 from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor, as_completed
+from datetime import UTC, datetime
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from backends import DEFAULT_API_KEY_ENV, DEFAULT_BASE_URL, Cache, Caller, make_backend, parse_model_spec  # noqa: E402
+from backends import DEFAULT_BASE_URL, Cache, Caller, make_backend, parse_model_spec  # noqa: E402
 from checks import run_checks, set_resolver_cache  # noqa: E402
 from metrics import (  # noqa: E402
     MAX_ERROR_RATE,
@@ -331,7 +333,8 @@ def _parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     ap.add_argument("--near-misses", action="store_true", help="also probe selection on near-miss prompts")
     ap.add_argument("--library-size", type=int, help="skills shown in skill-in-library (default: all)")
     ap.add_argument("--base-url", default=DEFAULT_BASE_URL, help="default base URL for openai-compat specs")
-    ap.add_argument("--api-key-env", default=DEFAULT_API_KEY_ENV, help="env var holding the openai-compat API key")
+    ap.add_argument("--api-key-env", help="env var holding the openai-compat API key (default: OPENAI_API_KEY, or no "
+                    "key for a server on this computer)")
     ap.add_argument("--temperature", type=float, help="sampling temperature for openai-compat models")
     ap.add_argument("--timeout", type=int, help="seconds per call")
     ap.add_argument("--budget-usd", type=float, help="per-call --max-budget-usd for claude-cli models")
@@ -368,6 +371,39 @@ def select_tasks(args: argparse.Namespace) -> tuple[list[dict], dict]:
     return tasks, skipped
 
 
+def _commit() -> str | None:
+    """The commit on main the skills were read from. None if there is no origin/main to compare with.
+
+    If skills, evals or this tool differ from main, committed or not, it is the current commit plus "-dirty".
+    """
+    def git(*a: str) -> str:
+        return subprocess.run(["git", "-C", str(ROOT), *a], capture_output=True, text=True, check=True,
+                              timeout=20).stdout.strip()
+    inputs = ("skills", "evals", "benchmarks/task_evals")
+    try:
+        base = git("merge-base", "HEAD", "origin/main")
+        changed = git("status", "--porcelain", "--", *inputs) or git("diff", "--name-only", base, "--", *inputs)
+        return git("rev-parse", "HEAD") + "-dirty" if changed else base
+    except (OSError, subprocess.SubprocessError):
+        return None
+
+
+def without_error_text(rows: list[dict], stats: dict) -> tuple[list[dict], dict]:
+    """Rows and call counts for the report. Error text stays in the terminal: a provider can put private data in it."""
+    shared = {k: v for k, v in stats.items() if k != "error_samples"}
+    if shared.get("abort_reason"):
+        shared["abort_reason"] = shared["abort_reason"].partition(":")[0]
+    return [{k: v for k, v in r.items() if k != "detail"} for r in rows], shared
+
+
+def _task_options(args: argparse.Namespace) -> list[str]:
+    """Options that made this run use other tasks than the repository's full set. Names only: a path can be private."""
+    used = {"--heldout": args.heldout.resolve() != HELDOUT.resolve(),
+            "--evals-root": args.evals_root.resolve() != (ROOT / "evals").resolve(),
+            "--limit": bool(args.limit), "--canary": bool(args.canary)}
+    return [name for name, changed in used.items() if changed]
+
+
 def main(argv: list[str] | None = None) -> int:
     """Plan or run the matrix."""
     args = _parse_args(argv)
@@ -395,6 +431,7 @@ def main(argv: list[str] | None = None) -> int:
                  for t in tasks for i in range(args.trials)]
     nm_jobs = ([(s, n, i) for s in args.weak for n in near for i in range(args.trials)]
                if args.near_misses and "skill-in-library" in args.conditions else [])
+    commit = _commit()
     rows: list[dict] = []
     with ThreadPoolExecutor(max_workers=args.workers) as pool:
         futs = [pool.submit(run_trial, caller, backends, args, s, c, t, i, catalog) for s, c, t, i in jobs]
@@ -406,18 +443,29 @@ def main(argv: list[str] | None = None) -> int:
                                                                            f"sel={r.get('selected')}"
                                                                            if "passed" not in r else "fail")
             print(f"[{n}/{len(futs)}] {r['model'][:40]:<40} {r['condition']:<20} {r['id']:<24} {status}", flush=True)
+    if commit != _commit():  # skills or evals were edited while it ran
+        commit = f"{(commit or 'unknown').removesuffix('-dirty')}-dirty"
     stats = caller.stats()
     validity = run_validity(sum(stats["calls"].values()), sum(stats["errors"].values()), args.max_error_rate)
+    shared_rows, shared_stats = without_error_text(rows, stats)
     report = {
+        "date": datetime.now(UTC).date().isoformat(), "commit": commit,
+        "task_options": _task_options(args),
         "suite": "heldout.json + evals/*/evals.json items with checks", "weak": args.weak, "frontier": args.frontier,
         "conditions": args.conditions, "trials": args.trials, "library_size": args.library_size,
-        "tasks": len(tasks), "skipped_tasks": skipped, "validity": validity, "call_stats": stats,
-        **summarize(rows, args, tasks), "results": sorted(rows, key=lambda r: (r["model"], r["condition"],
+        "tasks": len(tasks), "skipped_tasks": skipped, "validity": validity, "call_stats": shared_stats,
+        **summarize(rows, args, tasks), "results": sorted(shared_rows, key=lambda r: (r["model"], r["condition"],
                                                                                str(r["id"]), r["trial"])),
     }
+    # The benchmark form asks for the output from "validity" on, so error text goes above that line.
+    for kind, text in stats.get("error_samples", {}).items():
+        print(f"example of a {kind} error (may be private, not in the report): {text}")
     print(f"\nvalidity: {'VALID' if validity['valid'] else 'INVALID - ' + validity['invalid_reason']}")
-    if stats["abort_reason"]:
-        print(f"aborted: {stats['abort_reason']}")
+    if shared_stats["abort_reason"]:
+        print(f"aborted: {shared_stats['abort_reason']}")
+    for spec, conds in report["by_model"].items():
+        shown = [f"{c} {v['pass@1']:.0%}" for c, v in conds.items() if v["pass@1"] is not None]
+        print(f"{spec} passed: " + ", ".join(shown))
     for spec, comp in report["comparisons"].items():
         print(f"{spec}: " + json.dumps({k: (v.get('gap_closure') if isinstance(v, dict) else v)
                                         for k, v in comp.items()}))
