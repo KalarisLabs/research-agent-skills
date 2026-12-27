@@ -106,6 +106,15 @@ def test_stats_check_nothing_found(tmp_path):
     assert run("stats_check.py", tmp_path / "missing.txt").returncode == 2
 
 
+def test_stats_check_non_utf8_input(tmp_path):
+    f = tmp_path / "latin.txt"
+    f.write_bytes(b"Le r\xe9sum\xe9, t(28) = 2.10, p = .045.\n")
+    p = run("stats_check.py", f)
+    assert p.returncode == 2
+    assert "latin.txt" in p.stderr and "not UTF-8" in p.stderr
+    assert "Traceback" not in p.stderr
+
+
 def test_trace_numbers(tmp_path):
     m = tmp_path / "m.md"
     m.write_text(

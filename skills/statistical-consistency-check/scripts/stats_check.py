@@ -97,6 +97,9 @@ def main(argv=None) -> int:
         sys.stdout.reconfigure(encoding="utf-8")
     try:
         text = sys.stdin.read() if a.file == "-" else open(a.file, encoding="utf-8").read()
+    except UnicodeDecodeError:
+        print(f"error: {a.file} is not UTF-8; save it as UTF-8 and try again", file=sys.stderr)
+        return 2
     except OSError as e:
         print(f"error: {e}", file=sys.stderr)
         return 2
