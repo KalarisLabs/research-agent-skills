@@ -22,6 +22,7 @@ Astropy is the core Python package for astronomy, providing essential functional
 - Use Astropy for astronomical time handling, catalog operations, and WCS transformations.
 - For general unit conversion, dimensional checking, or measurement uncertainty outside astronomy, use the `uncertainty-and-units` skill instead.
 - For general-purpose plotting that does not involve astronomical images or Astropy objects, use the `matplotlib` skill instead.
+
 ## Quick Start
 
 ```python
@@ -322,11 +323,11 @@ print(f"Found {len(cat1_matched)} matches")
 - Current stable release researched: Astropy 7.2.0 (released 2025-11-25; verified current as of 2026-06-10)
 - Python requirement: 3.11+
 - **Astropy 8.0 is at release-candidate stage** (8.0.0rc1, 2026-05-26). Key changes to anticipate:
-  - The deprecated `astropy.cosmology` submodule shims (`astropy.cosmology.flrw`, `.core`, `.funcs`, `.connect`, `.parameter`) are removed â€” import everything directly from `astropy.cosmology` (e.g., `from astropy.cosmology import FlatLambdaCDM, z_at_value`)
+  - The deprecated `astropy.cosmology` submodule shims (`astropy.cosmology.flrw`, `.core`, `.funcs`, `.connect`, `.parameter`) are removed — import everything directly from `astropy.cosmology` (e.g., `from astropy.cosmology import FlatLambdaCDM, z_at_value`)
   - `astropy.constants` defaults change from CODATA 2018 to CODATA 2022; pin a constants version via the `astropyconst` science states if reproducibility matters
   - NumPy 2.0 becomes the minimum supported version; the 7.2.x LTS branch retains NumPy 1.x support for six months after the 8.0 release
-  - The built-in test runner (`astropy.test()`, `TestRunner`) is formally deprecated â€” invoke `pytest` directly
-- Recent 7.x deprecations to avoid in new code: passing a table index identifier as the first `.loc` element (`t.loc["b", 2]`) â€” use `t.loc.with_index("b")[2]` instead (removal planned for 9.0); `astropy.utils.isiterable()` â€” use `numpy.iterable()`
+  - The built-in test runner (`astropy.test()`, `TestRunner`) is formally deprecated — invoke `pytest` directly
+- Recent 7.x deprecations to avoid in new code: passing a table index identifier as the first `.loc` element (`t.loc["b", 2]`) — use `t.loc.with_index("b")[2]` instead (removal planned for 9.0); `astropy.utils.isiterable()` — use `numpy.iterable()`
 - Recent 7.0 removals: older deprecated FITS APIs such as `(Bin)Table.update`, `_ExtensionHDU`, `_NonstandardExtHDU`, and the `tile_size` argument for `CompImageHDU`; `CompImageHeader` is deprecated. Avoid those legacy patterns in new examples.
 - The recommended optional extras are `recommended` for common plotting/scientific dependencies and `all` only when a broad optional feature set is needed.
 
