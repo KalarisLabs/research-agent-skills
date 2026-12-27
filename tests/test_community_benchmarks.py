@@ -17,10 +17,16 @@ KEYS = (r"\b(?:sk-|gh[a-z]_|github_pat_|glpat-|hf_|gsk_|xai-|r8_|nvapi-|pplx-|xo
 PRIVATE = re.compile(r"https?://|/Users/|/home/|[A-Z]:\\\\|[\w.+-]+@[\w-]+\.\w+|" + KEYS)
 
 
+def model_names(spec: str) -> list[str]:
+    """How a model spec may be written in a file name: openai-compat:org/Model:8b is model-8b or org-model-8b."""
+    model = spec.removeprefix("openai-compat:").removeprefix("claude-cli:").lower()
+    return [re.sub(r"[^a-z0-9._-]+", "-", m).strip("-") for m in (model.rsplit("/", 1)[-1], model)]
+
+
 def problems(name: str, report: dict) -> list[str]:
     """Everything that stops a result file from being accepted."""
     out = []
-    match = re.fullmatch(r"([a-z0-9-]+?)--[a-z0-9._-]+\.json", name)
+    match = re.fullmatch(r"([a-z0-9-]+?)--([a-z0-9._-]+)\.json", name)
     if not match:
         out.append("name the file <skill>--<model>.json, in lower case")
     for key in ("date", "commit", "weak", "trials", "tasks", "validity", "results"):
@@ -34,6 +40,10 @@ def problems(name: str, report: dict) -> list[str]:
         out.append(f"run it again without {', '.join(report['task_options'])}, so it covers all tasks of the skill")
     if str(report["commit"]).endswith("-dirty"):
         out.append("the run used changed skills or evals; run it on an unchanged copy of main")
+    if len(report["weak"]) != 1:
+        out.append("send one file for each model")
+    elif match[2] not in model_names(report["weak"][0]):
+        out.append(f"the run used {report['weak'][0]}; name the file {match[1]}--{model_names(report['weak'][0])[0]}.json")
     rows, validity = report["results"], report["validity"]
     calls, errored = validity.get("calls", 0), validity.get("errored_calls", 0)
     failed_rows = sum(bool(r["error"]) for r in rows)
@@ -84,6 +94,8 @@ def test_a_good_report_passes():
     (lambda r: r["results"].pop(), "results are missing"),
     (lambda r: r.update(results=[x for x in r["results"] if x["trial"] == 0]), "results are missing"),
     (lambda r: r.update(results=[x for x in r["results"] if x["id"] == "cv-1"]), "results are missing"),
+    (lambda r: r.update(weak=["openai-compat:other"]), "name the file citation-verification--other.json"),
+    (lambda r: r["weak"].append("openai-compat:n"), "one file for each model"),
     (lambda r: r.pop("task_options"), "'task_options' is missing"),
     (lambda r: r.update(task_options=["--evals-root"]), "without --evals-root"),
     (lambda r: r["results"][0].update(detail="see http://10.0.0.5/v1"), "web address"),
@@ -112,6 +124,18 @@ def test_a_public_page_that_could_not_be_reached_is_allowed():
     report = _report()
     report["results"][0]["skipped_checks"] = ["url: https://example.org/paper?id=1 inconclusive"]
     assert problems("citation-verification--m.json", report) == []
+
+
+@pytest.mark.parametrize(("spec", "name"), [
+    ("openai-compat:qwen3:8b", "qwen3-8b"), ("claude-haiku-5-5", "claude-haiku-5-5"),
+    ("openai-compat:Qwen/Qwen3-8B", "qwen3-8b"), ("openai-compat:Qwen/Qwen3-8B", "qwen-qwen3-8b"),
+])
+def test_file_name_matches_the_model(spec, name):
+    report = _report()
+    report["weak"] = [spec]
+    for row in report["results"]:
+        row["model"] = spec
+    assert problems(f"citation-verification--{name}.json", report) == []
 
 
 def test_bad_file_name_is_explained():
