@@ -2,7 +2,7 @@
 
 Patterns and allowed paths are defined in third_party/rebrand-rules.yaml
 (`guard_patterns`, `guard_allowed_paths`). Provenance and license notices for
-imported material live only in LICENSES/, THIRD_PARTY_NOTICES.md and third_party/.
+imported material live only in LICENSES/, THIRD_PARTY_NOTICES.md (and its copy in skills/) and third_party/.
 
 Usage:
     uv run tools/brand_guard.py            # scan all tracked + untracked files

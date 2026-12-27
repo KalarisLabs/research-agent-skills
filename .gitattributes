@@ -8,10 +8,12 @@
 third_party/patches/*.patch whitespace=-blank-at-eol
 # Generated files: collapse in diffs
 .claude-plugin/marketplace.json linguist-generated=true
+.claude-plugin/plugin.json linguist-generated=true
 plugin.json linguist-generated=true
 catalog/*.json linguist-generated=true
 third_party/upstream-manifest.json linguist-generated=true
 THIRD_PARTY_NOTICES.md linguist-generated=true
+skills/LICENSE linguist-generated=true
 # Release tarballs exclude dev-only paths via git archive pathspecs in
 # .github/workflows/release.yml (not export-ignore, which would also hide
 # .github/ and cli/ from GitHub's source tarball and from OpenSSF Scorecard).

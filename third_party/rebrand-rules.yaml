@@ -56,6 +56,7 @@ guard_patterns:
 guard_allowed_paths:
   - LICENSES/
   - THIRD_PARTY_NOTICES.md
+  - skills/THIRD_PARTY_NOTICES.md
   - third_party/
 
 # Marketing residue removed from Markdown (popularity stats are not instructions).
