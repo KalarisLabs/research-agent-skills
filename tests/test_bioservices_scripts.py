@@ -66,3 +66,46 @@ def test_compound_lookup_does_not_blame_a_current_release(tmp_path):
     assert result.returncode == 1
     assert "'HTTPResponseError' object has no attribute 'split'" in result.stdout
     assert "Upgrade" not in result.stdout
+
+
+# UniChem matches the ChEBI ID of a compound, not its KEGG ID. The calls are recorded in `calls`.
+FAKE_SERVICES = """
+version = "1.16.1"
+calls = []
+class KEGG:
+    def find(self, database, query):
+        return "cpd:C11222\\tGeldanamycin"
+    def get(self, entry):
+        return "ENTRY       C11222\\nNAME        Geldanamycin\\nDBLINKS     ChEBI: 5292\\n///"
+class UniChem:
+    def get_compounds(self, compound, source_type):
+        calls.append((compound, source_type))
+        if (compound, source_type) != ("CHEBI:5292", "chebi"):
+            return {"compounds": [], "response": "Not found"}
+        return {"compounds": [{"sources": [{"shortName": "drugbank", "compoundId": "DB02424"},
+                                           {"shortName": "chembl", "compoundId": "CHEMBL278315"}]}]}
+class ChEBI:
+    def getCompleteEntity(self, chebi_id):
+        return None
+class ChEMBL:
+    def get_molecule(self, chembl_id):
+        return {"pref_name": "GELDANAMYCIN"}
+"""
+
+
+def test_compound_lookup_finds_the_chembl_id_through_the_chebi_id(tmp_path):
+    script = SKILLS / "bioservices" / "scripts" / "compound_cross_reference.py"
+    result = _run(tmp_path, script, "Geldanamycin", module=FAKE_SERVICES)
+    assert result.returncode == 0, result.stdout + result.stderr
+    assert "ChEMBL ID: CHEMBL278315" in result.stdout
+    assert "Mapping CHEBI:5292 to ChEMBL" in result.stdout
+    assert "get_compound_id_from_kegg" not in result.stdout
+
+
+def test_compound_lookup_says_when_the_kegg_entry_has_no_chebi_id(tmp_path):
+    script = SKILLS / "bioservices" / "scripts" / "compound_cross_reference.py"
+    module = FAKE_SERVICES.replace("DBLINKS     ChEBI: 5292\\n", "")
+    result = _run(tmp_path, script, "Geldanamycin", module=module)
+    assert result.returncode == 0, result.stdout + result.stderr
+    assert "No ChEBI ID in the KEGG entry" in result.stdout
+    assert "ChEMBL ID:" not in result.stdout

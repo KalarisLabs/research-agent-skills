@@ -404,9 +404,12 @@ from bioservices import UniChem
 
 u = UniChem()
 
-# Convert KEGG → ChEMBL
+# Convert to ChEMBL through the ChEBI ID of the KEGG entry (chebi_id, from Step 2);
+# UniChem has no match for the KEGG ID itself
 try:
-    chembl_id = u.get_compound_id_from_kegg(kegg_id_clean)
+    res = u.get_compounds(f"CHEBI:{chebi_id}", "chebi")
+    chembl_id = next(s["compoundId"] for s in res["compounds"][0]["sources"]
+                     if s["shortName"] == "chembl")
     print(f"ChEMBL ID: {chembl_id}")
 except Exception as e:
     print(f"UniChem lookup failed: {e}")
