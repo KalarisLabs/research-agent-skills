@@ -106,3 +106,11 @@ def test_metadata_passes_inputs_through_the_environment():
     assert "${{" not in step["run"]
     readme = (ACTION / "README.md").read_text(encoding="utf-8")
     assert all(f"`{name}`" in readme for name in [*meta["inputs"], *meta["outputs"]])
+
+
+def test_a_repeated_key_and_a_split_header_get_their_own_lines(tmp_path, monkeypatch):
+    bib = tmp_path / "refs.bib"
+    bib.write_text("@article{a, title={A}}\n@article{\n  b, title={B}}\n@article{a, title={C}}\n", encoding="utf-8")
+    monkeypatch.setattr(check, "check_entry", lambda e: {"key": e["_key"], "status": "not-found", "problems": []})
+    monkeypatch.setattr(check, "DELAY", 0)
+    assert [r["line"] for r in check.check_file(bib)] == [1, 2, 4]

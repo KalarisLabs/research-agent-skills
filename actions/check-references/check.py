@@ -40,6 +40,7 @@ def check_file(path: Path) -> list[dict]:
     """Check every entry in one .bib file. A failed lookup is reported as `error`, never as verified."""
     text = path.read_text(encoding="utf-8", errors="replace")
     report = []
+    seen: dict[str, int] = {}  # where the search for a repeated key continues
     for entry in parse_bib(text):
         try:
             result = check_entry(entry)
@@ -48,8 +49,9 @@ def check_file(path: Path) -> list[dict]:
         if result["status"] in GOOD and any("retraction check skipped" in p for p in result.get("problems") or []):
             result["status"] = "uncertain"  # the paper exists, but nobody checked whether it was retracted
         key = re.escape(str(result.get("key") or ""))
-        at = re.search(r"^\s*@\w+\s*[{(]\s*" + key + r"\s*,", text, re.M) if key else None
-        start = at.end() if at else 0
+        at = re.compile(r"@\w+\s*[{(]\s*" + key + r"\s*,").search(text, seen.get(key, 0)) if key else None
+        start = at.start() if at else 0
+        seen[key] = at.end() if at else 0
         report.append({**result, "file": path, "line": text.count("\n", 0, start) + 1})
         time.sleep(DELAY)
     return report
