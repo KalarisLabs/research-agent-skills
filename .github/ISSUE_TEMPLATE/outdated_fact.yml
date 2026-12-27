@@ -1,0 +1,39 @@
+name: Outdated or wrong fact
+description: A page limit, fee, deadline, API detail or method in a skill is wrong or out of date.
+title: "Outdated fact: "
+labels: [outdated-fact]
+body:
+  - type: input
+    id: skill
+    attributes:
+      label: Skill
+      placeholder: e.g. research-grants
+    validations:
+      required: true
+  - type: textarea
+    id: wrong
+    attributes:
+      label: What does the skill say?
+      description: Copy the sentence or link to the line.
+    validations:
+      required: true
+  - type: textarea
+    id: right
+    attributes:
+      label: What is correct?
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Official source
+      description: A link to the funder, journal, package documentation or paper.
+      placeholder: https://
+    validations:
+      required: true
+  - type: checkboxes
+    id: help
+    attributes:
+      label: Would you like to fix it?
+      options:
+        - label: I can open a pull request

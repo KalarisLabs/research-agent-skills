@@ -17,12 +17,15 @@ https://github.com/KalarisLabs/research-agent-skills/security/advisories.
   data for a dated badge.
 - `benchmarks/reference_audit`, a script that samples recent preprints and checks the DOIs in their reference lists.
 - Guides: how to check if a DOI is real, and which skills to use for a literature review.
+- A walkthrough for a first pull request, an issue form for outdated facts, and a contributor section in the README.
 
 ### Changed
 - Marketplace bundles use `./skills` as their source, because Claude Code does not load a bundle that shares its folder
   with a `plugin.json`. Bundle names and skills are the same, and each bundle now carries the license notices.
 
 ### Fixed
+- The website's `llms.txt` was out of date and linked to 80 skills that no longer exist. It is now generated with the
+  other copies.
 - `verify_citations.py` sends the optional `CROSSREF_MAILTO` address to Crossref only. It used to go to every database.
 - skills.sh listed 330 skills because it keeps names that left the repository. `skills.sh.json` now redirects the 73
   merged names to their successors and hides the 7 removed ones, both generated from `third_party/aliases.yaml`.

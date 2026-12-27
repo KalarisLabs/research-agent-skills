@@ -14,6 +14,33 @@ adding a skill, improving one, and the checks your pull request must pass.
 - **Security first.** No obfuscated code, no network calls to undeclared domains, no
   credential access, no instructions that hide actions from the user.
 
+## Your first pull request
+
+1. Pick a [good first issue](https://github.com/KalarisLabs/research-agent-skills/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22) and comment that you are taking it. You do not need to wait for a reply. If nothing
+   happens for 14 days, someone else may take it.
+2. Fork and clone the repository, then install [uv](https://docs.astral.sh/uv/) and set up the tools:
+
+   ```bash
+   uv sync
+   git switch -c my-change
+   ```
+
+3. Make one focused change, then run the checks:
+
+   ```bash
+   uv run python tools/build_catalog.py        # refreshes generated files; do not edit those by hand
+   uv run python tools/validate.py
+   uv run python -m pytest -q
+   ```
+
+4. Open a pull request that says what changed and how you checked it. A draft is fine if you want early feedback.
+
+You may use AI tools. You are responsible for what you submit, so read every line and check every fact at its source.
+Stuck? Ask in the issue or in [Q&A](https://github.com/KalarisLabs/research-agent-skills/discussions/categories/q-a).
+
+**No code needed:** report an [outdated fact](https://github.com/KalarisLabs/research-agent-skills/issues/new?template=outdated_fact.yml), correct a translation, or review
+a skill in your field.
+
 ## Add a new skill
 
 1. Check `catalog/skills.json` for overlap. Improving an existing skill beats adding a near-duplicate.

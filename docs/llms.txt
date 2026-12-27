@@ -9,6 +9,8 @@
 - [Machine-readable catalog](https://raw.githubusercontent.com/KalarisLabs/research-agent-skills/main/catalog/skills.json): every skill with category and description
 - [Full skill index](https://raw.githubusercontent.com/KalarisLabs/research-agent-skills/main/llms-full.txt): every skill with full description, tags and install command
 - [Benchmarks](https://raw.githubusercontent.com/KalarisLabs/research-agent-skills/main/benchmarks/README.md): how skills are evaluated
+- [Contributing](https://raw.githubusercontent.com/KalarisLabs/research-agent-skills/main/CONTRIBUTING.md): first pull request, checks and rules
+- [Good first issues](https://github.com/KalarisLabs/research-agent-skills/contribute): open starter tasks
 
 ## research-writing
 

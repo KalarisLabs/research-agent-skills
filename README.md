@@ -14,7 +14,9 @@
 [![GitHub stars](https://img.shields.io/github/stars/KalarisLabs/research-agent-skills?style=flat&logo=github&label=stars&color=165d74)](https://github.com/KalarisLabs/research-agent-skills)
 [![skills.sh installs](https://img.shields.io/endpoint?url=https%3A%2F%2Fskills.sh%2Fapi%2Fbadge%2Fkalarislabs%2Fresearch-agent-skills&label=skills.sh%20installs&color=165d74)](https://skills.sh/kalarislabs/research-agent-skills)
 
-[Browse skills](https://skills.kalarislabs.com) &nbsp;·&nbsp; [Install](#install) &nbsp;·&nbsp; [Demo](#demo-catching-a-fake-citation) &nbsp;·&nbsp; [Results](#measured-results) &nbsp;·&nbsp; [Docs](https://docs.kalarislabs.com/research-agent-skills) &nbsp;·&nbsp; [FAQ](#faq)
+[Browse skills](https://skills.kalarislabs.com) &nbsp;·&nbsp; [Install](#install) &nbsp;·&nbsp; [Demo](#demo-catching-a-fake-citation) &nbsp;·&nbsp; [Results](#measured-results) &nbsp;·&nbsp; [Docs](https://docs.kalarislabs.com/research-agent-skills) &nbsp;·&nbsp; [FAQ](#faq) &nbsp;·&nbsp; [Contribute](#contribute)
+
+**Useful to you?** [Star the repository](https://github.com/KalarisLabs/research-agent-skills) so other researchers can find it. **Want to help?** Pick a [good first issue](https://github.com/KalarisLabs/research-agent-skills/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22).
 
 <br />
 
@@ -275,12 +277,32 @@ are checksummed and signed. Report a vulnerability through [SECURITY.md](SECURIT
 
 <br />
 
-## Documentation and contributing
+## Contribute
+
+[![Good first issues](https://img.shields.io/github/issues/KalarisLabs/research-agent-skills/good%20first%20issue?label=good%20first%20issues&color=165d74)](https://github.com/KalarisLabs/research-agent-skills/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22)
+[![Contributors](https://img.shields.io/github/contributors/KalarisLabs/research-agent-skills?color=165d74)](https://github.com/KalarisLabs/research-agent-skills/graphs/contributors)
+
+You do not need to be a programmer. Researchers who spot a wrong page limit or an outdated method help as much as code does.
+
+| I have | Good place to start |
+|---|---|
+| 5 minutes | [Report an outdated fact](https://github.com/KalarisLabs/research-agent-skills/issues/new?template=outdated_fact.yml) or [suggest a skill](https://github.com/KalarisLabs/research-agent-skills/issues/new?template=skill_request.yml) |
+| An hour | Take a [good first issue](https://github.com/KalarisLabs/research-agent-skills/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22). Each one names the files, the steps and the check to run |
+| Expertise in a field | Review a skill you know well: see [help wanted](https://github.com/KalarisLabs/research-agent-skills/issues?q=is%3Aissue+is%3Aopen+label%3A%22help+wanted%22) |
+| A result to share | Post it in [Show and tell](https://github.com/KalarisLabs/research-agent-skills/discussions/categories/show-and-tell) |
+
+[CONTRIBUTING.md](CONTRIBUTING.md) walks you through your first pull request. AI coding agents should read [AGENTS.md](AGENTS.md) first.
+
+<a href="https://github.com/KalarisLabs/research-agent-skills/graphs/contributors"><img src="https://contrib.rocks/image?repo=KalarisLabs/research-agent-skills" alt="Profile pictures of the people who have contributed to Research Agent Skills" /></a>
+
+<br />
+
+## Documentation
 
 - **Docs:** [quickstart](docs/getting-started/quickstart.md) · [skills by field](docs/guides/by-field.md) · [benchmarks](benchmarks/README.md) · [changelog](CHANGELOG.md) · [roadmap](ROADMAP.md)
 - **For AI agents:** [`llms.txt`](llms.txt) · [`llms-full.txt`](llms-full.txt) · [`catalog/skills.json`](catalog/skills.json)
 - **Writing about this project?** Use the [press kit](docs/press.md) for descriptions, images and checked numbers.
-- **Contribute a skill for your field:** start with [CONTRIBUTING.md](CONTRIBUTING.md). For help, see [SUPPORT.md](SUPPORT.md).
+- **Need help?** See [SUPPORT.md](SUPPORT.md) or ask in [Discussions](https://github.com/KalarisLabs/research-agent-skills/discussions).
 
 Documentation hosting is sponsored by [Mintlify](https://mintlify.com).
 
