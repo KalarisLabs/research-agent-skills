@@ -207,7 +207,7 @@ NeurIPS, ICML, ICLR, ACL and AAAI.
 | **Citation verification**, 21 labeled references | Passed 11 of 11 correct references. Flagged all 10 bad ones: 4 corrupted, 4 fabricated, 2 retracted. | Small sample. Needs live access to scholarly databases. |
 | **Answer quality** with and without a skill, 23 tasks | Skill won 21 of 23. Mean score 7.4 versus 4.3. | Pilot. One small model answered and judged. |
 | **Choosing the right skill**, 106 reviewed prompts | Right skill in the top 3 for 99%. Wrong skill on 8% of near misses. | Keyword matching, run on every pull request. |
-| **Static quality score**, 251 skills | Mean 47.2 of 100. 57 skills reach 80. | Scores how a skill is written, not whether its answers are right. |
+| **Static quality score**, 250 evaluated | Mean 47.2 of 100. 57 skills reach 80. | Scores how a skill is written, not whether its answers are right. |
 
 The 47 new skills have no task-outcome results yet, and no study with real researchers has been done.
 [Methods, charts and caveats](benchmarks/README.md).

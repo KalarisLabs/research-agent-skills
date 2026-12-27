@@ -56,25 +56,45 @@ def _finite_float(val: Any, field: str) -> float:
     return num
 
 
-def _reject_label_phi(label: str) -> None:
-    """Reject labels that contain obvious personal identifier patterns."""
+def _ensure_finite(val: float, field: str) -> float:
+    """Ensure a computed floating-point result has not overflowed to Inf or NaN."""
+    if not math.isfinite(val):
+        raise ValueError(f"{field} overflowed to a non-finite value.")
+    return val
+
+
+def _label_phi_matches(label: str) -> list[str]:
+    """Return identifier marker tokens found inside a synthetic label string."""
     low = label.lower()
-    if "@" in label or any(tok in low for tok in ("mrn ", "mrn:", "ssn ", "ssn:", "patient:", "dob:")):
-        raise ValueError("label appears to contain personal identifier markers; use synthetic labels only.")
+    hits: list[str] = []
+    if "@" in label:
+        hits.append("label:@")
+    for tok in ("mrn ", "mrn:", "ssn ", "ssn:", "patient:", "dob:"):
+        if tok in low:
+            hits.append(f"label:{tok.strip()}")
+    return hits
 
 
-def find_phi_keys(payload: Any) -> list[str]:
-    """Detect forbidden personal identifier keys anywhere in a JSON payload."""
+def find_phi_issues(payload: Any) -> list[str]:
+    """Detect forbidden identifier keys and identifier-bearing labels in a JSON payload."""
     found: set[str] = set()
     if isinstance(payload, dict):
         for k, v in payload.items():
-            if str(k).strip().lower() in PHI_KEYS:
-                found.add(str(k))
-            found.update(find_phi_keys(v))
+            key_str = str(k).strip()
+            if key_str.lower() in PHI_KEYS:
+                found.add(key_str)
+            if key_str.lower() == "label" and isinstance(v, str):
+                found.update(_label_phi_matches(v))
+            found.update(find_phi_issues(v))
     elif isinstance(payload, list):
         for item in payload:
-            found.update(find_phi_keys(item))
+            found.update(find_phi_issues(item))
     return sorted(found)
+
+
+def find_phi_keys(payload: Any) -> list[str]:
+    """Backward-compatible wrapper returning detected PHI keys and label markers."""
+    return find_phi_issues(payload)
 
 
 def classify_bmi_wpro(bmi: float) -> dict[str, str]:
@@ -98,9 +118,11 @@ def classify_bmi_wpro(bmi: float) -> dict[str, str]:
 
 
 def calc_egfr_2021(creatinine_mg_dl: float, age: float, sex: str) -> float:
-    """Compute race-free CKD-EPI 2021 creatinine eGFR (mL/min/1.73 m^2)."""
-    if creatinine_mg_dl <= 0 or age <= 0:
-        raise ValueError("creatinine_mg_dl and age must be > 0.")
+    """Compute race-free CKD-EPI 2021 creatinine eGFR (mL/min/1.73 m^2) for adults >= 18."""
+    if creatinine_mg_dl <= 0:
+        raise ValueError("creatinine_mg_dl must be > 0.")
+    if age < 18.0:
+        raise ValueError("CKD-EPI 2021 eGFR is validated for adults aged >= 18 years.")
     sex_norm = sex.strip().lower()
     if sex_norm not in {"f", "female", "m", "male"}:
         raise ValueError(f"Unsupported sex value: {sex!r}")
@@ -109,20 +131,27 @@ def calc_egfr_2021(creatinine_mg_dl: float, age: float, sex: str) -> float:
     alpha = -0.241 if is_female else -0.302
     sex_factor = 1.012 if is_female else 1.0
     ratio = creatinine_mg_dl / kappa
-    return (
-        142.0
-        * (min(ratio, 1.0) ** alpha)
-        * (max(ratio, 1.0) ** -1.200)
-        * (0.9938**age)
-        * sex_factor
-    )
+    try:
+        egfr = (
+            142.0
+            * (min(ratio, 1.0) ** alpha)
+            * (max(ratio, 1.0) ** -1.200)
+            * (0.9938**age)
+            * sex_factor
+        )
+    except OverflowError as exc:
+        raise ValueError("CKD-EPI 2021 calculation overflowed.") from exc
+    return _ensure_finite(egfr, "egfr_2021")
 
 
 def calc_fib4(age: float, ast_u_l: float, alt_u_l: float, platelets_10e9_l: float) -> float:
     """Compute FIB-4 hepatic fibrosis research index."""
     if age <= 0 or ast_u_l < 0 or alt_u_l <= 0 or platelets_10e9_l <= 0:
         raise ValueError("age, ALT, and platelet count must be > 0 and AST >= 0.")
-    return (age * ast_u_l) / (platelets_10e9_l * math.sqrt(alt_u_l))
+    denom = platelets_10e9_l * math.sqrt(alt_u_l)
+    if denom == 0.0:
+        raise ValueError("FIB-4 denominator underflowed to zero.")
+    return _ensure_finite((age * ast_u_l) / denom, "fib4_score")
 
 
 def calc_ldl_sampson(tc_mg_dl: float, hdl_mg_dl: float, tg_mg_dl: float) -> tuple[float | None, str]:
@@ -131,28 +160,33 @@ def calc_ldl_sampson(tc_mg_dl: float, hdl_mg_dl: float, tg_mg_dl: float) -> tupl
         return None, "over-tg-limit"
     if tc_mg_dl <= 0 or hdl_mg_dl < 0 or tg_mg_dl < 0:
         raise ValueError("Lipid inputs must be non-negative (TC > 0).")
-    non_hdl = tc_mg_dl - hdl_mg_dl
-    ldl = (
-        (tc_mg_dl / 0.948)
-        - (hdl_mg_dl / 0.971)
-        - ((tg_mg_dl / 8.56) + ((tg_mg_dl * non_hdl) / 2140.0) - ((tg_mg_dl**2) / 16100.0))
-        - 9.44
-    )
-    return max(0.0, ldl), "verified"
+    non_hdl = _ensure_finite(tc_mg_dl - hdl_mg_dl, "non_hdl_c")
+    try:
+        ldl = (
+            (tc_mg_dl / 0.948)
+            - (hdl_mg_dl / 0.971)
+            - ((tg_mg_dl / 8.56) + ((tg_mg_dl * non_hdl) / 2140.0) - ((tg_mg_dl**2) / 16100.0))
+            - 9.44
+        )
+    except OverflowError as exc:
+        raise ValueError("Sampson LDL-C calculation overflowed.") from exc
+    return max(0.0, _ensure_finite(ldl, "ldl_mg_dl")), "verified"
 
 
 def calc_eag_nathan(hba1c_pct: float) -> dict[str, float]:
     """Compute Nathan 2008 estimated average glucose (mg/dL and mmol/L) from HbA1c %."""
     if not (2.0 <= hba1c_pct <= 25.0):
         raise ValueError("HbA1c % out of valid analytical range (2.0-25.0).")
-    mg_dl = 28.7 * hba1c_pct - 46.7
-    return {"eag_mg_dl": round(mg_dl, 1), "eag_mmol_l": round(mg_dl / 18.0182, 2)}
+    mg_dl = _ensure_finite(28.7 * hba1c_pct - 46.7, "eag_mg_dl")
+    mmol_l = _ensure_finite(mg_dl / 18.0182, "eag_mmol_l")
+    return {"eag_mg_dl": round(mg_dl, 1), "eag_mmol_l": round(mmol_l, 2)}
 
 
 def process_record(record: dict[str, Any]) -> tuple[dict[str, Any], bool]:
     """Run requested harmonizations/equations on one synthetic or aggregate record."""
     label = str(record.get("label", "unlabeled-sample"))
-    _reject_label_phi(label)
+    if _label_phi_matches(label):
+        raise ValueError("label appears to contain personal identifier markers; use synthetic labels only.")
     out: dict[str, Any] = {"label": label, "results": {}, "status": "verified"}
     has_failure = False
 
@@ -175,7 +209,10 @@ def process_record(record: dict[str, Any]) -> tuple[dict[str, Any], bool]:
                     f"Duplicate analyte {analyte!r} in unit_conversions; split multiple samples into separate records."
                 )
             factor, si_u, us_u = SI_TO_US_FACTORS[analyte]
-            converted = val * factor if direction == "si_to_us" else val / factor
+            converted = _ensure_finite(
+                val * factor if direction == "si_to_us" else val / factor,
+                f"unit_conversions[{idx}].converted",
+            )
             out_unit = us_u if direction == "si_to_us" else si_u
             conv_out[analyte] = {
                 "input": val,
@@ -191,7 +228,13 @@ def process_record(record: dict[str, Any]) -> tuple[dict[str, Any], bool]:
         h_cm = _finite_float(b["height_cm"], "height_cm")
         if w_kg <= 0 or h_cm <= 0:
             raise ValueError("weight_kg and height_cm must be positive.")
-        bmi = w_kg / ((h_cm / 100.0) ** 2)
+        try:
+            height_m_sq = (h_cm / 100.0) ** 2
+        except OverflowError as exc:
+            raise ValueError("height_cm overflowed during BMI calculation.") from exc
+        if height_m_sq == 0.0:
+            raise ValueError("height_cm underflowed to zero during BMI calculation.")
+        bmi = _ensure_finite(w_kg / height_m_sq, "bmi")
         out["results"]["bmi"] = {"bmi": round(bmi, 2), "status": "verified", **classify_bmi_wpro(bmi)}
 
     if "egfr_2021" in record:

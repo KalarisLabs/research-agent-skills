@@ -61,9 +61,11 @@ def test_valid_calculations(tmp_path: Path) -> None:
 def test_invalid_edge_inputs_exit_two(tmp_path: Path) -> None:
     bad_cases = [
         {"egfr_2021": {"creatinine_mg_dl": 0, "age": 52, "sex": "female"}},
+        {"egfr_2021": {"creatinine_mg_dl": 0.9, "age": 17, "sex": "female"}},
         {"bmi_check": {"weight_kg": "NaN", "height_cm": 170}},
         {"unit_conversions": [{"analyte": "glucose", "value": 5.55, "direction": "si_to_uss"}]},
-        {"label": "Alice Smith; MRN 12345", "bmi_check": {"weight_kg": 60, "height_cm": 170}},
+        {"unit_conversions": [{"analyte": "glucose", "value": 1e308, "direction": "si_to_us"}]},
+        {"ldl_sampson": {"tc_mg_dl": 1e308, "hdl_mg_dl": 40, "tg_mg_dl": 100}},
     ]
     for idx, payload in enumerate(bad_cases):
         p = tmp_path / f"bad_{idx}.json"
@@ -81,12 +83,20 @@ def test_over_tg_limit_exits_one(tmp_path: Path) -> None:
     assert data["records"][0]["results"]["ldl_sampson"]["status"] == "over-tg-limit"
 
 
-def test_phi_key_rejected(tmp_path: Path) -> None:
-    inp = tmp_path / "phi.json"
-    inp.write_text(json.dumps({"patient_id": "123", "bmi_check": {"weight_kg": 60, "height_cm": 170}}), encoding="utf-8")
-    res = run_cli(str(inp))
-    assert res.returncode == 1
-    assert "phi-rejected" in res.stderr
+def test_phi_key_and_label_rejected(tmp_path: Path) -> None:
+    for idx, payload in enumerate(
+        [
+            {"patient_id": "123", "bmi_check": {"weight_kg": 60, "height_cm": 170}},
+            {"label": "Alice Smith; MRN 12345", "bmi_check": {"weight_kg": 60, "height_cm": 170}},
+        ]
+    ):
+        inp = tmp_path / f"phi_{idx}.json"
+        out = tmp_path / f"phi_out_{idx}.json"
+        inp.write_text(json.dumps(payload), encoding="utf-8")
+        res = run_cli(str(inp), "--json", str(out))
+        assert res.returncode == 1
+        assert "phi-rejected" in res.stderr
+        assert json.loads(out.read_text(encoding="utf-8"))["status"] == "phi-rejected"
 
 
 def test_missing_file_exits_two(tmp_path: Path) -> None:

@@ -1,6 +1,6 @@
 ---
 name: asiapacific-clinical-calculators
-description: Harmonize SI/US lab units and compute WHO Asia-Pacific BMI, CKD-EPI 2021 eGFR, FIB-4, Sampson-NIH 2020 LDL-C, and Nathan HbA1c eAG in synthetic or aggregate cohort studies. Use when harmonizing international clinical datasets, validating study calculators, or checking Asia-Pacific anthropometric strata. Not for patient care, bedside dosing, or survival plans; use clinical-decision-support or clinical-reports instead.
+description: Harmonize SI/US lab units and compute WHO Asia-Pacific BMI, CKD-EPI 2021 eGFR, FIB-4, Sampson-NIH 2020 LDL-C, and Nathan HbA1c eAG in synthetic or aggregate cohort studies. Use when harmonizing international clinical datasets, validating study calculators, or checking Asia-Pacific anthropometric strata. Not for patient care or bedside dosing; ask a qualified clinician instead. For survival-analysis plans use clinical-decision-support; for CONSORT/STROBE manuscripts use clinical-reports.
 license: MIT
 compatibility: Python 3.11+ standard library only; local files only; zero network calls.
 metadata:
@@ -15,13 +15,13 @@ metadata:
 
 # Asia-Pacific Clinical Research Calculators and Unit Harmonizer
 
-Deterministic offline calculations and SI/US unit harmonization for **synthetic, de-identified, or aggregate epidemiologic research only**. Never pass personal identifiers or use outputs for live patient care. Formula cross-checks draw on the open MIT/CC-BY-4.0 reference specifications maintained by [Health Vietnam](https://github.com/healthvietnam/healthvietnam.com) and peer-reviewed primary literature (`references/equations.md`).
+Deterministic offline calculations and SI/US unit harmonization for **synthetic, de-identified, or aggregate epidemiologic research only**. Never pass personal identifiers or use outputs for live patient care. Reference equations, unit conversion factors, and provenance live in `references/equations.md` and `references/facts.yaml`.
 
 ## When to use / when not
 
 - Use when harmonizing mixed SI (`umol/L`, `mmol/L`) and US (`mg/dL`) study datasets for cohort comparison.
 - Use when stratifying adult research cohorts under WHO Asia-Pacific (WPRO 2000) vs global WHO BMI cutoffs.
-- Use when computing deterministic CKD-EPI 2021 eGFR, FIB-4, Sampson-NIH 2020 LDL-C, or Nathan eAG values offline.
+- Use when computing deterministic adult (`>= 18` years) CKD-EPI 2021 eGFR, FIB-4, Sampson-NIH 2020 LDL-C, or Nathan eAG values offline.
 - Not for patient-specific diagnosis, treatment selection, triage, or dosing; stop and route to a licensed clinician.
 - Not for survival-analysis plans, GRADE evidence tables, or model calibration governance; use `clinical-decision-support` instead.
 - Not for CONSORT/STROBE/CARE study reporting; use `clinical-reports` instead.
@@ -53,7 +53,6 @@ Re-check these dated specifications in `references/facts.yaml` before finalizing
 | Sampson-NIH 2020 triglyceride validity ceiling (`800 mg/dL`) | Sampson et al., JAMA Cardiol 2020 | Verify primary publication URL | `sampson.ldl.2020_max_tg` |
 | FIB-4 index formulation | Sterling et al., Hepatology 2006 | Verify primary publication URL | `fib4.sterling.2006` |
 | Nathan 2008 HbA1c-to-eAG regression coefficients | Nathan et al., Diabetes Care 2008 | Verify primary publication URL | `nathan.hba1c.eag_2008` |
-| Open-license clinical specification baseline | Health Vietnam GitHub repository | Verify public MIT/CC-BY-4.0 specification | `healthvietnam.methodology_reference` |
 
 ## Procedure
 
