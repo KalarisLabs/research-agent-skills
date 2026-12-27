@@ -1,0 +1,110 @@
+diff --git a/skills/gget/scripts/batch_sequence_analysis.py b/skills/gget/scripts/batch_sequence_analysis.py
+index 36e79d0..3d73dea 100755
+--- a/skills/gget/scripts/batch_sequence_analysis.py
++++ b/skills/gget/scripts/batch_sequence_analysis.py
+@@ -7,7 +7,6 @@ Analyze multiple sequences: BLAST, alignment, and structure prediction
+ import argparse
+ import sys
+ from pathlib import Path
+-import gget
+ 
+ 
+ def read_fasta(fasta_file):
+@@ -50,6 +49,8 @@ def analyze_sequences(
+         predict_structure: Whether to predict structures with AlphaFold
+         output_dir: Output directory for results
+     """
++    import gget
++
+     output_path = Path(output_dir)
+     output_path.mkdir(exist_ok=True)
+ 
+@@ -165,6 +166,12 @@ def main():
+ 
+     args = parser.parse_args()
+ 
++    try:
++        import gget  # noqa: F401
++    except ImportError as e:
++        print(f"Error: {e}. Install gget with: uv pip install gget", file=sys.stderr)
++        sys.exit(1)
++
+     if not Path(args.fasta).exists():
+         print(f"Error: File not found: {args.fasta}")
+         sys.exit(1)
+diff --git a/skills/gget/scripts/enrichment_pipeline.py b/skills/gget/scripts/enrichment_pipeline.py
+index 433c8e8..b0ac118 100755
+--- a/skills/gget/scripts/enrichment_pipeline.py
++++ b/skills/gget/scripts/enrichment_pipeline.py
+@@ -7,12 +7,12 @@ Perform comprehensive enrichment analysis on a gene list
+ import argparse
+ import sys
+ from pathlib import Path
+-import gget
+-import pandas as pd
+ 
+ 
+ def read_gene_list(file_path):
+     """Read gene list from file (one gene per line or CSV)."""
++    import pandas as pd
++
+     file_path = Path(file_path)
+ 
+     if file_path.suffix == ".csv":
+@@ -44,6 +44,9 @@ def enrichment_pipeline(
+         output_prefix: Prefix for output files
+         plot: Whether to generate plots
+     """
++    import gget
++    import pandas as pd
++
+     print("Enrichment Analysis Pipeline")
+     print("=" * 60)
+     print(f"Analyzing {len(gene_list)} genes")
+@@ -193,6 +196,12 @@ def main():
+ 
+     args = parser.parse_args()
+ 
++    try:
++        import gget  # noqa: F401
++    except ImportError as e:
++        print(f"Error: {e}. Install gget with: uv pip install gget", file=sys.stderr)
++        sys.exit(1)
++
+     # Read gene list
+     if not Path(args.genes).exists():
+         print(f"Error: File not found: {args.genes}")
+diff --git a/skills/gget/scripts/gene_analysis.py b/skills/gget/scripts/gene_analysis.py
+index 78b9098..10addbc 100755
+--- a/skills/gget/scripts/gene_analysis.py
++++ b/skills/gget/scripts/gene_analysis.py
+@@ -6,7 +6,6 @@ Quick analysis of a gene: search, info, sequences, expression, and enrichment
+ 
+ import argparse
+ import sys
+-import gget
+ 
+ 
+ def fasta_text(sequences):
+@@ -32,6 +31,8 @@ def analyze_gene(gene_name, species="homo_sapiens", output_prefix=None):
+         species: Species name (default: homo_sapiens)
+         output_prefix: Prefix for output files (default: gene_name)
+     """
++    import gget
++
+     if output_prefix is None:
+         output_prefix = gene_name.lower()
+ 
+@@ -161,6 +162,12 @@ def main():
+ 
+     args = parser.parse_args()
+ 
++    try:
++        import gget  # noqa: F401
++    except ImportError as e:
++        print(f"Error: {e}. Install gget with: uv pip install gget", file=sys.stderr)
++        sys.exit(1)
++
+     try:
+         success = analyze_gene(args.gene, args.species, args.output)
+         sys.exit(0 if success else 1)
