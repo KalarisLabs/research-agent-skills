@@ -46,15 +46,17 @@
           "value": 0.4,
           "tol": 0.005,
           "pattern": "\\A\\s*([+-]?(?:\\d+(?:\\.\\d+)?|\\.\\d+))\\s*\\Z"
-        }
+        },
+        "must_not_match": ["%"]
       }
     },
+  
     {
       "id": 7,
       "prompt": "Using BioPython, what is the reverse complement of DNA sequence ATGCGCATTA? Give only the final sequence.",
       "expected_output": "Uses Seq reverse_complement and reports TAATGCGCAT",
       "files": [],
-      "checks": {"must_match": ["\\A\\s*TAATGCGCAT\\s*\\Z"]}
+      "checks": {"must_match": ["^TAATGCGCAT$"]}
     }
   ]
 }
