@@ -38,6 +38,7 @@ In Claude Code you can also add the marketplace with `/plugin marketplace add Ka
 
 - [`nnsight-remote-interpretability`](/skills/nnsight-remote-interpretability)
 - [`pyvene-interventions`](/skills/pyvene-interventions)
+- [`shap`](/skills/shap)
 - [`sparse-autoencoder-training`](/skills/sparse-autoencoder-training)
 - [Skills for machine learning research](/fields/machine-learning)
 
