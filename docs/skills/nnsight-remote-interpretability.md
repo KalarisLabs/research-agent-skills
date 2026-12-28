@@ -38,7 +38,6 @@ In Claude Code you can also add the marketplace with `/plugin marketplace add Ka
 
 - [`sparse-autoencoder-training`](/skills/sparse-autoencoder-training)
 - [`transformer-lens-interpretability`](/skills/transformer-lens-interpretability)
-- [`polars`](/skills/polars)
 - [Skills for machine learning research](/fields/machine-learning)
 
 ## Full playbook

@@ -13,6 +13,7 @@
 [![Validate](https://github.com/KalarisLabs/research-agent-skills/actions/workflows/validate.yml/badge.svg)](https://github.com/KalarisLabs/research-agent-skills/actions/workflows/validate.yml)
 [![GitHub stars](https://img.shields.io/github/stars/KalarisLabs/research-agent-skills?style=flat&logo=github&label=stars&color=165d74)](https://github.com/KalarisLabs/research-agent-skills)
 [![skills.sh installs](https://img.shields.io/endpoint?url=https%3A%2F%2Fskills.sh%2Fapi%2Fbadge%2Fkalarislabs%2Fresearch-agent-skills&label=skills.sh%20installs&color=165d74)](https://skills.sh/kalarislabs/research-agent-skills)
+[![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/KalarisLabs/research-agent-skills)
 
 [Browse skills](https://skills.kalarislabs.com) &nbsp;·&nbsp; [Install](#install) &nbsp;·&nbsp; [Demo](#demo-catching-a-fake-citation) &nbsp;·&nbsp; [Results](#measured-results) &nbsp;·&nbsp; [Docs](https://docs.kalarislabs.com/research-agent-skills) &nbsp;·&nbsp; [FAQ](#faq) &nbsp;·&nbsp; [Contribute](#contribute)
 
@@ -69,6 +70,34 @@ npx skills add KalarisLabs/research-agent-skills --skill citation-verification
 ```
 
 Then ask your agent: *"Check every reference in refs.bib."*
+
+<br />
+
+## Measured results
+
+| What was measured | Result | Limits |
+|---|---|---|
+| **Citation verification**, 21 labeled references | Passed 11 of 11 correct references. Flagged all 10 bad ones: 4 corrupted, 4 fabricated, 2 retracted. | Small sample. Needs live access to scholarly databases. |
+| **Answer quality** with and without a skill, 23 tasks | Skill won 21 of 23. Mean score 7.4 versus 4.3. | Pilot. One small model answered and judged. |
+| **Choosing the right skill**, 407 reviewed prompts | Right skill in the top 3 for 98%. Wrong skill on 2% of near misses. | Keyword matching, run on every pull request. |
+| **AI-sounding phrasing**, 19 abstracts | 83% lower slop index with [`unslop-academic-writing`](skills/unslop-academic-writing/SKILL.md). | Pilot. It counts known patterns; it is not an AI-text detector. |
+| **Static quality score**, 250 skills | Mean 47.2 of 100. 57 skills reach 80. | Scores how a skill is written, not whether its answers are right. |
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="PUBLIC/benchmarks/task-outcomes-dark.svg" /><img src="PUBLIC/benchmarks/task-outcomes-light.svg" alt="Chart: judge score per task with and without the skill. The skill wins 21 of 23 tasks, mean 7.4 versus 4.3." width="100%" /></picture>
+
+The eval set in [`evals/`](evals/) has 1,857 prompts, 614 of them near misses where a skill should not be used. The
+skill-choice row draws on these prompts; each row states its own sample. The 47 new
+skills have no task-outcome results yet, and no study with real researchers has been done.
+[Methods, charts and caveats](benchmarks/README.md).
+
+**Test a skill with your own model.** It takes a few minutes, and a free local model works. Grading uses fixed checks, not
+another model, and we publish volunteer runs apart from our own, including runs where the skill lost.
+[How to run one](benchmarks/community/README.md) · [share a result](https://github.com/KalarisLabs/research-agent-skills/issues/new?template=benchmark_result.yml)
+
+**Case study:** Claude used these skills, under the author's direction, to take
+[a whole-brain fruit fly simulation](https://github.com/KalarisLabs/fly-brain-resuscitation) from preregistered hypotheses
+to a 30-page preprint. The citation checks caught 2 DOIs that pointed to the wrong papers. It is one case by the team that
+wrote the skills, not a controlled test. [Read the case study](docs/guides/case-study-fly-brain.md).
 
 <br />
 
@@ -198,25 +227,6 @@ Search every skill at **[skills.kalarislabs.com](https://skills.kalarislabs.com)
 
 **Journals and venues:** Nature Portfolio, Science, Cell Press, PLOS, IEEE, ACM, Elsevier, Springer LNCS, APA 7, arXiv,
 NeurIPS, ICML, ICLR, ACL and AAAI.
-
-<br />
-
-## Measured results
-
-| What was measured | Result | Limits |
-|---|---|---|
-| **Citation verification**, 21 labeled references | Passed 11 of 11 correct references. Flagged all 10 bad ones: 4 corrupted, 4 fabricated, 2 retracted. | Small sample. Needs live access to scholarly databases. |
-| **Answer quality** with and without a skill, 23 tasks | Skill won 21 of 23. Mean score 7.4 versus 4.3. | Pilot. One small model answered and judged. |
-| **Choosing the right skill**, 106 reviewed prompts | Right skill in the top 3 for 99%. Wrong skill on 8% of near misses. | Keyword matching, run on every pull request. |
-| **Static quality score**, 250 skills | Mean 47.2 of 100. 57 skills reach 80. | Scores how a skill is written, not whether its answers are right. |
-
-The 47 new skills have no task-outcome results yet, and no study with real researchers has been done.
-[Methods, charts and caveats](benchmarks/README.md).
-
-**Case study:** Claude used these skills, under the author's direction, to take
-[a whole-brain fruit fly simulation](https://github.com/KalarisLabs/fly-brain-resuscitation) from preregistered hypotheses
-to a 30-page preprint. The citation checks caught 2 DOIs that pointed to the wrong papers. It is one case by the team that
-wrote the skills, not a controlled test. [Read the case study](docs/guides/case-study-fly-brain.md).
 
 <br />
 
