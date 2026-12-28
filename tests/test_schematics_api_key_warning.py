@@ -19,6 +19,8 @@ class Generator:
 
 
 def run(monkeypatch, name, *args):
+    # The script exits at import without requests, which the test environment does not install.
+    monkeypatch.setitem(sys.modules, "requests", SimpleNamespace())
     spec = importlib.util.spec_from_file_location(f"schematics_{name}", SCRIPTS / f"{name}.py")
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
