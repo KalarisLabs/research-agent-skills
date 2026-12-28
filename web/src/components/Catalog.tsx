@@ -277,7 +277,11 @@ function MenuGroup({
 }) {
   return (
     <div className={cn("min-w-0", hideTitleMobile && "-mt-3 md:mt-0")}>
-      <h4 className={cn("mb-2.5 h-4 font-mono text-[11px] font-normal text-muted-foreground", hideTitleMobile && "hidden md:block")}>{title}</h4>
+      {title ? (
+        <h2 className="mb-2.5 h-4 font-mono text-[11px] font-normal text-muted-foreground">{title}</h2>
+      ) : (
+        <div aria-hidden="true" className="mb-2.5 hidden h-4 md:block" />
+      )}
       <ul data-lenis-prevent className="-mx-4 flex gap-1.5 overflow-x-auto px-4 pb-1 [scrollbar-width:none] md:mx-0 md:block md:overflow-visible md:p-0">
         {items.map(([v, text, n]) => {
           const on = value === v;
