@@ -68,7 +68,7 @@
   --input: #e2e2e2;
   --ring: #0a0a0a;
   --frame: #f5f5f5;
-  --faint: #9a9a9a;
+  --faint: #6f6f6f;
   --radius: 0.75rem;
   --logo-invert: none;
 }
@@ -93,7 +93,7 @@
     --input: #2c2c2c;
     --ring: #f2f2f2;
     --frame: #121212;
-    --faint: #737373;
+    --faint: #828282;
     --logo-invert: invert(1);
   }
 }

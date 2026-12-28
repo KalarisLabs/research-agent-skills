@@ -22,14 +22,14 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, macos-latest, windows-latest]
+        os: [blacksmith-4vcpu-ubuntu-2604, blacksmith-6vcpu-macos-26, blacksmith-4vcpu-windows-2025]
         python: ["3.11", "3.12", "3.13"]
         # macOS runs one Python version. The Free plan allows only a few macOS jobs at
         # once, and extra macOS jobs time out waiting for a runner. Linux and Windows
         # still cover every Python version.
         exclude:
-          - { os: macos-latest, python: "3.11" }
-          - { os: macos-latest, python: "3.13" }
+          - { os: blacksmith-6vcpu-macos-26, python: "3.11" }
+          - { os: blacksmith-6vcpu-macos-26, python: "3.13" }
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -45,12 +45,12 @@ jobs:
 
   check-references-action:
     name: Check references action
-    runs-on: ubuntu-latest
+    runs-on: blacksmith-4vcpu-ubuntu-2604
     timeout-minutes: 10
     permissions:
       contents: read
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: useblacksmith/checkout@75c49b6ed30ce59336e9252425796cfcfac155f8 # v1
         with:
           persist-credentials: false
       # One of the four demo references is real. `never` keeps an outage at a lookup service from failing this job.
@@ -73,13 +73,13 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, macos-latest, windows-latest]
+        os: [blacksmith-4vcpu-ubuntu-2604, blacksmith-6vcpu-macos-26, blacksmith-4vcpu-windows-2025]
         node: [18, 20, 22, 24]
         # macOS runs one Node version (see the tooling job). Linux and Windows cover all four.
         exclude:
-          - { os: macos-latest, node: 18 }
-          - { os: macos-latest, node: 20 }
-          - { os: macos-latest, node: 24 }
+          - { os: blacksmith-6vcpu-macos-26, node: 18 }
+          - { os: blacksmith-6vcpu-macos-26, node: 20 }
+          - { os: blacksmith-6vcpu-macos-26, node: 24 }
     defaults:
       run:
         working-directory: cli
@@ -93,7 +93,7 @@ jobs:
       - run: npm ci --ignore-scripts
       - run: npm test
       - name: Coverage gate (lines and branches >= 80%)
-        if: matrix.os == 'ubuntu-latest' && matrix.node == 22
+        if: matrix.os == 'blacksmith-4vcpu-ubuntu-2604' && matrix.node == 22
         run: npm run test:coverage
       - name: End-to-end install into a throwaway home (every harness)
         shell: bash
@@ -116,7 +116,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, macos-latest, windows-latest]
+        os: [blacksmith-4vcpu-ubuntu-2604, blacksmith-6vcpu-macos-26, blacksmith-4vcpu-windows-2025]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:

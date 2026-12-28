@@ -72,3 +72,12 @@ def test_bad_input(tmp_path: Path):
     r = subprocess.run([sys.executable, str(SCRIPT), str(p)], capture_output=True, text=True)
     assert r.returncode == 2
     assert run(tmp_path, {"milestones": [{"id": "M1", "start": "x", "end": "y"}]}).returncode == 1
+
+
+def test_non_utf8_input(tmp_path: Path):
+    p = tmp_path / "latin.json"
+    p.write_bytes(b'{"note": "r\xe9sum\xe9"}\n')
+    r = subprocess.run([sys.executable, str(SCRIPT), str(p)], capture_output=True, text=True, encoding="utf-8")
+    assert r.returncode == 2
+    assert "latin.json" in r.stderr and "not UTF-8" in r.stderr
+    assert "Traceback" not in r.stderr

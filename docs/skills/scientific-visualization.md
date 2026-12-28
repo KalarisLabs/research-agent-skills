@@ -43,7 +43,7 @@ In Claude Code you can also add the marketplace with `/plugin marketplace add Ka
 - [`ieee-transactions`](/skills/ieee-transactions)
 - [`matplotlib`](/skills/matplotlib)
 - [`nature-portfolio`](/skills/nature-portfolio)
-- [`pathway-enrichment`](/skills/pathway-enrichment)
+- [`networkx`](/skills/networkx)
 
 ## Full playbook
 
