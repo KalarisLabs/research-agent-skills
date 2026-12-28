@@ -84,6 +84,16 @@ def test_status_lists_only_missing_papers_and_builds_links(fs, recs, tmp_path, m
     assert "| Pages | 255-260 |" in page and "ILL request fields" in page
 
 
+@pytest.mark.parametrize("name, text", [
+    ("bom.csv", "record_id,title,doi\nr1,Some paper,10.1000/x\n"),
+    ("bom.json", '[{"record_id": "r1", "title": "Some paper"}]'),
+])
+def test_records_with_a_byte_order_mark_keep_their_ids(fs, tmp_path, name, text):
+    path = tmp_path / name
+    path.write_text(text, encoding="utf-8-sig")  # what Excel's "CSV UTF-8" writes
+    assert [r["id"] for r in fs.load_records(path)] == ["r1"]
+
+
 def test_resolve_oa_requires_email_and_is_never_called_offline(fs, recs, tmp_path, monkeypatch):
     lib = tmp_path / "p"
     lib.mkdir()
