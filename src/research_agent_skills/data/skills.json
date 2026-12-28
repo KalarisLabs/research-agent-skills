@@ -2605,7 +2605,8 @@
         "repeated measures",
         "ICC",
         "emmeans",
-        "statsmodels"
+        "statsmodels MixedLM",
+        "hierarchical model"
       ],
       "path": "skills/mixed-effects-models",
       "has_scripts": true,

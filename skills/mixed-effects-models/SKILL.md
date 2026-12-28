@@ -10,7 +10,7 @@ metadata:
   last-reviewed: '2026-12-22'
   review-interval-days: '180'
   status: active
-  tags: mixed models, lme4, lmer, glmmTMB, random effects, multilevel, repeated measures, ICC, emmeans, statsmodels
+  tags: mixed models, lme4, lmer, glmmTMB, random effects, multilevel, repeated measures, ICC, emmeans, statsmodels MixedLM, hierarchical model
 ---
 
 # Mixed-effects models

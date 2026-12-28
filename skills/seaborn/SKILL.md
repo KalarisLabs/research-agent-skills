@@ -22,7 +22,7 @@ Seaborn is a Python visualization library for creating publication-quality stati
 - Use when exploring tabular pandas DataFrames with statistical graphics such as distributions, regression trends, categorical comparisons, pair plots, and heatmaps.
 - Use when you want attractive statistical defaults, built-in aggregation, and confidence intervals with minimal code.
 - Not for low-level control over every plot element, novel chart types, animations, or 3D axes: use `matplotlib`.
-- Not for interactive hover/zoom plots or browser-based dashboards: use `scientific-visualization` (which covers Plotly interactive HTML export).
+- Not for interactive plots with hover or zoom: use `scientific-visualization` (which covers Plotly interactive HTML export).
 - Not for accessibility/contrast audits, deceptive-encoding checks, publication layout/styling, or journal export planning: use `scientific-visualization` (keep simple statistical faceting such as `sns.relplot()` here).
 
 ## Environment and Installation

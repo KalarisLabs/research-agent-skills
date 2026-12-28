@@ -1,14 +1,14 @@
 ---
 title: "mixed-effects-models — AI agent skill for data science and ml"
 description: "Fits and reports linear and generalized mixed-effects (LMM, GLMM, multilevel, hierarchical, repeated-measures) models with random intercepts and slopes for…"
-keywords: ["mixed models", "lme4", "lmer", "glmmTMB", "random effects", "multilevel", "repeated measures", "ICC", "emmeans", "statsmodels"]
+keywords: ["mixed models", "lme4", "lmer", "glmmTMB", "random effects", "multilevel", "repeated measures", "ICC", "emmeans", "statsmodels MixedLM", "hierarchical model"]
 ---
 
 # `mixed-effects-models`
 
 **Category:** [data-science-and-ml](/skills#data-science-and-ml) · **License:** MIT · **Version:** 1.0 · **Includes scripts**
 
-**Tags:** mixed models, lme4, lmer, glmmTMB, random effects, multilevel, repeated measures, ICC, emmeans, statsmodels
+**Tags:** mixed models, lme4, lmer, glmmTMB, random effects, multilevel, repeated measures, ICC, emmeans, statsmodels MixedLM, hierarchical model
 
 ## When to use it
 
