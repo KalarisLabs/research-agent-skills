@@ -146,3 +146,15 @@ def test_mde_accepts_small_solver_error_and_array_results(module):
         assert p.returncode == 0, p.stderr
         effect_size = float(p.stdout.split("=")[1])
         assert module.power("t_ind", effect_size=effect_size, nobs1=n, alpha=alpha) == pytest.approx(0.8, abs=1e-3)
+
+
+def test_very_small_effect_is_not_printed_as_zero(module):
+    n = 1_000_000_000_000
+    p = run("mde", "--test", "correlation", "--n", n)
+    assert p.returncode == 0, p.stderr
+    printed = p.stdout.split("=")[1].strip()
+    assert float(printed) == pytest.approx(module.mde("correlation", nobs=n), rel=1e-3)
+    # the printed value can be passed back to the power command
+    p = run("power", "--test", "correlation", "--effect-size", printed, "--n", n)
+    assert p.returncode == 0, p.stderr
+    assert float(p.stdout.split("=")[1]) == pytest.approx(0.8, abs=1e-3)

@@ -420,7 +420,7 @@ def main(argv=None):
     except (ValueError, OverflowError, TypeError, Warning) as e:
         print(f"power.py found no solution for these values ({str(e).strip()})", file=sys.stderr)
         return 1
-    print(f"{label} = {result}" if isinstance(result, int) else f"{label} = {result:.4f}")
+    print(f"{label} = {result}" if isinstance(result, int) else f"{label} = {result:#.4g}")
     return 0
 
 
