@@ -257,6 +257,14 @@
       "path": "skills/arxiv-submission"
     },
     {
+      "id": "skill:asiapacific-clinical-calculators",
+      "type": "skill",
+      "label": "asiapacific-clinical-calculators",
+      "description": "Harmonize SI/US lab units and compute WHO Asia-Pacific BMI, CKD-EPI 2021 eGFR, FIB-4, Sampson-NIH 2020 LDL-C, and Nathan HbA1c eAG in synthetic or aggregate cohort studies. Use when harmonizing international clinical datasets, validating study calculators, or checking Asia-Pacific anthropometric strata. Not for patient care or bedside dosing; ask a qualified clinician instead. For survival-analysis plans use clinical-decision-support; for CONSORT/STROBE manuscripts use clinical-reports.",
+      "category": "clinical-and-health",
+      "path": "skills/asiapacific-clinical-calculators"
+    },
+    {
       "id": "skill:astropy",
       "type": "skill",
       "label": "astropy",
@@ -2448,6 +2456,21 @@
     {
       "source": "skill:arxiv-submission",
       "target": "skill:venue-templates",
+      "type": "references"
+    },
+    {
+      "source": "skill:asiapacific-clinical-calculators",
+      "target": "category:clinical-and-health",
+      "type": "in_category"
+    },
+    {
+      "source": "skill:asiapacific-clinical-calculators",
+      "target": "skill:clinical-decision-support",
+      "type": "references"
+    },
+    {
+      "source": "skill:asiapacific-clinical-calculators",
+      "target": "skill:clinical-reports",
       "type": "references"
     },
     {

@@ -14,6 +14,7 @@ ara-rigor-reviewer
 arbor
 arboreto
 arxiv-submission
+asiapacific-clinical-calculators
 astropy
 autoresearch
 autoskill

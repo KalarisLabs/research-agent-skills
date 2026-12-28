@@ -1,6 +1,6 @@
 # Research Agent Skills: full skill index
 
-> 250 open-source Agent Skills for academic and scientific research by Kalaris Labs. Repository: https://github.com/KalarisLabs/research-agent-skills. Documentation: https://docs.kalarislabs.com/research-agent-skills. Install all: `npx skills add KalarisLabs/research-agent-skills`.
+> 251 open-source Agent Skills for academic and scientific research by Kalaris Labs. Repository: https://github.com/KalarisLabs/research-agent-skills. Documentation: https://docs.kalarislabs.com/research-agent-skills. Install all: `npx skills add KalarisLabs/research-agent-skills`.
 
 ## research-writing
 
@@ -1357,6 +1357,14 @@ Install: `npx skills add KalarisLabs/research-agent-skills --skill torchdrug` ·
 ## clinical-and-health
 
 Clinical research, medical imaging, pathology and health data.
+
+### asiapacific-clinical-calculators
+
+Harmonize SI/US lab units and compute WHO Asia-Pacific BMI, CKD-EPI 2021 eGFR, FIB-4, Sampson-NIH 2020 LDL-C, and Nathan HbA1c eAG in synthetic or aggregate cohort studies. Use when harmonizing international clinical datasets, validating study calculators, or checking Asia-Pacific anthropometric strata. Not for patient care or bedside dosing; ask a qualified clinician instead. For survival-analysis plans use clinical-decision-support; for CONSORT/STROBE manuscripts use clinical-reports.
+
+Tags: clinical research, asia-pacific, lab units, bmi, egfr, fib-4, epidemiology
+
+Install: `npx skills add KalarisLabs/research-agent-skills --skill asiapacific-clinical-calculators` · Docs: https://docs.kalarislabs.com/research-agent-skills/skills/asiapacific-clinical-calculators · Source: https://github.com/KalarisLabs/research-agent-skills/tree/main/skills/asiapacific-clinical-calculators
 
 ### clinical-decision-support
 

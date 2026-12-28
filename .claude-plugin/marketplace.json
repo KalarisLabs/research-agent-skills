@@ -5,7 +5,7 @@
     "url": "https://github.com/KalarisLabs/research-agent-skills"
   },
   "metadata": {
-    "description": "Research Agent Skills: 250 agent skills for scientific research, paper writing, literature review and domain science.",
+    "description": "Research Agent Skills: 251 agent skills for scientific research, paper writing, literature review and domain science.",
     "version": "2.0.0"
   },
   "plugins": [
@@ -783,17 +783,18 @@
       "category": "research",
       "keywords": [
         "medical imaging",
+        "clinical research",
         "CONSORT",
         "de-identification",
         "digital pathology",
         "whole slide images",
         "45 CFR 46",
-        "anonymisation",
-        "ARRIVE"
+        "anonymisation"
       ],
       "source": "./skills",
       "strict": false,
       "skills": [
+        "./asiapacific-clinical-calculators",
         "./clinical-decision-support",
         "./clinical-reports",
         "./deidentification-anonymization",

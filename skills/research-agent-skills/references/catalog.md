@@ -1,6 +1,6 @@
 # Research Agent Skills index
 
-249 specialist skills in this Kalaris Labs collection.
+250 specialist skills in this Kalaris Labs collection.
 Select a specialist by the research task; install the full collection only when requested.
 
 ## Academic writing
@@ -244,6 +244,7 @@ Select a specialist by the research task; install the full collection only when 
 
 ## Medicine
 
+- `asiapacific-clinical-calculators` — Harmonize SI/US lab units and compute WHO Asia-Pacific BMI, CKD-EPI 2021 eGFR, FIB-4, Sampson-NIH 2020 LDL-C, and Nathan HbA1c eAG in synthetic or aggregate co…
 - `clinical-decision-support` — Prepare and validate research-only clinical decision-support evaluation, evidence-profile, cohort, survival, biomarker/model, privacy, and governance artifacts.
 - `clinical-reports` — Generates fail-closed draft JSON templates and runs local deterministic structure and consistency checks for clinical reports: CARE case reports, radiology, pa…
 - `deidentification-anonymization` — De-identify research data before sharing or analysis - redact direct identifiers from free text (interview transcripts, clinical notes, open survey answers) wi…

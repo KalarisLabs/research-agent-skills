@@ -8,7 +8,7 @@
 
 <br />
 
-[![Skills](https://img.shields.io/badge/skills-250-165d74)](#skill-catalog)
+[![Skills](https://img.shields.io/badge/skills-251-165d74)](#skill-catalog)
 [![License: MIT](https://img.shields.io/badge/license-MIT-165d74)](LICENSE)
 [![Validate](https://github.com/KalarisLabs/research-agent-skills/actions/workflows/validate.yml/badge.svg)](https://github.com/KalarisLabs/research-agent-skills/actions/workflows/validate.yml)
 [![GitHub stars](https://img.shields.io/github/stars/KalarisLabs/research-agent-skills?style=flat&logo=github&label=stars&color=165d74)](https://github.com/KalarisLabs/research-agent-skills)
@@ -49,7 +49,7 @@ npx skills add KalarisLabs/research-agent-skills
 
 <br />
 
-Research Agent Skills is a free, open-source library of **<!-- count -->250<!-- /count --> agent skills** for academic and scientific
+Research Agent Skills is a free, open-source library of **<!-- count -->251<!-- /count --> agent skills** for academic and scientific
 research. Each skill is a folder with step-by-step instructions, reference notes and, where useful, small scripts. Your
 agent opens a skill only when your task needs it. You ask in plain language and do not need to write code.
 
@@ -208,7 +208,7 @@ NeurIPS, ICML, ICLR, ACL and AAAI.
 | **Citation verification**, 21 labeled references | Passed 11 of 11 correct references. Flagged all 10 bad ones: 4 corrupted, 4 fabricated, 2 retracted. | Small sample. Needs live access to scholarly databases. |
 | **Answer quality** with and without a skill, 23 tasks | Skill won 21 of 23. Mean score 7.4 versus 4.3. | Pilot. One small model answered and judged. |
 | **Choosing the right skill**, 106 reviewed prompts | Right skill in the top 3 for 99%. Wrong skill on 8% of near misses. | Keyword matching, run on every pull request. |
-| **Static quality score**, 250 skills | Mean 47.2 of 100. 57 skills reach 80. | Scores how a skill is written, not whether its answers are right. |
+| **Static quality score**, 250 evaluated | Mean 47.2 of 100. 57 skills reach 80. | Scores how a skill is written, not whether its answers are right. |
 
 The 47 new skills have no task-outcome results yet, and no study with real researchers has been done.
 [Methods, charts and caveats](benchmarks/README.md).

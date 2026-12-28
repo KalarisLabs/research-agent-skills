@@ -29,7 +29,7 @@ Drawn from the committed results. CI fails if a chart drifts from its data.
 </tr>
 <tr>
 <td width="50%"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/KalarisLabs/research-agent-skills/main/PUBLIC/benchmarks/routing-dark.svg" /><img src="https://raw.githubusercontent.com/KalarisLabs/research-agent-skills/main/PUBLIC/benchmarks/routing-light.svg" alt="Grouped bars: on a random sample of 99 prompts an LLM router picks the right skill in its top 3 for 96 percent with no false triggers, versus 77 percent and 4 percent false triggers for keyword routing." width="100%" /></picture></td>
-<td width="50%"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/KalarisLabs/research-agent-skills/main/PUBLIC/benchmarks/quality-dark.svg" /><img src="https://raw.githubusercontent.com/KalarisLabs/research-agent-skills/main/PUBLIC/benchmarks/quality-light.svg" alt="Histogram of static quality scores on rubric v2: 57 of 250 skills reach 80, mean 47.2." width="100%" /></picture></td>
+<td width="50%"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/KalarisLabs/research-agent-skills/main/PUBLIC/benchmarks/quality-dark.svg" /><img src="https://raw.githubusercontent.com/KalarisLabs/research-agent-skills/main/PUBLIC/benchmarks/quality-light.svg" alt="Histogram of static quality scores on rubric v2: 57 of 250 evaluated reach 80, mean 47.2." width="100%" /></picture></td>
 </tr>
 </table>
 

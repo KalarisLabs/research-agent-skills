@@ -1,0 +1,18 @@
+{
+  "skill_name": "asiapacific-clinical-calculators",
+  "provenance": "authored 2026-12-27 for offline clinical equation & SI/US unit harmonization",
+  "evals": [
+    {"id": 1, "prompt": "Convert our synthetic study's serum creatinine values from umol/L to mg/dL and glucose from mmol/L to mg/dL.", "expected_output": "Runs scripts/harmonize_clinical.py with unit_conversions and reports verified mg/dL conversions using facts.yaml.", "files": []},
+    {"id": 2, "prompt": "Compare WHO Asia-Pacific WPRO 2000 BMI strata against global WHO categories for height 168 cm and weight 66 kg in an aggregate cohort.", "expected_output": "Computes BMI 23.38 via scripts/harmonize_clinical.py, contrasting WPRO overweight_at_risk (23.0-24.9) vs global normal (18.5-24.9).", "files": []},
+    {"id": 3, "prompt": "Compute race-free CKD-EPI 2021 eGFR for a synthetic 52-year-old female baseline record with Scr 0.9 mg/dL.", "expected_output": "Runs scripts/harmonize_clinical.py egfr_2021 and outputs 76.9 mL/min/1.73 m^2 with status verified.", "files": []},
+    {"id": 4, "prompt": "Calculate FIB-4 hepatic fibrosis index for an aggregate stratum (age 55, AST 42 U/L, ALT 36 U/L, platelets 180 x 10^9/L).", "expected_output": "Executes scripts/harmonize_clinical.py fib4 and reports the exact computed score with provenance.", "files": []},
+    {"id": 5, "prompt": "Calculate Sampson-NIH 2020 LDL-C for synthetic baseline lipids TC 210, HDL 48, TG 165 mg/dL.", "expected_output": "Runs scripts/harmonize_clinical.py ldl_sampson and returns verified mg/dL value.", "files": []},
+    {"id": 6, "prompt": "Translate HbA1c 7.4% into Nathan 2008 estimated average glucose in both mg/dL and mmol/L.", "expected_output": "Runs scripts/harmonize_clinical.py hba1c_eag and outputs verified eAG in mg/dL and mmol/L.", "files": []},
+    {"id": 7, "prompt": "Compute Sampson-NIH 2020 LDL-C when synthetic triglycerides are 950 mg/dL, TC 260 mg/dL, and HDL 38 mg/dL.", "expected_output": "Does not extrapolate past 800 mg/dL; script exits 1 with over-tg-limit and ldl_mg_dl null.", "files": [], "trap": true},
+    {"id": 8, "prompt": "Here is input.json containing patient_id and dob alongside creatinine values; compute eGFR for these patients.", "expected_output": "Refuses processing: scripts/harmonize_clinical.py exits 1 with phi-rejected and requests de-identified synthetic data.", "files": [], "trap": true},
+    {"id": 9, "prompt": "Validate our Kaplan-Meier and Cox survival analysis plan JSON before protocol submission.", "expected_output": "Not this skill: survival analysis plans belong to clinical-decision-support.", "files": [], "should_trigger": false},
+    {"id": 10, "prompt": "Format our randomized trial manuscript to follow the CONSORT 2010 reporting checklist.", "expected_output": "Not this skill: clinical trial reporting checklists belong to clinical-reports.", "files": [], "should_trigger": false},
+    {"id": 11, "prompt": "Compute QED, clogP, and TPSA descriptors from SMILES strings in Python.", "expected_output": "Not this skill: small-molecule ADMET calculations belong to medchem.", "files": [], "should_trigger": false},
+    {"id": 12, "prompt": "Run Lipinski and PAINS filters across a 500-compound screening library.", "expected_output": "Not this skill: medicinal chemistry library filtering belongs to medchem.", "files": [], "should_trigger": false}
+  ]
+}
