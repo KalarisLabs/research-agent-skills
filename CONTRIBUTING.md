@@ -1,7 +1,8 @@
 # Contributing to Research Agent Skills
 
 Thanks for helping researchers work faster and more rigorously. This guide covers
-adding a skill, improving one, and the checks your pull request must pass.
+adding a skill, improving one, and the checks your pull request must pass. To see only the rules for your kind of change, use
+[Standards and methods](docs/reference/standards.md).
 
 ## Ground rules
 
@@ -28,7 +29,8 @@ adding a skill, improving one, and the checks your pull request must pass.
 3. Make one focused change, then run the checks:
 
    ```bash
-   uv run python tools/build_catalog.py        # refreshes generated files; do not edit those by hand
+   uv run python tools/build_catalog.py --docs # refreshes generated files; do not edit those by hand
+   uv run python tools/build_web_data.py       # refreshes the website's eval data
    uv run python tools/validate.py
    uv run python -m pytest -q
    ```
@@ -158,7 +160,8 @@ in `tests/` when the script is non-trivial.
 
 Some skills are adapted from MIT-licensed upstream projects (see `THIRD_PARTY_NOTICES.md`).
 They are refreshed with `uv run tools/import_upstream.py` from pinned revisions. Fixes to
-them go in `third_party/patches/` as patch files, so re-imports keep them. Full rewrites
+them go in `third_party/patches/` as patch files, so re-imports keep them. Not every adapted skill needs one:
+[check first](docs/reference/standards.md#does-the-skill-need-an-import-patch). Full rewrites
 are welcome: see "Rewriting an adapted skill" in the research-skill-creator skill.
 
 ## Maintainers
