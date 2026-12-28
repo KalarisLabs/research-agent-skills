@@ -36,6 +36,7 @@ In Claude Code you can also add the marketplace with `/plugin marketplace add Ka
 
 ## Related
 
+- [`optimize-for-gpu`](/skills/optimize-for-gpu)
 - [`scientific-visualization`](/skills/scientific-visualization)
 
 ## Full playbook
