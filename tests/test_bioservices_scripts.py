@@ -109,3 +109,20 @@ def test_compound_lookup_says_when_the_kegg_entry_has_no_chebi_id(tmp_path):
     assert result.returncode == 0, result.stdout + result.stderr
     assert "No ChEBI ID in the KEGG entry" in result.stdout
     assert "ChEMBL ID:" not in result.stdout
+
+
+def test_compound_lookup_tells_a_failed_unichem_request_from_a_missing_mapping(tmp_path):
+    script = SKILLS / "bioservices" / "scripts" / "compound_cross_reference.py"
+    failed = FAKE_SERVICES.replace(
+        'return {"compounds": [{"sources"',
+        'return {}\n        return {"compounds": [{"sources"',
+    )
+    result = _run(tmp_path, script, "Geldanamycin", module=failed)
+    assert result.returncode == 0, result.stdout + result.stderr
+    assert "UniChem did not answer" in result.stdout
+    assert "No ChEMBL mapping found" not in result.stdout
+
+    missing = FAKE_SERVICES.replace("CHEMBL278315", "")
+    result = _run(tmp_path, script, "Geldanamycin", module=missing.replace('"compoundId": ""', '"compoundId": ""'))
+    assert "UniChem did not answer" not in result.stdout
+    assert "No ChEMBL mapping found" in result.stdout

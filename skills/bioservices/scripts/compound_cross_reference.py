@@ -208,7 +208,12 @@ def get_chembl_id(chebi_id):
 
         print(f"Mapping {chebi_id} to ChEMBL...")
 
-        chembl_id = chembl_id_from_sources(u.get_compounds(chebi_id, "chebi"))
+        answer = u.get_compounds(chebi_id, "chebi")
+        if not isinstance(answer, dict) or not answer:
+            # bioservices returns an empty answer when the request fails (for example HTTP 503)
+            print("✗ UniChem did not answer (request failed or timed out), try again later")
+            return None
+        chembl_id = chembl_id_from_sources(answer)
 
         if chembl_id:
             print(f"✓ ChEMBL ID: {chembl_id}")
