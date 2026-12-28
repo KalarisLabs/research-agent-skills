@@ -50,13 +50,13 @@ export default function InstallTabs() {
           <div className="rounded-2xl bg-[#0a0a0a] p-5 text-[#ededed] ring-1 ring-white/10 sm:p-6">
             <div className="mb-5 flex items-center gap-1.5">
               <i className="size-2.5 rounded-full bg-white/15" /><i className="size-2.5 rounded-full bg-white/15" /><i className="size-2.5 rounded-full bg-white/15" />
-              <span className="ml-auto font-mono text-[11px] text-white/45">{m.label}</span>
+              <span className="ml-auto font-mono text-[11px] text-white/50">{m.label}</span>
             </div>
             <pre className="font-mono text-[13px] leading-7 break-words whitespace-pre-wrap">
               {m.lines.map((l, i) => (
                 <span key={i} className="block">
                   {l.kind === "cmd" && <span className="text-white/35 select-none">$ </span>}
-                  {l.kind === "note" ? <span className="text-white/40"># {l.text}</span> : l.text}
+                  {l.kind === "note" ? <span className="text-white/50"># {l.text}</span> : l.text}
                 </span>
               ))}
             </pre>
