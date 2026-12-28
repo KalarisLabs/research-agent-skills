@@ -148,4 +148,16 @@ REML k=13 tau2=0.3132 I2=92.22% QE(12)=152.2330 p=1.9967646030065805e-26
 
   The risk ratio stays 0.4894, and its 95% interval widens to 0.3301 to 0.7257.
 - **The prediction interval**, reported with every pooled estimate. It shows where the true effect in a new
-  setting could lie. With Knapp-Hartung it runs from 0.1359 to 1.7629.
+  setting could lie. Add `--json` to the Knapp-Hartung command to see it, on the log scale, under `pred`:
+
+```json
+  "pred": {
+    "pred": -0.7145323420937723,
+    "ci_lb": -1.1084437135957645,
+    "ci_ub": -0.32062097059178,
+    "pi_lb": -1.9960168340203115,
+    "pi_ub": 0.5669521498327669
+  }
+```
+
+  Exponentiated, `pi_lb` and `pi_ub` give 0.1359 to 1.7629.
