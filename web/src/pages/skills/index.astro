@@ -80,9 +80,9 @@ const ld = {
       {categories.map((c) => (
         <a
           href={`#cat-${c.id}`}
-          class="rounded-full bg-muted px-3 py-1 font-mono text-[12px] text-foreground/80 hover:bg-foreground hover:text-background transition-colors"
+          class="group rounded-full bg-muted px-3 py-1 font-mono text-[12px] text-foreground/80 hover:bg-foreground hover:text-background transition-colors"
         >
-          {label(c.id)} <span class="text-faint">({c.count})</span>
+          {label(c.id)} <span class="text-faint group-hover:text-inherit">({c.count})</span>
         </a>
       ))}
     </div>
