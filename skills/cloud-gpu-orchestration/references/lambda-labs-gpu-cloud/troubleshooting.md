@@ -442,8 +442,9 @@ os.rename(temp_path, checkpoint_path)
 try:
     # Load checkpoints only from people you trust.
     state = torch.load(checkpoint_path, weights_only=True)
-except:
-    # Fall back to previous checkpoint
+except Exception as e:
+    # Fall back to previous checkpoint, saying why
+    print(f"Could not load {checkpoint_path}: {e}")
     state = torch.load(checkpoint_path + ".backup", weights_only=True)
 ```
 
