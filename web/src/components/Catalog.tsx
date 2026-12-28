@@ -129,7 +129,7 @@ export default function Catalog({ initialData }: { initialData?: CatalogData }) 
     <div className="overflow-hidden rounded-2xl bg-background shadow-[0_1px_2px_rgba(0,0,0,.05),0_28px_70px_-30px_rgba(0,0,0,.28)] ring-1 ring-border">
       {/* Window bar */}
       <div className="flex flex-wrap items-center gap-x-6 gap-y-3 px-4 py-3.5 sm:px-6">
-        <img src="/brand/kalaris-mark-64.png" alt="" width={26} height={26} className="size-[26px]" />
+        <img src="/brand/kalaris-mark-26.webp" srcSet="/brand/kalaris-mark-26.webp 1x, /brand/kalaris-mark-52.webp 2x" alt="" width={26} height={26} className="size-[26px]" />
         <div className="flex gap-4 font-mono text-[13px]">
           <span className="text-foreground">Skills</span>
           <a href="/evals" className="text-muted-foreground transition-colors duration-150 [@media(hover:hover)]:hover:text-foreground">Evals</a>
