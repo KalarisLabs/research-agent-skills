@@ -5492,6 +5492,11 @@
     },
     {
       "source": "skill:seaborn",
+      "target": "skill:optimize-for-gpu",
+      "type": "references"
+    },
+    {
+      "source": "skill:seaborn",
       "target": "skill:scientific-visualization",
       "type": "references"
     },
