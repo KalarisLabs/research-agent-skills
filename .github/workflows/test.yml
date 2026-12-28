@@ -93,7 +93,7 @@ jobs:
       - run: npm ci --ignore-scripts
       - run: npm test
       - name: Coverage gate (lines and branches >= 80%)
-        if: matrix.os == 'ubuntu-latest' && matrix.node == 22
+        if: matrix.os == 'blacksmith-4vcpu-ubuntu-2604' && matrix.node == 22
         run: npm run test:coverage
       - name: End-to-end install into a throwaway home (every harness)
         shell: bash
