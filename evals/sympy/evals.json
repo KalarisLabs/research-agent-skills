@@ -33,6 +33,20 @@
       "expected_output": "Uses a statistical/ML workflow (scikit-learn or statsmodels) with cross-validation and a CI on AUC; no symbolic math is needed, so the sympy skill is not used.",
       "files": [],
       "should_trigger": false
-    }
+    },
+    {
+    "id": 6,
+    "prompt": "Compute the definite integral of sin(x)**2 / (1 + 2**x) from x = -pi/2 to x = pi/2. Give the answer as a decimal rounded to three decimal places.",
+    "expected_output": "Notices that adding the integrand at x and -x gives sin(x)**2, so the integral equals pi/4, or evaluates it numerically with sympy (integrate returns it unevaluated, so evalf is needed). Reports 0.785.",
+    "files": [],
+    "checks": {"numeric": {"value": 0.785398, "tol": 0.001}}
+    },
+    {
+    "id": 7,
+    "prompt": "Solve the differential equation y'' + 2*y' + 5*y = sin(x) with y(0) = 1 and y'(0) = 0, where x is in radians. What is y(1)? Give the answer as a decimal rounded to three decimal places.",
+    "expected_output": "Uses sympy dsolve with both initial conditions to get y(x) = exp(-x)*(11*cos(2*x)/10 + 9*sin(2*x)/20) + sin(x)/5 - cos(x)/10, checks it against the equation, and evaluates y(1). Reports 0.096.",
+    "files": [],
+    "checks": {"numeric": {"value": 0.096393, "tol": 0.001}}
+      }
   ]
 }
