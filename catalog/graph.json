@@ -4147,6 +4147,11 @@
     },
     {
       "source": "skill:networkx",
+      "target": "skill:scientific-visualization",
+      "type": "references"
+    },
+    {
+      "source": "skill:networkx",
       "target": "skill:torch-geometric",
       "type": "references"
     },
