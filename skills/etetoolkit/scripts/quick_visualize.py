@@ -13,14 +13,26 @@ import ipaddress
 import sys
 from pathlib import Path
 
-try:
-    import ete4
-    from ete4 import Tree
-    from ete4.parser.newick import NewickError
-except ImportError as exc:
-    raise SystemExit(
-        'ETE 4 is required. Install it with: uv pip install "ete4==4.4.0"'
-    ) from exc
+def _require_ete4():
+    """Import ete4 lazily so --help works without it installed."""
+    try:
+        import ete4
+        from ete4 import Tree
+        from ete4.parser.newick import NewickError
+    except ImportError as exc:
+        raise SystemExit(
+            'ETE 4 is required. Install it with: uv pip install "ete4==4.4.0"'
+        ) from exc
+    return ete4, Tree, NewickError
+
+
+def _ete4_version() -> str:
+    """Return installed ete4 version, or a fallback string for --version."""
+    try:
+        import ete4
+    except ImportError:
+        return "not installed"
+    return ete4.__version__
 
 
 ParserSpec = int | str
@@ -59,6 +71,7 @@ def mode_spec(value: str) -> str:
 
 def load_tree(path: Path, parser: ParserSpec) -> Tree:
     """Load a Newick tree from a UTF-8 file."""
+    _, Tree, NewickError = _require_ete4()
     if not path.is_file():
         raise UserInputError(f"input tree does not exist or is not a file: {path}")
     try:
@@ -343,7 +356,7 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument(
         "--version",
         action="version",
-        version=f"%(prog)s (ETE {ete4.__version__})",
+        version=f"%(prog)s (ETE {_ete4_version()})",
     )
     parser.add_argument("--parser", type=parser_spec, default=0)
     parser.add_argument(
@@ -430,6 +443,7 @@ def validate_args(args: argparse.Namespace) -> None:
 def main(argv: list[str] | None = None) -> int:
     """Run the command-line interface."""
     args = build_parser().parse_args(argv)
+    _require_ete4()
     try:
         validate_args(args)
         tree = load_tree(args.input, args.parser)
