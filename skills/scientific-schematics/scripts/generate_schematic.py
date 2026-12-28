@@ -153,14 +153,14 @@ Environment Variables:
     
     args = parser.parse_args()
 
+    if args.api_key:
+        print("Warning: --api-key can be seen in shell history and process lists; "
+              "set OPENROUTER_API_KEY instead.", file=sys.stderr)
+
     # Validated here rather than clamped silently, and before the credential
     # lookup so an out-of-range value reports itself rather than an absent key.
     if not 1 <= args.iterations <= 2:
         parser.error("--iterations must be 1 or 2")
-
-    if args.api_key:
-        print("Warning: --api-key can be seen in shell history and process lists; "
-              "set OPENROUTER_API_KEY instead.", file=sys.stderr)
 
     # Check for API key — resolves --api-key, the environment, then any .env file
     api_key = resolve_api_key(args.api_key)

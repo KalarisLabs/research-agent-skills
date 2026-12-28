@@ -43,6 +43,11 @@ def test_key_from_the_option_warns_without_printing_it(monkeypatch, capsys, name
     assert "sk-secret" not in out.err + out.out
 
 
+def test_a_bad_option_does_not_hide_the_warning(monkeypatch, capsys):
+    run(monkeypatch, "generate_schematic", "--api-key", "sk-secret", "--iterations", "9")
+    assert "Warning: --api-key" in capsys.readouterr().err
+
+
 @pytest.mark.parametrize("name", ["generate_schematic", "generate_schematic_ai"])
 def test_key_from_the_environment_is_silent(monkeypatch, capsys, name):
     monkeypatch.setenv("OPENROUTER_API_KEY", "sk-secret")

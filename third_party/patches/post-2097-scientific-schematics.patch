@@ -26,10 +26,10 @@ index 3973529..9581d50 100644
  python scripts/generate_schematic.py "neural network" -o nn.png --doc-type journal --iterations 2 -v
  ```
 diff --git a/skills/scientific-schematics/scripts/generate_schematic.py b/skills/scientific-schematics/scripts/generate_schematic.py
-index bcd104e..2e52916 100644
+index bcd104e..905bf95 100644
 --- a/skills/scientific-schematics/scripts/generate_schematic.py
 +++ b/skills/scientific-schematics/scripts/generate_schematic.py
-@@ -147,7 +147,7 @@ Environment Variables:
+@@ -147,12 +147,16 @@ Environment Variables:
      parser.add_argument("--iterations", type=int, default=2,
                         help="Maximum refinement iterations (default: 2, max: 2)")
      parser.add_argument("--api-key", 
@@ -38,17 +38,15 @@ index bcd104e..2e52916 100644
      parser.add_argument("-v", "--verbose", action="store_true",
                         help="Verbose output")
      
-@@ -158,6 +158,10 @@ Environment Variables:
-     if not 1 <= args.iterations <= 2:
-         parser.error("--iterations must be 1 or 2")
+     args = parser.parse_args()
  
 +    if args.api_key:
 +        print("Warning: --api-key can be seen in shell history and process lists; "
 +              "set OPENROUTER_API_KEY instead.", file=sys.stderr)
 +
-     # Check for API key — resolves --api-key, the environment, then any .env file
-     api_key = resolve_api_key(args.api_key)
-     if not api_key:
+     # Validated here rather than clamped silently, and before the credential
+     # lookup so an out-of-range value reports itself rather than an absent key.
+     if not 1 <= args.iterations <= 2:
 diff --git a/skills/scientific-schematics/scripts/generate_schematic_ai.py b/skills/scientific-schematics/scripts/generate_schematic_ai.py
 index 88cc45c..bc1b6d4 100644
 --- a/skills/scientific-schematics/scripts/generate_schematic_ai.py
