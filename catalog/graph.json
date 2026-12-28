@@ -5526,6 +5526,16 @@
       "type": "in_category"
     },
     {
+      "source": "skill:shap",
+      "target": "skill:scikit-learn",
+      "type": "references"
+    },
+    {
+      "source": "skill:shap",
+      "target": "skill:transformer-lens-interpretability",
+      "type": "references"
+    },
+    {
       "source": "skill:simpy",
       "target": "category:data-science-and-ml",
       "type": "in_category"
