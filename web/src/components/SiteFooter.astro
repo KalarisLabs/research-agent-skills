@@ -47,14 +47,14 @@ const external = (href: string) => href.startsWith("http");
       <div class="min-w-0">
         <a href="/" class="flex items-center gap-3">
           <img src="/brand/kalaris-mark-64.png" alt="" width="34" height="34" class="size-[34px]" />
-          <span class="font-mono text-[14px] leading-tight font-medium">Research Agent Skills<span class="block text-[12px] font-normal text-white/45">by Kalaris Labs</span></span>
+          <span class="font-mono text-[14px] leading-tight font-medium">Research Agent Skills<span class="block text-[12px] font-normal text-white/50">by Kalaris Labs</span></span>
         </a>
         <p class="mt-5 max-w-[36ch] text-[14px] leading-relaxed text-white/55">Open-source Agent Skills for academic research. Install the ones you need into the agent you already use.</p>
         <CommandLine client:visible tone="ink" text={INSTALL} className="mt-6 max-w-[440px] bg-white/[0.06]" />
       </div>
       {cols.map((c) => (
         <nav aria-label={c.title}>
-          <h2 class="mb-4 font-mono text-[12px] font-normal text-white/40">{c.title}</h2>
+          <h2 class="mb-4 font-mono text-[12px] font-normal text-white/50">{c.title}</h2>
           <ul class="grid gap-2.5">
             {c.links.map(([t, href]) => (
               <li><a href={href} rel={external(href) ? "noopener" : undefined} class="font-mono text-[13px] text-white/80 transition-colors duration-150 [@media(hover:hover)]:hover:text-white">{t}</a></li>
@@ -64,7 +64,7 @@ const external = (href: string) => href.startsWith("http");
       ))}
     </div>
 
-    <div class="mt-16 flex flex-wrap items-baseline justify-between gap-x-8 gap-y-3 border-t border-white/10 pt-7 font-mono text-[12px] text-white/45">
+    <div class="mt-16 flex flex-wrap items-baseline justify-between gap-x-8 gap-y-3 border-t border-white/10 pt-7 font-mono text-[12px] text-white/50">
       <span>Made by <a href="https://kalarislabs.com" rel="noopener" class="text-white">Kalaris Labs</a> · <a href="https://kalarislabs.com/team/sayan-chowdhury" rel="noopener" class="underline decoration-white/25 underline-offset-4 [@media(hover:hover)]:hover:text-white">Sayan Chowdhury</a></span>
       <span>© 2026 Kalaris Labs. Skills are MIT licensed; third-party notices live in the repository.</span>
     </div>
