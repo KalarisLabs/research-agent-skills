@@ -264,8 +264,6 @@ Examples:
     parser.add_argument('--base-dir', help='Base directory for relative file paths')
 
     args = parser.parse_args()
-    _require_pandas()
-    _load_rdkit()
 
     # Create template
     if args.create:
