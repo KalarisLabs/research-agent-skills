@@ -1,5 +1,5 @@
 diff --git a/skills/diffdock/scripts/prepare_batch_csv.py b/skills/diffdock/scripts/prepare_batch_csv.py
-index 44ab7ca..7cc9cbd 100755
+index 44ab7ca..37f211d 100755
 --- a/skills/diffdock/scripts/prepare_batch_csv.py
 +++ b/skills/diffdock/scripts/prepare_batch_csv.py
 @@ -19,22 +19,37 @@ for _ras_stream in (_ras_sys.stdout, _ras_sys.stderr):
@@ -81,12 +81,3 @@ index 44ab7ca..7cc9cbd 100755
  
      examples = {
          'complex_name': ['example1', 'example2', 'example3'][:num_examples],
-@@ -245,6 +264,8 @@ Examples:
-     parser.add_argument('--base-dir', help='Base directory for relative file paths')
- 
-     args = parser.parse_args()
-+    _require_pandas()
-+    _load_rdkit()
- 
-     # Create template
-     if args.create:
