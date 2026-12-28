@@ -5486,6 +5486,11 @@
       "type": "in_category"
     },
     {
+      "source": "skill:seaborn",
+      "target": "skill:scientific-visualization",
+      "type": "references"
+    },
+    {
       "source": "skill:segment-anything-model",
       "target": "category:multimodal-and-emerging",
       "type": "in_category"
