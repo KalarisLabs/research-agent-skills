@@ -37,6 +37,7 @@ In Claude Code you can also add the marketplace with `/plugin marketplace add Ka
 ## Related
 
 - [`bulk-rnaseq`](/skills/bulk-rnaseq)
+- [`scvi-tools`](/skills/scvi-tools)
 - [Skills for biology and bioinformatics](/fields/biology)
 
 ## Full playbook
