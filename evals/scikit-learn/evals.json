@@ -35,6 +35,32 @@
       "files": [],
       "should_trigger": false,
       "better_skill": "aeon"
+    },
+    {
+      "id": 6,
+      "prompt": "Fit a scikit-learn simple linear regression model with an intercept to the six fixed observations (x, y): (0.8, 2.6), (-3.4, -5.1), (2.7, 5.2), (-1.8, -0.9), (1.1, 1.3), (-2.2, -3.6). Calculate the training mean squared error (MSE) by comparing the observed y values with the model predictions for these same six x values. Do not round intermediate predictions or apply a residual degrees-of-freedom correction. Return only the MSE as a decimal rounded to four decimal places.",
+      "expected_output": "Reports the training mean squared error of 0.6881 as the requested decimal.",
+      "files": [],
+      "checks": {
+        "numeric": {
+          "value": 0.6881080644,
+          "tol": 0.00005,
+          "pattern": "\\A\\s*([+-]?\\d+\\.\\d+)\\s*\\Z"
+        }
+      }
+    },
+    {
+      "id": 7,
+      "prompt": "I sampled six (x, y) pairs from a bivariate normal distribution with mean vector (0, 1) and covariance matrix [[4, 6], [6, 10]], then rounded the observations to one decimal place: (0.8, 2.6), (-3.4, -5.1), (2.7, 5.2), (-1.8, -0.9), (1.1, 1.3), (-2.2, -3.6). Use scikit-learn LinearRegression with an intercept to regress y on x using these six observed pairs. What is the fitted sample slope coefficient, rather than the population regression slope? Return only the coefficient as a decimal rounded to four decimal places.",
+      "expected_output": "Reports the fitted ordinary least-squares sample slope of 1.6087 as the requested decimal.",
+      "files": [],
+      "checks": {
+        "numeric": {
+          "value": 1.6087114778,
+          "tol": 0.00005,
+          "pattern": "\\A\\s*([+-]?\\d+\\.\\d+)\\s*\\Z"
+        }
+      }
     }
   ]
 }
