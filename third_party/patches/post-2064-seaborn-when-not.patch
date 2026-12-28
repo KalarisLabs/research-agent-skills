@@ -1,5 +1,5 @@
 diff --git a/skills/seaborn/SKILL.md b/skills/seaborn/SKILL.md
-index 8a9ee67..80faf97 100644
+index 8a9ee67..63ade8c 100644
 --- a/skills/seaborn/SKILL.md
 +++ b/skills/seaborn/SKILL.md
 @@ -17,6 +17,14 @@ metadata:
@@ -11,8 +11,8 @@ index 8a9ee67..80faf97 100644
 +- Use when exploring tabular pandas DataFrames with statistical graphics such as distributions, regression trends, categorical comparisons, pair plots, and heatmaps.
 +- Use when you want attractive statistical defaults, built-in aggregation, and confidence intervals with minimal code.
 +- Not for low-level control over every plot element, novel chart types, animations, or 3D axes: use `matplotlib`.
-+- Not for interactive hover/zoom plots or browser-based dashboards: use `plotly`.
-+- Not for accessibility/contrast audits, deceptive-encoding checks, multi-panel figure design, or journal export planning: use `scientific-visualization`.
++- Not for interactive hover/zoom plots or browser-based dashboards: use `scientific-visualization` (which covers Plotly interactive HTML export).
++- Not for accessibility/contrast audits, deceptive-encoding checks, publication layout/styling, or journal export planning: use `scientific-visualization` (keep simple statistical faceting such as `sns.relplot()` here).
 +
  ## Environment and Installation
  
