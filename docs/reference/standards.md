@@ -43,7 +43,7 @@ grep -A6 '"name": "polars"' third_party/upstream-manifest.json
 
 | `rewrite_status` | What to do |
 |---|---|
-| `imported` | Edit the skill **and** add a patch, as shown below |
+| `imported` | Edit the skill **and** add a patch, as shown below. For its `description`, use [the overrides file](#changing-a-description) instead |
 | `original` or `merged` | Edit the skill. Do **not** add a patch: it would fail to apply and break the import |
 | The skill is not listed | It was written here. Edit it, with no patch |
 
@@ -51,7 +51,7 @@ To make the patch, commit your edit first. Then, using your issue number and ski
 
 ```bash
 git fetch https://github.com/KalarisLabs/research-agent-skills.git main
-git diff --output=third_party/patches/post-2300-polars.patch FETCH_HEAD...HEAD -- skills/polars
+git diff --binary --output=third_party/patches/post-2300-polars.patch FETCH_HEAD...HEAD -- skills/polars
 ```
 
 Patches are applied in file name order. If the skill already has a patch, yours must sort after it, or the import stops. Using the
@@ -61,8 +61,8 @@ To check that a new import gives the same files, commit everything and run this.
 end with no differences:
 
 ```bash
-uv run tools/import_upstream.py && uv run tools/build_catalog.py
-git diff --exit-code -- skills third_party catalog THIRD_PARTY_NOTICES.md
+uv run tools/import_upstream.py && uv run tools/build_catalog.py --docs
+git diff --exit-code
 ```
 
 ## Changing a description
@@ -71,8 +71,12 @@ An agent picks a skill by its `description`, so this one line has the widest eff
 
 - Use the everyday words a researcher would type, and say what the skill is not for.
 - Do not copy sentences from the test prompts. That raises the score without improving the skill.
+- For an `imported` skill, change its entry in `third_party/description-overrides.yaml`, or add one, and let the import write it into
+  `SKILL.md`. A patch is applied too late: the lists below would still use the old description. For any other skill, edit `SKILL.md`.
 - Imported skills list related skills, chosen by comparing descriptions. Your edit can therefore change those lists in skills you did
-  not touch. That is expected. Run the two import commands above, then `uv run tools/build_catalog.py --docs`, and commit the result.
+  not touch. That is expected. Run the import commands above and commit the result.
+- Then run `uv run tools/skill_quality.py --check-baseline`. A changed list can lower another skill's score below its limit. If that
+  happens, adjust your wording.
 
 ## Evals
 
