@@ -440,10 +440,11 @@ os.rename(temp_path, checkpoint_path)
 
 # For loading corrupted checkpoint
 try:
-    state = torch.load(checkpoint_path)
+    # Load checkpoints only from people you trust.
+    state = torch.load(checkpoint_path, weights_only=True)
 except:
     # Fall back to previous checkpoint
-    state = torch.load(checkpoint_path + ".backup")
+    state = torch.load(checkpoint_path + ".backup", weights_only=True)
 ```
 
 ### Memory leak
