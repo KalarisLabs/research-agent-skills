@@ -39,6 +39,7 @@ for _ras_stream in (_ras_sys.stdout, _ras_sys.stderr):
 import argparse
 import math
 import sys
+import warnings
 from dataclasses import dataclass
 
 
@@ -195,6 +196,12 @@ def _reg_mde(n, df_num, k_total, alpha, power):
     return (lo + hi) / 2
 
 
+def _solve(solver, base):
+    """Run solve_power and return a float; its fallback solver returns a one-element array."""
+    import numpy as np
+    return float(np.asarray(solver.solve_power(**base)).item())
+
+
 # --------------------------------------------------------------------------- #
 # public API
 # --------------------------------------------------------------------------- #
@@ -217,7 +224,7 @@ def sample_size(test, effect_size=None, alpha=0.05, power=0.80,
 
     base["power"] = power
     base[n_key] = None
-    n = solver.solve_power(**base)
+    n = _solve(solver, base)
     if round_up:
         n = math.ceil(n)
     return n
@@ -273,7 +280,7 @@ def mde(test, nobs1=None, nobs=None, alpha=0.05, power=0.80,
     base["power"] = power
     base["effect_size"] = None
     base[n_key] = n
-    return float(solver.solve_power(**base))
+    return _solve(solver, base)
 
 
 def power_curve(test, effect_size=None, n_range=None, alpha=0.05, power_target=0.80,
@@ -365,9 +372,11 @@ def _check_args(ap, args):
     if args.command != "power" and not args.alpha < args.power < 1:
         ap.error("--power must be between alpha and 1")
     if args.command != "mde":
-        upper = 1 if args.test == "correlation" else math.inf
-        if not 0 < args.effect_size < upper:
-            ap.error("--effect-size must be positive, and below 1 for correlation")
+        if args.test == "correlation":
+            if not 0 < abs(args.effect_size) < 1:
+                ap.error("--effect-size must be between -1 and 1 and not 0 for correlation")
+        elif not 0 < args.effect_size < math.inf:
+            ap.error("--effect-size must be positive")
     if args.command != "sample-size":
         smallest = {"t_ind": 2, "correlation": 4}.get(args.test) or args.k_groups + 1
         if args.n < smallest:
@@ -386,21 +395,30 @@ def main(argv=None):
     if args.command != "sample-size":
         kw["nobs1" if args.test == "t_ind" else "nobs"] = args.n
     try:
-        if args.command == "sample-size":
-            label = "n per group" if args.test == "t_ind" else "total n"
-            result = sample_size(args.test, effect_size=args.effect_size, power=args.power, **kw)
-        elif args.command == "power":
-            label, result = "power", power(args.test, effect_size=args.effect_size, **kw)
-        else:
-            label = f"minimum detectable {EFFECT_NAMES[args.test]}"
-            result = mde(args.test, power=args.power, **kw)
+        from statsmodels.tools.sm_exceptions import ConvergenceWarning
+
+        with warnings.catch_warnings():
+            # some statsmodels versions only warn and return their last guess
+            warnings.simplefilter("error", ConvergenceWarning)
+            if args.command == "sample-size":
+                label = "n per group" if args.test == "t_ind" else "total n"
+                result = sample_size(args.test, effect_size=args.effect_size, power=args.power, **kw)
+            elif args.command == "power":
+                label, result = "power", power(args.test, effect_size=args.effect_size, **kw)
+            else:
+                label = f"minimum detectable {EFFECT_NAMES[args.test]}"
+                result = mde(args.test, power=args.power, **kw)
+                # the solver can stop early, for example at the upper limit of its search range;
+                # a valid answer can also miss by a little, so allow 0.001 (and "not >=" catches nan)
+                if not power(args.test, effect_size=result, **kw) >= args.power - 1e-3:
+                    raise ValueError("the solver did not reach the requested power")
         if not math.isfinite(result):
             raise ValueError("the solver did not converge")
     except ImportError as e:
         print(f"power.py needs statsmodels and scipy ({e}): uv pip install statsmodels scipy", file=sys.stderr)
         return 2
-    except ValueError as e:
-        print(f"power.py found no solution for these values ({e})", file=sys.stderr)
+    except (ValueError, OverflowError, TypeError, Warning) as e:
+        print(f"power.py found no solution for these values ({str(e).strip()})", file=sys.stderr)
         return 1
     print(f"{label} = {result}" if isinstance(result, int) else f"{label} = {result:.4f}")
     return 0

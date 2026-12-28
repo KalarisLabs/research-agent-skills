@@ -116,3 +116,33 @@ def test_values_without_a_solution_are_reported(module):
     p = run("sample-size", "--test", "t_ind", "--effect-size", 8)
     assert p.returncode == 1
     assert "no solution" in p.stderr and "Traceback" not in p.stderr and p.stdout == ""
+
+
+def test_infinite_sample_size_has_no_solution(module):
+    p = run("sample-size", "--test", "correlation", "--effect-size", 0.3, "--alpha", 1e-20)
+    assert p.returncode == 1
+    assert "no solution" in p.stderr and "Traceback" not in p.stderr and p.stdout == ""
+
+
+def test_mde_that_misses_the_requested_power_has_no_solution(module):
+    # the solver stops at its upper limit, d = 10, where the power is only 0.993
+    p = run("mde", "--test", "t_ind", "--n", 2, "--power", 0.999)
+    assert p.returncode == 1
+    assert "no solution" in p.stderr and "Traceback" not in p.stderr and p.stdout == ""
+
+
+@pytest.mark.parametrize("args", [["sample-size"], ["power", "--n", 85]])
+def test_negative_correlation_gives_the_same_answer(module, args):
+    negative = run(*args, "--test", "correlation", "--effect-size", -0.3)
+    positive = run(*args, "--test", "correlation", "--effect-size", 0.3)
+    assert negative.returncode == 0, negative.stderr
+    assert negative.stdout == positive.stdout
+
+
+def test_mde_accepts_small_solver_error_and_array_results(module):
+    # n = 50 lands 0.000003 below the target power; for n = 1000 statsmodels returns a one-element array
+    for n, alpha in ((50, 0.05), (1000, 0.2)):
+        p = run("mde", "--test", "t_ind", "--n", n, "--alpha", alpha)
+        assert p.returncode == 0, p.stderr
+        effect_size = float(p.stdout.split("=")[1])
+        assert module.power("t_ind", effect_size=effect_size, nobs1=n, alpha=alpha) == pytest.approx(0.8, abs=1e-3)
