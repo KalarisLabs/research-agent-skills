@@ -85,7 +85,8 @@ Then ask your agent: *"Check every reference in refs.bib."*
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="PUBLIC/benchmarks/task-outcomes-dark.svg" /><img src="PUBLIC/benchmarks/task-outcomes-light.svg" alt="Chart: judge score per task with and without the skill. The skill wins 21 of 23 tasks, mean 7.4 versus 4.3." width="100%" /></picture>
 
-The tests use 1,857 prompts in [`evals/`](evals/), 614 of them near misses where a skill should not be used. The 47 new
+The eval set in [`evals/`](evals/) has 1,857 prompts, 614 of them near misses where a skill should not be used. Each
+benchmark uses part of it, as stated in its row. The 47 new
 skills have no task-outcome results yet, and no study with real researchers has been done.
 [Methods, charts and caveats](benchmarks/README.md).
 
