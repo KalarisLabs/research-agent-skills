@@ -38,25 +38,27 @@
     },
     {
       "id": 6,
-      "prompt": "Using NetworkX, build an undirected graph with edges A-B, B-C, C-D, D-A, B-D, D-E. What is the betweenness centrality of node D? Give the numeric value.",
+      "prompt": "Using NetworkX, build an undirected graph with edges A-B, B-C, C-D, D-A, B-D, D-E. What is the normalized betweenness centrality of node D? Give only the final numeric value as a decimal, with no other text.",
       "expected_output": "Uses nx.betweenness_centrality on the graph and reports D = 0.5833 (approx).",
       "files": [],
       "checks": {
         "numeric": {
           "value": 0.5833,
-          "tol": 0.005
+          "tol": 0.005,
+          "pattern": "\\A\\s*([+-]?(?:\\d+(?:\\.\\d+)?|\\.\\d+))\\s*\\Z"
         }
       }
     },
     {
       "id": 7,
-      "prompt": "Using NetworkX, build an undirected weighted graph with edges A-B weight 2, B-C weight 3, A-C weight 10, C-D weight 1. What is the shortest path length from A to D using the weights? Give the numeric value.",
+      "prompt": "Using NetworkX, build an undirected weighted graph with edges A-B weight 2, B-C weight 3, A-C weight 10, C-D weight 1. What is the shortest path length from A to D using the weights? Give only the final numeric value, with no other text.",
       "expected_output": "Uses nx.shortest_path_length with weight='weight' and reports 6 (A-B-C-D).",
       "files": [],
       "checks": {
         "numeric": {
           "value": 6,
-          "tol": 0.01
+          "tol": 0.01,
+          "pattern": "\\A\\s*([+-]?(?:\\d+(?:\\.\\d+)?|\\.\\d+))\\s*\\Z"
         }
       }
     }
