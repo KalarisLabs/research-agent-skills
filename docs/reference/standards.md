@@ -44,7 +44,8 @@ grep -A6 '"name": "polars"' third_party/upstream-manifest.json
 | `rewrite_status` | What to do |
 |---|---|
 | `imported` | Edit the skill **and** add a patch, as shown below. For its `description`, use [the overrides file](#changing-a-description) instead |
-| `original` or `merged` | Edit the skill. Do **not** add a patch: it would fail to apply and break the import |
+| `original` | Edit the skill. Do **not** add a patch: it would fail to apply and break the import |
+| `merged` | This skill is now part of the one named in `merged_into`. Look that skill up and follow its row |
 | The skill is not listed | It was written here. Edit it, with no patch |
 
 To make the patch, commit your edit first. Then, using your issue number and skill name:
@@ -89,7 +90,7 @@ issue](https://github.com/KalarisLabs/research-agent-skills/issues/2189) lists w
 | **Reviewing drafted prompts** | Read each one as a researcher in the field. Replace unrealistic ones in your own words. Then change `pending review` in `provenance` to `reviewed by @your-handle YYYY-MM-DD` |
 | **A task with a checkable answer** | Put all the data in the prompt and add a `checks` field. Work the answer out by running code, and paste the code and its output in the pull request. Check types are listed at the top of `benchmarks/task_evals/checks.py` |
 
-When a file is marked reviewed, the scorecard starts to enforce it: at least 80% of the skill's own prompts must find it in the top 3,
+The scorecard enforces the prompts of every new skill, and of an existing skill once its file is marked reviewed: at least 80% of the skill's own prompts must find it in the top 3,
 and it may be picked for at most 20% of its near misses. If a skill fails with fair prompts, that is a finding. Improve the skill or
 report it, and leave the prompts as they are.
 
