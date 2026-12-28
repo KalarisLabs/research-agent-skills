@@ -229,4 +229,6 @@ Create `evals/<skill>/evals.json` (the format used by Anthropic's skill-creator)
 ]}
 ```
 
-Aim for 3-10 prompts per skill, phrased the way researchers actually ask, with at least one near miss.
+Phrase prompts the way researchers actually ask. A new skill needs at least 10 prompts, 3 near misses and 1 trap (a request whose
+correct answer is "not found", a refusal or a question). [Eval methods](../docs/reference/standards.md#evals) cover reviewing drafted
+prompts and adding tasks with checkable answers.
