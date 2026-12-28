@@ -499,7 +499,7 @@ def save_checkpoint(model, optimizer, epoch, loss, path):
         'epoch': epoch,
         'model_state_dict': model.state_dict(),
         'optimizer_state_dict': optimizer.state_dict(),
-        'loss': loss,
+        'loss': float(loss),  # a plain number still loads with weights_only=True
     }, path)
 
 def load_checkpoint(path, model, optimizer):
