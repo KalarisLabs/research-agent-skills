@@ -109,6 +109,24 @@ def test_joss_missing_cite_and_short(tmp_path: Path):
     assert r.returncode == 1 and {"too-short", "cite-not-in-bib"} <= codes
 
 
+def test_joss_non_utf8_input(tmp_path: Path):
+    bad_md = tmp_path / "latin.md"
+    bad_md.write_bytes(b"Le r\xe9sum\xe9\n")
+    r = run("data-and-software-papers/scripts/joss_check.py", str(bad_md))
+    assert r.returncode == 2
+    assert "latin.md" in r.stderr and "not UTF-8" in r.stderr
+    assert "Traceback" not in r.stderr
+
+    ok_md = tmp_path / "ok.md"
+    ok_md.write_text(_paper(900), encoding="utf-8")
+    bad_bib = tmp_path / "latin.bib"
+    bad_bib.write_bytes(b"@article{a, title={R\xe9sum\xe9}}\n")
+    r_bib = run("data-and-software-papers/scripts/joss_check.py", str(ok_md), "--bib", str(bad_bib))
+    assert r_bib.returncode == 2
+    assert "latin.bib" in r_bib.stderr and "not UTF-8" in r_bib.stderr
+    assert "Traceback" not in r_bib.stderr
+
+
 def test_inventory(tmp_path: Path):
     d = tmp_path / "ds"
     d.mkdir()
@@ -224,6 +242,15 @@ def test_hci_fail(tmp_path: Path):
     codes = {f["code"] for f in json.loads(r.stdout)["findings"]}
     assert {"abstract-too-long", "no-participant-count", "anonymization", "placeholder"} <= codes
     assert run("hci-paper-writing/scripts/hci_check.py", str(tmp_path / "none.md")).returncode == 2
+
+
+def test_hci_non_utf8_input(tmp_path: Path):
+    f = tmp_path / "latin.md"
+    f.write_bytes(b"Le r\xe9sum\xe9\n")
+    r = run("hci-paper-writing/scripts/hci_check.py", str(f))
+    assert r.returncode == 2
+    assert "latin.md" in r.stderr and "not UTF-8" in r.stderr
+    assert "Traceback" not in r.stderr
 
 
 def test_search_log_roundtrip(tmp_path: Path):
