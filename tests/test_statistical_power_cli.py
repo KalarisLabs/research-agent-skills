@@ -83,11 +83,11 @@ def test_sample_size_matches_the_function(module):
 def test_power_and_mde_match_the_functions(module, test, effect_size, n, options, kwargs):
     p = run("power", "--test", test, "--effect-size", effect_size, "--n", n, *options)
     assert p.returncode == 0, p.stderr
-    assert p.stdout.strip() == f"power = {module.power(test, effect_size=effect_size, **kwargs):.4f}"
+    assert p.stdout.strip() == f"power = {module.power(test, effect_size=effect_size, **kwargs):.4g}"
 
     p = run("mde", "--test", test, "--n", n, "--power", 0.9, *options)
     assert p.returncode == 0, p.stderr
-    assert p.stdout.strip().endswith(f"= {module.mde(test, power=0.9, **kwargs):.4f}")
+    assert p.stdout.strip().endswith(f"= {module.mde(test, power=0.9, **kwargs):.4g}")
 
 
 @pytest.mark.parametrize(
@@ -146,3 +146,11 @@ def test_mde_accepts_small_solver_error_and_array_results(module):
         assert p.returncode == 0, p.stderr
         effect_size = float(p.stdout.split("=")[1])
         assert module.power("t_ind", effect_size=effect_size, nobs1=n, alpha=alpha) == pytest.approx(0.8, abs=1e-3)
+
+
+def test_mde_very_small_effect_not_zero(module):
+    # Very small effects should not print as 0.0000 (issue #2173)
+    p = run("mde", "--test", "correlation", "--n", 1000000000000)
+    assert p.returncode == 0, p.stderr
+    assert "0.0000" not in p.stdout, f"Expected positive MDE but got: {p.stdout.strip()}"
+    assert float(p.stdout.split("=")[1]) > 0, f"MDE should be positive but got: {p.stdout.strip()}"
