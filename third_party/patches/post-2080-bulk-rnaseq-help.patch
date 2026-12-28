@@ -1,0 +1,110 @@
+diff --git a/skills/bulk-rnaseq/scripts/build_counts_matrix.py b/skills/bulk-rnaseq/scripts/build_counts_matrix.py
+index 27f5387..3774996 100644
+--- a/skills/bulk-rnaseq/scripts/build_counts_matrix.py
++++ b/skills/bulk-rnaseq/scripts/build_counts_matrix.py
+@@ -36,8 +36,21 @@ for _ras_stream in (_ras_sys.stdout, _ras_sys.stderr):
+ import argparse
+ import sys
+ from pathlib import Path
++from typing import TYPE_CHECKING
+ 
+-import pandas as pd
++if TYPE_CHECKING:
++    import pandas as pd
++
++
++def _require_pandas():
++    """Import pandas only when actual data processing is requested."""
++    try:
++        import pandas
++    except ModuleNotFoundError as exc:
++        if exc.name != "pandas":
++            raise
++        sys.exit("This script needs pandas. Install with: uv pip install pandas")
++    return pandas
+ 
+ # STAR ReadsPerGene.out.tab column index per strandedness (col 0 is the gene id).
+ STAR_STRAND_COL = {"unstranded": 1, "forward": 2, "reverse": 3}
+@@ -105,6 +118,7 @@ def build_from_salmon(quant_dir: Path, tx2gene: Path) -> pd.DataFrame:
+ 
+ def build_from_star(quant_dir: Path, strandedness: str) -> pd.DataFrame:
+     """Combine STAR *.ReadsPerGene.out.tab files into a gene x sample matrix."""
++    pd = _require_pandas()
+     col = STAR_STRAND_COL[strandedness]
+     tabs = sorted(quant_dir.glob("*ReadsPerGene.out.tab"))
+     if not tabs:
+@@ -125,6 +139,7 @@ def build_from_star(quant_dir: Path, strandedness: str) -> pd.DataFrame:
+ 
+ def build_from_featurecounts(counts_file: Path) -> pd.DataFrame:
+     """Parse a combined featureCounts matrix into a gene x sample matrix."""
++    pd = _require_pandas()
+     if not counts_file.is_file():
+         sys.exit(f"featureCounts file not found: {counts_file}")
+     # featureCounts prepends a '#' command line; real header is the next row.
+@@ -143,6 +158,7 @@ def build_from_featurecounts(counts_file: Path) -> pd.DataFrame:
+ 
+ def write_outputs(counts: pd.DataFrame, output_dir: Path) -> None:
+     """Write outputs."""
++    pd = _require_pandas()
+     output_dir.mkdir(parents=True, exist_ok=True)
+ 
+     # Drop all-zero genes (uninformative; pydeseq2 filters further).
+@@ -189,6 +205,7 @@ def main() -> None:
+     p.add_argument("--output-dir", type=Path, default=Path("counts"),
+                    help="Where to write counts.csv + metadata_template.csv (default: counts/).")
+     args = p.parse_args()
++    _require_pandas()
+ 
+     if args.source == "salmon":
+         if not args.quant_dir:
+diff --git a/skills/bulk-rnaseq/scripts/validate_samplesheet.py b/skills/bulk-rnaseq/scripts/validate_samplesheet.py
+index 74e419f..42e4dc1 100644
+--- a/skills/bulk-rnaseq/scripts/validate_samplesheet.py
++++ b/skills/bulk-rnaseq/scripts/validate_samplesheet.py
+@@ -26,8 +26,21 @@ from __future__ import annotations
+ import argparse
+ import sys
+ from pathlib import Path
++from typing import TYPE_CHECKING
+ 
+-import pandas as pd
++if TYPE_CHECKING:
++    import pandas as pd
++
++
++def _require_pandas():
++    """Import pandas only when actual data processing is requested."""
++    try:
++        import pandas
++    except ModuleNotFoundError as exc:
++        if exc.name != "pandas":
++            raise
++        sys.exit("This script needs pandas. Install with: uv pip install pandas")
++    return pandas
+ 
+ VALID_STRANDEDNESS = {"auto", "forward", "reverse", "unstranded"}
+ REMOTE_PREFIXES = ("http://", "https://", "ftp://", "s3://", "gs://", "az://")
+@@ -116,6 +129,7 @@ def _check_pairing_consistency(df: pd.DataFrame, rep: Report) -> None:
+ 
+ def validate_samplesheet(path: Path, check_files: bool, rep: Report) -> pd.DataFrame | None:
+     """Validate the samplesheet CSV, recording problems on ``rep`` and returning the frame."""
++    pd = _require_pandas()
+     if not path.is_file():
+         rep.error(f"samplesheet not found: {path}")
+         return None
+@@ -156,6 +170,7 @@ def validate_samplesheet(path: Path, check_files: bool, rep: Report) -> pd.DataF
+ def validate_metadata(meta_path: Path, sheet: pd.DataFrame | None,
+                       condition_col: str, min_rep: int, rep: Report) -> None:
+     """Validate metadata."""
++    pd = _require_pandas()
+     if not meta_path.is_file():
+         rep.error(f"metadata not found: {meta_path}")
+         return
+@@ -215,6 +230,7 @@ def main() -> None:
+                    help="Replicates per group to recommend (default: 3).")
+     p.add_argument("--no-check-files", action="store_true", help="Skip local FASTQ existence checks.")
+     args = p.parse_args()
++    _require_pandas()
+ 
+     rep = Report()
+     print(f"Validating {args.samplesheet} ...")
