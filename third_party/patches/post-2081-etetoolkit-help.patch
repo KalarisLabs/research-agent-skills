@@ -1,8 +1,8 @@
 diff --git a/skills/etetoolkit/scripts/quick_visualize.py b/skills/etetoolkit/scripts/quick_visualize.py
-index 11fa251..2eb7f30 100755
+index 11fa251..4b3a2a5 100755
 --- a/skills/etetoolkit/scripts/quick_visualize.py
 +++ b/skills/etetoolkit/scripts/quick_visualize.py
-@@ -13,14 +13,26 @@ import ipaddress
+@@ -13,14 +13,27 @@ import ipaddress
  import sys
  from pathlib import Path
  
@@ -28,16 +28,17 @@ index 11fa251..2eb7f30 100755
 +
 +
 +def _ete4_version() -> str:
-+    """Return installed ete4 version, or a fallback string for --version."""
++    """Return installed ete4 version from metadata without importing ete4."""
++    from importlib.metadata import PackageNotFoundError, version
++
 +    try:
-+        import ete4
-+    except ImportError:
++        return version("ete4")
++    except PackageNotFoundError:
 +        return "not installed"
-+    return ete4.__version__
  
  
  ParserSpec = int | str
-@@ -59,6 +71,7 @@ def mode_spec(value: str) -> str:
+@@ -59,6 +72,7 @@ def mode_spec(value: str) -> str:
  
  def load_tree(path: Path, parser: ParserSpec) -> Tree:
      """Load a Newick tree from a UTF-8 file."""
@@ -45,7 +46,7 @@ index 11fa251..2eb7f30 100755
      if not path.is_file():
          raise UserInputError(f"input tree does not exist or is not a file: {path}")
      try:
-@@ -343,7 +356,7 @@ def build_parser() -> argparse.ArgumentParser:
+@@ -343,7 +357,7 @@ def build_parser() -> argparse.ArgumentParser:
      parser.add_argument(
          "--version",
          action="version",
@@ -54,7 +55,7 @@ index 11fa251..2eb7f30 100755
      )
      parser.add_argument("--parser", type=parser_spec, default=0)
      parser.add_argument(
-@@ -430,6 +443,7 @@ def validate_args(args: argparse.Namespace) -> None:
+@@ -430,6 +444,7 @@ def validate_args(args: argparse.Namespace) -> None:
  def main(argv: list[str] | None = None) -> int:
      """Run the command-line interface."""
      args = build_parser().parse_args(argv)
@@ -63,10 +64,10 @@ index 11fa251..2eb7f30 100755
          validate_args(args)
          tree = load_tree(args.input, args.parser)
 diff --git a/skills/etetoolkit/scripts/tree_operations.py b/skills/etetoolkit/scripts/tree_operations.py
-index 403a60e..d39c493 100755
+index 403a60e..bf18180 100755
 --- a/skills/etetoolkit/scripts/tree_operations.py
 +++ b/skills/etetoolkit/scripts/tree_operations.py
-@@ -11,14 +11,26 @@ from collections import Counter
+@@ -11,14 +11,27 @@ from collections import Counter
  from pathlib import Path
  from typing import Any
  
@@ -92,16 +93,17 @@ index 403a60e..d39c493 100755
 +
 +
 +def _ete4_version() -> str:
-+    """Return installed ete4 version, or a fallback string for --version."""
++    """Return installed ete4 version from metadata without importing ete4."""
++    from importlib.metadata import PackageNotFoundError, version
++
 +    try:
-+        import ete4
-+    except ImportError:
++        return version("ete4")
++    except PackageNotFoundError:
 +        return "not installed"
-+    return ete4.__version__
  
  
  ParserSpec = int | str
-@@ -46,6 +58,7 @@ def comma_separated(value: str) -> list[str]:
+@@ -46,6 +59,7 @@ def comma_separated(value: str) -> list[str]:
  
  def load_tree(path: Path, parser: ParserSpec) -> Tree:
      """Load one Newick tree from a UTF-8 text file."""
@@ -109,7 +111,7 @@ index 403a60e..d39c493 100755
      if not path.is_file():
          raise UserInputError(f"input tree does not exist or is not a file: {path}")
  
-@@ -65,6 +78,7 @@ def save_tree(
+@@ -65,6 +79,7 @@ def save_tree(
      props: list[str],
  ) -> None:
      """Serialize a tree after validating its destination directory."""
@@ -117,7 +119,7 @@ index 403a60e..d39c493 100755
      if not path.parent.is_dir():
          raise UserInputError(f"output directory does not exist: {path.parent}")
  
-@@ -95,6 +109,7 @@ def numeric_summary(values: list[float]) -> dict[str, float] | None:
+@@ -95,6 +110,7 @@ def numeric_summary(values: list[float]) -> dict[str, float] | None:
  
  def tree_stats(tree: Tree, source: Path) -> dict[str, Any]:
      """Calculate structural, branch-length, and support diagnostics."""
@@ -125,7 +127,7 @@ index 403a60e..d39c493 100755
      nodes = list(tree.traverse())
      leaves = list(tree.leaves())
      internal = [node for node in nodes if not node.is_leaf]
-@@ -334,7 +349,7 @@ def build_parser() -> argparse.ArgumentParser:
+@@ -334,7 +350,7 @@ def build_parser() -> argparse.ArgumentParser:
      parser.add_argument(
          "--version",
          action="version",
@@ -134,7 +136,7 @@ index 403a60e..d39c493 100755
      )
      subparsers = parser.add_subparsers(dest="command", required=True)
  
-@@ -440,6 +455,7 @@ def build_parser() -> argparse.ArgumentParser:
+@@ -440,6 +456,7 @@ def build_parser() -> argparse.ArgumentParser:
  def main(argv: list[str] | None = None) -> int:
      """Run the command-line interface."""
      args = build_parser().parse_args(argv)
