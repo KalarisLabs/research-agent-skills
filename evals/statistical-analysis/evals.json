@@ -35,6 +35,38 @@
       "files": [],
       "should_trigger": false,
       "better_skill": "statsmodels"
+    },
+    {
+      "id": 6,
+      "prompt": "Two independent groups. A: 23.1, 22.8, 23.4, 23.0, 22.9. B: 21.0, 25.9, 19.4, 24.8, 18.7, 22.1, 20.3, 26.2, 17.9, 21.5. Choose the appropriate t-test for these data and give its two-sided p-value to 3 decimals. Give only the final numeric value.",
+      "expected_output": "Sees the very unequal variances and group sizes, uses Welch's t-test and reports p = 0.213 (Student's t-test would give 0.368)",
+      "files": [],
+      "checks": {
+        "numeric": {
+          "value": 0.213,
+          "tol": 0.002,
+          "pattern": "\\A\\s*([+-]?(?:\\d+(?:\\.\\d+)?|\\.\\d+))\\s*\\Z"
+        },
+        "must_not_match": [
+          "%"
+        ]
+      }
+    },
+    {
+      "id": 7,
+      "prompt": "I ran five tests and got raw p-values 0.001, 0.040, 0.012, 0.030 and 0.020. Using the Holm correction, what is the adjusted p-value of the test whose raw p-value was 0.040? Give only the final numeric value.",
+      "expected_output": "Applies Holm's step-down method with the monotonicity step and reports 0.06",
+      "files": [],
+      "checks": {
+        "numeric": {
+          "value": 0.06,
+          "tol": 0.001,
+          "pattern": "\\A\\s*([+-]?(?:\\d+(?:\\.\\d+)?|\\.\\d+))\\s*\\Z"
+        },
+        "must_not_match": [
+          "%"
+        ]
+      }
     }
   ]
 }
