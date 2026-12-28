@@ -11,7 +11,9 @@ them. See README.md.
 - `cli/`: TypeScript installer published to npm as `research-agent-skills`.
 - `web/`: the skills.kalarislabs.com site (Astro + React islands, shadcn/ui, Tailwind v4, Lenis).
   `cd web && npm ci && npm run dev` to work on it; `npm run build` writes the static site to `web/dist/`,
-  which is what gets published. `web/public/skills.json` comes from `tools/build_catalog.py` and
+  which `.github/workflows/website.yml` publishes when a change to the site, a skill or an
+  eval reaches `main` (it only warns if the `website` environment has no `CLOUDFLARE_API_TOKEN`).
+  `web/public/skills.json` comes from `tools/build_catalog.py` and
   `web/public/evals.json` from `tools/build_web_data.py`.
 - `third_party/`: upstream import config, categories, rebrand rules, patches, provenance manifest.
 - `security/`: domain allowlist and reviewed-finding baselines.
