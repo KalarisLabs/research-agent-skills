@@ -4651,6 +4651,11 @@
       "type": "references"
     },
     {
+      "source": "skill:pydeseq2",
+      "target": "skill:scvi-tools",
+      "type": "references"
+    },
+    {
       "source": "skill:pydicom",
       "target": "category:clinical-and-health",
       "type": "in_category"
@@ -5274,11 +5279,6 @@
       "source": "skill:scanpy",
       "target": "category:life-sciences",
       "type": "in_category"
-    },
-    {
-      "source": "skill:scanpy",
-      "target": "skill:cellxgene-census",
-      "type": "references"
     },
     {
       "source": "skill:scanpy",
