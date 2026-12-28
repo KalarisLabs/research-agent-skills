@@ -27,12 +27,13 @@ def _require_ete4():
 
 
 def _ete4_version() -> str:
-    """Return installed ete4 version, or a fallback string for --version."""
+    """Return installed ete4 version from metadata without importing ete4."""
+    from importlib.metadata import PackageNotFoundError, version
+
     try:
-        import ete4
-    except ImportError:
+        return version("ete4")
+    except PackageNotFoundError:
         return "not installed"
-    return ete4.__version__
 
 
 ParserSpec = int | str
