@@ -7,6 +7,8 @@ on:
     paths:
       - "web/**"
       - "skills/**"
+      - "evals/**"
+      - "tools/build_web_data.py"
       - "benchmarks/results/skill-quality.json"
       - ".github/workflows/website.yml"
   push:
@@ -14,6 +16,8 @@ on:
     paths:
       - "web/**"
       - "skills/**"
+      - "evals/**"
+      - "tools/build_web_data.py"
       - "benchmarks/results/skill-quality.json"
       - ".github/workflows/website.yml"
   workflow_dispatch:
@@ -44,6 +48,8 @@ jobs:
         with:
           node-version: 24
       - run: npm ci --ignore-scripts
+      - name: Refresh the eval data
+        run: python3 ../tools/build_web_data.py
       - run: npm run build
       - name: Deploy configuration is valid
         run: npm run deploy -- --dry-run
@@ -69,6 +75,8 @@ jobs:
         with:
           node-version: 24
       - run: npm ci --ignore-scripts
+      - name: Refresh the eval data
+        run: python3 ../tools/build_web_data.py
       - run: npm run build
       - name: Publish to Cloudflare
         env:
