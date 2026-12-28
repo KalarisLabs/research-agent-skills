@@ -41,14 +41,20 @@
       "prompt": "Using BioPython, for DNA sequence ATGCGCATTA, what is the GC content as a decimal fraction? Give only the final numeric value.",
       "expected_output": "Uses Bio.SeqUtils.gc_fraction or manual count and reports 0.4",
       "files": [],
-      "checks": {"numeric": {"value": 0.4, "tol": 0.005}}
+      "checks": {
+        "numeric": {
+          "value": 0.4,
+          "tol": 0.005,
+          "pattern": "\\A\\s*([+-]?(?:\\d+(?:\\.\\d+)?|\\.\\d+))\\s*\\Z"
+        }
+      }
     },
     {
       "id": 7,
       "prompt": "Using BioPython, what is the reverse complement of DNA sequence ATGCGCATTA? Give only the final sequence.",
       "expected_output": "Uses Seq reverse_complement and reports TAATGCGCAT",
       "files": [],
-      "checks": {"must_match": ["TAATGCGCAT"]}
+      "checks": {"must_match": ["\\A\\s*TAATGCGCAT\\s*\\Z"]}
     }
   ]
 }
