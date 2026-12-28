@@ -38,7 +38,6 @@ In Claude Code you can also add the marketplace with `/plugin marketplace add Ka
 
 - [`anndata`](/skills/anndata)
 - [`cellxgene-census`](/skills/cellxgene-census)
-- [`pydeseq2`](/skills/pydeseq2)
 - [`scanpy`](/skills/scanpy)
 - [Skills for biology and bioinformatics](/fields/biology)
 
