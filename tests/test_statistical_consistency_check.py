@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import importlib.util
 import json
+import os
 import subprocess
 import sys
 
@@ -104,6 +105,38 @@ def test_stats_check_nothing_found(tmp_path):
     f.write_text("No statistics here.\n")
     assert run("stats_check.py", f).returncode == 3
     assert run("stats_check.py", tmp_path / "missing.txt").returncode == 2
+
+
+def test_stats_check_non_utf8_input(tmp_path):
+    f = tmp_path / "latin.txt"
+    f.write_bytes(b"Le r\xe9sum\xe9, t(28) = 2.10, p = .045.\n")
+    p = run("stats_check.py", f)
+    assert p.returncode == 2
+    assert "latin.txt" in p.stderr and "not UTF-8" in p.stderr
+    assert "Traceback" not in p.stderr
+
+
+def test_stats_check_stdin_non_utf8_under_surrogateescape():
+    p = subprocess.run(
+        [sys.executable, str(SCRIPTS / "stats_check.py"), "-"],
+        input=b"Le r\xe9sum\xe9, t(28) = 2.10, p = .045.\n",
+        capture_output=True,
+        env={**os.environ, "PYTHONIOENCODING": "utf-8:surrogateescape"},
+    )
+    assert p.returncode == 2
+    assert "stdin is not UTF-8" in p.stderr.decode()
+    assert "Traceback" not in p.stderr.decode()
+
+
+def test_stats_check_stdin_valid_utf8_under_ascii():
+    p = subprocess.run(
+        [sys.executable, str(SCRIPTS / "stats_check.py"), "-"],
+        input="Le r\u00e9sum\u00e9, t(28) = 2.10, p = .045.\n".encode(),
+        capture_output=True,
+        env={**os.environ, "PYTHONIOENCODING": "ascii"},
+    )
+    assert p.returncode == 0
+    assert p.stderr == b""
 
 
 def test_trace_numbers(tmp_path):
