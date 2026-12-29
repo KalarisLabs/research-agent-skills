@@ -90,6 +90,10 @@ way. The two model-router rows below were measured on the earlier library of 283
 | BM25, reviewed evals, 250 skills, 2026-12-27 | 407 | 0.80 | 0.98 | 0.02 |
 | BM25, all evals, 250 skills, 2026-12-27 | 1,849 | 0.58 | 0.74 | 0.06 |
 
+"Reviewed" in this table means the file is not marked `pending review`. Of the 413 prompts in those 43 files, 348 are recorded as
+written by the maintainers, and 65 (18 files) do not record who wrote or checked them. No file names an outside reviewer yet:
+[you can help](https://github.com/KalarisLabs/research-agent-skills/issues/2189).
+
 The last two rows are the current library. They use more prompts, so they do not compare directly with the rows above. The
 model router has not been rerun on it. Reproduce them with `uv run tools/trigger_bench.py`, adding `--include-pending` for
 all evals.

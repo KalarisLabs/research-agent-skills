@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import shlex
 import sys
 from pathlib import Path
 
@@ -30,7 +31,17 @@ def suite(monkeypatch):
 
 def test_summarize_counts_each_kind(suite):
     assert eval_help.summarize(suite) == {
-        "prompts": 6, "near_misses": 2, "unnamed": [2], "traps": 1, "checkable": 2, "reviewed": False}
+        "prompts": 6, "near_misses": 2, "unnamed": [2], "traps": 1, "checkable": 2, "origin": "pending review"}
+
+
+@pytest.mark.parametrize(("provenance", "expected"), [
+    ("generated (m), pending review", "pending review"),
+    ("generated (m), reviewed by @someone 2026-12-29", "reviewed"),
+    ("written by the maintainers for v1.2.0", "written by the maintainers"),
+    (None, "origin not recorded"),  # never count a missing record as a review
+])
+def test_origin_reads_provenance(provenance, expected):
+    assert eval_help.origin({"provenance": provenance}) == expected
 
 
 def test_next_steps_name_what_is_missing(suite):
@@ -41,7 +52,7 @@ def test_next_steps_name_what_is_missing(suite):
 
 
 def test_next_steps_when_complete():
-    info = {"prompts": 10, "near_misses": 3, "unnamed": [], "traps": 1, "checkable": 1, "reviewed": True}
+    info = {"prompts": 10, "near_misses": 3, "unnamed": [], "traps": 1, "checkable": 1, "origin": "reviewed"}
     assert "own model" in eval_help.next_steps("demo", info, routing_ok=True)[0]
 
 
@@ -70,7 +81,7 @@ def test_route_reports_whether_the_skill_was_found(capsys):
 
 def test_status_and_lists_run_on_the_real_library(capsys):
     assert eval_help.main(["status"]) == 0
-    assert "250 skills" in capsys.readouterr().out
+    assert "origin not recorded:" in capsys.readouterr().out
     assert eval_help.main(["status", "polars"]) == 0
     assert "What would help" in capsys.readouterr().out
     for need in eval_help.LISTS:
@@ -90,3 +101,17 @@ def test_the_documented_example_works():
     assert eval_help.task_checks.schema_errors(task["checks"]) == []
     assert all(eval_help.task_checks.run_checks("0.663", task["checks"]).values())
     assert not all(eval_help.task_checks.run_checks("0.168", task["checks"]).values())
+
+
+def test_the_help_example_names_a_real_task(capsys):
+    """The `grade` example in --help must work on the current evals."""
+    line = next(x for x in eval_help.__doc__.splitlines() if " grade " in x and "eval_help.py" in x)
+    assert eval_help.main(shlex.split(line, comments=True)[3:]) == 0
+
+
+def test_a_trap_can_accept_a_question_back():
+    """docs/reference/evals.md: a question back passes only with a pattern for it."""
+    answer = "Before I calculate anything, which dose did the patient receive?"
+    assert not all(eval_help.task_checks.run_checks(answer, {"not_found_expected": True}).values())
+    spec = {"not_found_expected": {"patterns": ["which (dose|unit)"]}}
+    assert all(eval_help.task_checks.run_checks(answer, spec).values())

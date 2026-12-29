@@ -80,7 +80,7 @@ Then ask your agent: *"Check every reference in refs.bib."*
 |---|---|---|
 | **Citation verification**, 21 labeled references | Passed 11 of 11 correct references. Flagged all 10 bad ones: 4 corrupted, 4 fabricated, 2 retracted. | Small sample. Needs live access to scholarly databases. |
 | **Answer quality** with and without a skill, 23 tasks | Skill won 21 of 23. Mean score 7.4 versus 4.3. | Pilot. One small model answered and judged. |
-| **Choosing the right skill**, 407 reviewed prompts | Right skill in the top 3 for 98%. Wrong skill on 2% of near misses. | Keyword matching, run on every pull request. |
+| **Choosing the right skill**, 407 prompts | Right skill in the top 3 for 98%. Wrong skill on 2% of near misses. | Keyword matching, run on every pull request. Leaves out prompts drafted by a model and not yet reviewed. With those, it is 74% and 6% on 1,855 prompts. |
 | **AI-sounding phrasing**, 19 abstracts | 83% lower slop index with [`unslop-academic-writing`](skills/unslop-academic-writing/SKILL.md). | Pilot. It counts known patterns; it is not an AI-text detector. |
 | **Static quality score**, 250 skills | Mean 47.2 of 100. 57 skills reach 80. | Scores how a skill is written, not whether its answers are right. |
 

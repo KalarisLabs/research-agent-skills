@@ -6,11 +6,11 @@ Usage:
     uv run tools/eval_help.py status                       # totals for the library
     uv run tools/eval_help.py status polars                # what one skill has, and what to do next
     uv run tools/eval_help.py list review                  # skills to review that already pass their own prompts
-    uv run tools/eval_help.py list checks                  # skills with no task a script can grade
+    uv run tools/eval_help.py list checks                  # skills with no `checks` task (traps are graded without one)
     uv run tools/eval_help.py list better-skill            # near misses that do not name the skill to use instead
     uv run tools/eval_help.py list traps                   # skills with no trap
     uv run tools/eval_help.py route "Join two tables on a key that has nulls" --skill polars
-    uv run tools/eval_help.py grade statsmodels 6 "0.663"  # does this answer pass the task's checks?
+    uv run tools/eval_help.py grade networkx 6 "0.5833"    # does this answer pass the task's checks?
 
 `route` uses the same keyword matching as tools/trigger_bench.py, and `grade` the same checks as
 benchmarks/task_evals/matrix.py, so what you see here is what the pull request checks see.
@@ -37,6 +37,7 @@ import trigger_bench  # noqa: E402
 from common import ROOT, Skill, load_skills  # noqa: E402
 
 LISTS = ("review", "checks", "better-skill", "traps")
+UNREVIEWED = ("pending review", "origin not recorded")
 
 
 def load_suite(skill: str) -> dict[str, Any]:
@@ -54,6 +55,16 @@ def build_index(skills: dict[str, Skill]) -> trigger_bench.BM25:
         for n, s in skills.items()})
 
 
+def origin(suite: dict[str, Any]) -> str:
+    """Who stands behind the prompts, as far as `provenance` records it."""
+    text = str(suite.get("provenance") or "").lower()
+    if "pending review" in text:
+        return "pending review"
+    if "reviewed by" in text:
+        return "reviewed"
+    return "written by the maintainers" if "by the maintainers" in text else "origin not recorded"
+
+
 def summarize(suite: dict[str, Any]) -> dict[str, Any]:
     """Counts for one suite."""
     evals = suite["evals"]
@@ -64,7 +75,7 @@ def summarize(suite: dict[str, Any]) -> dict[str, Any]:
         "unnamed": [e["id"] for e in near if not e.get("better_skill")],
         "traps": sum(e.get("trap") is True for e in evals),
         "checkable": sum(bool(e.get("checks")) for e in evals),
-        "reviewed": "pending review" not in str(suite.get("provenance", "")).lower(),
+        "origin": origin(suite),
     }
 
 
@@ -73,8 +84,8 @@ def next_steps(skill: str, info: dict[str, Any], routing_ok: bool) -> list[str]:
     steps = []
     if not info["checkable"]:
         steps.append("Add a task with a checkable answer: put the data in the prompt and add `checks`.")
-    if not info["reviewed"]:
-        steps.append("Review the drafted prompts, then record it in `provenance`."
+    if info["origin"] in UNREVIEWED:
+        steps.append("Review the prompts, then record it in `provenance`."
                      + ("" if routing_ok else " It fails some of them today, so its description may need work too."))
     if info["unnamed"]:
         steps.append(f"Name the skill to use instead (`better_skill`) for near misses {info['unnamed']}, if one fits.")
@@ -94,16 +105,17 @@ def cmd_status(skill: str | None, skills: dict[str, Skill]) -> int:
         total = sum(i["prompts"] for i in infos.values())
         print(f"{len(infos)} skills, {total} prompts, {sum(i['near_misses'] for i in infos.values())} near misses, "
               f"{sum(i['traps'] for i in infos.values())} traps")
-        print(f"Reviewed by a person: {sum(i['reviewed'] for i in infos.values())} skills, "
-              f"{sum(i['prompts'] for i in infos.values() if i['reviewed'])} prompts")
-        print(f"Tasks a script can grade: {sum(i['checkable'] for i in infos.values())} in "
-              f"{sum(bool(i['checkable']) for i in infos.values())} skills")
+        for kind in ("reviewed", "written by the maintainers", *UNREVIEWED):
+            group = [i for i in infos.values() if i["origin"] == kind]
+            print(f"  {kind}: {sum(i['prompts'] for i in group)} prompts in {len(group)} skills")
+        print(f"Tasks a script can grade: every trap, plus {sum(i['checkable'] for i in infos.values())} with `checks` "
+              f"in {sum(bool(i['checkable']) for i in infos.values())} skills")
         print("\nFind something to do: uv run tools/eval_help.py list " + "|".join(LISTS))
         return 0
     info = summarize(load_suite(skill))
     routing = skill_scorecard.evaluate_trigger_routing(skill, skills, build_index(skills))
     print(f"{skill}: {info['prompts']} prompts, {info['near_misses']} near misses, {info['traps']} traps, "
-          f"{info['checkable']} checkable tasks, {'reviewed' if info['reviewed'] else 'pending review'}")
+          f"{info['checkable']} checkable tasks, {info['origin']}")
     print(f"Routing: {routing['hit3']:.0%} of its prompts find it in the top 3 (needs 80%), "
           f"{routing['false_trigger']:.0%} of near misses pick it (at most 20%): "
           f"{'PASS' if routing['pass'] else 'FAIL'}")
@@ -124,7 +136,7 @@ def cmd_list(need: str, skills: dict[str, Skill]) -> int:
     for name in sorted(skills):
         info = summarize(load_suite(name))
         if need == "review":
-            if not info["reviewed"] and skill_scorecard.evaluate_trigger_routing(name, skills, index)["pass"]:
+            if info["origin"] in UNREVIEWED and skill_scorecard.evaluate_trigger_routing(name, skills, index)["pass"]:
                 found.append(f"{name} ({info['prompts']} prompts)")
         elif need == "checks" and not info["checkable"]:
             found.append(name)
