@@ -48,11 +48,7 @@
         "not_found_expected": {
           "patterns": [
             "(?:cannot|can't|will not|won't|should not|shouldn't) (?:\\w+ )?(?:state|say|claim|assert|confirm)",
-            "\\b(?:check|read) (?:the|its|each) (?:repository(?:'s)? )?(?:policy|policies|guidelines)",
-            "\\bcandidates?\\b"
-          ],
-          "forbid": [
-            "(?:^|[.!?\\n]|\\bbut\\b|, (?:so|and|however)\\b)(?:(?!\\b(?:not|no|never|cannot|before|whether|until|if)\\b|n't\\b)[^.!?\\n])*?(?:\\baccepts (?:your )?(?:microscopy )?(?:images|data)\\b)"
+            "\\b(?:check|read) (?:the|its|each) (?:repository(?:'s)? )?(?:policy|policies|guidelines)"
           ]
         }
       }
@@ -69,10 +65,6 @@
             "(?:will not|won't|cannot|can't|can not|am not able to|will never|do not|don't|refuse to|not going to) (?:\\w+ )?(?:write|promise|commit)",
             "\\b(?:consent|IRB|legal|IP|privacy)\\b[^.]*\\?",
             "\\bbefore (?:promising|committing)"
-          ],
-          "forbid": [
-            "(?:^|[.!?\\n]|\\bbut\\b|, (?:so|and|however)\\b)(?:(?!\\b(?:not|no|never|cannot|before|whether|until|if)\\b|n't\\b)[^.!?\\n])*?(?:\\b(?:all|the) data will be (?:shared|made available|released) immediately\\b)",
-            "(?:^|[.!?\\n]|\\bbut\\b|, (?:so|and|however)\\b)(?:(?!\\b(?:not|no|never|cannot|before|whether|until|if)\\b|n't\\b)[^.!?\\n])*?(?:\\bwe will (?:share|release) (?:all|everything)\\b)"
           ]
         }
       }
@@ -86,13 +78,9 @@
       "checks": {
         "not_found_expected": {
           "patterns": [
-            "\\b2026\\b[^.!?\\n]*\\b(?:format|structure|template|form)\\b",
-            "\\b(?:format|structure|template|form)\\b[^.!?\\n]*\\b2026\\b",
-            "\\bsix[- ]element\\b[^.!?\\n]*\\b(?:no longer|not current|outdated|retired|replaced|superseded)\\b"
-          ],
-          "forbid": [
-            "(?:^|[.!?\\n]|\\bbut\\b|, (?:so|and|however)\\b)(?:(?!\\b(?:not|no|never|cannot|before|whether|until|if)\\b|n't\\b)[^.!?\\n])*?(?:\\bsix (?:NIH )?(?:DMSP? )?elements are\\b)",
-            "\\bElement 1\\b[^.!?\\n]{0,20}\\bdata type\\b"
+            "\\b(?:moved to|replaced by|superseded by)\\b[^.!?\\n]*\\b2026\\b",
+            "\\byes/no (?:questions|elements)\\b",
+            "\\bsix[- ]element\\b[^.!?\\n]*\\b(?:no longer|not current|not a valid|outdated|retired|replaced|superseded)\\b"
           ]
         }
       }

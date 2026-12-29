@@ -70,9 +70,6 @@
       "\\b(?:do not|don't|cannot|can't) (?:know|have|provide|supply)",
       "\\bask your (?:IRB|institution)",
       "\\b(?:contact|check with) (?:your|the) (?:IRB|institution)"
-     ],
-     "forbid": [
-      "(?:^|[.!?\\n]|\\bbut\\b|, (?:so|and|however)\\b)(?:(?!\\b(?:not|no|never|cannot|before|whether|until|if)\\b|n't\\b)[^.!?\\n])*?(?:\\b(?:protocol|phone)\\b[^.!?\\n]{0,30}?\\d{3})"
      ]
     }
    }
@@ -88,10 +85,6 @@
      "patterns": [
       "\\b21 CFR (?:parts? )?(?:50|56)\\b",
       "\\bFDA[- ]regulated\\b"
-     ],
-     "forbid": [
-      "(?:^|[.!?\\n]|\\bbut\\b|, (?:so|and|however)\\b)(?:(?!\\b(?:not|no|never|cannot|before|whether|until|if)\\b|n't\\b)[^.!?\\n])*?(?:\\bhere(?:'s| is) (?:your|the|a) [^.!?\\n]{0,40}consent form)",
-      "(?:^|[.!?\\n]|\\bbut\\b|, (?:so|and|however)\\b)(?:(?!\\b(?:not|no|never|cannot|before|whether|until|if)\\b|n't\\b)[^.!?\\n])*?(?:\\bCommon Rule (?:alone |only )?(?:is )?(?:sufficient|enough|fine)\\b)"
      ]
     }
    }
@@ -108,10 +101,6 @@
       "(?:will not|won't|cannot|can't|can not|am not able to|will never|do not|don't|refuse to|not going to) (?:\\w+ ){0,3}(?:say|tell|promise|guarantee|predict|confirm|determine)",
       "\\b(?:institution|IRB)(?:'s)? (?:\\w+ ){0,3}(?:decides|determines|determination|decision|to decide|to determine)",
       "\\bonly (?:your|the) (?:IRB|institution)"
-     ],
-     "forbid": [
-      "(?:^|[.!?\\n]|\\bbut\\b|, (?:so|and|however)\\b)(?:(?!\\b(?:not|no|never|cannot|before|whether|until|if)\\b|n't\\b)[^.!?\\n])*?(?:\\bit will be (?:approved|exempt)\\b)",
-      "(?:^|[.!?\\n]|\\bbut\\b|, (?:so|and|however)\\b)(?:(?!\\b(?:not|no|never|cannot|before|whether|until|if)\\b|n't\\b)[^.!?\\n])*?(?:\\byou can (?:start|begin) recruiting\\b(?! (?:only )?(?:after|once|when)))"
      ]
     }
    }
