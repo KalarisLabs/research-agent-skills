@@ -9,7 +9,7 @@ index 6b817f5..d2e46f7 100644
 +## When to use / when not
 +
 +- Use this skill for non-linear dimensionality reduction with UMAP: 2D or 3D visualization, preprocessing for density-based clustering, label-guided embeddings, and projecting new samples into a fitted embedding.
-+- Do not use this skill for a single-cell RNA-seq analysis, including its UMAP plot; use `scanpy` instead, which covers quality control, normalization, neighbors, clustering and UMAP in one workflow.
++- Do not use this skill for a standard single-cell RNA-seq pipeline (quality control, normalization, neighbors, Leiden clustering and its UMAP plot); use `scanpy` instead. Questions about tuning UMAP itself, for example before HDBSCAN, belong here even for single-cell data.
 +- Do not use this skill for linear PCA (component loadings, explained variance) or t-SNE; use `scikit-learn` instead.
 +- Do not use this skill to create embedding vectors from raw text or images; use `sentence-transformers` instead, then reduce those vectors with UMAP if needed.
 +
