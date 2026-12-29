@@ -556,7 +556,7 @@
       "id": "skill:document-to-text",
       "type": "skill",
       "label": "document-to-text",
-      "description": "Convert PDFs, Word, PowerPoint, Excel, HTML and scans into text or Markdown for reading, RAG and extraction. Use when you need per-token bounding boxes, layout-preserved text or OCR (LiteParse, `lit parse`) or clean structure-preserving Markdown with provenance for a literature folder (MarkItDown, `markitdown`, markitdown-mcp). Covers the former liteparse and markitdown skills. Not for building a vector index (use paper-corpus-rag) or for editing, merging or filling PDFs (use pdf).",
+      "description": "Convert PDFs, Word, PowerPoint, Excel, HTML and scans into text or Markdown for reading, RAG and extraction. Use when you need per-token bounding boxes, layout-preserved text or OCR (LiteParse, `lit parse`) or clean structure-preserving Markdown with provenance for a literature folder (MarkItDown, `markitdown`, markitdown-mcp). Covers the former liteparse and markitdown skills. Not for building a vector index (use paper-corpus-rag) or for editing, merging or filling PDFs (no skill here covers that).",
       "category": "literature-review",
       "path": "skills/document-to-text"
     },
@@ -1292,7 +1292,7 @@
       "id": "skill:paper-corpus-rag",
       "type": "skill",
       "label": "paper-corpus-rag",
-      "description": "Answer questions over the user's own folder of research PDFs with citations to the exact file and page, by converting PDFs to page-marked Markdown with a quality grade, indexing them in SQLite (BM25, optional embeddings fused by reciprocal rank), locating papers, reading the full converted files, and checking every citation with a script. Use when a user wants to chat with or search a PDF collection, find which paper says X, synthesize evidence across a corpus, handle scanned PDFs or damaged tables, choose between keyword and hybrid retrieval or decide whether a few thousand papers even need a vector database, run conceptual or semantic queries when keyword search misses differently worded papers, or evaluate a paper-QA pipeline. Not for new literature discovery beyond the user's own files (use paper-lookup), verifying that references exist (use citation-verification), nor for indexing anything other than research PDFs.",
+      "description": "Answer questions over the user's own folder of research papers (PDF or Markdown) with citations to the exact file and page, by converting PDFs to page-marked Markdown with a quality grade, indexing them in SQLite (BM25, optional embeddings fused by reciprocal rank), locating papers, reading the full converted files, and checking every citation with a script. Use when a user wants to chat with or search a PDF collection, find which paper says X, synthesize evidence across a corpus, handle scanned PDFs or damaged tables, choose between keyword and hybrid retrieval or decide whether a few thousand papers even need a vector database, run conceptual or semantic queries when keyword search misses differently worded papers, or evaluate a paper-QA pipeline. Not for new literature discovery beyond the user's own files (use paper-lookup), verifying that references exist (use citation-verification), nor for indexing anything other than research papers.",
       "category": "knowledge-and-rag",
       "path": "skills/paper-corpus-rag"
     },
