@@ -21,11 +21,11 @@ const text = agent.command?.(OPEN_PROMPT) ?? OPEN_PROMPT;
       {href
         ? "Your browser may ask for permission first. The prompt below is typed in for you, and nothing is sent until you send it. If nothing opens, copy it from here."
         : agent.command
-          ? `Paste this command in a terminal, in your project folder. It starts ${agent.name} with the install prompt.`
+          ? `On your computer, paste this command in a terminal, in your project folder. It starts ${agent.name} with the install prompt.`
           : `Start ${agent.start} in your project folder and paste this prompt.`}
     </p>
     <div class="mt-8 flex flex-wrap items-center gap-4">
-      <div data-open={href}><AgentButton client:load id={agent.id} label={href ? `Open ${agent.name}` : agent.command ? "Copy command" : "Copy prompt"} className="h-10 bg-primary px-5 text-[13px] text-primary-foreground [&_svg]:text-current [&_img]:hidden [@media(hover:hover)]:hover:bg-primary/85" /></div>
+      <div data-open={href}><AgentButton client:load id={agent.id} label={href ? `Open ${agent.name}` : "Copy"} className="h-10 bg-primary px-5 text-[13px] text-primary-foreground [&_svg]:text-current [&_img]:hidden [@media(hover:hover)]:hover:bg-primary/85" /></div>
       <a href={agent.get} rel="noopener" class="font-mono text-[13px] underline underline-offset-4">Get {agent.name}</a>
       <a href="/#install" class="font-mono text-[13px] underline underline-offset-4">Other ways to install</a>
     </div>
