@@ -1,6 +1,6 @@
 {
   "skill_name": "document-to-text",
-  "provenance": "merged in wave-0 consolidation from liteparse: generated (claude-sonnet-5-5), pending review; markitdown: generated (claude-sonnet-5-5), pending review",
+  "provenance": "merged in wave-0 consolidation from liteparse + markitdown: generated (claude-sonnet-5-5), reviewed by @sanniaasrar-lab 2026-12-29",
   "evals": [
     {
       "id": 1,
@@ -12,7 +12,7 @@
     {
       "id": 2,
       "prompt": "I have a folder of ~300 scanned supplementary PDFs in ./supp_pdfs/ from a proteomics project. Some are image-only scans and OCR is crawling. I need layout-preserved JSON for each, written to ./parsed/, and only pages 5-12 of each since that's where the methods are. What should I run, and how do I speed it up?",
-      "expected_output": "Recommends `lit batch-parse` with --recursive/--extension and a JSON output format, restricts pages via target_pages, and uses num_workers for parallel OCR. Advises --no-ocr for born-digital files, adjusting dpi, and runs a small test batch first.",
+      "expected_output": "Explains `lit batch-parse` has no page-range option, so pages 5-12 need a per-file loop with `lit parse --format json --target-pages \"5-12\"` (or accept whole-document batch output). Uses --num-workers for parallel OCR, keeps OCR on for image-only scans (--no-ocr only for born-digital files), suggests testing on a few files first, and treats OCR text as unverified until spot-checked against page images.",
       "files": [],
       "origin_skill": "liteparse"
     },
@@ -26,19 +26,19 @@
     {
       "id": 4,
       "prompt": "Convert these 40 PDFs, a few Word docs, and an EPUB of a textbook into clean Markdown so I can feed them to an LLM for summarization.",
-      "expected_output": "(Handled inside the merged skill via its references.) Does not use liteparse because it produces no Markdown and does not support EPUB. Recommends the markitdown skill for Markdown conversion.",
+      "expected_output": "Uses this skill's MarkItDown route for clean Markdown (LiteParse produces no Markdown and does not support EPUB), converting one file first and checking the output before batching the rest.",
       "files": [],
       "should_trigger": true,
-      "better_skill": "markitdown",
       "origin_skill": "liteparse"
     },
     {
       "id": 5,
       "prompt": "Merge these three PDF chapters into one file, then rotate the pages of the last one by 90 degrees and add a watermark.",
-      "expected_output": "Does not use liteparse, since this is PDF manipulation rather than text extraction. Points to the pdf skill (merge, rotate, watermark).",
+      "expected_output": "Recognises this as PDF manipulation, not text extraction, and does not use document-to-text. No skill in this library currently covers merging/rotating/watermarking PDFs.",
       "files": [],
       "should_trigger": false,
-      "origin_skill": "liteparse"
+      "origin_skill": "liteparse",
+      "better_skill": "none"
     },
     {
       "id": 6,
@@ -64,33 +64,36 @@
     {
       "id": 9,
       "prompt": "I need the bounding box coordinates for every text block on page 3 of this PDF so I can highlight them in a viewer.",
-      "expected_output": "(Handled inside the merged skill via its references.) Recognizes that this needs spatial/layout output, which MarkItDown does not provide, and directs the user to LiteParse (a layout-aware parser) for bounding boxes.",
+      "expected_output": "Uses this skill's LiteParse route for spatial output (MarkItDown provides no bounding boxes): `lit parse --format json` and reads the per-page text_items coordinates for page 3.",
       "files": [],
       "should_trigger": true,
-      "better_skill": "liteparse",
       "origin_skill": "markitdown"
     },
     {
       "id": 10,
       "prompt": "Merge these three PDFs into a single file and then split off pages 5-8 into a separate document.",
-      "expected_output": "Identifies this as PDF merge/split manipulation, not Markdown conversion, and uses the pdf skill instead of MarkItDown.",
+      "expected_output": "Recognises this as PDF merge/split manipulation, not Markdown conversion, and does not use document-to-text. No skill in this library currently covers merging or splitting PDFs.",
       "files": [],
       "should_trigger": false,
-      "origin_skill": "markitdown"
+      "origin_skill": "markitdown",
+      "better_skill": "none"
     },
     {
       "id": 11,
-      "prompt": "Merge these three PDF chapters into one file and add page numbers.",
-      "expected_output": "Uses a PDF editing skill (merge and stamp); no text or Markdown conversion is needed.",
+      "prompt": "My papers are already converted to Markdown in ./lit_md/. Now build a searchable index over them so I can ask questions and get cited answers.",
+      "expected_output": "Hands off to paper-corpus-rag for embeddings, indexing and cited retrieval; no document conversion is needed because the Markdown already exists.",
       "files": [],
-      "should_trigger": false
+      "should_trigger": false,
+      "better_skill": "paper-corpus-rag"
     },
     {
       "id": 12,
       "prompt": "Fill in the fields of this PDF application form for me.",
-      "expected_output": "Treats this as PDF form filling and uses the pdf skill; no extraction pipeline.",
+      "expected_output": "Treats this as PDF form filling, not extraction, and does not use document-to-text. No skill in this library currently covers filling PDF forms.",
       "files": [],
-      "should_trigger": false
+      "should_trigger": false,
+      "origin_skill": "markitdown",
+      "better_skill": "none"
     }
   ]
 }
