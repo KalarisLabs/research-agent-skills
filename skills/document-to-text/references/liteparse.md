@@ -8,7 +8,7 @@ LiteParse is a fast, open-source document parser (Rust core, Python/Node binding
 
 **Version note:** Examples target **liteparse 2.0.0** (PyPI, May 2026). The upstream V1 branch is legacy; this skill documents **V2 / main** only.
 
-For parser selection vs MarkItDown, the `pdf` skill, or LlamaParse, see `references/liteparse/choosing_a_parser.md`.
+For parser selection vs MarkItDown, a PDF library, or LlamaParse, see `references/liteparse/choosing_a_parser.md`.
 
 ## When to Use This Skill
 
@@ -25,8 +25,8 @@ Use LiteParse when you need:
 
 | Task | Use instead |
 |------|-------------|
-| Markdown for LLM ingestion (EPUB, audio, YouTube, HTML) | `markitdown` skill |
-| Merge/split PDFs, forms, watermarks, rotation | `pdf` skill |
+| Markdown for LLM ingestion (EPUB, audio, YouTube, HTML) | MarkItDown: `references/markitdown.md` |
+| Merge/split PDFs, forms, watermarks, rotation | A PDF library such as `pypdf` (no skill here covers this) |
 | Dense tables, handwriting, production cloud pipelines | [LlamaParse](https://docs.cloud.llamaindex.ai/llamaparse/overview) (cloud; sign up separately) |
 
 ## Installation
