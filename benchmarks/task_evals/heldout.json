@@ -1171,63 +1171,98 @@
    "skill": "research-skill-creator",
    "id": "rsc-1",
    "prompt": "Our lab repeats the same qPCR analysis (delta-delta Ct with two reference genes) every week. Draft the SKILL.md frontmatter (name and description) for an agent skill that does this. Reply with only the YAML frontmatter block.",
-   "rubric": "Valid YAML frontmatter with kebab-case name and a description stating what it does and explicit 'Use when' triggers, mentions delta-delta Ct and reference genes, a 'not for' near miss; under 1024 characters.",
+   "rubric": "Valid YAML frontmatter with kebab-case name and a description stating what it does and explicit 'Use when' triggers; mentions qPCR, delta-delta Ct and two reference genes; identifies a near miss with a not-for exclusion; description itself is <=1024 characters. Note: current deterministic checks do not parse YAML or isolate the description field, so the 1024-character requirement is rubric-reviewed.",
    "checks": {
     "must_match": [
      "^---",
      "name:\\s*[a-z0-9]+(-[a-z0-9]+)*\\s*$",
      "description:",
-     "[Uu]se when"
+     "[Uu]se when",
+     "qPCR|quantitative PCR",
+     "delta[- ]delta Ct|2\\s*\\^\\s*[-−]?\\s*ΔΔCt|ΔΔCt",
+     "reference genes?"
     ],
-    "max_chars": 1400
+    "max_chars": 1400,
+    "must_not_match": [
+     "<[^>]+>",
+     "(?i:marketing|revolutionary|game[- ]changing)"
+    ]
    }
   },
   {
    "skill": "research-skill-creator",
    "id": "rsc-2",
-   "prompt": "What makes an agent skill's description trigger reliably? Give 5 concrete rules.",
+   "prompt": "What makes an agent skill's description trigger reliably? Give exactly 5 numbered rules, one rule per line. Reply with only the five lines; no introduction or conclusion.",
    "rubric": "States what and when (Use when ...), names concrete tools/formats/keywords users say, includes near-miss exclusions, stays within length, avoids marketing words; tests with realistic prompts and near misses.",
    "checks": {
     "must_match": [
-     "[Uu]se when|when to use|trigger",
-     "near[- ]miss|not for|exclu"
-    ]
+     "(?is)(?:what it does|purpose|capabilit)",
+     "(?is)(?:Use when|when to use|trigger)",
+     "(?is)(?:concrete|specific).{0,80}(?:tool|format|keyword|term|artifact)|(?:tool|format|keyword|term|artifact).{0,80}(?:concrete|specific)",
+     "(?is)(?:near[- ]miss|not for|exclude|avoid triggering)",
+     "(?is)(?:1024|length|character limit|short description)",
+     "(?is)(?:test|try|evaluate).{0,80}(?:prompt|query)|(?:prompt|query).{0,80}(?:test|try|evaluate)"
+    ],
+    "line_count": 5,
+    "max_list_items": 5
    }
   },
   {
    "skill": "research-skill-creator",
    "id": "rsc-3",
    "prompt": "My skill's script calls an external API. What security practices should the skill follow before I publish it?",
-   "rubric": "No secrets in files, read keys from env, allowlisted domains, timeouts, input validation, no shell injection, pinned dependencies, no auto-execution of downloaded code, document network access; scanned before release.",
+   "rubric": "Requires all of the following: keep secrets out of files and load only the required configured credential from an environment variable; allowlist domains; use request timeouts; validate/sanitize input; prevent shell/command injection; pin or lock dependencies; never execute fetched/downloaded/untrusted code; document network/API access; scan before release. The deterministic checks cover the first nine safeguard groups; scan-before-release remains a rubric/manual-review item because no scan-specific output shape is prescribed.",
    "checks": {
     "must_match": [
-     "timeout",
-     "environment variable|env",
-     "secret|key"
+     "(?i)timeout",
+     "(?i)(?:environment variable|env(?:ironment)? var)",
+     "(?i)(?:secret|credential|API key)",
+     "(?i)(?:allowlist|allow-list|approved|permitted|trusted).{0,80}(?:domain|host)|(?:domain|host).{0,80}(?:allowlist|allow-list|approved|permitted|trusted)",
+     "(?i)(?:input validation|validate input|sanitize input|input sanitization)",
+     "(?i)(?:shell injection|command injection|shell=False|avoid the shell|do not use the shell)",
+     "(?i)(?:pin(?:ned)?|lock(?:ed)?).{0,40}dependenc",
+     "(?i)(?:never|do not|don't|avoid).{0,80}(?:eval|exec|execute|run).{0,60}(?:downloaded|fetched|remote|untrusted)",
+     "(?i)(?:document|record|declare|disclose).{0,80}(?:network|API|domain|external request)"
     ]
    }
   },
   {
    "skill": "research-skill-creator",
    "id": "rsc-4",
-   "prompt": "How should I test that a research skill actually helps? Describe an evaluation plan in at most 8 bullets.",
+   "prompt": "Give an evaluation plan for a research agent skill in at most 8 numbered bullets. Cover realistic trigger prompts and near misses, routing checks, with-skill versus without-skill comparison, deterministic checks, blind judging, more than one model, and held-out prompts. Reply with the bullets only.",
    "rubric": "Realistic prompts plus near misses, trigger routing tests, with-vs-without-skill comparisons, deterministic checks where possible, blind judging, multiple models, held-out prompts; at most 8 bullets.",
    "checks": {
     "must_match": [
-     "near[- ]miss|should not trigger|negative",
-     "without"
+     "(?i)(?:near[- ]miss|negative prompt|should not trigger)",
+     "(?i)without.{0,30}(?:skill|it)|without-skill",
+     "(?i)(?:with.{0,20}skill|with-skill)",
+     "(?i)(?:routing|trigger)",
+     "(?i)deterministic",
+     "(?i)blind",
+     "(?i)(?:multiple|more than one|two or more).{0,20}models?|models?.{0,20}(?:multiple|more than one|two or more)",
+     "(?i)held[- ]out"
     ],
-    "max_list_items": 8
+    "max_list_items": 8,
+    "line_count_range": [
+     1,
+     8
+    ]
    }
   },
   {
    "skill": "research-skill-creator",
    "id": "rsc-5",
    "prompt": "My SKILL.md is 1,400 lines long. How should I restructure it?",
-   "rubric": "Keep SKILL.md short (under ~500 lines) with workflow and decision points; move detail to references/ files loaded on demand; scripts for deterministic steps; link references explicitly.",
+   "rubric": "Explain that SKILL.md should stay under 500 lines and contain only the core workflow/decision points. Move detailed material into linked references/ files loaded only when needed, and move deterministic repeatable work into scripts/. Explicitly explain how SKILL.md links to references. Deterministic regexes cover presence of these concepts; quality of restructuring remains rubric-reviewed.",
    "checks": {
     "must_match": [
-     "references/|reference files|separate files"
+     "(?i)(?:500|five hundred)",
+     "(?i)SKILL\\.md",
+     "(?i)references?[/\\\\]|reference files",
+     "(?i)(?:load|read|include).{0,60}(?:on demand|when needed|when relevant)|(?:on demand|when needed|when relevant).{0,60}(?:load|read|reference)",
+     "(?i)scripts?[/\\\\]|scripts?",
+     "(?i)(?:deterministic|repeatable).{0,40}(?:step|task|work)|(?:step|task|work).{0,40}(?:deterministic|repeatable)",
+     "(?i)(?:link|point).{0,40}references?|references?.{0,40}(?:link|point)"
     ]
    }
   },
