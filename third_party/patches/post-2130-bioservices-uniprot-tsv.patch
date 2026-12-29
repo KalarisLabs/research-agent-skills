@@ -1,0 +1,192 @@
+diff --git a/skills/bioservices/SKILL.md b/skills/bioservices/SKILL.md
+index cc7ecf6..6c1f565 100644
+--- a/skills/bioservices/SKILL.md
++++ b/skills/bioservices/SKILL.md
+@@ -49,7 +49,7 @@ from bioservices import UniProt
+ u = UniProt(verbose=False)
+ 
+ # Search for protein by name
+-results = u.search("ZAP70_HUMAN", frmt="tab", columns="id,genes,organism")
++results = u.search("ZAP70_HUMAN", frmt="tsv", columns="accession,gene_names,organism_name")
+ 
+ # Retrieve FASTA sequence
+ sequence = u.retrieve("P43403", "fasta")
+@@ -60,7 +60,7 @@ kegg_ids = u.mapping(fr="UniProtKB_AC-ID", to="KEGG", query="P43403")
+ 
+ **Key methods:**
+ - `search()`: Query UniProt with flexible search terms
+-- `retrieve()`: Get protein entries in various formats (FASTA, XML, tab)
++- `retrieve()`: Get protein entries in various formats (txt, XML, RDF, GFF, FASTA, JSON)
+ - `mapping()`: Convert identifiers between databases
+ 
+ Reference: `references/services_reference.md` for complete UniProt API details.
+diff --git a/skills/bioservices/references/identifier_mapping.md b/skills/bioservices/references/identifier_mapping.md
+index 5b68fd4..5d7bb65 100644
+--- a/skills/bioservices/references/identifier_mapping.md
++++ b/skills/bioservices/references/identifier_mapping.md
+@@ -224,7 +224,7 @@ print(result)  # {'P43403': ['NP_001070.2']}
+ 
+ ```python
+ # First search for gene
+-search_result = u.search("gene:ZAP70 AND organism:9606", frmt="tab", columns="id")
++search_result = u.search("gene:ZAP70 AND organism_id:9606", frmt="tsv", columns="accession")
+ lines = search_result.strip().split("\n")
+ if len(lines) > 1:
+     uniprot_id = lines[1].split("\t")[0]
+@@ -415,8 +415,8 @@ def gene_symbol_to_ids(gene_symbol, organism="9606"):
+     u = UniProt()
+ 
+     # Search for gene
+-    query = f"gene:{gene_symbol} AND organism:{organism}"
+-    result = u.search(query, frmt="tab", columns="id")
++    query = f"gene:{gene_symbol} AND organism_id:{organism}"
++    result = u.search(query, frmt="tsv", columns="accession")
+ 
+     lines = result.strip().split("\n")
+     if len(lines) < 2:
+@@ -539,8 +539,8 @@ def multi_hop_mapping(gene_symbol, organism="9606"):
+     k = KEGG()
+ 
+     # Step 1: Gene symbol → UniProt
+-    query = f"gene:{gene_symbol} AND organism:{organism}"
+-    result = u.search(query, frmt="tab", columns="id")
++    query = f"gene:{gene_symbol} AND organism_id:{organism}"
++    result = u.search(query, frmt="tsv", columns="accession")
+ 
+     lines = result.strip().split("\n")
+     if len(lines) < 2:
+@@ -640,7 +640,7 @@ for pdb_id in pdb_ids:
+ result = u.search("gene:TP53")  # Many organisms have TP53
+ 
+ # Good: Specific
+-result = u.search("gene:TP53 AND organism:9606")  # Human only
++result = u.search("gene:TP53 AND organism_id:9606")  # Human only
+ ```
+ 
+ ### Issue 5: Deprecated IDs
+diff --git a/skills/bioservices/references/services_reference.md b/skills/bioservices/references/services_reference.md
+index 5b84e7b..29372ab 100644
+--- a/skills/bioservices/references/services_reference.md
++++ b/skills/bioservices/references/services_reference.md
+@@ -16,15 +16,15 @@ u = UniProt(verbose=False)
+ 
+ **Key Methods:**
+ 
+-- `search(query, frmt="tab", columns=None, limit=None, sort=None, compress=False, include=False, **kwargs)`
++- `search(query, frmt="tsv", columns=None, include_isoforms=False, sort="score", compress=False, limit=None, size=25, database="uniprotkb", progress=False)`
+   - Search UniProt with flexible query syntax
+-  - `frmt`: "tab", "fasta", "xml", "rdf", "gff", "txt"
+-  - `columns`: Comma-separated list (e.g., "id,genes,organism,length")
+-  - Returns: String in requested format
++  - `frmt`: "tsv", "xlsx", "fasta", "gff", "json"
++  - `columns`: Comma-separated list (e.g., "accession,gene_names,organism_name,length")
++  - Returns: String in requested format (list of pages for `xlsx`, dict for `json`)
+ 
+-- `retrieve(uniprot_id, frmt="txt")`
++- `retrieve(uniprot_id, frmt="json", database="uniprot", include=False)`
+   - Retrieve specific UniProt entry
+-  - `frmt`: "txt", "fasta", "xml", "rdf", "gff"
++  - `frmt`: "txt", "xml", "rdf", "gff", "fasta", "json" (for `database="uniprot"`)
+   - Returns: Entry data in requested format
+ 
+ - `mapping(fr="UniProtKB_AC-ID", to="KEGG", query="P43403")`
+@@ -37,9 +37,9 @@ u = UniProt(verbose=False)
+   - Convenience method for ID-based searches
+   - Returns: Tab-separated values
+ 
+-**Common columns:** id, entry name, genes, organism, protein names, length, sequence, go-id, ec, pathway, interactor
++**Common columns:** accession, id, gene_names, organism_name, protein_name, length, sequence, go_id, ec, cc_pathway, cc_interaction
+ 
+-**UniProt API note (≥1.10):** UniProt updated its REST API in June 2022. User-facing methods are largely unchanged, but tabular `columns` names may differ from older examples. If column parsing fails, check upstream `_legacy_names` in the UniProt module docs.
++**UniProt API note (≥1.10):** UniProt updated its REST API in June 2022. `frmt="tab"` is no longer accepted by `search()` (use `frmt="tsv"`), and tabular `columns` use the new names (for example `accession` instead of `id`, `id` instead of `entry name`, `gene_names` instead of `genes`, `organism_name` instead of `organism`, `protein_name` instead of `protein names`). If migrating old column names, check upstream `_legacy_names` in `UniProt`.
+ 
+ **Use cases:**
+ - Protein sequence retrieval for BLAST
+@@ -619,7 +619,7 @@ service.DELAY = 1     # Delay between requests (if supported)
+ ### Output Formats
+ 
+ Common format parameters:
+-- `frmt`: "xml", "json", "tab", "txt", "fasta"
++- `frmt`: "xml", "json", "tsv", "txt", "fasta" (service-dependent)
+ - `format`: Service-specific variants
+ 
+ ### Caching
+diff --git a/skills/bioservices/references/workflow_patterns.md b/skills/bioservices/references/workflow_patterns.md
+index e0c4f00..8f7e896 100644
+--- a/skills/bioservices/references/workflow_patterns.md
++++ b/skills/bioservices/references/workflow_patterns.md
+@@ -29,7 +29,7 @@ u = UniProt(verbose=False)
+ 
+ # Search for protein by name
+ query = "ZAP70_HUMAN"
+-results = u.search(query, frmt="tab", columns="id,genes,organism,length")
++results = u.search(query, frmt="tsv", columns="accession,gene_names,organism_name,length")
+ 
+ # Parse results
+ lines = results.strip().split("\n")
+@@ -555,9 +555,9 @@ gene_symbol = "TP53"
+ 
+ # 1. Find UniProt entry
+ u = UniProt()
+-search_results = u.search(f"gene:{gene_symbol} AND organism:9606",
+-                          frmt="tab",
+-                          columns="id,genes,protein names")
++search_results = u.search(f"gene:{gene_symbol} AND organism_id:9606",
++                          frmt="tsv",
++                          columns="accession,gene_names,protein_name")
+ 
+ # Extract UniProt ID
+ lines = search_results.strip().split("\n")
+@@ -802,7 +802,7 @@ import pandas as pd
+ from io import StringIO
+ 
+ u = UniProt()
+-results = u.search("zap70", frmt="tab", columns="id,genes,length,organism")
++results = u.search("zap70", frmt="tsv", columns="accession,gene_names,length,organism_name")
+ 
+ # Load into DataFrame
+ df = pd.read_csv(StringIO(results), sep="\t")
+diff --git a/skills/bioservices/scripts/protein_analysis_workflow.py b/skills/bioservices/scripts/protein_analysis_workflow.py
+index bb44136..5446bec 100755
+--- a/skills/bioservices/scripts/protein_analysis_workflow.py
++++ b/skills/bioservices/scripts/protein_analysis_workflow.py
+@@ -59,8 +59,8 @@ def search_protein(query):
+     # Try direct retrieval first (if query looks like accession)
+     if len(query) == 6 and query[0] in "OPQ":
+         try:
+-            entry = u.retrieve(query, frmt="tab")
+-            if entry:
++            entry = u.retrieve(query, frmt="txt")
++            if isinstance(entry, str) and entry.strip():
+                 uniprot_id = query
+                 print(f"✓ Found UniProt entry: {uniprot_id}")
+                 return u, uniprot_id
+@@ -68,9 +68,14 @@ def search_protein(query):
+             pass
+ 
+     # Otherwise search
+-    results = u.search(query, frmt="tab", columns="id,genes,organism,length,protein names", limit=5)
++    results = u.search(
++        query,
++        frmt="tsv",
++        columns="accession,gene_names,organism_name,length,protein_name",
++        limit=5,
++    )
+ 
+-    if not results:
++    if not isinstance(results, str) or not results.strip():
+         print("✗ No results found")
+         return u, None
+ 
+@@ -83,7 +88,10 @@ def search_protein(query):
+     print(f"\n✓ Found {len(lines)-1} result(s):")
+     for i, line in enumerate(lines[1:], 1):
+         fields = line.split("\t")
+-        print(f"  {i}. {fields[0]} - {fields[1]} ({fields[2]})")
++        print(
++            f"  {i}. {fields[0]} - {fields[1] if len(fields) > 1 else 'N/A'} "
++            f"({fields[2] if len(fields) > 2 else 'N/A'})"
++        )
+ 
+     # Use first result
+     first_entry = lines[1].split("\t")
