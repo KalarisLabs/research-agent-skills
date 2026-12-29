@@ -1,0 +1,59 @@
+name: Contributor pictures
+
+# Redraws the contributor pictures shown in the README after every merge, and once a day for changed profile pictures.
+# The result is the only file on the `contributor-pictures` branch, so main gets no generated commits.
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "41 4 * * *"
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: ${{ github.workflow }}
+  cancel-in-progress: false
+
+jobs:
+  pictures:
+    if: github.repository == 'KalarisLabs/research-agent-skills' && github.ref == 'refs/heads/main'
+    runs-on: blacksmith-4vcpu-ubuntu-2604
+    timeout-minutes: 10
+    permissions:
+      contents: write      # push the picture to the contributor-pictures branch
+      pull-requests: read  # list merged pull requests
+    steps:
+      - uses: step-security/harden-runner@2729a7c62761011636927c1fdd6ae297c79cf96c # v2.24.1
+        with:
+          egress-policy: audit
+      - uses: useblacksmith/checkout@75c49b6ed30ce59336e9252425796cfcfac155f8 # v1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          enable-cache: false
+      - name: Install tooling
+        run: uv sync --locked
+      - name: Draw the pictures
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: uv run tools/build_contributors.py --out "$RUNNER_TEMP/contributors.svg"
+      - name: Publish if changed
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir "$RUNNER_TEMP/publish" && cd "$RUNNER_TEMP/publish"
+          git init -q -b contributor-pictures
+          remote="https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          if git fetch -q --depth 1 "$remote" contributor-pictures \
+            && git show FETCH_HEAD:contributors.svg | cmp -s - ../contributors.svg; then
+            echo "No change"
+            exit 0
+          fi
+          cp ../contributors.svg .
+          git add contributors.svg
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            commit -qm "Update contributor pictures"
+          git push -q --force "$remote" contributor-pictures

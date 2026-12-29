@@ -326,7 +326,11 @@ You do not need to be a programmer. Researchers who spot a wrong page limit or a
 [CONTRIBUTING.md](CONTRIBUTING.md) walks you through your first pull request, and [Standards and methods](docs/reference/standards.md)
 shows the rules and checks for each kind of change. AI coding agents should read [AGENTS.md](AGENTS.md) first.
 
-<a href="https://github.com/KalarisLabs/research-agent-skills/graphs/contributors"><img src="https://contrib.rocks/image?repo=KalarisLabs/research-agent-skills" alt="Profile pictures of the people who have contributed to Research Agent Skills" /></a>
+### Contributors
+
+Thank you to everyone who has had a pull request merged. Your picture appears here after your first one.
+
+<a href="https://github.com/KalarisLabs/research-agent-skills/graphs/contributors"><img src="https://raw.githubusercontent.com/KalarisLabs/research-agent-skills/contributor-pictures/contributors.svg" width="100%" alt="Profile pictures and handles of the people who have contributed to Research Agent Skills" /></a>
 
 <br />
 
