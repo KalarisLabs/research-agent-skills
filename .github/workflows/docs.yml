@@ -30,7 +30,7 @@ jobs:
       - name: Generated skill pages are current
         run: |
           uv run tools/build_catalog.py --docs
-          git diff --exit-code -- docs/skills
+          git diff --exit-code -- docs/skills docs/docs.json
       - name: Mintlify links
         working-directory: docs
         run: npx -y mintlify broken-links
