@@ -81,6 +81,8 @@ An agent picks a skill by its `description`, so this one line has the widest eff
 
 ## Evals
 
+New to evals? Start with [Evals explained](evals.md), which has examples and a free helper command.
+
 Each skill has test prompts in `evals/<skill>/evals.json`. The [evals tracking
 issue](https://github.com/KalarisLabs/research-agent-skills/issues/2189) lists work that is open.
 

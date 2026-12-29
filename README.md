@@ -8,12 +8,13 @@
 
 <br />
 
+[![Star us on GitHub](https://img.shields.io/github/stars/KalarisLabs/research-agent-skills?style=for-the-badge&logo=github&label=Star%20us&labelColor=24292f&color=165d74)](https://github.com/KalarisLabs/research-agent-skills)
+[![Ask DeepWiki](https://img.shields.io/badge/Ask-DeepWiki-165d74?style=for-the-badge&labelColor=24292f)](https://deepwiki.com/KalarisLabs/research-agent-skills)
+
 [![Skills](https://img.shields.io/badge/skills-250-165d74)](#skill-catalog)
 [![License: MIT](https://img.shields.io/badge/license-MIT-165d74)](LICENSE)
 [![Validate](https://github.com/KalarisLabs/research-agent-skills/actions/workflows/validate.yml/badge.svg)](https://github.com/KalarisLabs/research-agent-skills/actions/workflows/validate.yml)
-[![GitHub stars](https://img.shields.io/github/stars/KalarisLabs/research-agent-skills?style=flat&logo=github&label=stars&color=165d74)](https://github.com/KalarisLabs/research-agent-skills)
 [![skills.sh installs](https://img.shields.io/endpoint?url=https%3A%2F%2Fskills.sh%2Fapi%2Fbadge%2Fkalarislabs%2Fresearch-agent-skills&label=skills.sh%20installs&color=165d74)](https://skills.sh/kalarislabs/research-agent-skills)
-[![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/KalarisLabs/research-agent-skills)
 
 [Browse skills](https://skills.kalarislabs.com) &nbsp;·&nbsp; [Install](#install) &nbsp;·&nbsp; [Demo](#demo-catching-a-fake-citation) &nbsp;·&nbsp; [Results](#measured-results) &nbsp;·&nbsp; [Docs](https://docs.kalarislabs.com/research-agent-skills) &nbsp;·&nbsp; [FAQ](#faq) &nbsp;·&nbsp; [Open source](#what-is-open-source-here) &nbsp;·&nbsp; [Contribute](#contribute)
 
@@ -319,7 +320,7 @@ You do not need to be a programmer. Researchers who spot a wrong page limit or a
 | 5 minutes | [Report an outdated fact](https://github.com/KalarisLabs/research-agent-skills/issues/new?template=outdated_fact.yml) or [suggest a skill](https://github.com/KalarisLabs/research-agent-skills/issues/new?template=skill_request.yml) |
 | An hour | Take a [good first issue](https://github.com/KalarisLabs/research-agent-skills/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22). Each one names the files, the steps and the check to run |
 | An AI agent or a local model | Let it [take on a small task with you](CONTRIBUTING.md#contribute-with-your-agent), or [test one skill with your model](benchmarks/community/README.md) |
-| Expertise in a field | [Review a skill's test prompts](https://github.com/KalarisLabs/research-agent-skills/issues/2189), or see [help wanted](https://github.com/KalarisLabs/research-agent-skills/issues?q=is%3Aissue+is%3Aopen+label%3A%22help+wanted%22) |
+| Expertise in a field | [Review a skill's test prompts](https://github.com/KalarisLabs/research-agent-skills/issues/2189) ([how evals work](docs/reference/evals.md)), or see [help wanted](https://github.com/KalarisLabs/research-agent-skills/issues?q=is%3Aissue+is%3Aopen+label%3A%22help+wanted%22) |
 | A result to share | Post it in [Show and tell](https://github.com/KalarisLabs/research-agent-skills/discussions/categories/show-and-tell) |
 
 [CONTRIBUTING.md](CONTRIBUTING.md) walks you through your first pull request, and [Standards and methods](docs/reference/standards.md)
@@ -346,6 +347,7 @@ shows the rules and checks for each kind of change. AI coding agents should read
 |---|---|
 | Which rules and checks apply to my change | **[Standards and methods](docs/reference/standards.md)**, one page for people and agents |
 | How a skill must be written | [Skill standard](docs/maintainers/skill-standard.md) · [template](docs/maintainers/skill-template) |
+| How we test skills, and how to add a test | [Evals explained](docs/reference/evals.md) |
 | How the results are measured | [Benchmark methods](benchmarks/README.md) · [run one with your model](benchmarks/community/README.md) |
 | How the repository fits together | [Architecture](docs/reference/architecture.md) · [governance](GOVERNANCE.md) · [security policy](SECURITY.md) |
 | What changed and what is next | [Changelog](CHANGELOG.md) · [roadmap](ROADMAP.md) |

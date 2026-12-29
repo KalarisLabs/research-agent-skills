@@ -220,6 +220,9 @@ with the `ANTHROPIC_API_KEY` secret in the `benchmarks` environment.
 
 ## Adding evals for a skill
 
+New to this? [Evals explained](../docs/reference/evals.md) covers each kind of entry. `uv run tools/eval_help.py status <skill>` shows
+what a skill still needs.
+
 Create `evals/<skill>/evals.json` (the format used by Anthropic's skill-creator):
 
 ```json

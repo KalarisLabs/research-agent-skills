@@ -48,6 +48,7 @@
           "reference/cli",
           "reference/architecture",
           "reference/benchmarks",
+          "reference/evals",
           "reference/security",
           "reference/assurance-case",
           "reference/contributing",
