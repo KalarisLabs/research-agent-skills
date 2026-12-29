@@ -402,11 +402,13 @@ def build_docs_config(text: str, index: dict) -> str:
 
     Only the generated `redirects` block (always last) changes, so the hand-written part keeps its formatting.
     """
-    targets = {old: f"/skills/{new}" for old, new in index.get("aliases", {}).items()}
-    targets |= dict.fromkeys(index.get("removed", {}), "/skills")
+    targets = dict.fromkeys(index.get("removed", {}), "/skills")
+    targets |= {old: f"/skills/{new}" for old, new in index.get("aliases", {}).items()}
     rows = ",\n".join(f"    {json.dumps({'source': f'/skills/{old}', 'destination': target})}"
                       for old, target in sorted(targets.items()))
     base = DOCS_REDIRECTS_RE.sub("", text).rstrip()
+    if "redirects" in json.loads(base):
+        raise ValueError("docs/docs.json: keep the generated `redirects` as the last setting, formatted as generated")
     if not rows:
         return base + "\n"
     return base.removesuffix("}").rstrip() + f',\n  "redirects": [\n{rows}\n  ]\n}}\n'

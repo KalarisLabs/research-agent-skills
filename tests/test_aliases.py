@@ -165,6 +165,8 @@ def test_docs_config_redirects_former_pages_and_keeps_the_rest():
     assert '"pages": ["a", "b"]' in out  # hand-written formatting is untouched
     assert build_catalog.build_docs_config(out, index) == out
     assert build_catalog.build_docs_config(out, {}) == text
+    with pytest.raises(ValueError, match="last setting"):
+        build_catalog.build_docs_config('{\n  "redirects": [],\n  "name": "x"\n}\n', index)
 
 
 def test_leftover_docs_finds_pages_without_a_skill(tmp_path):
