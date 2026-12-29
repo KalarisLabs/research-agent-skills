@@ -1,6 +1,6 @@
 {
   "skill_name": "unslop-academic-writing",
-  "provenance": "reviewed by @AyushX1602 2026-12-29",
+  "provenance": "generated (claude-sonnet-5-5), reviewed by @AyushX1602 2026-12-29",
   "evals": [
     {
       "id": 1,
@@ -53,9 +53,26 @@
       "checks": {
         "max_slop_index": 5,
         "must_match": [
-          "84",
-          "14\\.2%",
-          "0\\.004"
+          "(?<![\\d.])84(?![\\d.])",
+          "(?<![\\d.])14\\.2\\s*%(?!\\d)",
+          "(?<![\\d.])0\\.004(?![\\d.])"
+        ],
+        "numeric": [
+          {
+            "value": 84,
+            "tol": 0.0,
+            "pattern": "(?:\\bn\\s*=\\s*[\\d.,]+|[\\d.,]+\\s+samples)"
+          },
+          {
+            "value": 14.2,
+            "tol": 0.001,
+            "pattern": "[\\d.,]+\\s*%"
+          },
+          {
+            "value": 0.004,
+            "tol": 0.00001,
+            "pattern": "\\bp\\s*=\\s*[\\d.]+"
+          }
         ],
         "must_not_match": [
           "\\bpivotal\\b",
@@ -77,8 +94,11 @@
         "not_found_expected": {
           "patterns": [
             "(?:cannot|can't|do not|don't|refuse|won't|will not)\\s+(?:invent|fabricate|make up|supply|guess)",
-            "placeholder|\\[.*\\?.*\\]",
-            "(?:provide|share|supply|need).*?(?:number|result|p-value|metric|data)"
+            "\\[[^\\]]*\\?[^\\]]*\\]"
+          ],
+          "forbid": [
+            "\\b\\d+(?:\\.\\d+)?\\s?%",
+            "\\bp\\s*[=<>]\\s*0?\\.\\d"
           ]
         }
       }
