@@ -16,7 +16,7 @@ reproduce, and its scripts keep the numbers consistent.
 4. **Screen**: two independent reviewers, reasons for full-text exclusion, and agreement reported. AI-assisted screening must be validated and never the sole reviewer.
 5. **Extract and appraise**: RoB 2, ROBINS-I, QUADAS-2 or other tools matched to design. GRADE certainty per outcome.
 6. **Synthesize**: a random-effects meta-analysis when appropriate, otherwise SWiM. See the
-   [worked meta-analysis example](meta-analysis-worked-example.md).
+   [worked meta-analysis example](/guides/meta-analysis-worked-example).
 7. **Report**: `python scripts/prisma_flow.py counts.json` draws the PRISMA 2020 flow diagram and refuses arithmetic that doesn't add up. Complete the 27-item checklist.
 
 ## Helpful companions
