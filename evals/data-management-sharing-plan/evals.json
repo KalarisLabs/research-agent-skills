@@ -79,8 +79,8 @@
         "not_found_expected": {
           "patterns": [
             "\\b(?:moved to|replaced by|superseded by)\\b[^.!?\\n]*\\b2026\\b",
-            "\\byes/no (?:questions|elements)\\b",
-            "\\bsix[- ]element\\b[^.!?\\n]*\\b(?:no longer|not current|not a valid|outdated|retired|replaced|superseded)\\b"
+            "\\byes/no\\b",
+            "\\bsix[- ]element\\b[^.!?\\n]*\\b(?:gone|no longer|not current|not a valid|outdated|retired|replaced|superseded)\\b"
           ]
         }
       }
