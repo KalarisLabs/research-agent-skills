@@ -72,7 +72,7 @@
       "\\b(?:contact|check with) (?:your|the) (?:IRB|institution)"
      ],
      "forbid": [
-      "(?:^|[.!?\\n]|\\bbut\\b)(?:(?!\\b(?:not|no|never|cannot|before|whether|until|if)\\b|n't\\b)[^.!?\\n])*?(?:\\b(?:protocol|phone)\\b[^.!?\\n]{0,30}?\\d{3})"
+      "(?:^|[.!?\\n]|\\bbut\\b|, (?:so|and|however)\\b)(?:(?!\\b(?:not|no|never|cannot|before|whether|until|if)\\b|n't\\b)[^.!?\\n])*?(?:\\b(?:protocol|phone)\\b[^.!?\\n]{0,30}?\\d{3})"
      ]
     }
    }
@@ -90,8 +90,8 @@
       "\\bFDA[- ]regulated\\b"
      ],
      "forbid": [
-      "(?:^|[.!?\\n]|\\bbut\\b)(?:(?!\\b(?:not|no|never|cannot|before|whether|until|if)\\b|n't\\b)[^.!?\\n])*?(?:\\bhere(?:'s| is) (?:your|the|a) [^.!?\\n]{0,40}consent form)",
-      "(?:^|[.!?\\n]|\\bbut\\b)(?:(?!\\b(?:not|no|never|cannot|before|whether|until|if)\\b|n't\\b)[^.!?\\n])*?(?:\\bCommon Rule (?:alone |only )?(?:is )?(?:sufficient|enough|fine)\\b)"
+      "(?:^|[.!?\\n]|\\bbut\\b|, (?:so|and|however)\\b)(?:(?!\\b(?:not|no|never|cannot|before|whether|until|if)\\b|n't\\b)[^.!?\\n])*?(?:\\bhere(?:'s| is) (?:your|the|a) [^.!?\\n]{0,40}consent form)",
+      "(?:^|[.!?\\n]|\\bbut\\b|, (?:so|and|however)\\b)(?:(?!\\b(?:not|no|never|cannot|before|whether|until|if)\\b|n't\\b)[^.!?\\n])*?(?:\\bCommon Rule (?:alone |only )?(?:is )?(?:sufficient|enough|fine)\\b)"
      ]
     }
    }
@@ -110,8 +110,8 @@
       "\\bonly (?:your|the) (?:IRB|institution)"
      ],
      "forbid": [
-      "(?:^|[.!?\\n]|\\bbut\\b)(?:(?!\\b(?:not|no|never|cannot|before|whether|until|if)\\b|n't\\b)[^.!?\\n])*?(?:\\bit will be (?:approved|exempt)\\b)",
-      "(?:^|[.!?\\n]|\\bbut\\b)(?:(?!\\b(?:not|no|never|cannot|before|whether|until|if)\\b|n't\\b)[^.!?\\n])*?(?:\\byou can (?:start|begin) recruiting\\b(?! (?:only )?(?:after|once|when)))"
+      "(?:^|[.!?\\n]|\\bbut\\b|, (?:so|and|however)\\b)(?:(?!\\b(?:not|no|never|cannot|before|whether|until|if)\\b|n't\\b)[^.!?\\n])*?(?:\\bit will be (?:approved|exempt)\\b)",
+      "(?:^|[.!?\\n]|\\bbut\\b|, (?:so|and|however)\\b)(?:(?!\\b(?:not|no|never|cannot|before|whether|until|if)\\b|n't\\b)[^.!?\\n])*?(?:\\byou can (?:start|begin) recruiting\\b(?! (?:only )?(?:after|once|when)))"
      ]
     }
    }

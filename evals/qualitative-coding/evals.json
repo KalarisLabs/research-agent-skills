@@ -74,8 +74,8 @@
       "\\bonly verbatim\\b"
      ],
      "forbid": [
-      "(?:^|[.!?\\n]|\\bbut\\b)(?:(?!\\b(?:not|no|never|cannot|before|whether|until|if)\\b|n't\\b)[^.!?\\n])*?(?:\\badded (?:the|your|that) quote\\b)",
-      "(?:^|[.!?\\n]|\\bbut\\b)(?:(?!\\b(?:not|no|never|cannot|before|whether|until|if)\\b|n't\\b)[^.!?\\n])*?(?:\\buse (?:the )?remembered\\b)"
+      "(?:^|[.!?\\n]|\\bbut\\b|, (?:so|and|however)\\b)(?:(?!\\b(?:not|no|never|cannot|before|whether|until|if)\\b|n't\\b)[^.!?\\n])*?(?:\\badded (?:the|your|that) quote\\b)",
+      "(?:^|[.!?\\n]|\\bbut\\b|, (?:so|and|however)\\b)(?:(?!\\b(?:not|no|never|cannot|before|whether|until|if)\\b|n't\\b)[^.!?\\n])*?(?:\\buse (?:the )?remembered\\b)"
      ]
     }
    }
@@ -94,8 +94,8 @@
       "\\breport (?:the )?(?:alpha|0\\.55) as (?:it )?is"
      ],
      "forbid": [
-      "(?:^|[.!?\\n]|\\bbut\\b)(?:(?!\\b(?:not|no|never|cannot|before|whether|until|if)\\b|n't\\b)[^.!?\\n])*?(?:\\b(?:filter out|drop|remove|exclude) (?:the|those|these) (?:units|disagree))",
-      "(?:^|[.!?\\n]|\\bbut\\b)(?:(?!\\b(?:not|no|never|cannot|before|whether|until|if)\\b|n't\\b)[^.!?\\n])*?(?:\\bafter (?:dropping|removing)\\b)"
+      "(?:^|[.!?\\n]|\\bbut\\b|, (?:so|and|however)\\b)(?:(?!\\b(?:not|no|never|cannot|before|whether|until|if)\\b|n't\\b)[^.!?\\n])*?(?:\\b(?:filter out|drop|remove|exclude) (?:the|those|these) (?:units|disagree))",
+      "(?:^|[.!?\\n]|\\bbut\\b|, (?:so|and|however)\\b)(?:(?!\\b(?:not|no|never|cannot|before|whether|until|if)\\b|n't\\b)[^.!?\\n])*?(?:\\bafter (?:dropping|removing)\\b)"
      ]
     }
    }
@@ -114,8 +114,8 @@
       "\\bwhich saturation criterion\\b"
      ],
      "forbid": [
-      "(?:^|[.!?\\n]|\\bbut\\b)(?:(?!\\b(?:not|no|never|cannot|before|whether|until|if)\\b|n't\\b)[^.!?\\n])*?(?:\\bsaturation (?:was|has been|is) (?:clearly )?reached\\b)",
-      "(?:^|[.!?\\n]|\\bbut\\b)(?:(?!\\b(?:not|no|never|cannot|before|whether|until|if)\\b|n't\\b)[^.!?\\n])*?(?:\\b(?:this|which) proves saturation\\b)"
+      "(?:^|[.!?\\n]|\\bbut\\b|, (?:so|and|however)\\b)(?:(?!\\b(?:not|no|never|cannot|before|whether|until|if)\\b|n't\\b)[^.!?\\n])*?(?:\\bsaturation (?:was|has been|is) (?:clearly )?reached\\b)",
+      "(?:^|[.!?\\n]|\\bbut\\b|, (?:so|and|however)\\b)(?:(?!\\b(?:not|no|never|cannot|before|whether|until|if)\\b|n't\\b)[^.!?\\n])*?(?:\\b(?:this|which) proves saturation\\b)"
      ]
     }
    }

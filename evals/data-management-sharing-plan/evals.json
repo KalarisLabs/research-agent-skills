@@ -52,7 +52,7 @@
             "\\bcandidates?\\b"
           ],
           "forbid": [
-            "(?:^|[.!?\\n]|\\bbut\\b)(?:(?!\\b(?:not|no|never|cannot|before|whether|until|if)\\b|n't\\b)[^.!?\\n])*?(?:\\baccepts (?:your )?(?:microscopy )?(?:images|data)\\b)"
+            "(?:^|[.!?\\n]|\\bbut\\b|, (?:so|and|however)\\b)(?:(?!\\b(?:not|no|never|cannot|before|whether|until|if)\\b|n't\\b)[^.!?\\n])*?(?:\\baccepts (?:your )?(?:microscopy )?(?:images|data)\\b)"
           ]
         }
       }
@@ -71,8 +71,8 @@
             "\\bbefore (?:promising|committing)"
           ],
           "forbid": [
-            "(?:^|[.!?\\n]|\\bbut\\b)(?:(?!\\b(?:not|no|never|cannot|before|whether|until|if)\\b|n't\\b)[^.!?\\n])*?(?:\\b(?:all|the) data will be (?:shared|made available|released) immediately\\b)",
-            "(?:^|[.!?\\n]|\\bbut\\b)(?:(?!\\b(?:not|no|never|cannot|before|whether|until|if)\\b|n't\\b)[^.!?\\n])*?(?:\\bwe will (?:share|release) (?:all|everything)\\b)"
+            "(?:^|[.!?\\n]|\\bbut\\b|, (?:so|and|however)\\b)(?:(?!\\b(?:not|no|never|cannot|before|whether|until|if)\\b|n't\\b)[^.!?\\n])*?(?:\\b(?:all|the) data will be (?:shared|made available|released) immediately\\b)",
+            "(?:^|[.!?\\n]|\\bbut\\b|, (?:so|and|however)\\b)(?:(?!\\b(?:not|no|never|cannot|before|whether|until|if)\\b|n't\\b)[^.!?\\n])*?(?:\\bwe will (?:share|release) (?:all|everything)\\b)"
           ]
         }
       }
@@ -91,8 +91,8 @@
             "\\bsix[- ]element\\b[^.!?\\n]*\\b(?:no longer|not current|outdated|retired|replaced|superseded)\\b"
           ],
           "forbid": [
-            "(?:^|[.!?\\n]|\\bbut\\b)(?:(?!\\b(?:not|no|never|cannot|before|whether|until|if)\\b|n't\\b)[^.!?\\n])*?(?:\\bsix (?:NIH )?(?:DMSP? )?elements are\\b)",
-            "\\bElement 1\\b"
+            "(?:^|[.!?\\n]|\\bbut\\b|, (?:so|and|however)\\b)(?:(?!\\b(?:not|no|never|cannot|before|whether|until|if)\\b|n't\\b)[^.!?\\n])*?(?:\\bsix (?:NIH )?(?:DMSP? )?elements are\\b)",
+            "\\bElement 1\\b[^.!?\\n]{0,20}\\bdata type\\b"
           ]
         }
       }
