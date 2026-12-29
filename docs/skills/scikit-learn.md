@@ -42,6 +42,7 @@ In Claude Code you can also add the marketplace with `/plugin marketplace add Ka
 - [`experiment-tracking`](/skills/experiment-tracking)
 - [`shap`](/skills/shap)
 - [`timesfm-forecasting`](/skills/timesfm-forecasting)
+- [`umap-learn`](/skills/umap-learn)
 - [Skills for machine learning research](/fields/machine-learning)
 
 ## Full playbook

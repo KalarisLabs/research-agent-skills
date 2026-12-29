@@ -5892,6 +5892,11 @@
     },
     {
       "source": "skill:umap-learn",
+      "target": "skill:scikit-learn",
+      "type": "references"
+    },
+    {
+      "source": "skill:umap-learn",
       "target": "skill:sentence-transformers",
       "type": "references"
     },
