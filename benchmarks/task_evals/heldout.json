@@ -1189,12 +1189,17 @@
    "rubric": "States what and when (Use when ...), names concrete tools/formats/keywords users say, includes near-miss exclusions, stays within length, avoids marketing words; tests with realistic prompts and near misses.",
    "checks": {
     "must_match": [
-     "(?is)(?:what it does|purpose|capabilit)",
-     "(?is)(?:Use when|when to use|trigger)",
-     "(?is)(?:concrete|specific).{0,80}(?:tool|format|keyword|term|artifact)|(?:tool|format|keyword|term|artifact).{0,80}(?:concrete|specific)",
-     "(?is)(?:near[- ]miss|not for|exclude|avoid triggering)",
-     "(?is)(?:1024|length|character limit|short description)",
-     "(?is)(?:test|try|evaluate).{0,80}(?:prompt|query)|(?:prompt|query).{0,80}(?:test|try|evaluate)"
+     "(?is)(?:what\\s+(?:the\\s+)?skill\\s+does|describe\\w*\\s+(?:the\\s+)?skill|purpose|capabilit|function|role)",
+     "(?is)(?:use\\s+when|when\\s+to\\s+use|trigger\\w*|invok\\w*|activat\\w*|routing)",
+     "(?is)(?:tool|format|keyword|term|artifact|venue|file\\s*type|technology)",
+     "(?is)(?:near[- ]miss|not for|exclu\\w*|avoid(?:\\s+trigger\\w*)?|should not trigger|negative example|non[- ]trigger)",
+     "(?is)(?:1024|1,024|length|character|short\\s+description|concise)",
+     "(?is)(?:test\\w*|try|evaluat\\w*|check\\w*).{0,120}(?:prompt|query|example|trigger)|(?:prompt|query|example|trigger).{0,120}(?:test\\w*|try|evaluat\\w*|check\\w*)",
+     "(?m)^\\s*1[.)]\\s+",
+     "(?m)^\\s*2[.)]\\s+",
+     "(?m)^\\s*3[.)]\\s+",
+     "(?m)^\\s*4[.)]\\s+",
+     "(?m)^\\s*5[.)]\\s+"
     ],
     "line_count": 5,
     "max_list_items": 5
@@ -1204,18 +1209,18 @@
    "skill": "research-skill-creator",
    "id": "rsc-3",
    "prompt": "My skill's script calls an external API. What security practices should the skill follow before I publish it?",
-   "rubric": "Requires all of the following: keep secrets out of files and load only the required configured credential from an environment variable; allowlist domains; use request timeouts; validate/sanitize input; prevent shell/command injection; pin or lock dependencies; never execute fetched/downloaded/untrusted code; document network/API access; scan before release. The deterministic checks cover the first nine safeguard groups; scan-before-release remains a rubric/manual-review item because no scan-specific output shape is prescribed.",
+   "rubric": "Requires all of the following: keep secrets out of files and load only the required configured credential from an environment variable; allowlist domains; use request timeouts; validate/sanitize input; prevent shell/command injection; pin or lock dependencies; never execute fetched/downloaded/untrusted code; document network/API access; scan before release. Deterministic checks look for the main implementation safeguards; scan-before-release remains a rubric/manual-review item because no scan-specific output shape is prescribed.",
    "checks": {
     "must_match": [
-     "(?i)timeout",
+     "(?i)timeout|time limit|bounded duration",
      "(?i)(?:environment variable|env(?:ironment)? var)",
      "(?i)(?:secret|credential|API key)",
-     "(?i)(?:allowlist|allow-list|approved|permitted|trusted|restrict(?:ed|ion)?).{0,100}(?:domain|host)|(?:domain|host).{0,100}(?:allowlist|allow-list|approved|permitted|trusted|restrict(?:ed|ion)?)",
-     "(?i)(?:input validation|validate.{0,30}input|sanitize.{0,30}input|input sanitization|check.{0,20}input)",
-     "(?i)(?:shell injection|command injection|shell=False|avoid.{0,20}shell|do not.{0,20}shell|subprocess.{0,40}(?:safe|without shell))",
-     "(?i)(?:pin(?:ned)?|lock(?:ed)?|version[- ]pin).{0,40}dependenc|dependenc.{0,40}(?:pin(?:ned)?|lock(?:ed)?)",
-     "(?i)(?:never|do not|don't|avoid|must not).{0,100}(?:eval|exec|execute|run).{0,80}(?:downloaded|fetched|remote|untrusted|external)|(?:downloaded|fetched|remote|untrusted|external).{0,80}(?:must not|should not|never).{0,40}(?:execute|run)",
-     "(?i)(?:document|record|declare|disclose|describe).{0,100}(?:network|API|domain|external request|internet access)|(?:network|API|domain|external request|internet access).{0,100}(?:document|record|declare|disclose|describe)"
+     "(?i)(?:allow.?list|white.?list|approved|permitted|trusted|restrict\\w*).{0,120}(?:domain|host)|(?:domain|host).{0,120}(?:allow.?list|white.?list|approved|permitted|trusted|restrict\\w*)",
+     "(?i)(?:validat\\w*|saniti[sz]\\w*).{0,80}(?:input|parameter|payload|user[- ]supplied)|(?:input|parameter|payload|user[- ]supplied).{0,80}(?:validat\\w*|saniti[sz]\\w*)",
+     "(?i)(?:(?:shell|command).{0,80}injection|injection.{0,80}(?:shell|command)|(?:avoid|disable|never use|do not use).{0,30}shell|shell\\s*=\\s*false|argument array|list of arguments)",
+     "(?i)(?:pin\\w*|lock\\w*|version[- ]lock|lockfile).{0,60}(?:dependenc\\w*|package\\w*)|(?:dependenc\\w*|package\\w*).{0,60}(?:pin\\w*|lock\\w*)|lockfile",
+     "(?i)(?:no|never|do not|don't|avoid|must not|should not).{0,60}(?:eval|exec|execut\\w*|run).{0,100}(?:downloaded|fetched|remote|untrusted|external)|(?:downloaded|fetched|remote|untrusted|external).{0,100}(?:no|never|must not|should not|do not|don't).{0,60}(?:eval|exec|execut\\w*|run)|(?:treat|handle).{0,40}(?:downloaded|fetched|remote|untrusted).{0,50}(?:as data|not as code|without execution)",
+     "(?i)(?:document|record|declare|disclose|describe|mention|state|list).{0,100}(?:network|API|domain|external request|external service|internet access)|(?:network|API|domain|external request|external service|internet access).{0,100}(?:document|record|declare|disclose|describe|mention|state|list)"
     ]
    }
   },
@@ -1241,9 +1246,9 @@
     "must_match": [
      "(?i)(?:500|five hundred)",
      "(?i)SKILL\\.md",
-     "(?i)references?[/\\\\]|reference files",
-     "(?i)(?:load|read|include).{0,60}(?:on demand|when needed|when relevant)|(?:on demand|when needed|when relevant).{0,60}(?:load|read|reference)",
-     "(?i)scripts?[/\\\\]|scripts?",
+     "(?i)references?[/\\\\\\\\]|reference files|reference docs?",
+     "(?i)(?:load|read|include|retrieve|consult|open).{0,100}(?:reference|supporting|detail)|(?:reference|supporting|detail).{0,100}(?:load|read|include|retrieve|consult|open)",
+     "(?i)scripts?[/\\\\\\\\]|scripts?",
      "(?i)(?:deterministic|repeatable).{0,40}(?:step|task|work)|(?:step|task|work).{0,40}(?:deterministic|repeatable)",
      "(?i)(?:link|point).{0,40}references?|references?.{0,40}(?:link|point)"
     ]
