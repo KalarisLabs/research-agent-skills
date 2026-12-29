@@ -1,0 +1,48 @@
+---
+// /open/<agent>: an https address for "open this agent with the install prompt". GitHub removes app
+// links such as codex:// from a README, so the README links here and this page opens the app.
+import Base from "@/layouts/Base.astro";
+import CopyButton from "@/components/CopyButton";
+import { AGENTS, OPEN_PROMPT } from "@/lib/site";
+
+export const getStaticPaths = () => AGENTS.map((agent) => ({ params: { agent: agent.id } }));
+
+const agent = AGENTS.find((a) => a.id === Astro.params.agent)!;
+const href = agent.link?.(OPEN_PROMPT);
+const text = agent.command?.(OPEN_PROMPT) ?? OPEN_PROMPT;
+---
+<Base title={`Open ${agent.name} with Research Agent Skills`} description={`Start ${agent.name} with a prompt that installs open-source research skills.`} path={`/open/${agent.id}`} noindex>
+  <section class="mx-auto max-w-[720px] px-4 pt-20 sm:px-8 sm:pt-28">
+    <h1 class="font-mono text-[clamp(1.75rem,4vw,2.5rem)] leading-[1.1] font-semibold tracking-[-0.04em]">
+      {href ? `Opening ${agent.name}` : `Start ${agent.name}`}
+    </h1>
+    <p class="mt-5 text-[16px] leading-relaxed text-muted-foreground">
+      {href
+        ? "Your browser may ask for permission first. The prompt below is typed in for you, and nothing is sent until you send it."
+        : agent.command
+          ? `Paste this command in a terminal, in your project folder. It starts ${agent.name} with the install prompt.`
+          : `Start ${agent.start} in your project folder and paste this prompt.`}
+    </p>
+    <div class="mt-8 flex flex-wrap items-center gap-4">
+      {href && <a href={href} data-open class="flex h-10 items-center rounded-full bg-primary px-5 font-mono text-[13px] text-primary-foreground">Open {agent.name}</a>}
+      <a href={agent.get} rel="noopener" class="font-mono text-[13px] underline underline-offset-4">Get {agent.name}</a>
+      <a href="/#install" class="font-mono text-[13px] underline underline-offset-4">Other ways to install</a>
+    </div>
+    <div class="mt-8 rounded-2xl bg-muted p-5">
+      <div class="mb-3 flex items-center justify-between">
+        <span class="font-mono text-[11px] text-muted-foreground">{agent.command ? "Terminal command" : "Install prompt"}</span>
+        <CopyButton client:load text={text} label={agent.command ? "Copy command" : "Copy prompt"} />
+      </div>
+      <pre class="font-mono text-[12.5px] leading-6 break-words whitespace-pre-wrap">{text}</pre>
+    </div>
+  </section>
+  <script>
+    // Open the app once per visit. Going back to this page must not open it again.
+    const link = document.querySelector<HTMLAnchorElement>("a[data-open]");
+    const key = `opened:${location.pathname}`;
+    if (link && !matchMedia("(pointer: coarse)").matches && !sessionStorage.getItem(key)) {
+      sessionStorage.setItem(key, "1");
+      location.href = link.href;
+    }
+  </script>
+</Base>

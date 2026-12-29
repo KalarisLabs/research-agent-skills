@@ -30,22 +30,29 @@ npx skills add KalarisLabs/research-agent-skills
 
 <table>
 <tr>
-<td align="center" width="150"><br /><img src="PUBLIC/harnesses/claude.svg" width="36" height="36" alt="Claude Code logo" /><br /><br /><b>Claude Code</b><br /><br /></td>
-<td align="center" width="150"><br /><picture><source media="(prefers-color-scheme: dark)" srcset="PUBLIC/harnesses/codex-dark.svg" /><img src="PUBLIC/harnesses/codex-light.svg" width="36" height="36" alt="Codex logo" /></picture><br /><br /><b>Codex</b><br /><br /></td>
-<td align="center" width="150"><br /><picture><source media="(prefers-color-scheme: dark)" srcset="PUBLIC/harnesses/cursor-dark.svg" /><img src="PUBLIC/harnesses/cursor-light.svg" width="36" height="36" alt="Cursor logo" /></picture><br /><br /><b>Cursor</b><br /><br /></td>
-<td align="center" width="150"><br /><picture><source media="(prefers-color-scheme: dark)" srcset="PUBLIC/harnesses/antigravity-dark.svg" /><img src="PUBLIC/harnesses/antigravity-light.svg" width="36" height="36" alt="Antigravity logo" /></picture><br /><br /><b>Antigravity</b><br /><br /></td>
-<td align="center" width="150"><br /><picture><source media="(prefers-color-scheme: dark)" srcset="PUBLIC/harnesses/copilot-dark.svg" /><img src="PUBLIC/harnesses/copilot-light.svg" width="36" height="36" alt="GitHub Copilot logo" /></picture><br /><br /><b>GitHub Copilot</b><br /><br /></td>
+<td align="center" width="150"><br /><a href="https://skills.kalarislabs.com/open/claude-code"><img src="PUBLIC/harnesses/claude.svg" width="36" height="36" alt="Claude Code logo" /><br /><br /><b>Claude Code</b></a><br /><br /></td>
+<td align="center" width="150"><br /><a href="https://skills.kalarislabs.com/open/claude-desktop"><img src="PUBLIC/harnesses/claude.svg" width="36" height="36" alt="Claude Desktop logo" /><br /><br /><b>Claude Desktop</b></a><br /><br /></td>
+<td align="center" width="150"><br /><a href="https://skills.kalarislabs.com/open/codex"><picture><source media="(prefers-color-scheme: dark)" srcset="PUBLIC/harnesses/codex-dark.svg" /><img src="PUBLIC/harnesses/codex-light.svg" width="36" height="36" alt="Codex logo" /></picture><br /><br /><b>Codex</b></a><br /><br /></td>
+<td align="center" width="150"><br /><a href="https://skills.kalarislabs.com/open/github-copilot"><picture><source media="(prefers-color-scheme: dark)" srcset="PUBLIC/harnesses/copilot-dark.svg" /><img src="PUBLIC/harnesses/copilot-light.svg" width="36" height="36" alt="GitHub Copilot logo" /></picture><br /><br /><b>GitHub Copilot</b></a><br /><br /></td>
+<td align="center" width="150"><br /><a href="https://skills.kalarislabs.com/open/grok-build"><picture><source media="(prefers-color-scheme: dark)" srcset="PUBLIC/harnesses/grok-dark.svg" /><img src="PUBLIC/harnesses/grok-light.svg" width="36" height="36" alt="Grok Build (Cursor) logo" /></picture><br /><br /><b>Grok Build (Cursor)</b></a><br /><br /></td>
 </tr>
 <tr>
-<td align="center" width="150"><br /><img src="PUBLIC/harnesses/kiro.svg" width="36" height="36" alt="Kiro logo" /><br /><br /><b>Kiro</b><br /><br /></td>
-<td align="center" width="150"><br /><picture><source media="(prefers-color-scheme: dark)" srcset="PUBLIC/harnesses/opencode-dark.svg" /><img src="PUBLIC/harnesses/opencode-light.svg" width="36" height="36" alt="OpenCode logo" /></picture><br /><br /><b>OpenCode</b><br /><br /></td>
-<td align="center" width="150"><br /><picture><source media="(prefers-color-scheme: dark)" srcset="PUBLIC/harnesses/windsurf-dark.svg" /><img src="PUBLIC/harnesses/windsurf-light.svg" width="36" height="36" alt="Windsurf logo" /></picture><br /><br /><b>Windsurf</b><br /><br /></td>
-<td align="center" width="150"><br /><picture><source media="(prefers-color-scheme: dark)" srcset="PUBLIC/harnesses/factory-dark.svg" /><img src="PUBLIC/harnesses/factory-light.svg" width="36" height="36" alt="Factory Droid logo" /></picture><br /><br /><b>Factory Droid</b><br /><br /></td>
+<td align="center" width="150"><br /><a href="https://skills.kalarislabs.com/open/vscode"><picture><source media="(prefers-color-scheme: dark)" srcset="PUBLIC/harnesses/vscode-dark.svg" /><img src="PUBLIC/harnesses/vscode-light.svg" width="36" height="36" alt="VS Code logo" /></picture><br /><br /><b>VS Code</b></a><br /><br /></td>
+<td align="center" width="150"><br /><a href="https://skills.kalarislabs.com/open/zed"><picture><source media="(prefers-color-scheme: dark)" srcset="PUBLIC/harnesses/zed-dark.svg" /><img src="PUBLIC/harnesses/zed-light.svg" width="36" height="36" alt="Zed logo" /></picture><br /><br /><b>Zed</b></a><br /><br /></td>
+<td align="center" width="150"><br /><a href="https://skills.kalarislabs.com/open/antigravity"><picture><source media="(prefers-color-scheme: dark)" srcset="PUBLIC/harnesses/antigravity-dark.svg" /><img src="PUBLIC/harnesses/antigravity-light.svg" width="36" height="36" alt="Antigravity logo" /></picture><br /><br /><b>Antigravity</b></a><br /><br /></td>
+<td align="center" width="150"><br /><a href="https://skills.kalarislabs.com/open/gemini-cli"><picture><source media="(prefers-color-scheme: dark)" srcset="PUBLIC/harnesses/gemini-dark.svg" /><img src="PUBLIC/harnesses/gemini-light.svg" width="36" height="36" alt="Gemini CLI logo" /></picture><br /><br /><b>Gemini CLI</b></a><br /><br /></td>
+<td align="center" width="150"><br /><a href="https://skills.kalarislabs.com/open/devin"><picture><source media="(prefers-color-scheme: dark)" srcset="PUBLIC/harnesses/devin-dark.svg" /><img src="PUBLIC/harnesses/devin-light.svg" width="36" height="36" alt="Devin logo" /></picture><br /><br /><b>Devin</b></a><br /><br /></td>
+</tr>
+<tr>
+<td align="center" width="150"><br /><a href="https://skills.kalarislabs.com/open/cline"><picture><source media="(prefers-color-scheme: dark)" srcset="PUBLIC/harnesses/cline-dark.svg" /><img src="PUBLIC/harnesses/cline-light.svg" width="36" height="36" alt="Cline logo" /></picture><br /><br /><b>Cline</b></a><br /><br /></td>
+<td align="center" width="150"><br /><a href="https://skills.kalarislabs.com/open/factory-droid"><picture><source media="(prefers-color-scheme: dark)" srcset="PUBLIC/harnesses/factory-dark.svg" /><img src="PUBLIC/harnesses/factory-light.svg" width="36" height="36" alt="Factory Droid logo" /></picture><br /><br /><b>Factory Droid</b></a><br /><br /></td>
+<td align="center" width="150"><br /><a href="https://skills.kalarislabs.com/open/opencode"><picture><source media="(prefers-color-scheme: dark)" srcset="PUBLIC/harnesses/opencode-dark.svg" /><img src="PUBLIC/harnesses/opencode-light.svg" width="36" height="36" alt="OpenCode logo" /></picture><br /><br /><b>OpenCode</b></a><br /><br /></td>
+<td align="center" width="150"><br /><a href="https://skills.kalarislabs.com/open/kiro"><img src="PUBLIC/harnesses/kiro.svg" width="36" height="36" alt="Kiro logo" /><br /><br /><b>Kiro</b></a><br /><br /></td>
 <td align="center" width="150"><br /><a href="#install"><b>Any other<br />harness</b></a><br /><br /></td>
 </tr>
 </table>
 
-<sub>Works with any agent that reads the open <a href="https://agentskills.io">Agent Skills</a> format.</sub>
+<sub>Pick your agent to start it with the install prompt. Nothing is sent until you send it.<br />Works with any agent that reads the open <a href="https://agentskills.io">Agent Skills</a> format.</sub>
 
 </div>
 
