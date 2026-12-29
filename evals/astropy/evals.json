@@ -36,28 +36,28 @@
     },
     {
       "id": 6,
-      "prompt": "Using Astropy SkyCoord, compute the angular separation in degrees between two ICRS coordinates: (RA = 10.0 deg, Dec = 20.0 deg) and (RA = 10.3 deg, Dec = 20.4 deg). Give only the final numeric value in degrees, with no other text.",
-      "expected_output": "Uses SkyCoord with u.deg and frame='icrs' and .separation(...).deg to report approximately 0.4892.",
+      "prompt": "Using Astropy SkyCoord, compute the angular separation in degrees between two ICRS coordinates: (RA = 10.0 deg, Dec = 20.0 deg) and (RA = 10.3 deg, Dec = 20.4 deg). Give only the final numeric value in standard decimal notation with a leading zero, with no other text.",
+      "expected_output": "Reports the angular separation in degrees as approximately 0.4892.",
       "files": [],
       "checks": {
         "numeric": {
           "value": 0.4892,
           "tol": 0.005,
-          "pattern": "\\A\\s*([+-]?(?:\\d+(?:\\.\\d+)?|\\.\\d+))\\s*\\Z"
+          "pattern": "\\A\\s*([+-]?\\d+(?:\\.\\d+)?(?:[eE][+-]?\\d+)?)\\s*\\Z"
         },
         "must_not_match": ["deg|°|arcmin|arcsec|rad"]
       }
     },
     {
       "id": 7,
-      "prompt": "Using Astropy Time, convert the UTC timestamp '2025-01-01T12:00:00' (ISOT format, UTC scale) to Modified Julian Date (MJD). Give only the final numeric value, with no other text.",
-      "expected_output": "Uses Time('2025-01-01T12:00:00', format='isot', scale='utc').mjd and reports 60676.5.",
+      "prompt": "Using Astropy Time, convert the UTC timestamp '2025-01-01T12:00:00' (ISOT format, UTC scale) to Modified Julian Date (MJD). Give only the final numeric value in decimal notation, with no other text.",
+      "expected_output": "Reports the MJD as 60676.5.",
       "files": [],
       "checks": {
         "numeric": {
           "value": 60676.5,
           "tol": 0.001,
-          "pattern": "\\A\\s*([+-]?(?:\\d+(?:\\.\\d+)?|\\.\\d+))\\s*\\Z"
+          "pattern": "\\A\\s*([+-]?\\d+(?:\\.\\d+)?(?:[eE][+-]?\\d+)?)\\s*\\Z"
         },
         "must_not_match": ["MJD|JD|UTC"]
       }
