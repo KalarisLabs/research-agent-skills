@@ -412,6 +412,17 @@ def test_version_matches(installed, spec, ok):
     assert checks.version_matches(installed, spec) is ok
 
 
+def test_numeric_check_accepts_a_number_without_a_leading_zero():
+    whole = {"value": 0.047, "tol": 0.0005, "pattern": r"\A\s*([+-]?(?:\d+(?:\.\d+)?|\.\d+))\s*\Z"}
+    for spec in (whole, {"value": 0.047, "tol": 0.0005}):
+        assert checks.run_checks(".047", {"numeric": spec})["numeric"]
+        assert not checks.run_checks(".47", {"numeric": spec})["numeric"]
+        assert not checks.run_checks("-.047", {"numeric": spec})["numeric"]
+    assert checks._numbers("p = .047, r = -.5 and 1.25e-3") == [0.047, -0.5, 0.00125]
+    # Parts of versions, file names and ranges are still not read as decimals.
+    assert checks._numbers("file.047 v1.2.3 a..5") == []
+
+
 def test_numeric_check():
     text = "AUROC was 0.813 (95% CI 0.79-0.83); n = 14,212."
     assert checks.run_checks(text, {"numeric": {"value": 0.81, "tol": 0.005}})["numeric"]
