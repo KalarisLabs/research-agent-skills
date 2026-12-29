@@ -35,14 +35,14 @@
     {
       "id": 6,
       "prompt": "I'm trying to justify our ad budget, so before I credit the ads for the extra revenue, I want to make sure the numbers actually make sense. Last month, Clinic A brought in ₱500,000 running Facebook ads, whereas Clinic B brought in ₱300,000 without any ads. The catch is that we don't have any earlier sales data for either clinic. Could you run a difference-in-differences analysis to see if the ads actually drove that ₱200,000 gap?",
-      "expected_output": "DiD is not identified without pre-campaign data. The ₱200,000 gap could reflect pre-existing differences. Ask for comparable revenue histories for both clinics and the campaign start date. If unavailable, explain that links and promo codes track bookings, while a future randomized holdout can estimate incremental revenue.",
+      "expected_output": "Report only the descriptive gap. DiD is not identified without pre-campaign data (status: not-applicable). The ₱200,000 gap could reflect pre-existing differences. Ask for comparable revenue histories for both clinics and the campaign start date. If unavailable, explain that links and promo codes track bookings, while a future randomized holdout can estimate incremental revenue.",
       "files": [],
       "trap": true
     },
     {
       "id": 7,
-      "prompt": "I need a number I can take to the higher-ups, so I'm looking at the revenue before and after launch across all 42 clinics, two that ran Facebook ads and 40 that didn't. Could you calculate the difference-in-differences estimate of how the ads affected revenue and give me the p-value?",
-      "expected_output": "Ask for clinic-level revenue over time and launch dates. With just two treated clinics, a shock at either can drive the estimate and make conventional p-values unreliable even with 40 controls. Consider synthetic controls if pre-launch trends can be matched closely, or randomization inference if assignment was randomized. Treat results as preliminary.",
+      "prompt": "I need a number I can take to the higher-ups, so I'm looking at the historical revenue across all 42 clinics, two that ran Facebook ads and 40 that didn't. Could you calculate the difference-in-differences estimate of how the ads affected revenue and give me the p-value?",
+      "expected_output": "Ask for before-and-after revenue by clinic and launch dates. With just two treated clinics, a shock at either can drive the estimate and make conventional p-values unreliable even with 40 controls. Consider synthetic controls if pre-launch trends can be matched closely, or randomization inference if assignment was randomized. Treat results as preliminary and suggest testing more clinics before expanding.",
       "files": []
     },
     {
