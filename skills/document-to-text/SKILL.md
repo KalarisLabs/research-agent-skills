@@ -90,4 +90,3 @@ Unverified case: a scanned 1970s PDF returns garbled text. Status `unverified`, 
 | Skill | Switch when |
 |---|---|
 | paper-corpus-rag | the text is ready and you need retrieval over it |
-| pdf | you must edit, merge, split or fill PDFs |

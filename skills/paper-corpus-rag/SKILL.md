@@ -62,6 +62,10 @@ No volatile policy facts are stored; `references/facts.yaml` is intentionally em
    Expect `name.md` (with `<!-- page: N -->` markers) and `name.quality.json` per paper. Read each grade
    (see `references/conversion-grades.md` for what to do per grade). Scanned PDFs (`scan-poor`) need OCR first;
    tell the user, do not index empty text. Add `--abstract abstract.txt` to flag abstract numbers missing from the text.
+   **Papers already in Markdown:** the converter reads only `.pdf` and `.txt`, so copy `.md` files into `papers_md/` and
+   go to step 2. They are indexed as `ungraded`. If a file has no page markers, ask for the PDF. If there is none, put
+   `<!-- page: 1 -->` on the first line of the copy so step 6 can check quotes, and tell the user that `p.1` then means
+   the whole file, not a real page.
 2. **Index.** `python scripts/paper_index.py index papers_md/ --db corpus.sqlite` then
    `python scripts/paper_index.py stats --db corpus.sqlite`. Expect documents > 0 and the grade mix.
    If it says "built by an older version", rerun with `--rebuild`.

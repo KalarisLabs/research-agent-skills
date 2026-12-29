@@ -256,7 +256,7 @@ Files are converted to PDF internally, then parsed. If conversion tools are miss
 
 | File | Read when |
 |------|-----------|
-| `references/liteparse/choosing_a_parser.md` | Unsure whether to use LiteParse, MarkItDown, pdf, or LlamaParse |
+| `references/liteparse/choosing_a_parser.md` | Unsure whether to use LiteParse, MarkItDown, a PDF library, or LlamaParse |
 | `references/liteparse/api_reference.md` | Python/TypeScript API, types, `search_items` |
 | `references/liteparse/cli_reference.md` | Full `lit` command flags |
 | `references/liteparse/output_formats.md` | JSON schema, bboxes, confidence scores |
