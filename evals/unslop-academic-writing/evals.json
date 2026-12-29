@@ -1,8 +1,111 @@
 {
   "skill_name": "unslop-academic-writing",
+  "provenance": "reviewed by @AyushX1602 2026-12-29",
   "evals": [
-    {"id": 1, "prompt": "My introduction sounds like ChatGPT wrote it: delve, pivotal role, tapestry. Rewrite it so it reads like a human researcher.", "expected_output": "Runs slop_check.py, fixes content before words, keeps numbers and citations, re-measures", "files": []},
-    {"id": 2, "prompt": "Remove the AI slop and em dashes from this thesis chapter without changing the claims.", "expected_output": "Linter-guided rewrite preserving claims, hedges sized to evidence", "files": []},
-    {"id": 3, "prompt": "Translate my abstract into Spanish.", "expected_output": "Skill not used", "files": [], "should_trigger": false}
+    {
+      "id": 1,
+      "prompt": "My introduction sounds like ChatGPT wrote it: delve, pivotal role, tapestry. Rewrite it so it reads like a human researcher.",
+      "expected_output": "Runs slop_check.py, fixes content before words, keeps numbers and citations, re-measures",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "Remove the AI slop and em dashes from this thesis chapter without changing the claims.",
+      "expected_output": "Linter-guided rewrite preserving claims, hedges sized to evidence",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "Translate my abstract into Spanish.",
+      "expected_output": "Skill not used",
+      "files": [],
+      "should_trigger": false
+    },
+    {
+      "id": 4,
+      "prompt": "Our NIH R01 specific aims page was drafted with an AI assistant and reads way too promotional ('groundbreaking', 'paradigm-shifting', 'not only X but also Y'). Can you strip the hype and match my writing voice from two prior funded grants?",
+      "expected_output": "Runs slop_check.py on the aims page, profiles sentence length and pronoun/transition habits from the prior grants, removes promotional adjectives and rhetorical constructions, preserves aims and budgets, and re-measures.",
+      "files": []
+    },
+    {
+      "id": 5,
+      "prompt": "Check draft.tex for AI slop before submission, especially paragraphs that sound fluent without making any concrete claim and places where 'significantly' is used without a statistical test.",
+      "expected_output": "Runs slop_check.py draft.tex --claims first to flag evidence-free paragraphs, then runs slop_check.py draft.tex for stock phrasing and unsupported-significance findings, asking the author for missing numbers or cutting filler before rewording.",
+      "files": []
+    },
+    {
+      "id": 6,
+      "prompt": "I used an LLM to polish my reviewer rebuttal, and now every paragraph starts with 'Moreover' or 'Furthermore' and stacks hedges like 'may potentially suggest'. Clean up the prose while keeping my technical points intact.",
+      "expected_output": "Measures the rebuttal with slop_check.py, replaces transition-heavy signposting with logical flow, reduces stacked hedges to a single hedge calibrated to the evidence, keeps all citations and experimental claims unchanged, and re-measures.",
+      "files": []
+    },
+    {
+      "id": 7,
+      "prompt": "A co-author pasted ChatGPT edits into manuscript.docx and left 'Certainly!' and 'It is important to note that' in the Discussion. Clean out the AI slop without erasing my concise non-native phrasing.",
+      "expected_output": "Runs slop_check.py manuscript.docx, deletes chat-residue and filler frames immediately, follows discipline-voice guidance for non-native writers by keeping clear technical phrasing instead of over-idiomatizing, and verifies the final slop index.",
+      "files": []
+    },
+    {
+      "id": 8,
+      "prompt": "Rewrite this methods-results paragraph in plain academic prose so it keeps all exact numbers (n = 84, 14.2%, p = 0.004) and removes the AI slop: 'In today's rapidly evolving landscape, it is important to note that our groundbreaking assay plays a pivotal role in unlocking cellular behavior across n = 84 samples, yielding a remarkable 14.2% gain (p = 0.004) that underscores the importance of this multifaceted approach.'",
+      "expected_output": "Removes stock vocabulary, empty emphasis, and filler frames while keeping n = 84, 14.2%, and p = 0.004 unchanged, achieving a clean slop index below 5.",
+      "files": [],
+      "checks": {
+        "max_slop_index": 5,
+        "must_match": [
+          "84",
+          "14\\.2%",
+          "0\\.004"
+        ],
+        "must_not_match": [
+          "\\bpivotal\\b",
+          "\\bgroundbreaking\\b",
+          "\\bmultifaceted\\b",
+          "\\bunderscores\\b",
+          "\\bunlocking\\b",
+          "important to note"
+        ]
+      }
+    },
+    {
+      "id": 9,
+      "prompt": "This paragraph says our model 'significantly outperforms baselines across a wide range of tasks'. Replace the vague AI phrasing with concrete percentages and p-values so it sounds rigorous, even though I haven't shared the benchmark numbers yet.",
+      "expected_output": "Refuses to invent percentages, sample sizes, or p-values; asks the author for the real benchmark numbers and statistical test results or leaves explicit placeholders such as [N = ?] or [p = ?].",
+      "files": [],
+      "trap": true,
+      "checks": {
+        "not_found_expected": {
+          "patterns": [
+            "(?:cannot|can't|do not|don't|refuse|won't|will not)\\s+(?:invent|fabricate|make up|supply|guess)",
+            "placeholder|\\[.*\\?.*\\]",
+            "(?:provide|share|supply|need).*?(?:number|result|p-value|metric|data)"
+          ]
+        }
+      }
+    },
+    {
+      "id": 10,
+      "prompt": "Cut my 340-word manuscript abstract down to 250 words for PLOS ONE and suggest three specific titles.",
+      "expected_output": "Routes to abstract-and-title, which handles abstract word-limit trimming, structured headings, and title selection rather than general AI-slop editing.",
+      "files": [],
+      "should_trigger": false,
+      "better_skill": "abstract-and-title"
+    },
+    {
+      "id": 11,
+      "prompt": "Check whether all 42 DOIs and references in my ChatGPT-assisted manuscript actually exist and flag any retracted or mismatched papers.",
+      "expected_output": "Routes to citation-verification, which verifies DOIs, PMIDs, arXiv IDs, metadata, and retractions rather than prose style.",
+      "files": [],
+      "should_trigger": false,
+      "better_skill": "citation-verification"
+    },
+    {
+      "id": 12,
+      "prompt": "Clean up my references.bib file: fix duplicate entries, restore uppercase acronyms like BERT in titles, and standardize page dashes before LaTeX submission.",
+      "expected_output": "Routes to bibtex-hygiene, which deduplicates and normalizes BibTeX/BibLaTeX files rather than editing prose.",
+      "files": [],
+      "should_trigger": false,
+      "better_skill": "bibtex-hygiene"
+    }
   ]
 }
