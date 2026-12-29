@@ -90,6 +90,10 @@ way. The two model-router rows below were measured on the earlier library of 283
 | BM25, reviewed evals, 250 skills, 2026-12-27 | 407 | 0.80 | 0.98 | 0.02 |
 | BM25, all evals, 250 skills, 2026-12-27 | 1,849 | 0.58 | 0.74 | 0.06 |
 
+"Reviewed" in this table means the file is not marked `pending review`. Of the 413 prompts in those 43 files, 348 are recorded as
+written by the maintainers, and 65 (18 files) do not record who wrote or checked them. No file names an outside reviewer yet:
+[you can help](https://github.com/KalarisLabs/research-agent-skills/issues/2189).
+
 The last two rows are the current library. They use more prompts, so they do not compare directly with the rows above. The
 model router has not been rerun on it. Reproduce them with `uv run tools/trigger_bench.py`, adding `--include-pending` for
 all evals.
@@ -220,6 +224,9 @@ with the `ANTHROPIC_API_KEY` secret in the `benchmarks` environment.
 
 ## Adding evals for a skill
 
+New to this? [Evals explained](../docs/reference/evals.md) covers each kind of entry. `uv run tools/eval_help.py status <skill>` shows
+what a skill still needs.
+
 Create `evals/<skill>/evals.json` (the format used by Anthropic's skill-creator):
 
 ```json
@@ -229,4 +236,6 @@ Create `evals/<skill>/evals.json` (the format used by Anthropic's skill-creator)
 ]}
 ```
 
-Aim for 3-10 prompts per skill, phrased the way researchers actually ask, with at least one near miss.
+Phrase prompts the way researchers actually ask. A new skill needs at least 10 prompts, 3 near misses and 1 trap (a request whose
+correct answer is "not found", a refusal or a question). [Eval methods](../docs/reference/standards.md#evals) cover reviewing drafted
+prompts and adding tasks with checkable answers.

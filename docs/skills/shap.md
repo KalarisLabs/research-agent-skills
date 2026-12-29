@@ -36,6 +36,8 @@ In Claude Code you can also add the marketplace with `/plugin marketplace add Ka
 
 ## Related
 
+- [`scikit-learn`](/skills/scikit-learn)
+- [`transformer-lens-interpretability`](/skills/transformer-lens-interpretability)
 - [Skills for machine learning research](/fields/machine-learning)
 
 ## Full playbook

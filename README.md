@@ -8,14 +8,15 @@
 
 <br />
 
+[![Star us on GitHub](https://img.shields.io/github/stars/KalarisLabs/research-agent-skills?style=for-the-badge&logo=github&label=Star%20us&labelColor=24292f&color=165d74)](https://github.com/KalarisLabs/research-agent-skills)
+[![Ask DeepWiki](https://img.shields.io/badge/Ask-DeepWiki-165d74?style=for-the-badge&labelColor=24292f)](https://deepwiki.com/KalarisLabs/research-agent-skills)
+
 [![Skills](https://img.shields.io/badge/skills-250-165d74)](#skill-catalog)
 [![License: MIT](https://img.shields.io/badge/license-MIT-165d74)](LICENSE)
 [![Validate](https://github.com/KalarisLabs/research-agent-skills/actions/workflows/validate.yml/badge.svg)](https://github.com/KalarisLabs/research-agent-skills/actions/workflows/validate.yml)
-[![GitHub stars](https://img.shields.io/github/stars/KalarisLabs/research-agent-skills?style=flat&logo=github&label=stars&color=165d74)](https://github.com/KalarisLabs/research-agent-skills)
 [![skills.sh installs](https://img.shields.io/endpoint?url=https%3A%2F%2Fskills.sh%2Fapi%2Fbadge%2Fkalarislabs%2Fresearch-agent-skills&label=skills.sh%20installs&color=165d74)](https://skills.sh/kalarislabs/research-agent-skills)
-[![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/KalarisLabs/research-agent-skills)
 
-[Browse skills](https://skills.kalarislabs.com) &nbsp;·&nbsp; [Install](#install) &nbsp;·&nbsp; [Demo](#demo-catching-a-fake-citation) &nbsp;·&nbsp; [Results](#measured-results) &nbsp;·&nbsp; [Docs](https://docs.kalarislabs.com/research-agent-skills) &nbsp;·&nbsp; [FAQ](#faq) &nbsp;·&nbsp; [Contribute](#contribute)
+[Browse skills](https://skills.kalarislabs.com) &nbsp;·&nbsp; [Install](#install) &nbsp;·&nbsp; [Demo](#demo-catching-a-fake-citation) &nbsp;·&nbsp; [Results](#measured-results) &nbsp;·&nbsp; [Docs](https://docs.kalarislabs.com/research-agent-skills) &nbsp;·&nbsp; [FAQ](#faq) &nbsp;·&nbsp; [Open source](#what-is-open-source-here) &nbsp;·&nbsp; [Contribute](#contribute)
 
 **Useful to you?** [Star the repository](https://github.com/KalarisLabs/research-agent-skills) so other researchers can find it. **Want to help?** Pick a [good first issue](https://github.com/KalarisLabs/research-agent-skills/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22).
 
@@ -79,13 +80,13 @@ Then ask your agent: *"Check every reference in refs.bib."*
 |---|---|---|
 | **Citation verification**, 21 labeled references | Passed 11 of 11 correct references. Flagged all 10 bad ones: 4 corrupted, 4 fabricated, 2 retracted. | Small sample. Needs live access to scholarly databases. |
 | **Answer quality** with and without a skill, 23 tasks | Skill won 21 of 23. Mean score 7.4 versus 4.3. | Pilot. One small model answered and judged. |
-| **Choosing the right skill**, 407 reviewed prompts | Right skill in the top 3 for 98%. Wrong skill on 2% of near misses. | Keyword matching, run on every pull request. |
+| **Choosing the right skill**, 407 prompts | Right skill in the top 3 for 98%. Wrong skill on 2% of near misses. | Keyword matching, run on every pull request. Leaves out prompts drafted by a model and not yet reviewed. With those, it is 74% and 6% on 1,855 prompts. |
 | **AI-sounding phrasing**, 19 abstracts | 83% lower slop index with [`unslop-academic-writing`](skills/unslop-academic-writing/SKILL.md). | Pilot. It counts known patterns; it is not an AI-text detector. |
 | **Static quality score**, 250 skills | Mean 47.2 of 100. 57 skills reach 80. | Scores how a skill is written, not whether its answers are right. |
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="PUBLIC/benchmarks/task-outcomes-dark.svg" /><img src="PUBLIC/benchmarks/task-outcomes-light.svg" alt="Chart: judge score per task with and without the skill. The skill wins 21 of 23 tasks, mean 7.4 versus 4.3." width="100%" /></picture>
 
-The eval set in [`evals/`](evals/) has 1,857 prompts, 614 of them near misses where a skill should not be used. The
+The eval set in [`evals/`](evals/) has more than 1,800 prompts, over 600 of them near misses where a skill should not be used. The
 skill-choice row draws on these prompts; each row states its own sample. The 47 new
 skills have no task-outcome results yet, and no study with real researchers has been done.
 [Methods, charts and caveats](benchmarks/README.md).
@@ -288,6 +289,25 @@ are checksummed and signed. Report a vulnerability through [SECURITY.md](SECURIT
 
 <br />
 
+## What is open source here
+
+Everything we use to write, test and publish the skills is in this repository, so you can check our results or reuse any part.
+
+| Part | What you can do with it | Where |
+|---|---|---|
+| **Skills** | Install them, or adapt them for your lab | [`skills/`](skills/) |
+| **Reference checker** | Check the `.bib` files in your own paper repository with a GitHub Action | [`actions/check-references/`](actions/check-references/README.md) |
+| **Test prompts** | Test whether an agent picks the right skill: more than 1,800 prompts, most of them still waiting for a human review | [`evals/`](evals/) |
+| **Benchmarks** | Rerun our tests and read the raw results | [`benchmarks/`](benchmarks/README.md) |
+| **Quality and security tools** | Check your own skills for structure, unsupported claims and prompt injection | [`tools/`](tools/) |
+| **Catalog data** | Build on a machine-readable list of every skill | [`catalog/`](catalog/) |
+| **Installers, website and docs** | See how it is packaged and published | [`cli/`](cli/), [`web/`](web/), [`docs/`](docs/) |
+
+Our work is under the [MIT license](LICENSE). Material from other projects keeps its own terms, listed in
+[THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+
+<br />
+
 ## Contribute
 
 [![Good first issues](https://img.shields.io/github/issues/KalarisLabs/research-agent-skills/good%20first%20issue?label=good%20first%20issues&color=165d74)](https://github.com/KalarisLabs/research-agent-skills/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22)
@@ -300,10 +320,11 @@ You do not need to be a programmer. Researchers who spot a wrong page limit or a
 | 5 minutes | [Report an outdated fact](https://github.com/KalarisLabs/research-agent-skills/issues/new?template=outdated_fact.yml) or [suggest a skill](https://github.com/KalarisLabs/research-agent-skills/issues/new?template=skill_request.yml) |
 | An hour | Take a [good first issue](https://github.com/KalarisLabs/research-agent-skills/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22). Each one names the files, the steps and the check to run |
 | An AI agent or a local model | Let it [take on a small task with you](CONTRIBUTING.md#contribute-with-your-agent), or [test one skill with your model](benchmarks/community/README.md) |
-| Expertise in a field | Review a skill you know well: see [help wanted](https://github.com/KalarisLabs/research-agent-skills/issues?q=is%3Aissue+is%3Aopen+label%3A%22help+wanted%22) |
+| Expertise in a field | [Review a skill's test prompts](https://github.com/KalarisLabs/research-agent-skills/issues/2189) ([how evals work](docs/reference/evals.md)), or see [help wanted](https://github.com/KalarisLabs/research-agent-skills/issues?q=is%3Aissue+is%3Aopen+label%3A%22help+wanted%22) |
 | A result to share | Post it in [Show and tell](https://github.com/KalarisLabs/research-agent-skills/discussions/categories/show-and-tell) |
 
-[CONTRIBUTING.md](CONTRIBUTING.md) walks you through your first pull request. AI coding agents should read [AGENTS.md](AGENTS.md) first.
+[CONTRIBUTING.md](CONTRIBUTING.md) walks you through your first pull request, and [Standards and methods](docs/reference/standards.md)
+shows the rules and checks for each kind of change. AI coding agents should read [AGENTS.md](AGENTS.md) first.
 
 <a href="https://github.com/KalarisLabs/research-agent-skills/graphs/contributors"><img src="https://contrib.rocks/image?repo=KalarisLabs/research-agent-skills" alt="Profile pictures of the people who have contributed to Research Agent Skills" /></a>
 
@@ -311,10 +332,34 @@ You do not need to be a programmer. Researchers who spot a wrong page limit or a
 
 ## Documentation
 
-- **Docs:** [quickstart](docs/getting-started/quickstart.md) · [skills by field](docs/guides/by-field.md) · [benchmarks](benchmarks/README.md) · [changelog](CHANGELOG.md) · [roadmap](ROADMAP.md)
-- **For AI agents:** [`llms.txt`](llms.txt) · [`llms-full.txt`](llms-full.txt) · [`catalog/skills.json`](catalog/skills.json)
-- **Writing about this project?** Use the [press kit](docs/press.md) for descriptions, images and checked numbers.
-- **Need help?** See [SUPPORT.md](SUPPORT.md) or ask in [Discussions](https://github.com/KalarisLabs/research-agent-skills/discussions).
+**Use the skills**
+
+| I want to | Read |
+|---|---|
+| Get started | [Quickstart](docs/getting-started/quickstart.md) · [installation](docs/getting-started/installation.md) · [FAQ](docs/faq.md) |
+| Find skills for my field | [Skills by field](docs/guides/by-field.md) · [every skill](docs/skills/index.md) |
+| Follow a full workflow | [Research paper](docs/guides/write-a-research-paper.md) · [thesis](docs/guides/thesis-and-dissertation.md) · [systematic review](docs/guides/systematic-review.md) |
+| Get help | [SUPPORT.md](SUPPORT.md) · [Discussions](https://github.com/KalarisLabs/research-agent-skills/discussions) |
+
+**Standards and methods**
+
+| I want to know | Read |
+|---|---|
+| Which rules and checks apply to my change | **[Standards and methods](docs/reference/standards.md)**, one page for people and agents |
+| How a skill must be written | [Skill standard](docs/maintainers/skill-standard.md) · [template](docs/maintainers/skill-template) |
+| How we test skills, and how to add a test | [Evals explained](docs/reference/evals.md) |
+| How the results are measured | [Benchmark methods](benchmarks/README.md) · [run one with your model](benchmarks/community/README.md) |
+| How the repository fits together | [Architecture](docs/reference/architecture.md) · [governance](GOVERNANCE.md) · [security policy](SECURITY.md) |
+| What changed and what is next | [Changelog](CHANGELOG.md) · [roadmap](ROADMAP.md) |
+
+**For AI agents**
+
+| Task | Read |
+|---|---|
+| Find and use a skill | [`llms.txt`](llms.txt) for a short index, [`llms-full.txt`](llms-full.txt) for full descriptions, [`catalog/skills.json`](catalog/skills.json) for structured data |
+| Change this repository | [`AGENTS.md`](AGENTS.md), then the matching row in [Standards and methods](docs/reference/standards.md#which-standard-applies) |
+
+Writing about this project? The [press kit](docs/press.md) has descriptions, images and checked numbers.
 
 Documentation hosting is sponsored by [Mintlify](https://mintlify.com).
 
