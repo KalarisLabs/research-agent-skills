@@ -7,11 +7,26 @@ import { ArrowUpRightIcon, CopyIcon } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { AGENTS, OPEN_PROMPT, type Agent } from "@/lib/site";
 
-const copy = (text: string) => navigator.clipboard.writeText(text).then(() => true, () => false);
+// `navigator.clipboard` is missing in some browsers, which throws instead of rejecting.
+async function copy(text: string) {
+  try {
+    await navigator.clipboard.writeText(text);
+    return true;
+  } catch {
+    return false;
+  }
+}
 
 async function start(event: MouseEvent, agent: Agent, prompt: string) {
   const get = { label: `Get ${agent.name}`, onClick: () => window.open(agent.get, "_blank", "noopener") };
   const failed = () => toast.error("Copy failed. Use the commands on this page instead.");
+  // Phones and tablets have no desktop agents: an app link there only shows a browser error.
+  if (window.matchMedia("(pointer: coarse)").matches) {
+    event.preventDefault();
+    if (!(await copy(prompt))) return failed();
+    toast("Prompt copied", { description: `${agent.name} runs on a computer. Paste this prompt there.` });
+    return;
+  }
   if (!agent.link) {
     if (!(await copy(agent.command?.(prompt) ?? prompt))) return failed();
     toast(agent.command ? "Command copied" : "Prompt copied", {
@@ -23,13 +38,6 @@ async function start(event: MouseEvent, agent: Agent, prompt: string) {
     });
     return;
   }
-  // Phones and tablets have no desktop agents: an app link there only shows a browser error.
-  if (window.matchMedia("(pointer: coarse)").matches) {
-    event.preventDefault();
-    if (!(await copy(prompt))) return failed();
-    toast("Prompt copied", { description: `${agent.name} opens from a computer. Paste this prompt there.` });
-    return;
-  }
   const copied = await copy(prompt);
   toast(`Opening ${agent.name}`, {
     description: `The prompt is typed in, not sent.${copied ? " If nothing opens, it is on your clipboard too." : ""}`,
@@ -38,7 +46,10 @@ async function start(event: MouseEvent, agent: Agent, prompt: string) {
   });
 }
 
-export function AgentButton({ agent, prompt = OPEN_PROMPT, className }: { agent: Agent; prompt?: string; className?: string }) {
+/** Takes the agent's id, not the agent: an Astro island cannot receive functions as props. */
+export function AgentButton({ id, prompt = OPEN_PROMPT, label, className }: { id: string; prompt?: string; label?: string; className?: string }) {
+  const agent = AGENTS.find((a) => a.id === id);
+  if (!agent) return null;
   const style = cn(
     "flex h-9 cursor-pointer items-center gap-2 rounded-full bg-muted pr-3 pl-2.5 font-mono text-[12.5px] transition-[background-color,scale] duration-150 ease-out-strong active:scale-[0.97] [@media(hover:hover)]:hover:bg-accent",
     className,
@@ -46,7 +57,7 @@ export function AgentButton({ agent, prompt = OPEN_PROMPT, className }: { agent:
   const body = (
     <>
       <img src={agent.src} alt="" width={16} height={16} className={cn("size-4", agent.mono && "logo-mono")} />
-      {agent.name}
+      {label ?? agent.name}
       {agent.link ? <ArrowUpRightIcon aria-hidden="true" className="size-3 text-muted-foreground" /> : <CopyIcon aria-hidden="true" className="size-3 text-muted-foreground" />}
     </>
   );
@@ -66,7 +77,7 @@ export function AgentButton({ agent, prompt = OPEN_PROMPT, className }: { agent:
 export default function OpenInAgent({ prompt = OPEN_PROMPT, className }: { prompt?: string; className?: string }) {
   return (
     <ul className={cn("flex flex-wrap gap-2", className)} aria-label="Open in an agent">
-      {AGENTS.map((agent) => <li key={agent.id}><AgentButton agent={agent} prompt={prompt} /></li>)}
+      {AGENTS.map((agent) => <li key={agent.id}><AgentButton id={agent.id} prompt={prompt} /></li>)}
     </ul>
   );
 }
