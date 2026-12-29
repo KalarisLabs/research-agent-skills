@@ -70,19 +70,6 @@ It is maintained by [Kalaris Labs](https://github.com/KalarisLabs) under the MIT
 
 <img src="PUBLIC/research-agent-skills.gif" width="100%" alt="Research Agent Skills launch demo" />
 
-## Demo: catching a fake citation
-
-<img src="PUBLIC/citation-verification-demo.gif" width="100%" alt="Animated demo of the citation-verification skill checking four references: one is verified, one has a DOI that does not exist, one has a DOI that points to a different paper, and one has been retracted." />
-
-Four references go in, and one is safe to cite. The results come from a real run against live databases, with the pacing
-edited. See the [input and full report](benchmarks/citation_verification/demo/).
-
-```bash
-npx skills add KalarisLabs/research-agent-skills --skill citation-verification
-```
-
-Then ask your agent: *"Check every reference in refs.bib."*
-
 <br />
 
 ## Measured results
