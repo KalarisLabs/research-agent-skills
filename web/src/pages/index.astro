@@ -2,6 +2,7 @@
 import Base from "@/layouts/Base.astro";
 import LogoCycle from "@/components/LogoCycle";
 import Catalog from "@/components/Catalog";
+import OpenInAgent from "@/components/OpenInAgent";
 import InstallTabs from "@/components/InstallTabs";
 import EvalPreview from "@/components/EvalPreview";
 import Faq, { type QA } from "@/components/Faq";
@@ -38,7 +39,7 @@ const ledger = [
 ];
 
 const faq: QA[] = [
-  { q: "What are agent skills?", a: 'Folders of instructions (<code>SKILL.md</code>), references and scripts that an AI agent loads when a task needs them. They follow the open <a href="https://agentskills.io" rel="noopener">Agent Skills specification</a> and work in Claude Code, Codex, Cursor, Gemini CLI, GitHub Copilot, OpenCode, Windsurf and Claude.ai.' },
+  { q: "What are agent skills?", a: 'Folders of instructions (<code>SKILL.md</code>), references and scripts that an AI agent loads when a task needs them. They follow the open <a href="https://agentskills.io" rel="noopener">Agent Skills specification</a> and work in Claude Code, Codex, GitHub Copilot, Grok Build (formerly Cursor), VS Code, Zed, Antigravity, Gemini CLI, OpenCode, Devin and Claude.ai.' },
   { q: "How do I stop AI from inventing citations?", a: "Never accept references written from memory. Export them from publishers or Crossref, then run <code>citation-verification</code>, which checks each entry against Crossref, OpenAlex and arXiv and flags fabricated or mismatched references." },
   { q: "How do I make AI-assisted writing not sound like AI?", a: "Use <code>unslop-academic-writing</code>. It finds stock phrasing, empty emphasis, stacked hedges and monotone rhythm, and rewrites toward specific, evidence-backed prose in your own voice. It improves writing and is not a way to hide AI use." },
   { q: "Does anything leave my computer?", a: "Skills are local files. Some scripts query public scholarly APIs (Crossref, OpenAlex, arXiv, PubMed) or services you configure with your own key. Allowed domains are reviewed. The installer has no telemetry. Your agent's own data handling is governed by its provider." },
@@ -59,7 +60,7 @@ const ld = {
 ---
 <Base
   title={`Research Agent Skills · ${nSkills} open-source skills for academic research`}
-  description={`Search ${nSkills} open-source Agent Skills for academic research and a ${fmt(nEvals)}-prompt eval corpus. One command installs them into Claude Code, Codex, Cursor, Gemini CLI and more.`}
+  description={`Search ${nSkills} open-source Agent Skills for academic research and a ${fmt(nEvals)}-prompt eval corpus. One command installs them into Claude Code, Codex, GitHub Copilot, Cursor and more.`}
 >
   <script slot="head" type="application/ld+json" set:html={JSON.stringify(ld)} />
 
@@ -120,13 +121,8 @@ const ld = {
       <div>
         <h2 class="font-mono text-[clamp(1.75rem,4vw,2.75rem)] leading-[1.08] font-semibold tracking-[-0.04em]">One command.<br />Any agent.</h2>
         <p class="mt-5 max-w-[42ch] text-[16px] leading-relaxed text-muted-foreground">No account and no API key. The open skills.sh CLI installs into the agents you already use, plus about 70 more.</p>
-        <ul class="mt-8 flex flex-wrap gap-2" aria-label="Supported agents">
-          {AGENTS.map((a) => (
-            <li class="flex h-9 items-center gap-2 rounded-full bg-muted pr-3.5 pl-2.5 font-mono text-[12.5px]">
-              <img src={a.src} alt="" width="16" height="16" class={cn("size-4", a.mono && "logo-mono")} />{a.name}
-            </li>
-          ))}
-        </ul>
+        <p class="mt-8 mb-3 max-w-[46ch] text-[13.5px] text-muted-foreground">Pick yours. It opens on your computer with the install prompt typed in, or copies what starts it. Nothing is sent until you send it.</p>
+        <OpenInAgent client:visible />
       </div>
       <InstallTabs client:visible />
     </div>

@@ -8,8 +8,9 @@ interface Props {
   title: string;
   description: string;
   path?: string;
+  noindex?: boolean;
 }
-const { title, description, path = "" } = Astro.props;
+const { title, description, path = "", noindex = false } = Astro.props;
 const url = new URL(path, "https://skills.kalarislabs.com/").href;
 const image = "https://raw.githubusercontent.com/KalarisLabs/research-agent-skills/main/docs/assets/banner.webp";
 ---
@@ -21,7 +22,7 @@ const image = "https://raw.githubusercontent.com/KalarisLabs/research-agent-skil
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta name="author" content="Kalaris Labs" />
-    <meta name="robots" content="index, follow" />
+    <meta name="robots" content={noindex ? "noindex, follow" : "index, follow"} />
     <meta name="color-scheme" content="light dark" />
     <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#0b0b0b" media="(prefers-color-scheme: dark)" />
