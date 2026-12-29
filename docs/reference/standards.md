@@ -81,6 +81,8 @@ An agent picks a skill by its `description`, so this one line has the widest eff
 
 ## Evals
 
+New to evals? Start with [Evals explained](/reference/evals), which has examples and a free helper command.
+
 Each skill has test prompts in `evals/<skill>/evals.json`. The [evals tracking
 issue](https://github.com/KalarisLabs/research-agent-skills/issues/2189) lists work that is open.
 
@@ -111,7 +113,7 @@ conflict, merge `main`, take either version, and run the commands again.
 |---|---|---|
 | Citation verification | Labeled references checked against live databases | How it does on a large or unusual bibliography |
 | Answer quality | The same task with and without the skill, scored by a model that is not told which is which | That researchers get better results |
-| Choosing the right skill | Keyword matching on reviewed prompts | What a particular agent will pick |
+| Choosing the right skill | Keyword matching, leaving out prompts marked `pending review` | What a particular agent will pick |
 | AI-sounding phrasing | Counts of known patterns, before and after | Whether a person or a model wrote the text |
 | Static quality score | A rubric for how a skill is written | Whether the skill's answers are right |
 
