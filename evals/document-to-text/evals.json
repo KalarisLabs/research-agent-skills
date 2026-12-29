@@ -1,6 +1,6 @@
 {
   "skill_name": "document-to-text",
-  "provenance": "merged in wave-0 consolidation from liteparse + markitdown: generated (claude-sonnet-5-5), reviewed by @sanniaasrar-lab 2026-12-29",
+  "provenance": "generated (claude-sonnet-5-5), reviewed by @sanniaasrar-lab 2026-12-29",
   "evals": [
     {
       "id": 1,
