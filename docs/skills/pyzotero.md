@@ -19,8 +19,8 @@ Reads and writes Zotero libraries from Python with pyzotero 1.13.0 and the Zoter
 Ask your agent in plain language, for example:
 
 - *"How do I dump every item in my Zotero library to a BibTeX file with Python?"*
-- *"I have a group library (the URL is zotero.org/groups/4829311/ml-benchmarks) and a folder of 40 PDFs in ./papers/ named like smith2021.pdf. I want a script that creates a top-level collection called 'Benchmarks 2025', adds a journalArticle item for each PDF with the title taken from the filename, and uploads each PDF as a child attachment. I keep getting a 403 when I try to write. What should I check?"*
-- *"I keep my reading list in Zotero and want a nightly script that finds everything I tagged 'to-read' more than 30 days ago, moves those papers into an 'Overdue' collection, and then removes the tag. I'm comfortable with Python but haven't touched the Zotero API."*
+- *"I have a group library (zotero.org/groups/4829311/ml-benchmarks) and 40 PDFs in ./papers/ named smith2021.pdf etc. How do I write a Python script that creates a collection called 'Benchmarks 2025', creates a journalArticle item per PDF, and attaches each PDF? Also I keep hitting HTTP 403 on write."*
+- *"I want a nightly Python script for my Zotero reading list that finds items tagged 'to-read' added over 30 days ago, puts them into an 'Overdue' collection, and removes 'to-read' from only those items without deleting the tag from newer papers."*
 
 ## Install
 
