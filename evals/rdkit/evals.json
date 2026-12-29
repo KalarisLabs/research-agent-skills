@@ -35,6 +35,34 @@
       "files": [],
       "should_trigger": false,
       "better_skill": "molfeat"
+    },
+    {
+      "id": 6,
+      "prompt": "Using RDKit with default settings (no explicit hydrogens added), compute the topological polar surface area (TPSA) in square angstroms of aspirin with SMILES 'CC(=O)Oc1ccccc1C(=O)O'. Give only the final numeric value, with no other text.",
+      "expected_output": "Uses Chem.MolFromSmiles and rdMolDescriptors.CalcTPSA (or Descriptors.TPSA) and reports 63.6.",
+      "files": [],
+      "checks": {
+        "numeric": {
+          "value": 63.6,
+          "tol": 0.1,
+          "pattern": "\\A\\s*([+-]?(?:\\d+(?:\\.\\d+)?|\\.\\d+))\\s*\\Z"
+        },
+        "must_not_match": ["angstrom|Å|A\\^2"]
+      }
+    },
+    {
+      "id": 7,
+      "prompt": "Using RDKit, compute the Tanimoto similarity between ethanol (SMILES 'CCO') and 1-propanol (SMILES 'CCCO') using 2048-bit Morgan fingerprints with radius 2. Give only the final numeric value, with no other text.",
+      "expected_output": "Uses rdFingerprintGenerator.GetMorganGenerator(radius=2, fpSize=2048) and DataStructs.TanimotoSimilarity and reports approximately 0.5556.",
+      "files": [],
+      "checks": {
+        "numeric": {
+          "value": 0.5556,
+          "tol": 0.005,
+          "pattern": "\\A\\s*([+-]?(?:\\d+(?:\\.\\d+)?|\\.\\d+))\\s*\\Z"
+        },
+        "must_not_match": ["%"]
+      }
     }
   ]
 }
