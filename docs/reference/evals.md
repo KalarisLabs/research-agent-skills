@@ -83,18 +83,21 @@ tell them apart:
 ```json
 {
   "id": 6,
-  "prompt": "Fit an ordinary least squares line with an intercept to these (x, y) pairs: (1, 2), (2, 3), (3, 5), (4, 4), (10, 15). What is the HC3 heteroskedasticity-robust standard error of the slope, to 3 decimals? Give only the number.",
+  "prompt": "Fit an ordinary least squares line with an intercept to these (x, y) pairs: (1, 2), (2, 3), (3, 5), (4, 4), (10, 15). What is the HC3 heteroskedasticity-robust standard error of the slope, to 3 decimals? End with a line that says ANSWER: and the number.",
   "expected_output": "Fits OLS with HC3 standard errors and reports 0.663 (the classical standard error is 0.168)",
   "files": [],
-  "checks": {"numeric": {"value": 0.663, "tol": 0.0005}}
+  "checks": {"numeric": {"value": 0.663, "tol": 0.0005, "pattern": "^ANSWER:\\s*(\\S+)"}}
 }
 ```
+
+The `ANSWER:` line matters. Without a `pattern`, the check accepts the right number anywhere in the text, even in an answer that gets
+the two standard errors the wrong way round.
 
 The checks you are most likely to need:
 
 | Check | Passes when |
 |---|---|
-| `{"numeric": {"value": 0.663, "tol": 0.0005}}` | A number in the answer is that close. Add `"pattern"` to say which number counts |
+| `{"numeric": {"value": 0.663, "tol": 0.0005, "pattern": "..."}}` | The number the pattern finds is that close |
 | `{"must_match": ["\\bWelch\\b"]}` | Every pattern is found |
 | `{"must_not_match": ["\\bcausal\\b"]}` | No pattern is found |
 | `{"dois_resolve": true}` | Every DOI in the answer is registered |
@@ -103,8 +106,8 @@ The checks you are most likely to need:
 your check on a right answer and on the likely wrong one, using the skill and the entry's `id`:
 
 ```bash
-uv run tools/eval_help.py grade <skill> 6 "0.663"
-uv run tools/eval_help.py grade <skill> 6 "0.168"
+uv run tools/eval_help.py grade <skill> 6 "ANSWER: 0.663"
+uv run tools/eval_help.py grade <skill> 6 "ANSWER: 0.168"
 ```
 
 The first should pass and the second should fail.
@@ -118,7 +121,7 @@ local model is fine. Results where the skill did not help are just as useful.
 
 ```bash
 uv run tools/validate.py --quiet                              # the file is valid
-uv run tools/skill_scorecard.py <skill>                       # what the pull request check will say
+uv run tools/skill_scorecard.py <skill> --fail-under 80       # the pull request check; ends in an error if it fails
 uv run tools/build_web_data.py                                # refresh the website's copy, then commit it
 ```
 

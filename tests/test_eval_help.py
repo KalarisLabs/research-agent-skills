@@ -99,8 +99,9 @@ def test_the_documented_example_works():
     page = (Path(__file__).resolve().parents[1] / "docs" / "reference" / "evals.md").read_text(encoding="utf-8")
     task = json.loads(page.split("```json\n", 1)[1].split("```", 1)[0])
     assert eval_help.task_checks.schema_errors(task["checks"]) == []
-    assert all(eval_help.task_checks.run_checks("0.663", task["checks"]).values())
-    assert not all(eval_help.task_checks.run_checks("0.168", task["checks"]).values())
+    swapped = "HC3 gives 0.168 and the classical standard error is 0.663.\nANSWER: 0.168"
+    for answer, passes in (("HC3 gives 0.663.\nANSWER: 0.663", True), ("ANSWER: 0.168", False), (swapped, False)):
+        assert all(eval_help.task_checks.run_checks(answer, task["checks"]).values()) is passes
 
 
 def test_the_help_example_names_a_real_task(capsys):
