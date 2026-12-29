@@ -320,7 +320,7 @@ Install: `npx skills add KalarisLabs/research-agent-skills --skill citation-veri
 
 ### document-to-text
 
-Convert PDFs, Word, PowerPoint, Excel, HTML and scans into text or Markdown for reading, RAG and extraction. Use when you need per-token bounding boxes, layout-preserved text or OCR (LiteParse, `lit parse`) or clean structure-preserving Markdown with provenance for a literature folder (MarkItDown, `markitdown`, markitdown-mcp). Covers the former liteparse and markitdown skills. Not for building a vector index (use paper-corpus-rag) or for editing, merging or filling PDFs (use pdf).
+Convert PDFs, Word, PowerPoint, Excel, HTML and scans into text or Markdown for reading, RAG and extraction. Use when you need per-token bounding boxes, layout-preserved text or OCR (LiteParse, `lit parse`) or clean structure-preserving Markdown with provenance for a literature folder (MarkItDown, `markitdown`, markitdown-mcp). Covers the former liteparse and markitdown skills. Not for building a vector index (use paper-corpus-rag) or for editing, merging or filling PDFs (no skill here covers that).
 
 Tags: PDF parsing, OCR, Markdown conversion, bounding boxes, RAG ingestion, LiteParse, MarkItDown
 
@@ -416,7 +416,7 @@ Install: `npx skills add KalarisLabs/research-agent-skills --skill systematic-re
 
 ### web-research-apis
 
-Paid web search and extraction APIs for research: Exa (semantic search, research-paper category, URL content extraction) and Parallel (`parallel-cli` search, URL/PDF extraction, deep research reports, data enrichment, FindAll entity discovery, monitors). Use when you need current web information beyond built-in search, structured extraction from URLs or PDFs, or a sourced deep-research report. Covers the former exa-search and parallel-web skills. Not for finding scholarly papers by DOI/title (use paper-lookup), full-text paper acquisition (use fulltext-acquisition), or page scraping (use firecrawl-research-index).
+Paid web search and extraction APIs for research: Exa (semantic search, research-paper category, URL content extraction) and Parallel (`parallel-cli` search, URL/PDF extraction, deep research reports, data enrichment, FindAll entity discovery, monitors). Use when you want current web information beyond built-in search, structured extraction from URLs or PDFs, or a sourced deep-research report. Find recent papers and published findings using academic sources and arXiv preprints. Extract text from accessible PDF links and journal pages, or enrich table rows with web data. Covers the former exa-search and parallel-web skills. Not for finding scholarly papers by DOI/title (use paper-lookup), full-text paper acquisition (use fulltext-acquisition), writing a review (use literature-review), searches of Paperclip’s indexed sources (use paperclip), or page scraping. For the hosted paper index, use firecrawl-research-index.
 
 Tags: web search, Exa, Parallel, deep research, URL extraction, data enrichment
 
@@ -864,7 +864,7 @@ Vector databases, embeddings, RAG and knowledge graphs over research corpora.
 
 ### paper-corpus-rag
 
-Answer questions over the user's own folder of research PDFs with citations to the exact file and page, by converting PDFs to page-marked Markdown with a quality grade, indexing them in SQLite (BM25, optional embeddings fused by reciprocal rank), locating papers, reading the full converted files, and checking every citation with a script. Use when a user wants to chat with or search a PDF collection, find which paper says X, synthesize evidence across a corpus, handle scanned PDFs or damaged tables, choose between keyword and hybrid retrieval or decide whether a few thousand papers even need a vector database, run conceptual or semantic queries when keyword search misses differently worded papers, or evaluate a paper-QA pipeline. Not for new literature discovery beyond the user's own files (use paper-lookup), verifying that references exist (use citation-verification), nor for indexing anything other than research PDFs.
+Answer questions over the user's own folder of research papers (PDF or Markdown) with citations to the exact file and page, by converting PDFs to page-marked Markdown with a quality grade, indexing them in SQLite (BM25, optional embeddings fused by reciprocal rank), locating papers, reading the full converted files, and checking every citation with a script. Use when a user wants to chat with or search a PDF collection, find which paper says X, synthesize evidence across a corpus, handle scanned PDFs or damaged tables, choose between keyword and hybrid retrieval or decide whether a few thousand papers even need a vector database, run conceptual or semantic queries when keyword search misses differently worded papers, or evaluate a paper-QA pipeline. Not for new literature discovery beyond the user's own files (use paper-lookup), verifying that references exist (use citation-verification), nor for indexing anything other than research papers.
 
 Tags: RAG, retrieval, hybrid search, SQLite FTS5, BM25, PDF conversion, literature synthesis, citations, evaluation
 

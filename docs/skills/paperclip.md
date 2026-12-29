@@ -38,6 +38,7 @@ In Claude Code you can also add the marketplace with `/plugin marketplace add Ka
 
 - [`literature-review`](/skills/literature-review)
 - [`preregistration-osf`](/skills/preregistration-osf)
+- [`web-research-apis`](/skills/web-research-apis)
 - [Write a research paper with AI](/guides/write-a-research-paper)
 
 ## Full playbook

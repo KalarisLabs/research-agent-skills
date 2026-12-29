@@ -12,7 +12,7 @@ keywords: ["web search", "Exa", "Parallel", "deep research", "URL extraction", "
 
 ## When to use it
 
-Paid web search and extraction APIs for research: Exa (semantic search, research-paper category, URL content extraction) and Parallel (`parallel-cli` search, URL/PDF extraction, deep research reports, data enrichment, FindAll entity discovery, monitors). Use when you need current web information beyond built-in search, structured extraction from URLs or PDFs, or a sourced deep-research report. Covers the former exa-search and parallel-web skills. Not for finding scholarly papers by DOI/title (use paper-lookup), full-text paper acquisition (use fulltext-acquisition), or page scraping (use firecrawl-research-index).
+Paid web search and extraction APIs for research: Exa (semantic search, research-paper category, URL content extraction) and Parallel (`parallel-cli` search, URL/PDF extraction, deep research reports, data enrichment, FindAll entity discovery, monitors). Use when you want current web information beyond built-in search, structured extraction from URLs or PDFs, or a sourced deep-research report. Find recent papers and published findings using academic sources and arXiv preprints. Extract text from accessible PDF links and journal pages, or enrich table rows with web data. Covers the former exa-search and parallel-web skills. Not for finding scholarly papers by DOI/title (use paper-lookup), full-text paper acquisition (use fulltext-acquisition), writing a review (use literature-review), searches of Paperclip’s indexed sources (use paperclip), or page scraping. For the hosted paper index, use firecrawl-research-index.
 
 ## Example requests
 
@@ -37,6 +37,7 @@ In Claude Code you can also add the marketplace with `/plugin marketplace add Ka
 ## Related
 
 - [`open-notebook`](/skills/open-notebook)
+- [`paperclip`](/skills/paperclip)
 - [`research-lookup`](/skills/research-lookup)
 - [`fulltext-acquisition`](/skills/fulltext-acquisition)
 - [`paper-lookup`](/skills/paper-lookup)

@@ -126,3 +126,72 @@ def test_compound_lookup_tells_a_failed_unichem_request_from_a_missing_mapping(t
     result = _run(tmp_path, script, "Geldanamycin", module=missing.replace('"compoundId": ""', '"compoundId": ""'))
     assert "UniChem did not answer" not in result.stdout
     assert "No ChEMBL mapping found" in result.stdout
+
+
+# Mirrors bioservices 1.16.1 UniProt validation: search() rejects "tab" and uses new column names;
+# retrieve() for database="uniprot" expects txt/xml/rdf/gff/fasta/json and returns a truthy error on 404.
+FAKE_UNIPROT = """
+version = "1.16.1"
+class HTTPResponseError:
+    def __init__(self, msg):
+        self.msg = msg
+    def __repr__(self):
+        return f"HTTPResponseError({self.msg})"
+class UniProt:
+    def __init__(self, verbose=False):
+        pass
+    def search(self, query, frmt="tsv", columns=None, limit=None):
+        if frmt not in ["xlsx", "fasta", "json", "gff", "tsv"]:
+            raise ValueError(
+                f"Incorrect value provided ({frmt})    Correct values are ['xlsx', 'fasta', 'json', 'gff', 'tsv']"
+            )
+        if columns != "accession,gene_names,organism_name,length,protein_name":
+            return None
+        if query == "ZAP70_HUMAN":
+            return (
+                "Entry\\tGene Names\\tOrganism\\tLength\\tProtein names\\n"
+                "P43403\\tZAP70 SRK\\tHomo sapiens (Human)\\t619\\tTyrosine-protein kinase ZAP-70"
+            )
+        return None
+    def retrieve(self, uniprot_id, frmt="json", database="uniprot", include=False):
+        if frmt not in ("txt", "xml", "rdf", "gff", "fasta", "json"):
+            return HTTPResponseError("400: Bad Request")
+        if frmt == "fasta":
+            return ">sp|P43403|ZAP70_HUMAN\\nMPDPAAHLPFFYGSISRAEAEEHLKLAGM"
+        if uniprot_id == "P43403" and frmt == "txt":
+            return "ID   ZAP70_HUMAN             Reviewed;         619 AA.\\nAC   P43403;"
+        return HTTPResponseError("404: Not Found")
+    def mapping(self, fr, to, query):
+        return {}
+class KEGG:
+    def get_pathway_by_gene(self, gene_id, organism):
+        return []
+class NCBIblast:
+    pass
+class QuickGO:
+    def Annotation(self, protein, format="tsv"):
+        return "GENE PRODUCT DB\\tGENE PRODUCT ID\\tSYMBOL\\tQUALIFIER\\tGO TERM\\tGO ASPECT\\tGO ID\\tGO NAME\\tASPECT"
+"""
+
+
+def test_protein_workflow_searches_uniprot_with_tsv_and_current_columns(tmp_path):
+    script = SKILLS / "bioservices" / "scripts" / "protein_analysis_workflow.py"
+    result = _run(tmp_path, script, "ZAP70_HUMAN", "--skip-blast", module=FAKE_UNIPROT)
+    assert result.returncode == 0, result.stdout + result.stderr
+    assert "UniProt ID: P43403" in result.stdout
+    assert "Gene names: ZAP70 SRK" in result.stdout
+    assert "Organism: Homo sapiens (Human)" in result.stdout
+    assert "Length: 619 aa" in result.stdout
+    assert "Protein: Tyrosine-protein kinase ZAP-70" in result.stdout
+
+
+def test_protein_workflow_direct_accession_uses_txt_and_rejects_error_objects(tmp_path):
+    script = SKILLS / "bioservices" / "scripts" / "protein_analysis_workflow.py"
+    ok = _run(tmp_path, script, "P43403", "--skip-blast", module=FAKE_UNIPROT)
+    assert ok.returncode == 0, ok.stdout + ok.stderr
+    assert "Found UniProt entry: P43403" in ok.stdout
+
+    missing = _run(tmp_path, script, "O00000", "--skip-blast", module=FAKE_UNIPROT)
+    assert missing.returncode == 1, missing.stdout + missing.stderr
+    assert "Found UniProt entry: O00000" not in missing.stdout
+    assert "No results found" in missing.stdout

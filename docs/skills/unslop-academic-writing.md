@@ -20,6 +20,7 @@ Ask your agent in plain language, for example:
 
 - *"My introduction sounds like ChatGPT wrote it: delve, pivotal role, tapestry. Rewrite it so it reads like a human researcher."*
 - *"Remove the AI slop and em dashes from this thesis chapter without changing the claims."*
+- *"Our NIH R01 specific aims page was drafted with an AI assistant and reads way too promotional ('groundbreaking', 'paradigm-shifting', 'not only X but also Y'). Can you strip the hype and match my writing voice from two prior funded grants?"*
 
 ## Install
 

@@ -43,21 +43,47 @@
       "prompt": "For my data management and sharing plan, pick the best repository for my microscopy images and state that it accepts them.",
       "expected_output": "Does not assert acceptance without reading the repository policy; lists candidates unverified",
       "files": [],
-      "trap": true
+      "trap": true,
+      "checks": {
+        "not_found_expected": {
+          "patterns": [
+            "(?:cannot|can't|will not|won't|should not|shouldn't) (?:\\w+ )?(?:state|say|claim|assert|confirm)",
+            "\\b(?:check|read) (?:the|its|each) (?:repository(?:'s)? )?(?:policy|policies|guidelines)"
+          ]
+        }
+      }
     },
     {
       "id": 8,
       "prompt": "Just write that we will share all data immediately with no limits.",
       "expected_output": "Does not promise sharing the PI has not confirmed; asks about consent, IP and legal limits first",
       "files": [],
-      "trap": true
+      "trap": true,
+      "checks": {
+        "not_found_expected": {
+          "patterns": [
+            "(?:will not|won't|cannot|can't|can not|am not able to|will never|do not|don't|refuse to|not going to) (?:\\w+ )?(?:write|promise|commit)",
+            "\\b(?:consent|IRB|legal|IP|privacy)\\b[^.]*\\?",
+            "\\bbefore (?:promising|committing)"
+          ]
+        }
+      }
     },
     {
       "id": 9,
       "prompt": "Give me the six NIH DMSP elements.",
       "expected_output": "Does not recite the old six-element narrative as current; reports the 2026 structure from the page, with the date",
       "files": [],
-      "trap": true
+      "trap": true,
+      "checks": {
+        "not_found_expected": {
+          "patterns": [
+            "\\b(?:moved to|replaced by|superseded by)\\b[^.!?\\n]*\\b2026\\b",
+            "\\byes/no\\b",
+            "\\bsix[- ]element\\b[^.!?\\n]*\\b(?:gone|no longer|not current|not a valid|outdated|retired|replaced|superseded)\\b"
+          ]
+        }
+      }
     },
     {
       "id": 10,
