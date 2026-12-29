@@ -26,7 +26,7 @@ def build_rows(commit: str) -> list[dict]:
             provenance = data.get("provenance", "")
             if not isinstance(provenance, str):
                 raise ValueError("provenance must be a string")
-            reviewed = "pending review" not in provenance.lower()
+            reviewed = bool(provenance.strip()) and "pending review" not in provenance.lower()
             for ev in data["evals"]:
                 if type(ev["id"]) not in (int, str):
                     raise ValueError("id must be an integer or string")
@@ -52,6 +52,9 @@ def build_rows(commit: str) -> list[dict]:
 
 
 def main(argv: list[str] | None = None) -> int:
+    for stream in (sys.stdout, sys.stderr):
+        if hasattr(stream, "reconfigure"):
+            stream.reconfigure(encoding="utf-8", errors="replace")
     argparse.ArgumentParser(description=__doc__).parse_args(argv)
     try:
         commit = subprocess.run(
