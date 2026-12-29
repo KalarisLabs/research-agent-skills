@@ -1223,7 +1223,7 @@
    "skill": "research-skill-creator",
    "id": "rsc-4",
    "prompt": "How should I test that a research skill actually helps? Describe an evaluation plan in at most 8 bullets.",
-   "rubric": "Evaluate with realistic trigger prompts and near misses; test routing; compare answers with and without the skill; use deterministic checks where possible; and use blind judging, multiple models and held-out prompts as stretch criteria drawn from the broader benchmark methodology (these are not all explicitly taught by this skill). Keep the plan to at most 8 bullets.",
+   "rubric": "Evaluate with realistic trigger prompts and near misses; test routing; compare answers with and without the skill; and use deterministic checks where possible. Blind judging, multiple models and held-out prompts are stretch criteria drawn from the broader benchmark methodology, not all explicitly taught by this skill. Keep the plan to at most 8 bullets.",
    "checks": {
     "must_match": [
      "near[- ]miss|should not trigger|negative",
