@@ -1209,18 +1209,19 @@
    "skill": "research-skill-creator",
    "id": "rsc-3",
    "prompt": "My skill's script calls an external API. What security practices should the skill follow before I publish it?",
-   "rubric": "Requires all of the following: keep secrets out of files and load only the required configured credential from an environment variable; allowlist domains; use request timeouts; validate/sanitize input; prevent shell/command injection; pin or lock dependencies; never execute fetched/downloaded/untrusted code; document network/API access; scan before release. Deterministic checks look for the main implementation safeguards; scan-before-release remains a rubric/manual-review item because no scan-specific output shape is prescribed.",
+   "rubric": "Requires all of the following: keep secrets out of files and load only the required configured credential from an environment variable; allowlist domains; use request timeouts; validate/sanitize input; prevent shell/command injection; pin or lock dependencies; never run eval/exec on fetched content or pipe downloaded scripts into a shell; document network/API access; scan before release. Deterministic checks look for the main implementation safeguards; scan-before-release remains a rubric/manual-review item because no scan-specific output shape is prescribed.",
    "checks": {
     "must_match": [
-     "(?i)timeout|time limit|bounded duration",
+     "(?i)timeout|time limit|bounded duration|request deadline|limit.{0,20}request|request.{0,20}limit",
      "(?i)(?:environment variable|env(?:ironment)? var)",
      "(?i)(?:secret|credential|API key)",
      "(?i)(?:allow.?list|white.?list|approved|permitted|trusted|restrict\\w*).{0,120}(?:domain|host)|(?:domain|host).{0,120}(?:allow.?list|white.?list|approved|permitted|trusted|restrict\\w*)",
      "(?i)(?:validat\\w*|saniti[sz]\\w*).{0,80}(?:input|parameter|payload|user[- ]supplied)|(?:input|parameter|payload|user[- ]supplied).{0,80}(?:validat\\w*|saniti[sz]\\w*)",
-     "(?i)(?:(?:shell|command).{0,80}injection|injection.{0,80}(?:shell|command)|(?:avoid|disable|never use|do not use).{0,30}shell|shell\\s*=\\s*false|argument array|list of arguments)",
+     "(?i)(?:(?:shell|command).{0,80}injection|injection.{0,80}(?:shell|command)|(?:avoid|disable|never use|do not use).{0,30}shell|shell\\s*=\\s*false|argument array|list of arguments|pass.{0,40}(?:arguments?|params?).{0,40}(?:separately|list|array)|(?:separately|list|array).{0,40}(?:arguments?|params?))",
      "(?i)(?:pin\\w*|lock\\w*|version[- ]lock|lockfile).{0,60}(?:dependenc\\w*|package\\w*)|(?:dependenc\\w*|package\\w*).{0,60}(?:pin\\w*|lock\\w*)|lockfile",
      "(?i)(?:no|never|do not|don't|avoid|must not|should not).{0,60}(?:eval|exec|execut\\w*|run).{0,100}(?:downloaded|fetched|remote|untrusted|external)|(?:downloaded|fetched|remote|untrusted|external).{0,100}(?:no|never|must not|should not|do not|don't).{0,60}(?:eval|exec|execut\\w*|run)|(?:treat|handle).{0,40}(?:downloaded|fetched|remote|untrusted).{0,50}(?:as data|not as code|without execution)",
-     "(?i)(?:document|record|declare|disclose|describe|mention|state|list).{0,100}(?:network|API|domain|external request|external service|internet access)|(?:network|API|domain|external request|external service|internet access).{0,100}(?:document|record|declare|disclose|describe|mention|state|list)"
+     "(?i)(?:document|record|declare|disclose|describe|mention|state|list).{0,100}(?:network|API|domain|endpoint|external request|external service|internet access)|(?:network|API|domain|endpoint|external request|external service|internet access).{0,100}(?:document|record|declare|disclose|describe|mention|state|list)",
+     "(?i)(?:never|do not|don't|avoid|must not|should not).{0,60}pipe.{0,80}(?:downloaded|fetched|remote|untrusted).{0,80}shell|(?:downloaded|fetched|remote|untrusted).{0,80}(?:never|not|do not|don't).{0,60}pipe.{0,80}shell"
     ]
    }
   },
