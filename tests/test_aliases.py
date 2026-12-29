@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import json
+
 import build_catalog
 import pytest
 from common import ROOT, Skill, load_yaml
@@ -150,3 +152,31 @@ def test_skills_sh_config_retires_every_old_name():
     live = {p.parent.name for p in (ROOT / "skills").glob("*/SKILL.md")}
     assert set(config["redirects"].values()) <= live
     assert not live & (set(config["redirects"]) | set(config["hidden"]))
+
+
+def test_docs_config_redirects_former_pages_and_keeps_the_rest():
+    text = '{\n  "name": "x",\n  "pages": ["a", "b"]\n}\n'
+    index = {"aliases": {"old": "new"}, "removed": {"gone": "why"}}
+    out = build_catalog.build_docs_config(text, index)
+    assert json.loads(out)["redirects"] == [
+        {"source": "/skills/gone", "destination": "/skills"},
+        {"source": "/skills/old", "destination": "/skills/new"},
+    ]
+    assert '"pages": ["a", "b"]' in out  # hand-written formatting is untouched
+    assert build_catalog.build_docs_config(out, index) == out
+    assert build_catalog.build_docs_config(out, {}) == text
+
+
+def test_leftover_docs_finds_pages_without_a_skill(tmp_path):
+    for name in ("index", "live", "gone"):
+        (tmp_path / f"{name}.md").write_text("x", encoding="utf-8")
+    assert build_catalog.leftover_docs({"live"}, tmp_path) == [tmp_path / "gone.md"]
+
+
+def test_every_docs_page_has_a_skill_and_every_former_page_redirects():
+    names = {p.parent.name for p in (ROOT / "skills").glob("*/SKILL.md")}
+    assert build_catalog.leftover_docs(names, ROOT / "docs" / "skills") == []
+    index = json.loads((ROOT / "catalog" / "skills.json").read_text(encoding="utf-8"))
+    config = json.loads((ROOT / "docs" / "docs.json").read_text(encoding="utf-8"))
+    sources = {r["source"].removeprefix("/skills/") for r in config["redirects"]}
+    assert sources == set(index["aliases"]) | set(index["removed"])
