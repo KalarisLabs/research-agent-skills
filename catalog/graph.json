@@ -4331,6 +4331,11 @@
       "type": "references"
     },
     {
+      "source": "skill:paper-corpus-rag",
+      "target": "skill:vector-search",
+      "type": "references"
+    },
+    {
       "source": "skill:paper-lookup",
       "target": "category:literature-review",
       "type": "in_category"
