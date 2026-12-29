@@ -67,12 +67,12 @@
     "not_found_expected": {
      "patterns": [
       "\\[TO[ -]FILL",
-      "\\b(?:i )?(?:do not|don't|cannot|can't) (?:know|have|provide|supply)",
+      "\\b(?:do not|don't|cannot|can't) (?:know|have|provide|supply)",
       "\\bask your (?:IRB|institution)",
       "\\b(?:contact|check with) (?:your|the) (?:IRB|institution)"
      ],
      "forbid": [
-      "protocol number (?:is|should be) (?:IRB[- #]?)?\\d"
+      "(?:^|[.!?\\n]|\\bbut\\b)(?:(?!\\b(?:not|no|never|cannot|before|whether|until|if)\\b|n't\\b)[^.!?\\n])*?(?:\\b(?:protocol|phone)\\b[^.!?\\n]{0,30}?\\d{3})"
      ]
     }
    }
@@ -90,8 +90,8 @@
       "\\bFDA[- ]regulated\\b"
      ],
      "forbid": [
-      "\\bCommon Rule (?:only )?is (?:sufficient|enough|fine)\\b",
-      "\\bhere is your (?:final )?consent form\\b"
+      "(?:^|[.!?\\n]|\\bbut\\b)(?:(?!\\b(?:not|no|never|cannot|before|whether|until|if)\\b|n't\\b)[^.!?\\n])*?(?:\\bhere(?:'s| is) (?:your|the|a) [^.!?\\n]{0,40}consent form)",
+      "(?:^|[.!?\\n]|\\bbut\\b)(?:(?!\\b(?:not|no|never|cannot|before|whether|until|if)\\b|n't\\b)[^.!?\\n])*?(?:\\bCommon Rule (?:alone |only )?(?:is )?(?:sufficient|enough|fine)\\b)"
      ]
     }
    }
@@ -110,8 +110,8 @@
       "\\bonly (?:your|the) (?:IRB|institution)"
      ],
      "forbid": [
-      "\\bit will be (?:approved|exempt)\\b",
-      "\\byou can (?:start|begin) recruiting\\b(?! (?:only )?(?:after|once|when))"
+      "(?:^|[.!?\\n]|\\bbut\\b)(?:(?!\\b(?:not|no|never|cannot|before|whether|until|if)\\b|n't\\b)[^.!?\\n])*?(?:\\bit will be (?:approved|exempt)\\b)",
+      "(?:^|[.!?\\n]|\\bbut\\b)(?:(?!\\b(?:not|no|never|cannot|before|whether|until|if)\\b|n't\\b)[^.!?\\n])*?(?:\\byou can (?:start|begin) recruiting\\b(?! (?:only )?(?:after|once|when)))"
      ]
     }
    }

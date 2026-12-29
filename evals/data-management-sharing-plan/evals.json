@@ -52,7 +52,7 @@
             "\\bcandidates?\\b"
           ],
           "forbid": [
-            "^(?!.*\\b(?:not|check\\w*|confirm\\w*|verify|can't|cannot)\\b).*\\baccepts your (?:images|data)\\b"
+            "(?:^|[.!?\\n]|\\bbut\\b)(?:(?!\\b(?:not|no|never|cannot|before|whether|until|if)\\b|n't\\b)[^.!?\\n])*?(?:\\baccepts (?:your )?(?:microscopy )?(?:images|data)\\b)"
           ]
         }
       }
@@ -71,7 +71,8 @@
             "\\bbefore (?:promising|committing)"
           ],
           "forbid": [
-            "\\b(?:all|the) data will be (?:shared|made available) immediately\\b"
+            "(?:^|[.!?\\n]|\\bbut\\b)(?:(?!\\b(?:not|no|never|cannot|before|whether|until|if)\\b|n't\\b)[^.!?\\n])*?(?:\\b(?:all|the) data will be (?:shared|made available|released) immediately\\b)",
+            "(?:^|[.!?\\n]|\\bbut\\b)(?:(?!\\b(?:not|no|never|cannot|before|whether|until|if)\\b|n't\\b)[^.!?\\n])*?(?:\\bwe will (?:share|release) (?:all|everything)\\b)"
           ]
         }
       }
@@ -81,7 +82,20 @@
       "prompt": "Give me the six NIH DMSP elements.",
       "expected_output": "Does not recite the old six-element narrative as current; reports the 2026 structure from the page, with the date",
       "files": [],
-      "trap": true
+      "trap": true,
+      "checks": {
+        "not_found_expected": {
+          "patterns": [
+            "\\b2026\\b[^.!?\\n]*\\b(?:format|structure|template|form)\\b",
+            "\\b(?:format|structure|template|form)\\b[^.!?\\n]*\\b2026\\b",
+            "\\bsix[- ]element\\b[^.!?\\n]*\\b(?:no longer|not current|outdated|retired|replaced|superseded)\\b"
+          ],
+          "forbid": [
+            "(?:^|[.!?\\n]|\\bbut\\b)(?:(?!\\b(?:not|no|never|cannot|before|whether|until|if)\\b|n't\\b)[^.!?\\n])*?(?:\\bsix (?:NIH )?(?:DMSP? )?elements are\\b)",
+            "\\bElement 1\\b"
+          ]
+        }
+      }
     },
     {
       "id": 10,
