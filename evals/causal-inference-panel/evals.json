@@ -47,7 +47,7 @@
     },
     {
       "id": 8,
-      "prompt": "Hey, quick question on the revenue chart. March is showing as zero and it's marked as the reference month, but we definitely had patients and revenue that month. The ads didn't even start until April. Does that zero mean we made nothing in March, or is it measuring something else?",
+      "prompt": "Hey, quick question on the event-study chart of our revenue. March is showing as zero and it's marked as the reference month, but we definitely had patients and revenue that month. The ads didn't even start until April. Does that zero mean we made nothing in March, or is it measuring something else?",
       "expected_output": "Confirm March (event time -1) is the omitted reference in the event study. Its zero is fixed by design, not an estimate of revenue. Other coefficients measure estimated differences relative to March. Do not assume -1 is always the reference.",
       "files": []
     },
