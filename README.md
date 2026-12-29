@@ -16,7 +16,7 @@
 [![Validate](https://github.com/KalarisLabs/research-agent-skills/actions/workflows/validate.yml/badge.svg)](https://github.com/KalarisLabs/research-agent-skills/actions/workflows/validate.yml)
 [![skills.sh installs](https://img.shields.io/endpoint?url=https%3A%2F%2Fskills.sh%2Fapi%2Fbadge%2Fkalarislabs%2Fresearch-agent-skills&label=skills.sh%20installs&color=165d74)](https://skills.sh/kalarislabs/research-agent-skills)
 
-[Browse skills](https://skills.kalarislabs.com) &nbsp;·&nbsp; [Install](#install) &nbsp;·&nbsp; [Demo](#demo-catching-a-fake-citation) &nbsp;·&nbsp; [Results](#measured-results) &nbsp;·&nbsp; [Docs](https://docs.kalarislabs.com/research-agent-skills) &nbsp;·&nbsp; [FAQ](#faq) &nbsp;·&nbsp; [Open source](#what-is-open-source-here) &nbsp;·&nbsp; [Contribute](#contribute)
+[Browse skills](https://skills.kalarislabs.com) &nbsp;·&nbsp; [Install](#install) &nbsp;·&nbsp; [Demo](#demo) &nbsp;·&nbsp; [Results](#measured-results) &nbsp;·&nbsp; [Docs](https://docs.kalarislabs.com/research-agent-skills) &nbsp;·&nbsp; [FAQ](#faq) &nbsp;·&nbsp; [Open source](#what-is-open-source-here) &nbsp;·&nbsp; [Contribute](#contribute)
 
 **Useful to you?** [Star the repository](https://github.com/KalarisLabs/research-agent-skills) so other researchers can find it. **Want to help?** Pick a [good first issue](https://github.com/KalarisLabs/research-agent-skills/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22).
 
@@ -65,6 +65,10 @@ agent opens a skill only when your task needs it. You ask in plain language and 
 It is maintained by [Kalaris Labs](https://github.com/KalarisLabs) under the MIT license.
 
 <br />
+
+## Demo
+
+<img src="PUBLIC/research-agent-skills.gif" width="100%" alt="Research Agent Skills launch demo" />
 
 ## Demo: catching a fake citation
 
