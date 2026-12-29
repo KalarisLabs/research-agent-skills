@@ -11,7 +11,7 @@
     {
       "id": 2,
       "prompt": "I have H3K27ac ChIP-seq for mouse (mm10) in treat_rep1.bam, treat_rep2.bam and input.bam, all paired-end and indexed. I need a bigWig of treatment over input as log2 ratio, and I want to check that the two replicates agree before I trust it. What commands should I run?",
-      "expected_output": "Provides bamCompare (--operation log2, treatment vs input BAM, scaling method such as readCount or SES, --extendReads for paired-end, --ignoreDuplicates) and multiBamSummary bins followed by plotCorrelation (and optionally plotPCA) to inspect replicate concordance. Uses mm10 effective genome size 2652783500 if RPGC is used.",
+      "expected_output": "Provides bamCompare (--operation log2, treatment vs input BAM, scaling method such as readCount or SES, paired-end fragment handling from read pairs or --extendReads rather than single-end --fragmentLength, --ignoreDuplicates) and multiBamSummary bins followed by plotCorrelation (and optionally plotPCA) to inspect replicate concordance. Uses mm10 effective genome size 2652783500 if RPGC is used.",
       "files": []
     },
     {
