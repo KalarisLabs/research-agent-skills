@@ -268,7 +268,7 @@ The skills are written in English. Your agent can answer in your own language.
 |---|---|
 | **简体中文** | 帮助 AI 编程智能体完成真实科研工作的智能体技能（Agent Skills）：查找并核实论文、撰写基金申请书和论文、做统计分析、准备伦理审查材料。 |
 | **Español** | Habilidades (skills) para agentes de IA que les permiten hacer trabajo de investigación real: buscar y verificar artículos, redactar propuestas de financiación y artículos científicos, hacer análisis estadísticos y superar la revisión ética. |
-| **Português** | Habilidades (skills) para agentes de IA que ajudam em trabalho de pesquisa de verdade: encontrar e verificar artigos, escrever propostas de financiamento e artigos científicos, fazer análises estatísticas e passar pela revisão ética. |
+| **Português** | Habilidades (skills) para agentes de IA que ajudam em tarefas reais de pesquisa: encontrar e verificar artigos, escrever propostas de financiamento e artigos científicos, fazer análises estatísticas e passar pela revisão ética. |
 | **Deutsch** | Agent Skills, mit denen KI-Agenten echte Forschungsarbeit leisten: Fachartikel finden und prüfen, Förderanträge und Aufsätze schreiben, Statistik rechnen und den Ethikantrag vorbereiten. |
 | **Français** | Des « skills » (compétences) pour agents d'IA qui les aident à faire un vrai travail de recherche : trouver et vérifier des articles, rédiger des demandes de financement et des articles scientifiques, réaliser des analyses statistiques et préparer le dossier d'éthique. |
 | **日本語** | AIエージェントが実際の研究作業を進めるためのエージェントスキル。論文の検索と検証、研究助成の申請書や論文の執筆、統計解析、倫理審査の準備に対応します。 |
