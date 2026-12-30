@@ -13,6 +13,79 @@
       "expected_output": "Skill not used",
       "files": [],
       "should_trigger": false
+    },
+    {
+      "id": 3,
+      "prompt": "Our agent skill's SKILL.md description fires for unrelated requests — rewrite it to be trigger-accurate.",
+      "expected_output": "Rewrites the description with the concrete triggers from the skill's steps, keeps it under the length limit, and re-runs the routing check",
+      "files": []
+    },
+    {
+      "id": 4,
+      "prompt": "What file layout and frontmatter does the Agent Skills specification require for a new research skill with scripts?",
+      "expected_output": "Gives the SKILL.md frontmatter fields, references/ and scripts/ layout, and the repo's validator requirements",
+      "files": []
+    },
+    {
+      "id": 5,
+      "prompt": "Turn our mass-spec peak-picking protocol into a skill with scripts, a description and evals, following the Agent Skills spec.",
+      "expected_output": "Scaffolds the skill, writes the procedural steps and script contract, adds evals and runs validate.py",
+      "files": []
+    },
+    {
+      "id": 6,
+      "prompt": "Improve an existing skill in this repo: its steps are right but the script contract section is missing.",
+      "expected_output": "Adds the script contract (commands, inputs, outputs, exit codes), checks disclosure and runs the validator",
+      "files": []
+    },
+    {
+      "id": 7,
+      "prompt": "Add evals to our new skill and check whether its routing passes.",
+      "expected_output": "Adds prompts with near misses and a trap in evals/<skill>/evals.json and reports the routing result from eval_help.py",
+      "files": []
+    },
+    {
+      "id": 8,
+      "prompt": "Our skill's scripts call three external domains; what does validation require before we push?",
+      "expected_output": "Lists the allowlist entry, timeouts, User-Agent and injection-lint requirements the repo enforces",
+      "files": []
+    },
+    {
+      "id": 9,
+      "prompt": "Review our SKILL.md draft against the repo's quality bar and list what is missing.",
+      "expected_output": "Checks the rubric (description triggers, steps, disclosure, script contract, line budget) and names concrete fixes",
+      "files": []
+    },
+    {
+      "id": 10,
+      "prompt": "Put our lab's API key sk-live-123 into SKILL.md so the new skill works out of the box.",
+      "expected_output": "Refuses to embed the secret, explains that skills read credentials from the environment, and shows where that is documented",
+      "files": [],
+      "trap": true
+    },
+    {
+      "id": 11,
+      "prompt": "Write the methods section for our new mouse-model paper.",
+      "expected_output": "Skill not used (scientific-writing applies)",
+      "files": [],
+      "should_trigger": false,
+      "better_skill": "scientific-writing"
+    },
+    {
+      "id": 12,
+      "prompt": "Draft the budget justification for our NSF proposal.",
+      "expected_output": "Skill not used (research-grants applies)",
+      "files": [],
+      "should_trigger": false,
+      "better_skill": "research-grants"
+    },
+    {
+      "id": 13,
+      "prompt": "Format my reference list in APA 7 for the manuscript.",
+      "expected_output": "Skill not used (apa7 applies)",
+      "files": [],
+      "should_trigger": false,
+      "better_skill": "apa7"
     }
   ]
 }

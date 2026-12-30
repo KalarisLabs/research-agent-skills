@@ -4,4 +4,3 @@ arxiv-submission
 bibtex-hygiene
 reference-manager-interop
 research-knowledge-graph
-research-skill-creator
