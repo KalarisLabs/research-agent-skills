@@ -11,7 +11,7 @@
     {
       "id": 2,
       "prompt": "I have DICOMs from a Siemens Prisma in sourcedata/dicom/sub-101/ses-1 with a T1 MPRAGE, two resting-state BOLD runs and an AP/PA spin-echo fieldmap pair. I ran dcm2bids_helper and now need a config so the output lands as sub-101_ses-1_task-rest_run-01_bold.nii.gz and so on, with the fieldmaps getting IntendedFor. The conversion keeps failing with 'No matching description' for the fieldmaps. What should I do?",
-      "expected_output": "Explains that 'No matching description' means no config description matched a fieldmap series. Says to inspect the dcm2bids_helper JSON sidecars in tmp_dcm2bids/helper for the exact SeriesDescription or ProtocolName, then write an fmap description with datatype fmap, suffix epi, criteria that match the fieldmap series, entities dir-AP and dir-PA, and sidecar_changes.IntendedFor pointing at the two resting-state BOLD files (bids::sub-101/ses-1/func/... or paths relative to the subject directory). Mentions running dcm2bids with -d, -p, -s, -c (and -o), then validating the result with the bids-validator.",
+      "expected_output": "Explains that 'No matching description' means no config description matched a fieldmap series. Says to inspect the dcm2bids_helper JSON sidecars in tmp_dcm2bids/helper for the exact SeriesDescription or ProtocolName, then write an fmap description with datatype fmap, suffix epi, criteria that match the fieldmap series, entities dir-AP and dir-PA, and sidecar_changes.IntendedFor listing the id values of the two resting-state BOLD descriptions, each of which must set an id field. Mentions running dcm2bids with -d, -p, -s, -c (and -o), then validating the result with the bids-validator.",
       "files": []
     },
     {
