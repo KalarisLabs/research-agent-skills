@@ -87,6 +87,37 @@
       "files": [],
       "should_trigger": false,
       "better_skill": "citation-verification"
+    },
+    {
+      "id": 14,
+      "prompt": "My results section reports t(29) = 2.05, p = .025. Check this using the default two-tailed calculation. Is the reported p-value consistent? Give the recomputed p-value and explain whether the script reports a decision error.",
+      "expected_output": "Runs stats_check.py using its default two-tailed calculation. Reports recomputed p about 0.049502, reported .025 inconsistent, and decision_error false.",
+      "files": [],
+      "checks": {
+        "must_match": [
+          "two-tailed",
+          "\\binconsistent\\b",
+          "decision_error\\s*(?:=|:)\\s*false"
+        ],
+        "numeric": {
+          "value": 0.0495021769,
+          "tol": 0.0001,
+          "pattern": "two-tailed.*?p-value\\D*([0-9.]+)"
+        }
+      }
+    },
+    {
+      "id": 15,
+      "prompt": "Twenty respondents rated an item on a 1–5 scale using whole-number responses. The paper reports a mean of 3.27, rounded to two decimal places. Run the GRIM check. Is this mean mathematically possible? State the result and explain why.",
+      "expected_output": "Runs grim_check.py with mean 3.27 and n 20. Reports GRIM inconsistent, no candidate sums, and explains that a whole-number total cannot produce the reported mean.",
+      "files": [],
+      "checks": {
+        "must_match": [
+          "GRIM result:\\s*inconsistent",
+          "no candidate sums",
+          "n\\s*=\\s*20"
+        ]
+      }
     }
   ]
 }
