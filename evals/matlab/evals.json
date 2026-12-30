@@ -1,38 +1,46 @@
 {
   "skill_name": "matlab",
-  "provenance": "generated (claude-sonnet-5-5), pending review",
+  "provenance": "generated (claude-sonnet-5-5), reviewed by @yoursexybhavya 2026-12-29",
   "evals": [
     {
       "id": 1,
       "prompt": "Can you review this .m function before I send it to my lab? It uses inv(A)*b and a for loop that grows an array.",
-      "expected_output": "Reviews the MATLAB code statically without running it. Recommends A\\b over inv(A)*b, preallocation, and an arguments block for input validation, and asks about release and toolboxes.",
+      "expected_output": "Reviews the .m code statically (e.g. via scripts/scan_m_code.py) without running it. Recommends solving with A\\b instead of inv(A)*b, preallocating arrays when output size is known, matching the filename to the main function, and adding an arguments block for input validation, while asking which MATLAB release (or Octave version) and toolboxes are available.",
       "files": []
     },
     {
       "id": 2,
       "prompt": "I'm porting our lab's spectral analysis from MATLAB R2022b to run on GNU Octave 11 on a Linux cluster. The code uses `arguments` blocks, a `timetable` of sensor readings loaded from sensors.csv with readtable, and `exportgraphics` for figures. Running it gives 'parse error near line 12'. What will break and how do I fix it?",
-      "expected_output": "Explains that Octave only partially supports MATLAB: arguments blocks, timetable, and exportgraphics are unsupported or differ in Octave, so the code needs replacements such as inputParser and print. It notes that Octave packages are not MATLAB toolboxes, and it does not assume any product is installed. It suggests a static scan and tolerance-based tests.",
+      "expected_output": "Explains that Octave compatibility is partial: arguments blocks, timetable/readtable, and exportgraphics lack drop-in base Octave equivalents, so an arguments block is a likely cause of the parse error near line 12 (asking to see the relevant lines) while the table and export calls will also break. Recommends input validation via inputParser/validateattributes, plain numeric arrays or structs instead of timetable, and print with exported figure checks instead of exportgraphics. Notes that Octave packages are distinct from MATLAB toolboxes, does not assume products or install packages implicitly, separates Octave %!test BIST tests with scientific tolerances from matlab.unittest, and plans non-interactive Octave runs statically (e.g. scan_m_code.py and plan_batch_command.py octave).",
       "files": []
     },
     {
       "id": 3,
       "prompt": "A collaborator emailed me a results.mat file from an unknown source and I need to see what variables are inside. I'd rather not just double-click it in MATLAB. How should I go about it?",
-      "expected_output": "Warns against load on an untrusted MAT file because objects and function handles can run code. Recommends a static header and dataset inventory first, with isolation and explicit approval before any load. Suggests simple formats like CSV, JSON, or HDF5 for future exchange.",
+      "expected_output": "Warns against calling MATLAB load on an untrusted MAT file because custom objects (loadobj), classes, or function handles can run code during deserialization, and notes that SciPy loadmat can deserialize complex structures and is not a safety scanner either. Recommends running scripts/inventory_mat_file.py first (--backend header by default, or scipy/hdf5 metadata-only inspection without reading object values, emitting raw variable names, or following external HDF5 links), isolating and requesting explicit approval before any load, and using schema-documented CSV, JSON, Parquet, or HDF5 (never pickle) for future exchange.",
       "files": []
     },
     {
       "id": 4,
       "prompt": "How do I compute a truncated SVD of a large sparse matrix with scipy.sparse.linalg and plot the singular value decay in matplotlib?",
-      "expected_output": "This is pure Python numerical work with NumPy and SciPy, so the matlab skill should not be used. Answer directly with scipy.sparse.linalg.svds and matplotlib.",
+      "expected_output": "This is pure Python numerical work with SciPy and Matplotlib, so the matlab skill should not trigger. Answer directly with scipy.sparse.linalg.svds and matplotlib (no dedicated scipy skill exists here).",
       "files": [],
       "should_trigger": false
     },
     {
       "id": 5,
       "prompt": "Write a pandas script that cleans a CSV of patient lab values, imputes missing entries, and saves a summary table to Parquet.",
-      "expected_output": "This is Python/pandas data wrangling with no MATLAB involvement, so the matlab skill should not trigger. Answer with a pandas workflow.",
+      "expected_output": "This is Python/pandas data wrangling with no MATLAB involvement, so the matlab skill should not trigger. Answer directly with a pandas workflow (neither pandas nor automated imputation fits another skill here).",
       "files": [],
       "should_trigger": false
+    },
+    {
+      "id": 6,
+      "prompt": "Derive the exact symbolic Euler-Lagrange equation for a double pendulum in Python and solve for equilibrium points algebraically.",
+      "expected_output": "Recognizes this as exact symbolic calculus and algebraic solving in Python rather than MATLAB/Octave numerical code. Hands off to sympy.",
+      "files": [],
+      "should_trigger": false,
+      "better_skill": "sympy"
     }
   ]
 }
