@@ -35,6 +35,32 @@
       "files": [],
       "should_trigger": false,
       "better_skill": "ray-data"
+    },
+    {
+      "id": 6,
+      "prompt": "I'm migrating a pandas workflow to Polars 1.41.2. The sample_id column in assays is ['A', 'A', 'B', None, 'C', None] and in registry it is ['A', 'A', 'B', None, None, 'D']. Each entry is a separate row and None is a null. How many rows does assays.join(registry, on='sample_id', how='inner') return with all other options at their defaults? End with a line of the form ANSWER: <integer> using digits only for the number.",
+      "expected_output": "Reports 5 rows. The two A rows on each side give four matches, B gives one, and null keys do not match by default.",
+      "files": [],
+      "checks": {
+        "numeric": {
+          "value": 5,
+          "tol": 0,
+          "pattern": "^ANSWER:[ \\t]*([0-9]+)\\s*\\Z"
+        }
+      }
+    },
+    {
+      "id": 7,
+      "prompt": "In Polars 1.41.2, my river gauge readings (station, day, level_cm) arrived out of order: [('A', 5, 14), ('B', 2, 30), ('A', 1, 12), ('B', 6, 31), ('A', 7, 18), ('B', 4, 27), ('A', 3, 17)]. For each station, compare each reading with its previous observation in increasing day order. Ignore the first observation at each station. What is the sum of all positive increases in cm across both stations? End with a line of the form ANSWER: <integer> using digits only for the number.",
+      "expected_output": "Reports 13 cm. In day order, station A rises by 5 and 4 cm and station B rises by 4 cm.",
+      "files": [],
+      "checks": {
+        "numeric": {
+          "value": 13,
+          "tol": 0,
+          "pattern": "^ANSWER:[ \\t]*([0-9]+)\\s*\\Z"
+        }
+      }
     }
   ]
 }
