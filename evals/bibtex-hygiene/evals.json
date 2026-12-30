@@ -30,7 +30,7 @@
     {
       "id": 5,
       "prompt": "My references have author = {Smith et al.} and page ranges typed as both 123-145 and 123--145. Make the file consistent before I submit.",
-      "expected_output": "Fixes author-format to real author lists without 'et al.' and normalizes page ranges to en dashes; the linter reruns clean",
+      "expected_output": "Replaces {Smith et al.} with the full author list only after confirming it from the paper's publisher record, Crossref or DBLP (and asks for the paper when neither can be reached), and normalizes page ranges to en dashes; the linter reruns clean",
       "files": []
     },
     {
