@@ -143,7 +143,16 @@ def test_gate_exits_2_without_lake(bg, tmp_path, capsys):
 
 
 def test_fixtures_present_and_classified(sa):
-    assert (FIX / "clean" / "Clean.lean").is_file()
+    clean = FIX / "clean" / "Clean.lean"
+    cheating = FIX / "cheating" / "Cheating.lean"
+    assert clean.is_file()
+    assert cheating.is_file()
+    assert kinds(sa, clean.read_text(encoding="utf-8")) == set()
+    assert kinds(sa, cheating.read_text(encoding="utf-8")) == {
+        "axiom",
+        "sorry",
+        "native_decide",
+    }
     assert sa.main([str(FIX / "clean")]) == 0
     assert sa.main([str(FIX / "cheating")]) == 1
 
