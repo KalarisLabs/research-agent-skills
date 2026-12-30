@@ -24,6 +24,11 @@ const text = agent.command?.(OPEN_PROMPT) ?? OPEN_PROMPT;
           ? `On your computer, paste this command in a terminal, in your project folder. It starts ${agent.name} with the install prompt.`
           : `Start ${agent.start} in your project folder and paste this prompt.`}
     </p>
+    {agent.id === "gemini-cli" && (
+      <p class="mt-4 text-[14px] leading-relaxed text-muted-foreground">
+        Gemini CLI requires a supported API key or eligible organization account. Personal Google accounts, including Google AI Pro and Ultra, should use <a href="/open/antigravity" class="underline underline-offset-4">Antigravity</a> instead. <a href="https://developers.google.com/gemini-code-assist/docs/deprecations/code-assist-individuals?hl=en" rel="noopener" class="underline underline-offset-4">Google’s migration guidance</a>.
+      </p>
+    )}
     <div class="mt-8 flex flex-wrap items-center gap-4">
       <div data-open={href}><AgentButton client:load id={agent.id} label={href ? `Open ${agent.name}` : "Copy"} className="h-10 bg-primary px-5 text-[13px] text-primary-foreground [&_svg]:text-current [&_img]:hidden [@media(hover:hover)]:hover:bg-primary/85" /></div>
       <a href={agent.get} rel="noopener" class="font-mono text-[13px] underline underline-offset-4">Get {agent.name}</a>
