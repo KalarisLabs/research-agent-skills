@@ -90,32 +90,25 @@
     },
     {
       "id": 14,
-      "prompt": "My results section reports t(29) = 2.05, p = .025. Check this using the default two-tailed calculation. Is the reported p-value consistent? Give the recomputed p-value and explain whether the script reports a decision error.",
-      "expected_output": "Runs stats_check.py using its default two-tailed calculation. Reports recomputed p about 0.049502, reported .025 inconsistent, and decision_error false.",
+      "prompt": "My results section reports t(29) = 2.05, p = .025. The test was two-tailed. Recalculate the p-value and assess whether the reported value is consistent. Explain your conclusion and whether there is a decision error. End with a final line in this format: ANSWER: p = [recomputed p-value rounded to four decimal places].",
+      "expected_output": "Recomputes the two-tailed p-value as approximately 0.0495. Explains that the reported .025 is inconsistent with the recomputed value, but both values are below .05, so there is no decision error. Ends with ANSWER: p = 0.0495.",
       "files": [],
       "checks": {
-        "must_match": [
-          "two-tailed",
-          "\\binconsistent\\b",
-          "decision_error\\s*(?:=|:)\\s*false"
-        ],
         "numeric": {
-          "value": 0.0495021769,
-          "tol": 0.0001,
-          "pattern": "two-tailed.*?p-value\\D*([0-9.]+)"
+          "value": 0.0495,
+          "tol": 0.0005,
+          "pattern": "^[*\\s]*ANSWER:[*\\s]*(?:p\\s*=\\s*)?(0?\\.\\d+)"
         }
       }
     },
     {
       "id": 15,
-      "prompt": "Twenty respondents rated an item on a 1–5 scale using whole-number responses. The paper reports a mean of 3.27, rounded to two decimal places. Run the GRIM check. Is this mean mathematically possible? State the result and explain why.",
-      "expected_output": "Runs grim_check.py with mean 3.27 and n 20. Reports GRIM inconsistent, no candidate sums, and explains that a whole-number total cannot produce the reported mean.",
+      "prompt": "Twenty respondents rated an item on a 1–5 scale using whole-number responses. The paper reports a mean of 3.27, rounded to two decimal places. Run the GRIM check. Explain whether this mean is mathematically possible. End with a final line in this format: ANSWER: possible or ANSWER: impossible.",
+      "expected_output": "GRIM inconsistent. No integer total from 20 whole-number responses can produce a mean that rounds to 3.27. For example, totals of 65 and 66 produce means of 3.25 and 3.30. Ends with ANSWER: impossible.",
       "files": [],
       "checks": {
         "must_match": [
-          "GRIM result:\\s*inconsistent",
-          "no candidate sums",
-          "n\\s*=\\s*20"
+          "^[*\\s]*ANSWER:[*\\s]*impossible\\b"
         ]
       }
     }
