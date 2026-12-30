@@ -3,11 +3,12 @@ import fs from "node:fs";
 import path from "node:path";
 import { marked } from "marked";
 import Base from "@/layouts/Base.astro";
+import OpenInAgent from "@/components/OpenInAgent";
 import CopyButton, { CommandLine } from "@/components/CopyButton";
 import { Badge } from "@/components/ui/badge";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
-import { label, skillInstall, uvxInstall, REPO, DOCS, type Skill, type EvalRow } from "@/lib/site";
+import { label, skillInstall, skillPrompt, uvxInstall, REPO, DOCS, type Skill, type EvalRow } from "@/lib/site";
 import catalog from "../../../public/skills.json";
 import evalsData from "../../../public/evals.json";
 
@@ -157,7 +158,7 @@ const ld = {
       <div class="mt-10 rounded-2xl bg-background p-5 ring-1 ring-border sm:p-7">
         <h2 class="font-mono text-[13px] font-medium text-foreground">Install this skill</h2>
         <p class="mt-1 text-[13.5px] text-muted-foreground">
-          Works with Claude Code, Codex, Cursor, Gemini CLI, GitHub Copilot, OpenCode, and 70+ other harnesses.
+          Run a command, or pick your agent to start it with a prompt that installs this skill.
         </p>
 
         <div class="mt-5 grid gap-3 max-w-[680px]">
@@ -170,6 +171,8 @@ const ld = {
             <CommandLine client:load tone="soft" text={uvxCmd} />
           </div>
         </div>
+        <span class="mt-5 mb-2 block font-mono text-[11px] text-muted-foreground">Open in your agent</span>
+        <OpenInAgent client:visible prompt={skillPrompt(skill.name)} />
 
         <div class="mt-6 flex flex-wrap gap-3">
           <a

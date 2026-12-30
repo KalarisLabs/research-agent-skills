@@ -16,7 +16,7 @@
 [![Validate](https://github.com/KalarisLabs/research-agent-skills/actions/workflows/validate.yml/badge.svg)](https://github.com/KalarisLabs/research-agent-skills/actions/workflows/validate.yml)
 [![skills.sh installs](https://img.shields.io/endpoint?url=https%3A%2F%2Fskills.sh%2Fapi%2Fbadge%2Fkalarislabs%2Fresearch-agent-skills&label=skills.sh%20installs&color=165d74)](https://skills.sh/kalarislabs/research-agent-skills)
 
-[Browse skills](https://skills.kalarislabs.com) &nbsp;·&nbsp; [Install](#install) &nbsp;·&nbsp; [Demo](#demo-catching-a-fake-citation) &nbsp;·&nbsp; [Results](#measured-results) &nbsp;·&nbsp; [Docs](https://docs.kalarislabs.com/research-agent-skills) &nbsp;·&nbsp; [FAQ](#faq) &nbsp;·&nbsp; [Open source](#what-is-open-source-here) &nbsp;·&nbsp; [Contribute](#contribute)
+[Browse skills](https://skills.kalarislabs.com) &nbsp;·&nbsp; [Install](#install) &nbsp;·&nbsp; [Demo](#demo) &nbsp;·&nbsp; [Results](#measured-results) &nbsp;·&nbsp; [Docs](https://docs.kalarislabs.com/research-agent-skills) &nbsp;·&nbsp; [FAQ](#faq) &nbsp;·&nbsp; [Open source](#what-is-open-source-here) &nbsp;·&nbsp; [Contribute](#contribute)
 
 **Useful to you?** [Star the repository](https://github.com/KalarisLabs/research-agent-skills) so other researchers can find it. **Want to help?** Pick a [good first issue](https://github.com/KalarisLabs/research-agent-skills/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22).
 
@@ -30,22 +30,29 @@ npx skills add KalarisLabs/research-agent-skills
 
 <table>
 <tr>
-<td align="center" width="150"><br /><img src="PUBLIC/harnesses/claude.svg" width="36" height="36" alt="Claude Code logo" /><br /><br /><b>Claude Code</b><br /><br /></td>
-<td align="center" width="150"><br /><picture><source media="(prefers-color-scheme: dark)" srcset="PUBLIC/harnesses/codex-dark.svg" /><img src="PUBLIC/harnesses/codex-light.svg" width="36" height="36" alt="Codex logo" /></picture><br /><br /><b>Codex</b><br /><br /></td>
-<td align="center" width="150"><br /><picture><source media="(prefers-color-scheme: dark)" srcset="PUBLIC/harnesses/cursor-dark.svg" /><img src="PUBLIC/harnesses/cursor-light.svg" width="36" height="36" alt="Cursor logo" /></picture><br /><br /><b>Cursor</b><br /><br /></td>
-<td align="center" width="150"><br /><picture><source media="(prefers-color-scheme: dark)" srcset="PUBLIC/harnesses/antigravity-dark.svg" /><img src="PUBLIC/harnesses/antigravity-light.svg" width="36" height="36" alt="Antigravity logo" /></picture><br /><br /><b>Antigravity</b><br /><br /></td>
-<td align="center" width="150"><br /><picture><source media="(prefers-color-scheme: dark)" srcset="PUBLIC/harnesses/copilot-dark.svg" /><img src="PUBLIC/harnesses/copilot-light.svg" width="36" height="36" alt="GitHub Copilot logo" /></picture><br /><br /><b>GitHub Copilot</b><br /><br /></td>
+<td align="center" width="150"><br /><a href="https://skills.kalarislabs.com/open/claude-code"><img src="PUBLIC/harnesses/claude.svg" width="36" height="36" alt="Claude Code logo" /><br /><br /><b>Claude Code</b></a><br /><br /></td>
+<td align="center" width="150"><br /><a href="https://skills.kalarislabs.com/open/claude-desktop"><img src="PUBLIC/harnesses/claude.svg" width="36" height="36" alt="Claude Desktop logo" /><br /><br /><b>Claude Desktop</b></a><br /><br /></td>
+<td align="center" width="150"><br /><a href="https://skills.kalarislabs.com/open/codex"><picture><source media="(prefers-color-scheme: dark)" srcset="PUBLIC/harnesses/codex-dark.svg" /><img src="PUBLIC/harnesses/codex-light.svg" width="36" height="36" alt="Codex logo" /></picture><br /><br /><b>Codex</b></a><br /><br /></td>
+<td align="center" width="150"><br /><a href="https://skills.kalarislabs.com/open/github-copilot"><picture><source media="(prefers-color-scheme: dark)" srcset="PUBLIC/harnesses/copilot-dark.svg" /><img src="PUBLIC/harnesses/copilot-light.svg" width="36" height="36" alt="GitHub Copilot logo" /></picture><br /><br /><b>GitHub Copilot</b></a><br /><br /></td>
+<td align="center" width="150"><br /><a href="https://skills.kalarislabs.com/open/grok-build"><picture><source media="(prefers-color-scheme: dark)" srcset="PUBLIC/harnesses/grok-dark.svg" /><img src="PUBLIC/harnesses/grok-light.svg" width="36" height="36" alt="Grok Build (Cursor) logo" /></picture><br /><br /><b>Grok Build (Cursor)</b></a><br /><br /></td>
 </tr>
 <tr>
-<td align="center" width="150"><br /><img src="PUBLIC/harnesses/kiro.svg" width="36" height="36" alt="Kiro logo" /><br /><br /><b>Kiro</b><br /><br /></td>
-<td align="center" width="150"><br /><picture><source media="(prefers-color-scheme: dark)" srcset="PUBLIC/harnesses/opencode-dark.svg" /><img src="PUBLIC/harnesses/opencode-light.svg" width="36" height="36" alt="OpenCode logo" /></picture><br /><br /><b>OpenCode</b><br /><br /></td>
-<td align="center" width="150"><br /><picture><source media="(prefers-color-scheme: dark)" srcset="PUBLIC/harnesses/windsurf-dark.svg" /><img src="PUBLIC/harnesses/windsurf-light.svg" width="36" height="36" alt="Windsurf logo" /></picture><br /><br /><b>Windsurf</b><br /><br /></td>
-<td align="center" width="150"><br /><picture><source media="(prefers-color-scheme: dark)" srcset="PUBLIC/harnesses/factory-dark.svg" /><img src="PUBLIC/harnesses/factory-light.svg" width="36" height="36" alt="Factory Droid logo" /></picture><br /><br /><b>Factory Droid</b><br /><br /></td>
+<td align="center" width="150"><br /><a href="https://skills.kalarislabs.com/open/vscode"><picture><source media="(prefers-color-scheme: dark)" srcset="PUBLIC/harnesses/vscode-dark.svg" /><img src="PUBLIC/harnesses/vscode-light.svg" width="36" height="36" alt="VS Code logo" /></picture><br /><br /><b>VS Code</b></a><br /><br /></td>
+<td align="center" width="150"><br /><a href="https://skills.kalarislabs.com/open/zed"><picture><source media="(prefers-color-scheme: dark)" srcset="PUBLIC/harnesses/zed-dark.svg" /><img src="PUBLIC/harnesses/zed-light.svg" width="36" height="36" alt="Zed logo" /></picture><br /><br /><b>Zed</b></a><br /><br /></td>
+<td align="center" width="150"><br /><a href="https://skills.kalarislabs.com/open/antigravity"><picture><source media="(prefers-color-scheme: dark)" srcset="PUBLIC/harnesses/antigravity-dark.svg" /><img src="PUBLIC/harnesses/antigravity-light.svg" width="36" height="36" alt="Antigravity logo" /></picture><br /><br /><b>Antigravity</b></a><br /><br /></td>
+<td align="center" width="150"><br /><a href="https://skills.kalarislabs.com/open/gemini-cli"><picture><source media="(prefers-color-scheme: dark)" srcset="PUBLIC/harnesses/gemini-dark.svg" /><img src="PUBLIC/harnesses/gemini-light.svg" width="36" height="36" alt="Gemini CLI logo" /></picture><br /><br /><b>Gemini CLI</b></a><br /><br /></td>
+<td align="center" width="150"><br /><a href="https://skills.kalarislabs.com/open/devin"><picture><source media="(prefers-color-scheme: dark)" srcset="PUBLIC/harnesses/devin-dark.svg" /><img src="PUBLIC/harnesses/devin-light.svg" width="36" height="36" alt="Devin logo" /></picture><br /><br /><b>Devin</b></a><br /><br /></td>
+</tr>
+<tr>
+<td align="center" width="150"><br /><a href="https://skills.kalarislabs.com/open/cline"><picture><source media="(prefers-color-scheme: dark)" srcset="PUBLIC/harnesses/cline-dark.svg" /><img src="PUBLIC/harnesses/cline-light.svg" width="36" height="36" alt="Cline logo" /></picture><br /><br /><b>Cline</b></a><br /><br /></td>
+<td align="center" width="150"><br /><a href="https://skills.kalarislabs.com/open/factory-droid"><picture><source media="(prefers-color-scheme: dark)" srcset="PUBLIC/harnesses/factory-dark.svg" /><img src="PUBLIC/harnesses/factory-light.svg" width="36" height="36" alt="Factory Droid logo" /></picture><br /><br /><b>Factory Droid</b></a><br /><br /></td>
+<td align="center" width="150"><br /><a href="https://skills.kalarislabs.com/open/opencode"><picture><source media="(prefers-color-scheme: dark)" srcset="PUBLIC/harnesses/opencode-dark.svg" /><img src="PUBLIC/harnesses/opencode-light.svg" width="36" height="36" alt="OpenCode logo" /></picture><br /><br /><b>OpenCode</b></a><br /><br /></td>
+<td align="center" width="150"><br /><a href="https://skills.kalarislabs.com/open/kiro"><img src="PUBLIC/harnesses/kiro.svg" width="36" height="36" alt="Kiro logo" /><br /><br /><b>Kiro</b></a><br /><br /></td>
 <td align="center" width="150"><br /><a href="#install"><b>Any other<br />harness</b></a><br /><br /></td>
 </tr>
 </table>
 
-<sub>Works with any agent that reads the open <a href="https://agentskills.io">Agent Skills</a> format.</sub>
+<sub>Pick your agent to start it with the install prompt. Nothing is sent until you send it.<br />Works with any agent that reads the open <a href="https://agentskills.io">Agent Skills</a> format.</sub>
 
 </div>
 
@@ -59,18 +66,9 @@ It is maintained by [Kalaris Labs](https://github.com/KalarisLabs) under the MIT
 
 <br />
 
-## Demo: catching a fake citation
+## Demo
 
-<img src="PUBLIC/citation-verification-demo.gif" width="100%" alt="Animated demo of the citation-verification skill checking four references: one is verified, one has a DOI that does not exist, one has a DOI that points to a different paper, and one has been retracted." />
-
-Four references go in, and one is safe to cite. The results come from a real run against live databases, with the pacing
-edited. See the [input and full report](benchmarks/citation_verification/demo/).
-
-```bash
-npx skills add KalarisLabs/research-agent-skills --skill citation-verification
-```
-
-Then ask your agent: *"Check every reference in refs.bib."*
+<img src="PUBLIC/research-agent-skills.gif" width="100%" alt="Research Agent Skills launch demo" />
 
 <br />
 
@@ -270,7 +268,7 @@ The skills are written in English. Your agent can answer in your own language.
 |---|---|
 | **简体中文** | 帮助 AI 编程智能体完成真实科研工作的智能体技能（Agent Skills）：查找并核实论文、撰写基金申请书和论文、做统计分析、准备伦理审查材料。 |
 | **Español** | Habilidades (skills) para agentes de IA que les permiten hacer trabajo de investigación real: buscar y verificar artículos, redactar propuestas de financiación y artículos científicos, hacer análisis estadísticos y superar la revisión ética. |
-| **Português** | Habilidades (skills) para agentes de IA que ajudam em trabalho de pesquisa de verdade: encontrar e verificar artigos, escrever propostas de financiamento e artigos científicos, fazer análises estatísticas e passar pela revisão ética. |
+| **Português** | Habilidades (skills) para agentes de IA que ajudam em tarefas reais de pesquisa: encontrar e verificar artigos, escrever propostas de financiamento e artigos científicos, fazer análises estatísticas e passar pela revisão ética. |
 | **Deutsch** | Agent Skills, mit denen KI-Agenten echte Forschungsarbeit leisten: Fachartikel finden und prüfen, Förderanträge und Aufsätze schreiben, Statistik rechnen und den Ethikantrag vorbereiten. |
 | **Français** | Des « skills » (compétences) pour agents d'IA qui les aident à faire un vrai travail de recherche : trouver et vérifier des articles, rédiger des demandes de financement et des articles scientifiques, réaliser des analyses statistiques et préparer le dossier d'éthique. |
 | **日本語** | AIエージェントが実際の研究作業を進めるためのエージェントスキル。論文の検索と検証、研究助成の申請書や論文の執筆、統計解析、倫理審査の準備に対応します。 |

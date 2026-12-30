@@ -1,0 +1,51 @@
+---
+// /open/<agent>: an https address for "open this agent with the install prompt". GitHub removes app
+// links such as codex:// from a README, so the README links here and this page opens the app.
+import Base from "@/layouts/Base.astro";
+import { AgentButton } from "@/components/OpenInAgent";
+import CopyButton from "@/components/CopyButton";
+import { AGENTS, OPEN_PROMPT } from "@/lib/site";
+
+export const getStaticPaths = () => AGENTS.map((agent) => ({ params: { agent: agent.id } }));
+
+const agent = AGENTS.find((a) => a.id === Astro.params.agent)!;
+const href = agent.link?.(OPEN_PROMPT);
+const text = agent.command?.(OPEN_PROMPT) ?? OPEN_PROMPT;
+---
+<Base title={`Open ${agent.name} with Research Agent Skills`} description={`Start ${agent.name} with a prompt that installs open-source research skills.`} path={`/open/${agent.id}`} noindex>
+  <section class="mx-auto max-w-[720px] px-4 pt-20 sm:px-8 sm:pt-28">
+    <h1 class="font-mono text-[clamp(1.75rem,4vw,2.5rem)] leading-[1.1] font-semibold tracking-[-0.04em]">
+      {href ? `Opening ${agent.name}` : `Start ${agent.name}`}
+    </h1>
+    <p class="mt-5 text-[16px] leading-relaxed text-muted-foreground">
+      {href
+        ? "Your browser may ask for permission first. The prompt below is typed in for you, and nothing is sent until you send it. If nothing opens, copy it from here."
+        : agent.command
+          ? `On your computer, paste this command in a terminal, in your project folder. It starts ${agent.name} with the install prompt.`
+          : `Start ${agent.start} in your project folder and paste this prompt.`}
+    </p>
+    {agent.id === "gemini-cli" && (
+      <p class="mt-4 text-[14px] leading-relaxed text-muted-foreground">
+        Gemini CLI requires a supported API key or eligible organization account. Personal Google accounts, including Google AI Pro and Ultra, should use <a href="/open/antigravity" class="underline underline-offset-4">Antigravity</a> instead. <a href="https://developers.google.com/gemini-code-assist/docs/deprecations/code-assist-individuals?hl=en" rel="noopener" class="underline underline-offset-4">Google’s migration guidance</a>.
+      </p>
+    )}
+    <div class="mt-8 flex flex-wrap items-center gap-4">
+      <div data-open={href}><AgentButton client:load id={agent.id} label={href ? `Open ${agent.name}` : "Copy"} className="h-10 bg-primary px-5 text-[13px] text-primary-foreground [&_svg]:text-current [&_img]:hidden [@media(hover:hover)]:hover:bg-primary/85" /></div>
+      <a href={agent.get} rel="noopener" class="font-mono text-[13px] underline underline-offset-4">Get {agent.name}</a>
+      <a href="/#install" class="font-mono text-[13px] underline underline-offset-4">Other ways to install</a>
+    </div>
+    <div class="mt-8 rounded-2xl bg-muted p-5">
+      <div class="mb-3 flex items-center justify-between">
+        <span class="font-mono text-[11px] text-muted-foreground">{agent.command ? "Terminal command" : "Install prompt"}</span>
+        <CopyButton client:load text={text} label={agent.command ? "Copy command" : "Copy prompt"} />
+      </div>
+      <pre class="font-mono text-[12.5px] leading-6 break-words whitespace-pre-wrap">{text}</pre>
+    </div>
+  </section>
+  <script>
+    // Open the app when someone follows a link here, not on Back or Reload.
+    const href = document.querySelector<HTMLElement>("[data-open]")?.dataset.open;
+    const [visit] = performance.getEntriesByType("navigation") as PerformanceNavigationTiming[];
+    if (href && visit?.type === "navigate" && !matchMedia("(pointer: coarse)").matches) location.href = href;
+  </script>
+</Base>

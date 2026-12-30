@@ -10,6 +10,7 @@ description: Answers about using AI agent skills for academic research, includin
 Folders of instructions (`SKILL.md`), references and scripts that an AI agent loads when a task needs them.
 They follow the open [Agent Skills specification](https://agentskills.io) and work in Claude Code, Codex, Cursor,
 Antigravity, GitHub Copilot, Kiro, OpenCode, Windsurf, Factory Droid, Gemini CLI and Claude.ai.
+Gemini CLI requires a supported API key or eligible organization account. Personal Google accounts (including Google AI Pro and Ultra) should use [Antigravity](https://skills.kalarislabs.com/open/antigravity), as explained in [Google’s migration guidance](https://developers.google.com/gemini-code-assist/docs/deprecations/code-assist-individuals?hl=en).
 
 ### Can AI write my research paper?
 

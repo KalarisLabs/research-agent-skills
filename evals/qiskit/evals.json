@@ -35,6 +35,36 @@
       "files": [],
       "should_trigger": false,
       "better_skill": "cirq"
+    },
+    {
+      "id": 6,
+      "prompt": "In Qiskit I start a QuantumCircuit(2, 2) in |00>, apply x(0), then measure([0, 1], [0, 1]). What is the sole two-character counts key for this ideal circuit? Keep both bits. You may explain first, then end with exactly one line of the form ANSWER: <bits>.",
+      "expected_output": "X flips q0, so c0 is 1 and c1 is 0. The single register is printed as c1 c0, giving ANSWER: 01.",
+      "files": [],
+      "checks": {
+        "must_match": [
+          "^[ \\t]*ANSWER:[ \\t]*01\\s*\\Z"
+        ],
+        "must_not_match": [
+          "^[ \\t]*ANSWER[ \\t]*:[\\s\\S]*?^[ \\t]*ANSWER[ \\t]*:"
+        ]
+      }
+    },
+    {
+      "id": 7,
+      "prompt": "My one-qubit Qiskit circuit uses two standalone Parameter objects a = Parameter('theta_2') and b = Parameter('theta_10'). I add qc.rz(a, 0) then qc.ry(2*a - b, 0) and call bound = qc.assign_parameters([0.25, 0.75]). What angle in radians is stored in the bound RY gate? You may explain first, then end with exactly one line of the form ANSWER: <number> without units.",
+      "expected_output": "The standalone parameters sort by name, so theta_10 gets 0.25 and theta_2 gets 0.75. The RY angle is 2*0.75 - 0.25, giving ANSWER: 1.25.",
+      "files": [],
+      "checks": {
+        "numeric": {
+          "value": 1.25,
+          "tol": 1e-12,
+          "pattern": "^[ \\t]*ANSWER:[ \\t]*([+-]?(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:[eE][+-]?[0-9]+)?)\\s*\\Z"
+        },
+        "must_not_match": [
+          "^[ \\t]*ANSWER[ \\t]*:[\\s\\S]*?^[ \\t]*ANSWER[ \\t]*:"
+        ]
+      }
     }
   ]
 }

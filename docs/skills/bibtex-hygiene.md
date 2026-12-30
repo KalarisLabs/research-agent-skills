@@ -19,6 +19,8 @@ Clean, deduplicate and validate BibTeX/BibLaTeX bibliographies before submission
 Ask your agent in plain language, for example:
 
 - *"My refs.bib has duplicates and BERT shows up lowercase in the bibliography. Clean it."*
+- *"My LaTeX build fails because biber says a citation key in the .bib is duplicated."*
+- *"Please merge my two BibTeX files, survey.bib and methods.bib, into one clean bibliography — half the entries are the same papers downloaded twice from Google Scholar."*
 
 ## Install
 

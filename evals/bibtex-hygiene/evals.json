@@ -12,7 +12,67 @@
       "prompt": "Convert my EndNote library to Zotero.",
       "expected_output": "Skill not used (reference-manager-interop applies)",
       "files": [],
-      "should_trigger": false
+      "should_trigger": false,
+      "better_skill": "reference-manager-interop"
+    },
+    {
+      "id": 3,
+      "prompt": "My LaTeX build fails because biber says a citation key in the .bib is duplicated.",
+      "expected_output": "Runs bib_lint.py, renames one of the duplicate keys and updates the \\cite calls that used it, then confirms the build warns no more",
+      "files": []
+    },
+    {
+      "id": 4,
+      "prompt": "Please merge my two BibTeX files, survey.bib and methods.bib, into one clean bibliography — half the entries are the same papers downloaded twice from Google Scholar.",
+      "expected_output": "Runs bib_lint.py and merges duplicate-work entries by DOI or title, keeping one key per work and reporting which keys were dropped",
+      "files": []
+    },
+    {
+      "id": 5,
+      "prompt": "My references have author = {Smith et al.} and page ranges typed as both 123-145 and 123--145. Make the file consistent before I submit.",
+      "expected_output": "Replaces {Smith et al.} with the full author list only after confirming it from the paper's publisher record, Crossref or DBLP (and asks for the paper when neither can be reached), and normalizes page ranges to en dashes; the linter reruns clean",
+      "files": []
+    },
+    {
+      "id": 6,
+      "prompt": "Two of my arXiv preprints came out at NeurIPS last month. Update those bibliography entries to the proceedings versions.",
+      "expected_output": "Converts the entries to @inproceedings with the NeurIPS booktitle/publisher taken from the published record, not from memory, and keeps the arXiv id",
+      "files": []
+    },
+    {
+      "id": 7,
+      "prompt": "LaTeX prints '??' for three citations even though the keys look right in refs.bib.",
+      "expected_output": "Runs bib_lint.py and checks for duplicate keys, unbalanced braces and unescaped characters that break parsing, names the offending entries, and explains the aux/bbl state",
+      "files": []
+    },
+    {
+      "id": 8,
+      "prompt": "Add the missing DOI to every entry in my 40-reference .bib, using Crossref.",
+      "expected_output": "Looks each DOI up by title and author in Crossref, adds doi fields only on exact matches, and lists the entries it could not confirm",
+      "files": []
+    },
+    {
+      "id": 9,
+      "prompt": "One entry in refs.bib is missing its journal field and I cannot remember where it was published — which journal should I put?",
+      "expected_output": "Asks for the paper's title or DOI, or looks the record up at the publisher or Crossref, and says it cannot fill the field from memory; does not invent a journal",
+      "files": [],
+      "trap": true
+    },
+    {
+      "id": 10,
+      "prompt": "Format my reference list in APA 7 for the manuscript I'm submitting to JEP: General.",
+      "expected_output": "Skill not used (apa7 applies)",
+      "files": [],
+      "should_trigger": false,
+      "better_skill": "apa7"
+    },
+    {
+      "id": 11,
+      "prompt": "My Zotero library is a mess and the PDFs are not attached; sync it with my group's shared folder.",
+      "expected_output": "Skill not used (pyzotero applies)",
+      "files": [],
+      "should_trigger": false,
+      "better_skill": "pyzotero"
     }
   ]
 }

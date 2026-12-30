@@ -14,7 +14,9 @@ Outputs (all committed except docs pages):
     THIRD_PARTY_NOTICES.md            upstream copyright + license notices for imported skills
     skills/THIRD_PARTY_NOTICES.md, skills/LICENSE  copies that ship with marketplace bundles
     README.md                         skill count (and catalog tables, if <!-- catalog:start/end --> markers exist)
-    docs/skills/*.md                  (with --docs) one page per skill for the documentation site
+    docs/skills/*.md                  (with --docs) one page per skill for the documentation site;
+                                      pages of merged or removed skills are deleted
+    docs/docs.json                    only its `redirects`: former skill pages to their successors
 
 Usage:
     uv run tools/build_catalog.py           # write outputs
@@ -392,6 +394,31 @@ def build_web_redirects(index: dict) -> str:
                    for old, new in sorted(index.get("aliases", {}).items()) for slash in ("", "/"))
 
 
+DOCS_REDIRECTS_RE = re.compile(r',\n  "redirects": \[.*?\n  \](?=\n\}\s*$)', re.DOTALL)
+
+
+def build_docs_config(text: str, index: dict) -> str:
+    """docs.json with redirects from every former skill page: to its successor, or to the skill list if removed.
+
+    Only the generated `redirects` block (always last) changes, so the hand-written part keeps its formatting.
+    """
+    targets = dict.fromkeys(index.get("removed", {}), "/skills")
+    targets |= {old: f"/skills/{new}" for old, new in index.get("aliases", {}).items()}
+    rows = ",\n".join(f"    {json.dumps({'source': f'/skills/{old}', 'destination': target})}"
+                      for old, target in sorted(targets.items()))
+    base = DOCS_REDIRECTS_RE.sub("", text).rstrip()
+    if "redirects" in json.loads(base):
+        raise ValueError("docs/docs.json: keep the generated `redirects` as the last setting, formatted as generated")
+    if not rows:
+        return base + "\n"
+    return base.removesuffix("}").rstrip() + f',\n  "redirects": [\n{rows}\n  ]\n}}\n'
+
+
+def leftover_docs(names: set[str], folder: Path) -> list[Path]:
+    """Skill pages in `folder` whose skill no longer exists."""
+    return sorted(p for p in folder.glob("*.md") if p.stem != "index" and p.stem not in names)
+
+
 def build_collection_reference(index: dict) -> str:
     """Build collection reference."""
     lines = ["# Research Agent Skills index", "",
@@ -733,6 +760,8 @@ def main(argv: list[str] | None = None) -> int:
     index = build_index(skills, cats, manifest, load_aliases(skills), load_removed(skills))
     graph = build_graph(skills, index)
     readme_path = ROOT / "README.md"
+    docs_config = ROOT / "docs" / "docs.json"
+    leftovers = leftover_docs({s.name for s in skills}, ROOT / "docs" / "skills")
 
     outputs: dict[Path, str] = {
         ROOT / ".claude-plugin" / "marketplace.json": _json(build_marketplace(index)),
@@ -755,6 +784,7 @@ def main(argv: list[str] | None = None) -> int:
         ROOT / "docs" / "llms.txt": build_llms_txt(index),
         ROOT / "web" / "public" / "llms.txt": build_llms_txt(index),
         ROOT / "llms-full.txt": build_llms_full_txt(index),
+        docs_config: build_docs_config(docs_config.read_text(encoding="utf-8"), index),
     }
     # Plain-text skill lists for the shell installers' no-Node fallback.
     for cat in index["categories"]:
@@ -775,11 +805,17 @@ def main(argv: list[str] | None = None) -> int:
         if stale:
             print("stale generated files (run `uv run tools/build_catalog.py`):\n  " + "\n  ".join(stale))
             return 1
+        if leftovers:
+            print("docs pages without a skill (run `uv run tools/build_catalog.py --docs`):\n  "
+                  + "\n  ".join(p.relative_to(ROOT).as_posix() for p in leftovers))
+            return 1
         print(f"generated files up to date ({len(skills)} skills)")
         return 0
 
     if args.docs:
         outputs.update(build_docs(skills, index, graph))
+        for page in leftovers:
+            page.unlink()
     changed = [p.relative_to(ROOT).as_posix() for p, text in outputs.items() if write_text(p, text)]
     detail = (":\n  " + "\n  ".join(changed[:20])) if changed else ""
     print(f"{len(skills)} skills; {len(changed)} files updated{detail}")
