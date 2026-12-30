@@ -62,6 +62,32 @@
       "files": [],
       "should_trigger": false,
       "better_skill": "meta-analysis"
+    },
+    {
+      "id": 10,
+      "prompt": "We are planning a 1:1 randomized study comparing two teaching methods on a final test score. Assume independent normal scores with a common unknown variance. For a two-sided pooled two-sample t-test at alpha = 0.05, what is the minimum number of students per group needed for at least 90% power to detect Cohen's d = 0.60? Use the noncentral t distribution, round up to a whole student per group and assume no attrition. End with ANSWER: <integer> on its own line, using digits only for the number.",
+      "expected_output": "Reports 60 students per group. Power is 0.89827 at 59 and 0.90312 at 60.",
+      "files": [],
+      "checks": {
+        "numeric": {
+          "value": 60,
+          "tol": 0,
+          "pattern": "^ANSWER:[ \\t]*([0-9]+)\\s*\\Z"
+        }
+      }
+    },
+    {
+      "id": 11,
+      "prompt": "In a usability study, 40 participants will use a prototype and 80 different participants will use the current interface. Each contributes one task completion time. Assume independent normal outcomes with a common unknown variance. With these fixed group sizes, what is the smallest absolute difference in means, expressed as Cohen's d, detectable with 80% power by a two-sided pooled two-sample t-test at alpha = 0.05? Use the noncentral t distribution. End with ANSWER: <d> on its own line, rounded to exactly three decimal places with a leading zero if below one.",
+      "expected_output": "Reports a minimum detectable Cohen's d of 0.547 for 40 and 80 participants. Assuming 60 per group gives 0.516.",
+      "files": [],
+      "checks": {
+        "numeric": {
+          "value": 0.546989408,
+          "tol": 0.0005,
+          "pattern": "^ANSWER:[ \\t]*([0-9]+\\.[0-9]{3})\\s*\\Z"
+        }
+      }
     }
   ]
 }

@@ -19,6 +19,8 @@ Create, improve and test agent skills for research workflows (paper writing, lab
 Ask your agent in plain language, for example:
 
 - *"Turn our lab's qPCR analysis workflow into a reusable agent skill and contribute it."*
+- *"Our skill's SKILL.md keeps getting picked for requests it has nothing to do with. Can you rewrite its description?"*
+- *"What file layout and frontmatter does the Agent Skills specification require for a new research skill with scripts?"*
 
 ## Install
 
