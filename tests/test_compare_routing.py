@@ -75,11 +75,20 @@ def test_live_report_and_output_safety(tmp_path, capsys):
     assert path.read_bytes() == original
 
 
+def test_rank_limit_is_specific_to_bm25():
+    # Exercise the parser boundary only. Never use this edited row to compute a score.
+    row = next(r for r in json.loads(BM25.read_bytes())["cases"] if r["rank"] == 5)
+    row["rank"] += 1
+    with pytest.raises(ValueError, match="exceeds five"):
+        routing.validate_case(row, "bm25")
+    routing.validate_case(row, "claude")
+
+
 @pytest.mark.parametrize(("damage", "error"), [
     (lambda d: d["cases"].append(d["cases"][0]), "duplicate"),
     (lambda d: d["cases"].clear(), "nonempty"),
     (lambda d: d["cases"][0].pop("rank"), "explicit rank"),
-    (lambda d: d["cases"][0].update(rank=True), "rank 1 to 5"),
+    (lambda d: d["cases"][0].update(rank=True), "positive integer"),
     (lambda d: d["cases"][0].update(top=[]), "conflicts"),
     (lambda d: d["cases"][0].update(should_trigger=1), "boolean"),
     (lambda d: d.update(false_trigger=float("nan")), "false_trigger"),

@@ -24,7 +24,7 @@ def nonempty(value: object) -> bool:
     return isinstance(value, str) and bool(value.strip())
 
 
-def validate_case(row: dict) -> None:
+def validate_case(row: dict, router: str) -> None:
     if not isinstance(row, dict) or not all(nonempty(row.get(k)) for k in ("skill", "prompt")):
         raise ValueError("expected a nonempty skill and prompt")
     if not isinstance(row.get("should_trigger"), bool) or "rank" not in row:
@@ -32,9 +32,12 @@ def validate_case(row: dict) -> None:
     top, rank, skill = row.get("top"), row["rank"], row["skill"]
     if not isinstance(top, list) or len(top) > 3 or not all(map(nonempty, top)) or len(set(top)) != len(top):
         raise ValueError("expected up to three distinct names in top")
-    if rank is not None and (type(rank) is not int or not 1 <= rank <= 5):
-        raise ValueError("expected rank 1 to 5 or null")
-    # The benchmark saves only three names but BM25 searches five.
+    if rank is not None and (type(rank) is not int or rank < 1):
+        raise ValueError("expected a positive integer rank or null")
+    # BM25 slices at five. Claude's requested limit is not enforced by the producer.
+    if router == "bm25" and rank is not None and rank > 5:
+        raise ValueError("BM25 rank exceeds five")
+    # Both routers save only the first three names.
     if rank and rank > 3:
         if len(top) != 3 or skill in top:
             raise ValueError("rank beyond top three conflicts with top")
@@ -56,7 +59,7 @@ def load_report(path: Path) -> tuple[dict, dict]:
     events = defaultdict(list)
     for i, row in enumerate(data["cases"]):
         try:
-            validate_case(row)
+            validate_case(row, data["router"])
         except ValueError as exc:
             raise ValueError(f"cases[{i}] {exc}") from exc
         key = row["skill"], row["prompt"]
@@ -69,7 +72,7 @@ def load_report(path: Path) -> tuple[dict, dict]:
         rate = data.get(metric)
         values = events[metric]
         expected = sum(values) / max(1, len(values))
-        if type(rate) not in (int, float) or not 0 <= rate <= 1 or abs(rate - expected) > 1e-12:
+        if not (type(rate) in (int, float) and 0 <= rate <= 1 and abs(rate - expected) <= 1e-12):
             raise ValueError(f"{metric} does not match cases (expected {expected})")
     return {k: data.get(k) for k in ("router", "catalog_sha256")}, index
 
