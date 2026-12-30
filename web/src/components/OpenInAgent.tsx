@@ -30,10 +30,14 @@ async function start(event: MouseEvent, agent: Agent, prompt: string) {
   if (!agent.link) {
     if (!(await copy(agent.command?.(prompt) ?? prompt))) return failed();
     toast(agent.command ? "Command copied" : "Prompt copied", {
-      description: agent.command
-        ? `Paste it in a terminal, in your project folder, to start ${agent.name}.`
-        : `Start ${agent.start} in your project folder and paste it.`,
-      action: get,
+      description: agent.id === "gemini-cli"
+        ? "Gemini CLI requires a supported API key or eligible organization account. Personal Google logins use Antigravity."
+        : agent.command
+          ? `Paste it in a terminal, in your project folder, to start ${agent.name}.`
+          : `Start ${agent.start} in your project folder and paste it.`,
+      action: agent.id === "gemini-cli"
+        ? { label: "Open help", onClick: () => window.open("/open/gemini-cli", "_blank", "noopener") }
+        : get,
       duration: 9000,
     });
     return;
