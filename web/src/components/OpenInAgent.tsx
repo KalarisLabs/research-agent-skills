@@ -20,24 +20,23 @@ async function copy(text: string) {
 async function start(event: MouseEvent, agent: Agent, prompt: string) {
   const get = { label: `Get ${agent.name}`, onClick: () => window.open(agent.get, "_blank", "noopener") };
   const failed = () => toast.error("Copy failed. Use the commands on this page instead.");
+  const accountNote = agent.id === "gemini-cli"
+    ? " Gemini CLI requires a supported API key or eligible organization account. Personal Google logins use Antigravity."
+    : "";
   // Phones and tablets have no desktop agents: an app link there only shows a browser error.
   if (window.matchMedia("(pointer: coarse)").matches) {
     event.preventDefault();
     if (!(await copy(prompt))) return failed();
-    toast("Prompt copied", { description: `${agent.name} runs on a computer. Paste this prompt there.` });
+    toast("Prompt copied", { description: `${agent.name} runs on a computer. Paste this prompt there.${accountNote}` });
     return;
   }
   if (!agent.link) {
     if (!(await copy(agent.command?.(prompt) ?? prompt))) return failed();
     toast(agent.command ? "Command copied" : "Prompt copied", {
-      description: agent.id === "gemini-cli"
-        ? "Gemini CLI requires a supported API key or eligible organization account. Personal Google logins use Antigravity."
-        : agent.command
-          ? `Paste it in a terminal, in your project folder, to start ${agent.name}.`
-          : `Start ${agent.start} in your project folder and paste it.`,
-      action: agent.id === "gemini-cli"
-        ? { label: "Open help", onClick: () => window.open("/open/gemini-cli", "_blank", "noopener") }
-        : get,
+      description: agent.command
+        ? `Paste it in a terminal, in your project folder, to start ${agent.name}.${accountNote}`
+        : `Start ${agent.start} in your project folder and paste it.`,
+      action: get,
       duration: 9000,
     });
     return;
