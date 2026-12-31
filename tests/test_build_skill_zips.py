@@ -17,15 +17,23 @@ def test_catalog_roundtrip(tmp_path):
     names = {entry["name"] for entry in catalog["skills"]}
     assert {p.stem for p in first.glob("*.zip")} == {p.stem for p in second.glob("*.zip")} == names
 
-    # Use the committed tree as an independent inventory, independent of git archive.
+    # Verify the archive against Git's tree and blob IDs.
     tree = subprocess.check_output(["git", "ls-tree", "-r", "-z", "HEAD:skills"], cwd=zips.ROOT)
     expected = {}
+    notices = {}
     for entry in tree.decode().split("\0"):
         if entry:
             metadata, path = entry.split("\t", 1)
-            if "/" in path:
+            if path in {"LICENSE", "THIRD_PARTY_NOTICES.md"}:
+                notices[path] = int(metadata.split()[0], 8), metadata.split()[2]
+            elif "/" in path:
                 expected[path] = int(metadata.split()[0], 8), metadata.split()[2]
     for name in names:
+        for notice, entry in notices.items():
+            path = f"{name}/{notice}"
+            if path in expected:
+                path = f"{name}/COLLECTION_{notice}"
+            expected[path] = entry
         filename = f"{name}.zip"
         assert (first / filename).read_bytes() == (second / filename).read_bytes()
         with ZipFile(first / filename) as archive:

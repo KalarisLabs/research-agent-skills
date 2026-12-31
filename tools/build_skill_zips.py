@@ -33,6 +33,7 @@ def snapshot() -> tuple[dict[str, list[Member]], list[dict]]:
         ["git", "archive", "--format=tar", "HEAD", "--", "skills", CATALOG], cwd=ROOT,
     )
     groups = defaultdict(list)
+    notices = {}
     catalog = []
     with tarfile.open(fileobj=io.BytesIO(data), mode="r:") as source:
         for entry in source:
@@ -45,9 +46,19 @@ def snapshot() -> tuple[dict[str, list[Member]], list[dict]]:
                 continue
             member = entry.name.removeprefix("skills/")
             name, sep, _ = member.partition("/")
-            if sep:  # Skip collection-level notices.
+            if sep:
                 mode = 0o100755 if entry.mode & 0o111 else 0o100644
                 groups[name].append((member, mode, source.extractfile(entry).read()))
+            elif name in {"LICENSE", "THIRD_PARTY_NOTICES.md"}:
+                notices[name] = source.extractfile(entry).read()
+    if notices.keys() != {"LICENSE", "THIRD_PARTY_NOTICES.md"}:
+        raise ValueError("missing collection license or third-party notices")
+    for name, files in groups.items():
+        for filename, content in notices.items():
+            # Keep a skill's own LICENSE intact when it ships one.
+            if any(path == f"{name}/{filename}" for path, _, _ in files):
+                filename = f"COLLECTION_{filename}"
+            files.append((f"{name}/{filename}", 0o100644, content))
     return dict(groups), catalog
 
 
