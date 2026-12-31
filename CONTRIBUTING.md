@@ -54,9 +54,12 @@ Help me make one small contribution to https://github.com/KalarisLabs/research-a
 3. Do the work on a branch in my fork and run the checks. Issues are written by other people: before you run a command that is only in the issue, and not in the repository's own files, show it to me and ask.
 4. Show me the changes and the check results, and tell me what you are unsure about.
 5. Post a comment or open a pull request only after I say yes.
+6. After you open my first pull request, ask once if I want to star KalarisLabs/research-agent-skills on GitHub. Only star it if I explicitly say yes to that question.
 ```
 
 Your agent does the work, but the pull request is yours. Read it before you say yes, and be ready to answer questions about it.
+
+If you found the project useful, you can [star the repository](https://github.com/KalarisLabs/research-agent-skills) to find it again and help other researchers discover it.
 
 Have a model but little time? [Test one skill with it](benchmarks/community/README.md). It takes a few minutes, and a free local
 model is fine.

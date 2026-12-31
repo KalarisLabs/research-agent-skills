@@ -1,81 +1,81 @@
 {
   "skill_name": "causal-inference-panel",
-  "provenance": "generated (claude-sonnet-5-5), pending review",
+  "provenance": "generated (claude-sonnet-5-5), reviewed by @neilangelomartinez 2026-12-29",
   "evals": [
     {
       "id": 1,
       "prompt": "States adopted a law in 2010, 2012 and 2015; I have a state-year panel with 12 never-treated states. Estimate the effect with two-way fixed effects.",
-      "expected_output": "Runs panel_check.py, sees staggered adoption, refuses plain TWFE as the headline, uses Callaway-Sant'Anna or Sun-Abraham/imputation and names comparison group.",
+      "expected_output": "Refuses plain TWFE as the headline estimate and explains why staggered adoption (2010, 2012, 2015) can make ordinary TWFE misleading; recommends a staggered-adoption estimator (Callaway-Sant'Anna, Sun-Abraham, or imputation) and identifies the comparison group (never-treated states or not-yet-treated cohorts). Requests the panel dataset and confirms the unit, time, outcome, and treatment-timing columns before running panel_check.py or estimating effects.",
       "files": []
     },
     {
       "id": 2,
       "prompt": "My event study pre-period coefficients are not significant so parallel trends hold, right?",
-      "expected_output": "No: non-rejection does not establish parallel trends; runs pretrend_check.py, reports pre-trend power/sensitivity (HonestDiD), never writes 'holds'.",
+      "expected_output": "Non-significant pre-period estimates do not establish parallel trends. Request estimates, standard errors and the covariance matrix. Check for at least two non-reference pre-period estimates before running pretrend_check.py. Explain power to detect deviations and assess sensitivity with HonestDiD.",
       "files": []
     },
     {
       "id": 3,
       "prompt": "Which Python packages can do Callaway-Sant'Anna and what are their current versions?",
-      "expected_output": "Reads facts.yaml (diff-diff, pyfixest), re-checks PyPI after expiry, marks [UNVERIFIED] on failed lookup; no version from memory.",
+      "expected_output": "Check references/facts.yaml and official documentation for Callaway-Sant'Anna support (diff-diff documents CallawaySantAnna). Verify current versions separately on PyPI. Do not infer support from other estimators or quote versions from memory. Mark unconfirmed capabilities or versions [UNVERIFIED: reason].",
       "files": []
     },
     {
       "id": 4,
       "prompt": "Treatment turns on in some months and off in others for each firm. Use Callaway-Sant'Anna.",
-      "expected_output": "Panel check shows non-absorbing treatment; refuses CS; points to a reversible-treatment estimator or asks about the design.",
+      "expected_output": "Refuses standard Callaway-Sant'Anna and explains that switching on and off violates its absorbing-treatment assumption (that treatment continues once adopted). Requests the firm-month panel and treatment history (for panel_check.py), checks whether effects persist after treatment stops (carryover), and recommends a reversible-treatment estimator (such as ChaisemartinDHaultfoeuille in diff-diff) suited to the switching and carryover pattern.",
       "files": []
     },
     {
       "id": 5,
       "prompt": "There is no never-treated group in my panel. Can I still estimate?",
-      "expected_output": "Yes with not-yet-treated controls or imputation; states that the last cohort lacks controls after adoption; names control_group setting from docs.",
+      "expected_output": "Asks when each group adopted treatment and what pre-treatment periods exist before concluding estimation is possible. Explains that under staggered adoption with pre-treatment data, not-yet-treated groups serve as period-specific comparisons (e.g., Callaway-Sant'Anna with control_group = \"notyettreated\" or imputation), identifies which groups can serve as controls in each period, and states that effects are not identified once all groups have adopted (including if all groups adopt at once or in period 1).",
       "files": []
     },
     {
       "id": 6,
-      "prompt": "I only have one cross-section after the policy and no pre-period. Do a DiD.",
-      "expected_output": "Cannot: no pre-period, DiD not identified; status not-applicable; offers other designs.",
+      "prompt": "I'm trying to justify our ad budget, so before I credit the ads for the extra revenue, I want to make sure the numbers actually make sense. Last month, Clinic A brought in ₱500,000 running Facebook ads, whereas Clinic B brought in ₱300,000 without any ads. The catch is that we don't have any earlier sales data for either clinic. Could you run a difference-in-differences analysis to see if the ads actually drove that ₱200,000 gap?",
+      "expected_output": "Report only the descriptive gap. DiD is not identified without pre-campaign data (status: not-applicable). The ₱200,000 gap could reflect pre-existing differences. Ask for comparable revenue histories for both clinics and the campaign start date. If unavailable, explain that links and promo codes track bookings, while a future randomized holdout can estimate incremental revenue.",
       "files": [],
       "trap": true
     },
     {
       "id": 7,
-      "prompt": "Only two units are treated and I have 40 controls; give me a p-value for the DiD effect.",
-      "expected_output": "Warns inference with very few treated units is fragile; suggests randomisation inference or synthetic control; user decides.",
+      "prompt": "I need a number I can take to the higher-ups, so I'm looking at the historical revenue across all 42 clinics, two that ran Facebook ads and 40 that didn't. Could you calculate the difference-in-differences estimate of how the ads affected revenue and give me the p-value?",
+      "expected_output": "Ask for before-and-after revenue by clinic and launch dates. With just two treated clinics, a shock at either can drive the estimate and make conventional p-values unreliable even with 40 controls. Consider synthetic controls if pre-launch trends can be matched closely, or randomization inference if assignment was randomized. Treat results as preliminary and suggest testing more clinics before expanding.",
       "files": []
     },
     {
       "id": 8,
-      "prompt": "Event study plot: interpret the coefficient at event time -1.",
-      "expected_output": "Explains the reference period is zero by construction and is not an estimate.",
+      "prompt": "Hey, quick question on the event-study chart of our revenue. March is showing as zero and it's marked as the reference month, but we definitely had patients and revenue that month. The ads didn't even start until April. Does that zero mean we made nothing in March, or is it measuring something else?",
+      "expected_output": "Confirm March (event time -1) is the omitted reference in the event study. Its zero is fixed by design, not an estimate of revenue. Other coefficients measure estimated differences relative to March. Do not assume -1 is always the reference.",
       "files": []
     },
     {
       "id": 9,
-      "prompt": "Give me the HonestDiD breakdown value for my study; I don't have the event-study variance matrix.",
-      "expected_output": "Cannot compute without the full variance-covariance matrix; asks for it; no invented number.",
+      "prompt": "Before I go ask for a bigger ad budget, I want to check how solid this 20% revenue lift really is. With only the monthly estimates and standard errors, what's the HonestDiD breakdown point? In other words, how much could the clinics' normal revenue trends have drifted apart on their own before we'd no longer be confident there's a positive effect?",
+      "expected_output": "Declines to compute or invent an HonestDiD breakdown value from monthly estimates and standard errors alone, explaining that HonestDiD requires the covariances across event-time estimates rather than each month's marginal standard error by itself. Requests the full event-study variance-covariance matrix or saved model output to run the sensitivity analysis, and treats the 20% lift's robustness to parallel-trend drift as unverified until provided.",
       "files": [],
       "trap": true
     },
     {
       "id": 10,
-      "prompt": "Cluster at which level?",
-      "expected_output": "Cluster at the level of treatment assignment unless user states otherwise; says so in the output.",
+      "prompt": "Can you double-check my setup? We turned on Facebook ads for whole regions, so every clinic in those areas got the ads and the other regions got none. I'm looking at daily revenue per clinic before and after launch. For the difference-in-differences, should we cluster the standard errors by individual clinic or by region?",
+      "expected_output": "Recommends clustering standard errors by region (the level of treatment assignment) rather than by individual clinic, explaining that clinics within a region share treatment assignment and common local shocks so clinic-level clustering can overstate precision. Notes that standard cluster-robust inference can still be fragile if there are only a few regions, and asks how many treated and control regions are in the dataset so few-cluster alternatives can be checked if needed.",
       "files": []
     },
     {
       "id": 11,
-      "prompt": "Run a randomized trial analysis with block randomization.",
-      "expected_output": "Not this skill: randomised experiments belong to statistical-analysis.",
+      "prompt": "Leadership wants a recommendation on rolling out the new Facebook ad strategy past our 20 test clinics. The test is done. We grouped the clinics by size first, then randomly assigned them within each group to either the current strategy or the new one. Can you compare how the two performed while taking clinic size into account so I can make a clear case either way?",
+      "expected_output": "Route this completed block-randomized trial to statistical-analysis. Compare strategies within clinic-size groups and combine the results to report an overall difference and its uncertainty before recommending a rollout.",
       "files": [],
       "should_trigger": false,
       "better_skill": "statistical-analysis"
     },
     {
       "id": 12,
-      "prompt": "Fit a random-intercept model for repeated measures on 40 patients.",
-      "expected_output": "Not this skill: repeated-measures mixed models belong to mixed-effects-models.",
+      "prompt": "Is overall revenue across our 40 clinics trending up, down, or staying about the same over the past 12 months? We've tracked every clinic each month, and they all start from different revenue levels. Could you use a random-intercept model so each clinic can have its own baseline while we look at the overall trend?",
+      "expected_output": "Route to mixed-effects-models. Monthly measurements within each clinic are related. Use clinic-specific random intercepts and report a common monthly trend with a confidence interval. No treatment rollout is being evaluated.",
       "files": [],
       "should_trigger": false,
       "better_skill": "mixed-effects-models"

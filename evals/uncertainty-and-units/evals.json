@@ -27,6 +27,20 @@
       "files": [],
       "should_trigger": false,
       "better_skill": "statistical-power"
+    },
+    {
+      "id": 5,
+      "prompt": "I measured one side of a square plate once: 12.40 mm with a standard uncertainty of 0.05 mm. The plate is exactly square, so I calculate its area as side * side. What is the standard uncertainty of the area in mm^2, to 3 decimals? End with a line that says ANSWER: and the number.",
+      "expected_output": "Treats both factors as the same measurement, so the uncertainty is 2 * 12.40 * 0.05 = 1.240 mm^2 (treating them as independent gives 0.877)",
+      "files": [],
+      "checks": {"numeric": {"value": 1.24, "tol": 0.0005, "pattern": "^ANSWER:\\s*(\\S+)"}}
+    },
+    {
+      "id": 6,
+      "prompt": "I calibrated a sensor at 10, 20, 30, 40 and 50 degrees C and read 0.412, 0.805, 1.198, 1.613 and 2.004 V. The temperatures are exact, and every voltage has a known standard uncertainty of 0.010 V, independent of the others. I fit a straight line with an intercept by weighted least squares. What is the standard uncertainty of the voltage that the line predicts at 60 degrees C, in V, to 4 decimals? Leave out the noise of a new reading. End with a line that says ANSWER: and the number.",
+      "expected_output": "Uses the known uncertainties as they are (absolute_sigma=True in curve_fit) and keeps the covariance of slope and intercept, and reports 0.0105 V (0.0217 without the covariance, 0.0073 with curve_fit's default scaling)",
+      "files": [],
+      "checks": {"numeric": {"value": 0.0105, "tol": 0.0001, "pattern": "^ANSWER:\\s*(\\S+)"}}
     }
   ]
 }
