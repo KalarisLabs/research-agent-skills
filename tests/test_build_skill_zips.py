@@ -13,7 +13,7 @@ def test_catalog_roundtrip(tmp_path):
     first, second = tmp_path / "first", tmp_path / "second"
     assert zips.main(["--output", str(first)]) == 0
     assert zips.main(["--output", str(second)]) == 0
-    catalog = json.loads((zips.ROOT / zips.CATALOG).read_text(encoding="utf-8"))
+    catalog = json.loads(subprocess.check_output(["git", "show", f"HEAD:{zips.CATALOG}"], cwd=zips.ROOT))
     names = {entry["name"] for entry in catalog["skills"]}
     assert {p.stem for p in first.glob("*.zip")} == {p.stem for p in second.glob("*.zip")} == names
 
