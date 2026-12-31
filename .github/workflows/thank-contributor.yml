@@ -18,7 +18,7 @@ jobs:
   thank:
     # pull_request_target is needed because a pull request from a fork gets a read-only token otherwise.
     if: github.repository == 'KalarisLabs/research-agent-skills' && github.event.pull_request.merged
-    runs-on: blacksmith-4vcpu-ubuntu-2604
+    runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
       contents: read        # check out main
@@ -28,7 +28,7 @@ jobs:
       - uses: step-security/harden-runner@2729a7c62761011636927c1fdd6ae297c79cf96c # v2.24.1
         with:
           egress-policy: audit
-      - uses: useblacksmith/checkout@75c49b6ed30ce59336e9252425796cfcfac155f8 # v1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: main  # never the pull request's branch
           persist-credentials: false
