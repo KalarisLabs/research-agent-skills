@@ -90,7 +90,15 @@ def parse_verdict(text: str) -> dict | None:
         v = json.loads(m.group(0)) if m else None
     except json.JSONDecodeError:
         return None
-    return v if isinstance(v, dict) and v.get("winner") in {"A", "B", "tie"} else None
+    if not isinstance(v, dict) or v.get("winner") not in ("A", "B", "tie"):
+        return None
+    # Keep the verdict when a judge omits a score, but only average scores on the requested scale.
+    for key in ("score_A", "score_B"):
+        if type(v.get(key)) not in (int, float) or not 1 <= v[key] <= 10:
+            v[key] = None
+    if not isinstance(v.get("reason"), str):
+        v["reason"] = ""
+    return v
 
 
 def _mean_or_none(xs: list) -> float | None:
@@ -184,7 +192,10 @@ def _parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     ap.add_argument("--cache", type=Path, default=ROOT / ".cache" / "task-evals-heldout.jsonl")
     ap.add_argument("--resolver-cache", type=Path, default=ROOT / ".cache" / "task-evals-resolver.json")
     ap.add_argument("--json", type=Path)
-    return ap.parse_args(argv)
+    args = ap.parse_args(argv)
+    if not 0 <= args.max_error_rate <= 1:
+        ap.error("--max-error-rate must be between 0 and 1")
+    return args
 
 
 def _judges_for(args: argparse.Namespace, model: str) -> list[tuple[str, str]]:
@@ -228,11 +239,12 @@ def _run_one(args: argparse.Namespace, models: Models, model: str, t: dict) -> d
     if with_skill["error"]:
         return _error_row(model, t, "answer-skill", with_skill)
     cs, cb = run_checks(with_skill["text"], t["checks"]), run_checks(base["text"], t["checks"])
+    cost = base["cost"] + with_skill["cost"]
     row = {"model": model, "skill": t["skill"], "id": t["id"],
            "checks_total": int(bool(t["checks"])), "checks_skill": cs, "checks_baseline": cb,
            "checks_pass_skill": int(bool(cs) and all(cs.values())),
            "checks_pass_baseline": int(bool(cb) and all(cb.values())),
-           "answer_cost_usd": base["cost"] + with_skill["cost"]}
+           "answer_cost_usd": cost if math.isfinite(cost) else None}
     for role, jm in _judges_for(args, model):
         v = judge_pair(models, jm, t, with_skill["text"], base["text"])
         if role == "primary":
@@ -277,6 +289,9 @@ def _build_report(args: argparse.Namespace, data: dict, tasks: list[dict], rows:
     validity = run_validity(sum(stats["calls"].values()), sum(stats["errors"].values()), args.max_error_rate)
     per_model_validity = {m: run_validity(stats["calls"].get(m, 0), stats["errors"].get(m, 0), args.max_error_rate)
                           for m in stats["calls"]}
+    costs = [r.get("answer_cost_usd", 0) for r in rows]
+    total_cost = sum(costs) if None not in costs else None
+    total_cost = round(total_cost, 2) if total_cost is not None and math.isfinite(total_cost) else None
     report = {
         "suite": str(TASKS.relative_to(ROOT)).replace("\\", "/"), "provenance": data["provenance"],
         "answer_models": args.answer_models, "judge": args.judge, "alt_judge": args.alt_judge,
@@ -285,7 +300,7 @@ def _build_report(args: argparse.Namespace, data: dict, tasks: list[dict], rows:
         "by_model": by_model, "by_skill": by_skill_model, "judge_agreement": agreement,
         "order_pairs": len(order_agree),
         "order_consistency": sum(r["order_agree"] for r in order_agree) / len(order_agree) if order_agree else None,
-        "answer_cost_usd": round(sum(r.get("answer_cost_usd", 0) for r in rows), 2),
+        "answer_cost_usd": total_cost,
         "results": sorted(rows, key=lambda r: (r["model"], r["id"])),
     }
     return report, agreement

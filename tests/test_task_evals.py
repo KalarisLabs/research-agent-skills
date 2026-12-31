@@ -974,6 +974,7 @@ def test_matrix_report_says_when_and_on_which_commit_it_ran(tmp_path, monkeypatc
     assert report["task_options"] == ["--limit"]
     assert "openai-compat:m passed: no-skill 0%, skill-direct 100%" in capsys.readouterr().out
 
+
 def test_heldout_archive_coverage():
     """Replay every recorded model and skill, including rows with checks but no verdict."""
     data = json.loads((ROOT / "benchmarks/results/task-evals-heldout.json").read_bytes())

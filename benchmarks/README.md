@@ -137,7 +137,7 @@ Rerun with a stronger answer model, a different judge model and more prompts bef
 
 In new reports from `run_heldout.py`, read each model and skill alongside its coverage.
 `graded` counts completed judgments, `scored` counts pairs with both numeric scores,
-and `tasks_with_checks` counts tasks with deterministic checks. A failed judge can still
+and `tasks_with_checks` counts tasks where deterministic checks ran. A failed judge can still
 leave usable checks. The sign test uses only decisive judgments. `order_pairs` is the
 denominator for answer-order consistency. These task counts are separate from call-level
 validity, which includes provider failures.
