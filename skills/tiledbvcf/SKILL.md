@@ -462,3 +462,4 @@ dataset_uri = "tiledb://shared-namespace/population-study"
 
 - `pysam`: Python/HTSlib workflows for genomic files.
 - `polars-bio`: Python library polars-bio for genomic interval operations and bioinformatics file I/O on Polars DataFrames, built on Arrow and DataFusion.
+- `bids`: Organizes, queries, validates, and converts neuroscience and biomedical datasets using the Brain Imaging Data Structure (BIDS) standard, co…
