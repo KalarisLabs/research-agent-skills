@@ -973,3 +973,37 @@ def test_matrix_report_says_when_and_on_which_commit_it_ran(tmp_path, monkeypatc
     assert report["commit"] == "abc123" and len(report["date"]) == 10
     assert report["task_options"] == ["--limit"]
     assert "openai-compat:m passed: no-skill 0%, skill-direct 100%" in capsys.readouterr().out
+
+def test_heldout_archive_coverage():
+    """Replay every recorded model and skill, including rows with checks but no verdict."""
+    data = json.loads((ROOT / "benchmarks/results/task-evals-heldout.json").read_bytes())
+    rows = data["results"]
+    models = data["answer_models"]
+    groups = run_heldout._summarize_by_skill(rows, rows, models)
+    for model in models:
+        recorded = [r for r in rows if r["model"] == model]
+        for skill in [None, *groups]:
+            sub = [r for r in recorded if skill is None or r["skill"] == skill]
+            result = run_heldout.summarize(sub) if skill is None else groups[skill][model]
+            graded = [r for r in sub if r["winner"] != "error"]
+            checked = [r for r in sub if r["checks_total"]]
+            assert result["tasks"] == len(sub)
+            assert result["graded"] == len(graded)
+            assert result["errors"] == len(sub) - len(graded)
+            assert result["tasks_with_checks"] == len(checked)
+            assert result["scored"] == sum(r["skill_score"] is not None and r["baseline_score"] is not None
+                                           for r in graded)
+            wins = sum(r["winner"] == "skill" for r in graded)
+            assert result["win_rate"] == (wins / len(graded) if graded else None)
+            assert (result["mean_score_delta"] is None) == (result["scored"] == 0)
+            for key in ("checks_pass_skill", "checks_pass_baseline"):
+                assert result[key] == (sum(r[key] for r in checked) / len(checked) if checked else None)
+            json.dumps(result, allow_nan=False)
+
+
+def test_heldout_no_observations():
+    result = run_heldout.summarize([])
+    for key in ("win_rate", "sign_test_p", "mean_score_delta", "checks_pass_skill", "checks_pass_baseline"):
+        assert result[key] is None
+    assert result["win_rate_ci95"] == (None, None)
+    json.dumps(result, allow_nan=False)

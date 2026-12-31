@@ -133,6 +133,20 @@ Caveats: one small model for both answering and judging, one to two prompts per 
 Rerun with a stronger answer model, a different judge model and more prompts before citing these numbers.
 <!-- task-evals:end -->
 
+### Reading held-out results
+
+In new reports from `run_heldout.py`, read each model and skill alongside its coverage.
+`graded` counts completed judgments, `scored` counts pairs with both numeric scores,
+and `tasks_with_checks` counts tasks with deterministic checks. A failed judge can still
+leave usable checks. The sign test uses only decisive judgments. `order_pairs` is the
+denominator for answer-order consistency. These task counts are separate from call-level
+validity, which includes provider failures.
+
+An undefined metric appears as `null` in JSON and `n/a` in the console. A win rate
+of zero means there were graded tasks and the skill won none. Older archives can contain
+zeroes or nonstandard `NaN` values where observations were missing. Check the counts
+before comparing runs.
+
 ### Task-eval matrix (weak model + skill vs frontier)
 
 `benchmarks/task_evals/matrix.py` compares a weak model with and without skills against a frontier ceiling. It never runs
