@@ -1,6 +1,6 @@
 ---
 title: "research-ideation — AI agent skill for ideation and design"
-description: "Brainstorm and choose research directions when you are stuck, starting a new project, or unsure what to work on next."
+description: "Brainstorm and choose research directions when you are stuck, at the beginning of a project, or unsure which question to pursue."
 keywords: ["research ideation", "brainstorming", "creativity", "idea evaluation", "devil's advocate", "prioritization"]
 ---
 
@@ -12,7 +12,7 @@ keywords: ["research ideation", "brainstorming", "creativity", "idea evaluation"
 
 ## When to use it
 
-Brainstorm and choose research directions when you are stuck, starting a new project, or unsure what to work on next. Generate fresh ideas and angles, borrow approaches from other fields, question assumptions and trade-offs everyone takes for granted, run a structured brainstorming session with your lab or team, compare and rank candidate projects by feasibility and impact, and stress-test a decision by arguing it from several expert viewpoints with a devil's advocate. Use when exploring a new problem, pivoting after disappointing results, going in circles on the same ideas, preparing a group discussion or retreat, or deciding between competing options. Not for forming a testable hypothesis with predictions (use hypothesis-generation), checking whether an idea is novel or already published (use novelty-prior-art-check or literature-review), or designing an experiment.
+Brainstorm and choose research directions when you are stuck, at the beginning of a project, or unsure which question to pursue. Generate fresh ideas and angles, borrow approaches from other fields, question assumptions and trade-offs everyone takes for granted, run a structured brainstorming session with your lab or team, compare and rank candidate projects on how doable and how important they are, and challenge a decision by arguing it from several expert viewpoints with a devil's advocate. Use when exploring a new problem, pivoting after disappointing results, running out of original ideas, preparing a group discussion or retreat, or deciding between competing options. Not for writing specific hypotheses (use hypothesis-generation), checking whether an idea is novel or already published (use novelty-prior-art-check or literature-review), or designing an experiment.
 
 ## Example requests
 

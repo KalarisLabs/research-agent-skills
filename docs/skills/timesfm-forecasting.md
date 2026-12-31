@@ -37,7 +37,6 @@ In Claude Code you can also add the marketplace with `/plugin marketplace add Ka
 ## Related
 
 - [`aeon`](/skills/aeon)
-- [`statsmodels`](/skills/statsmodels)
 - [`exploratory-data-analysis`](/skills/exploratory-data-analysis)
 - [`scientific-visualization`](/skills/scientific-visualization)
 - [`scikit-learn`](/skills/scikit-learn)
