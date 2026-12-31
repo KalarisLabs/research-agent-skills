@@ -282,11 +282,12 @@
       ],
       "id": "stard-2015",
       "name": "STARD 2015",
-      "official_url": "https://resources.equator-network.org/reporting-guidelines/stard",
+      "official_url": "https://www.equator-network.org/reporting-guidelines/stard/",
       "protocol": false,
       "role": "primary",
       "source_ids": [
-        "SW-S12"
+        "SW-S12",
+        "SW-S34"
       ],
       "study_designs": [
         "diagnostic_accuracy"
