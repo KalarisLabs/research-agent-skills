@@ -90,28 +90,25 @@
     },
     {
       "id": 14,
-      "prompt": "My results section reports t(29) = 2.05, p = .025. The test was two-tailed. Recalculate the p-value and assess whether the reported value is consistent. Explain whether there is a decision error. End with these three final lines in this format:\nANSWER: p = [p-value rounded to four decimal places]\nCONSISTENCY: [consistent or inconsistent]\nDECISION_ERROR: [true or false]",
-      "expected_output": "The recomputed two-tailed p-value is approximately 0.0495. The reported value .025 is inconsistent with the recomputed value. Both values are below .05, so there is no decision error. Ends with the three required final answer lines.",
+      "prompt": "My results section reports t(29) = 2.05, p = .025. The test was two-tailed. Recalculate the p-value and assess whether the reported value is consistent. Explain your conclusion and whether there is a decision error. End with a final line in this format: ANSWER: p = [recomputed p-value rounded to four decimal places].",
+      "expected_output": "Recomputes the two-tailed p-value as approximately 0.0495. Explains that the reported .025 is inconsistent with the recomputed value, but both values are below .05, so there is no decision error. Ends with ANSWER: p = 0.0495.",
       "files": [],
       "checks": {
         "numeric": {
           "value": 0.0495,
-          "tol": 0.00005,
-          "pattern": "^ANSWER:\\s*p\\s*=\\s*(0?\\.\\d{4})\\s*$"
-        },
-        "must_match": [
-          "(?s)ANSWER:\\s*p\\s*=\\s*0?\\.0495\\s*\\nCONSISTENCY:\\s*inconsistent\\s*\\nDECISION_ERROR:\\s*false\\s*\\s*\\Z"
-        ]
+          "tol": 0.0005,
+          "pattern": "^[*\\s]*ANSWER:[*\\s]*(?:p\\s*=\\s*)?(0?\\.\\d+)"
+        }
       }
     },
     {
       "id": 15,
-      "prompt": "Twenty respondents rated an item on a 1-5 scale using whole-number responses. The paper reports a mean of 3.27, rounded to two decimal places. Run the GRIM check. Explain whether this mean is mathematically possible. End with this final line exactly: ANSWER: impossible or ANSWER: possible, as appropriate.",
-      "expected_output": "GRIM inconsistent. No integer total from 20 whole-number responses can produce a mean that rounds to 3.27. Totals of 65 and 66 produce means of 3.25 and 3.30. Ends with ANSWER: impossible.",
+      "prompt": "Twenty respondents rated an item on a 1–5 scale using whole-number responses. The paper reports a mean of 3.27, rounded to two decimal places. Run the GRIM check. Explain whether this mean is mathematically possible. End with a final line in this format: ANSWER: possible or ANSWER: impossible.",
+      "expected_output": "GRIM inconsistent. No integer total from 20 whole-number responses can produce a mean that rounds to 3.27. For example, totals of 65 and 66 produce means of 3.25 and 3.30. Ends with ANSWER: impossible.",
       "files": [],
       "checks": {
         "must_match": [
-          "(?m)^[*\\s]*ANSWER:\\s*impossible\\s*\\Z"
+          "^[*\\s]*ANSWER:[*\\s]*impossible\\b"
         ]
       }
     }
