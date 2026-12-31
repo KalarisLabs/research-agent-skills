@@ -4,11 +4,12 @@ Prints the comment. With --post it also adds the comment to the pull request, on
 already had a pull request merged get nothing. A starter issue is free when nobody is assigned, nobody commented in the
 last 14 days and no open pull request mentions it.
 
-.github/workflows/thank-contributor.yml runs this after each merge.
+.github/workflows/thank-contributor.yml runs this every few hours with --recent.
 
 Usage:
     uv run tools/thank_contributor.py 2187          # preview; needs GITHUB_TOKEN
     uv run tools/thank_contributor.py 2187 --post   # comment on the pull request
+    uv run tools/thank_contributor.py --recent 48   # every pull request merged in the last 48 hours
 """
 
 from __future__ import annotations
@@ -157,25 +158,57 @@ We sometimes thank contributors on social media. If we may name you, reply with 
 """
 
 
+def recent(hours: int, api: Call, now: datetime) -> list[dict[str, Any]]:
+    """Pull requests merged into main in the last `hours`, oldest first."""
+    since = now - timedelta(hours=hours)
+    path = f"/repos/{REPO_SLUG}/pulls?state=closed&base=main&sort=updated&direction=desc&per_page=100"
+    found: list[dict[str, Any]] = []
+    page = 1
+    while True:
+        batch = api(f"{path}&page={page}")
+        found += [p for p in batch if p["merged_at"] and datetime.fromisoformat(p["merged_at"]) >= since]
+        # A merge also updates the pull request, so everything after an older update was merged earlier.
+        if len(batch) < 100 or datetime.fromisoformat(batch[-1]["updated_at"]) < since:
+            return sorted(found, key=lambda p: (p["merged_at"], p["number"]))
+        page += 1
+
+
+def thank(pull: dict[str, Any], post: bool, api: Call, now: datetime) -> None:
+    """Print the comment for one pull request, and add it if `post`."""
+    number = pull["number"]
+    if reason := skip_reason(pull, api):
+        print(f"#{number}: no comment: {reason}")
+        return
+    thread = f"/repos/{REPO_SLUG}/issues/{number}/comments"
+    if post and any(MARKER in (c.get("body") or "") for c in pages(thread, api)):
+        print(f"#{number}: no comment: already thanked")
+        return
+    text = comment(pull["user"]["login"], number, next_issue(number, api, now))
+    print(f"#{number}:\n{text}")
+    if post:
+        api(thread, {"body": text})
+
+
 def main(argv: list[str] | None = None, api: Call = call) -> int:
     """Run the command-line interface."""
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("number", type=int, help="pull request number")
+    which = ap.add_mutually_exclusive_group(required=True)
+    which.add_argument("number", type=int, nargs="?", help="pull request number")
+    which.add_argument("--recent", type=int, metavar="HOURS", help="every pull request merged in the last HOURS hours")
     ap.add_argument("--post", action="store_true", help="add the comment to the pull request")
     args = ap.parse_args(argv)
-    pull = api(f"/repos/{REPO_SLUG}/pulls/{args.number}")
-    if reason := skip_reason(pull, api):
-        print(f"No comment: {reason}")
+    now = datetime.now(UTC)
+    if args.recent is None:
+        thank(api(f"/repos/{REPO_SLUG}/pulls/{args.number}"), args.post, api, now)
         return 0
-    thread = f"/repos/{REPO_SLUG}/issues/{args.number}/comments"
-    if args.post and any(MARKER in (c.get("body") or "") for c in pages(thread, api)):
-        print("No comment: already thanked")
-        return 0
-    text = comment(pull["user"]["login"], args.number, next_issue(args.number, api, datetime.now(UTC)))
-    print(text)
-    if args.post:
-        api(thread, {"body": text})
-    return 0
+    failed = False
+    for pull in recent(args.recent, api, now):
+        try:
+            thank(pull, args.post, api, now)
+        except (OSError, RuntimeError) as err:  # one failure must not stop the thanks for the others
+            print(f"#{pull['number']}: failed: {err}", file=sys.stderr)
+            failed = True
+    return int(failed)
 
 
 if __name__ == "__main__":

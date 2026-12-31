@@ -3,42 +3,42 @@ name: Thank first-time contributors
 # Comments once on a person's first merged pull request: a thank-you, a free starter issue and an optional line to share.
 # The wording is in tools/thank_contributor.py.
 
-on:  # zizmor: ignore[dangerous-triggers] checks out main only, never runs PR code; the token can only comment
-  pull_request_target:
-    types: [closed]
-    branches: [main]
+# On a schedule, because GitHub blocks pull_request_target on public repositories by default, and a pull_request run from
+# a fork cannot comment. Each run looks back 48 hours, so a missed run is caught up; nobody is thanked twice.
+on:
+  schedule:
+    - cron: "29 */6 * * *"
+  workflow_dispatch:
 
 permissions: {}
 
 concurrency:
-  group: thank-contributor-${{ github.event.pull_request.number }}
+  group: thank-contributor
   cancel-in-progress: false
 
 jobs:
   thank:
-    # pull_request_target is needed because a pull request from a fork gets a read-only token otherwise.
-    if: github.repository == 'KalarisLabs/research-agent-skills' && github.event.pull_request.merged
+    if: github.repository == 'KalarisLabs/research-agent-skills'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
       contents: read        # check out main
       issues: read          # find a free starter issue
-      pull-requests: write  # comment on the pull request
+      pull-requests: write  # comment on merged pull requests
     steps:
       - uses: step-security/harden-runner@2729a7c62761011636927c1fdd6ae297c79cf96c # v2.24.1
         with:
           egress-policy: audit
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          ref: main  # never the pull request's branch
+          ref: main
           persist-credentials: false
       - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
           enable-cache: false
       - name: Install tooling
         run: uv sync --locked
-      - name: Thank the contributor
+      - name: Thank first-time contributors
         env:
           GITHUB_TOKEN: ${{ github.token }}
-          PR_NUMBER: ${{ github.event.pull_request.number }}
-        run: uv run tools/thank_contributor.py "$PR_NUMBER" --post
+        run: uv run tools/thank_contributor.py --recent 48 --post
