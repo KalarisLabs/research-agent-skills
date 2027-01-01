@@ -65,16 +65,77 @@ Keep it under 1024 characters. Then fill in the body following the
 when to use, an intake table (input, why, what to do if missing), MUST/NEVER
 rules, a verify-first table, numbered procedure steps with exact commands, a
 verification gate, an output contract, stop-and-escalate rows, a worked
-example, known traps, and related skills. Add the lifecycle fields to the
-frontmatter (`last-reviewed`, `review-interval-days`, `status: active`) and
-comma-separated `tags`; the validator checks them.
+example, known traps, and related skills. Add the lifecycle fields under
+`metadata:` in the frontmatter, with the date and the interval quoted so
+YAML keeps them as strings, plus comma-separated `tags`; the validator
+checks them:
+
+```yaml
+metadata:
+  version: '1.0'
+  category: lab-automation
+  maintainer: Kalaris Labs
+  last-reviewed: '2027-01-01'
+  review-interval-days: '180'
+  status: active
+  tags: dilution, pipetting, concentration, C1V1
+```
+
+Use `review-interval-days: '90'` instead when the skill covers policy,
+venue or funder content that changes faster.
 
 ## 4. Add a script for the part that must be exact
 
 Anything error-prone — arithmetic, lookups, limit counting — belongs in a
 script, not in prose the model re-derives each time. Replace the starter
 script with the real calculation: standard library only, `argparse`,
-`--help`, exit 0 when it worked and exit 2 for bad input.
+`--help`, exit 0 when it worked and exit 2 for bad input. Save this as
+`skills/dilution-calculator/scripts/dilution_calculator.py`:
+
+```python
+#!/usr/bin/env python3
+"""Calculate stock and diluent volumes with C1V1 = C2V2.
+
+Stock and target concentrations must use the same unit; the volume
+unit is kept as given. Exit 0 on success, 2 on bad input.
+"""
+
+import argparse
+import sys
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--stock", type=float, required=True,
+                        help="stock concentration, e.g. 10 for 10 mM")
+    parser.add_argument("--target", type=float, required=True,
+                        help="target concentration, same unit as --stock")
+    parser.add_argument("--volume", type=float, required=True,
+                        help="final volume, e.g. 50 for 50 mL")
+    args = parser.parse_args()
+
+    if args.stock <= 0 or args.target <= 0 or args.volume <= 0:
+        print("error: stock, target and volume must all be positive",
+              file=sys.stderr)
+        return 2
+    if args.target >= args.stock:
+        print("error: target must be below stock; "
+              "dilution cannot raise a concentration", file=sys.stderr)
+        return 2
+
+    stock_volume = args.target * args.volume / args.stock
+    diluent_volume = args.volume - stock_volume
+    print(f"stock: {stock_volume:g}")
+    print(f"diluent: {diluent_volume:g}")
+    print(f"final: {args.volume:g}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
+```
+
+Run it on the case you already know from step 1:
 
 ```bash
 python skills/dilution-calculator/scripts/dilution_calculator.py \
@@ -238,4 +299,18 @@ Comment on the issue to say you are taking it, work on a branch in your fork,
 and fill in the pull request template: what changed, how you checked it, and
 what you could not check. If you followed this page with the example skill,
 delete `skills/dilution-calculator/` and `evals/dilution-calculator/` before
-committing — the guide shows the example, it does not ship it.
+committing — the guide shows the example, it does not ship it. Deleting is
+not the last step: the catalog was regenerated while the example existed,
+so regenerate it again and re-run the checks, or a stale example entry
+stays in the generated files and CI fails:
+
+```bash
+rm -rf skills/dilution-calculator evals/dilution-calculator
+uv run tools/build_catalog.py --docs
+uv run tools/build_catalog.py --check
+uv run tools/validate.py
+git status --short
+```
+
+`git status` should show no leftover example files and no generated file
+still mentioning `dilution-calculator` before you commit.
