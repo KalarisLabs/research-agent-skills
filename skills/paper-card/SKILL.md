@@ -27,7 +27,7 @@ mostly of the second kind. Treat an unreviewed card as a draft.
    the grade in `name.quality.json`. A `tables-poor`, `math-poor` or `scan-poor` paper needs the PDF open
    beside the card for every number.
 2. **Read the whole paper**, not search hits (`paper_index.py read name.md`). Do not draft from the abstract alone.
-3. **Draft the card** as JSON (`python scripts/check_card.py --template`). One claim per factual statement, with a unique claim ID:
+3. **Draft the card** as JSON (`python scripts/check_card.py --template`). One claim per factual statement, with a unique string ID:
 
 ```json
 {"paper": "calib.md", "title": "Calibration of neural networks",
