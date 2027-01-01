@@ -174,3 +174,20 @@ def test_template_is_valid_json(cc, monkeypatch, capsys):
     assert main(cc, monkeypatch, "--template") == 0
     card = json.loads(capsys.readouterr().out)
     assert card["claims"][0]["evidence"][0]["quote"]
+
+
+def test_cli_rejects_duplicate_claim_ids(cc, src, tmp_path, monkeypatch, capsys):
+    bad = claim(evidence=[{"page": 2, "quote": "invented sentence", "numbers": []}])
+    card = write_card(tmp_path, [bad, claim()])
+    assert main(cc, monkeypatch, str(card), "--source", str(src)) == 2
+    assert "duplicate claim ids" in capsys.readouterr().err
+
+    # An explicitly assigned ID must not collide with a generated fallback ID.
+    implicit = claim()
+    del implicit["id"]
+    card = write_card(tmp_path, [claim(id="claim2"), implicit])
+    assert main(cc, monkeypatch, str(card), "--source", str(src)) == 2
+    assert "duplicate claim ids" in capsys.readouterr().err
+
+    card = write_card(tmp_path, [claim(), claim(id="c2")])
+    assert main(cc, monkeypatch, str(card), "--source", str(src)) == 0
