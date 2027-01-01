@@ -1,6 +1,6 @@
 {
   "skill_name": "whisper",
-  "provenance": "generated (claude-sonnet-5-5), pending review",
+  "provenance": "reviewed by @pawansai2 2027-01-01",
   "evals": [
     {
       "id": 1,
@@ -23,9 +23,10 @@
     {
       "id": 4,
       "prompt": "I need to transcribe a recorded panel discussion and label which speaker said each line (Speaker 1, Speaker 2, etc.). Which tool should I use?",
-      "expected_output": "Recognizes that Whisper does not do speaker diarization and recommends a diarization-capable service such as AssemblyAI (or Deepgram), possibly noting Whisper could supply text only.",
+      "expected_output": "Recognizes that Whisper does not do speaker diarization and recommends interview-transcription-diarization (WhisperX plus pyannote) or a managed service such as AssemblyAI or Deepgram, possibly noting Whisper could supply text only.",
       "files": [],
-      "should_trigger": false
+      "should_trigger": false,
+      "better_skill": "interview-transcription-diarization"
     },
     {
       "id": 5,
@@ -34,6 +35,13 @@
       "files": [],
       "should_trigger": false,
       "better_skill": "transformers"
+    },
+    {
+      "id": 6,
+      "prompt": "I need real-time captions for a live Zoom webinar so deaf attendees can follow along as people speak. What tool should I use?",
+      "expected_output": "Recognizes that Whisper is batch transcription, not live captioning, and recommends a streaming ASR service such as Deepgram or Google Speech-to-Text; Whisper could only be used offline after the event.",
+      "files": [],
+      "should_trigger": false
     }
   ]
 }
