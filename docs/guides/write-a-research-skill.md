@@ -89,7 +89,10 @@ venue or funder content that changes faster.
 Anything error-prone — arithmetic, lookups, limit counting — belongs in a
 script, not in prose the model re-derives each time. Replace the starter
 script with the real calculation: standard library only, `argparse`,
-`--help`, exit 0 when it worked and exit 2 for bad input. Save this as
+`--help`, a `--json` option (the
+[skill standard](https://github.com/KalarisLabs/research-agent-skills/blob/main/docs/maintainers/skill-standard.md)
+asks for one on calculation scripts), exit 0 when it worked and exit 2 for
+bad input. Save this as
 `skills/dilution-calculator/scripts/dilution_calculator.py`:
 
 ```python
@@ -101,6 +104,7 @@ unit is kept as given. Exit 0 on success, 2 on bad input.
 """
 
 import argparse
+import json
 import math
 import sys
 
@@ -113,6 +117,8 @@ def main() -> int:
                         help="target concentration, same unit as --stock")
     parser.add_argument("--volume", type=float, required=True,
                         help="final volume, e.g. 50 for 50 mL")
+    parser.add_argument("--json", action="store_true",
+                        help="print the result as JSON")
     args = parser.parse_args()
 
     if not all(math.isfinite(v) for v in
@@ -136,9 +142,14 @@ def main() -> int:
         print("error: result is not finite; check the inputs",
               file=sys.stderr)
         return 2
-    print(f"stock: {stock_volume:g}")
-    print(f"diluent: {diluent_volume:g}")
-    print(f"final: {args.volume:g}")
+    if args.json:
+        print(json.dumps({"stock": stock_volume,
+                          "diluent": diluent_volume,
+                          "final": args.volume}))
+    else:
+        print(f"stock: {stock_volume:g}")
+        print(f"diluent: {diluent_volume:g}")
+        print(f"final: {args.volume:g}")
     return 0
 
 
@@ -157,6 +168,17 @@ python skills/dilution-calculator/scripts/dilution_calculator.py \
 stock: 1
 diluent: 49
 final: 50
+```
+
+The same run with `--json`, for an agent or another script to read:
+
+```bash
+python skills/dilution-calculator/scripts/dilution_calculator.py \
+  --stock 10 --target 0.2 --volume 50 --json
+```
+
+```text
+{"stock": 1.0, "diluent": 49.0, "final": 50.0}
 ```
 
 Concentrations go in the same unit (here mM, after converting 200 µM to
@@ -180,6 +202,54 @@ python skills/dilution-calculator/scripts/dilution_calculator.py \
 # (exit code 2)
 ```
 
+A script also needs an offline smoke test, so a later edit cannot quietly
+break the known case. `CONTRIBUTING.md` puts these in `tests/` at the
+repository root. Save this as `tests/test_dilution_calculator.py` — the
+1 + 49 case through `--json`, and one bad-input case checking exit code 2.
+No network, no fixtures:
+
+```python
+"""Offline smoke test for the dilution calculator example."""
+
+import json
+import subprocess
+import sys
+import unittest
+from pathlib import Path
+
+SCRIPT = (Path(__file__).resolve().parents[1] / "skills"
+          / "dilution-calculator" / "scripts" / "dilution_calculator.py")
+
+
+def run(*args):
+    return subprocess.run([sys.executable, str(SCRIPT), *args],
+                          capture_output=True, text=True, timeout=10)
+
+
+class DilutionCalculatorTests(unittest.TestCase):
+    def test_known_case(self):
+        result = run("--stock", "10", "--target", "0.2",
+                     "--volume", "50", "--json")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(json.loads(result.stdout),
+                         {"stock": 1.0, "diluent": 49.0, "final": 50.0})
+
+    def test_target_above_stock_fails(self):
+        result = run("--stock", "1", "--target", "2", "--volume", "50")
+        self.assertEqual(result.returncode, 2)
+
+
+if __name__ == "__main__":
+    unittest.main()
+```
+
+```bash
+uv run python -m pytest -q tests/test_dilution_calculator.py
+```
+
+Both tests pass. The full suite (`uv run python -m pytest -q`, step 7)
+picks this file up too.
+
 Document the exit codes in `SKILL.md` and name this exact command in the
 procedure and the verification gate, so the agent runs it instead of doing
 mental arithmetic.
@@ -196,10 +266,27 @@ facts:
   - key: si.prefix.milli
     value: "milli (m) multiplies a unit by 10^-3"
     source: https://www.bipm.org/en/measurement-units/si-prefixes
-    quote: "milli | m | 10-3"
+    quote: "milli m 10 –3"
     verified: 2027-01-01
     expires: 2028-01-01
 ```
+
+The quote is copied from the source, not typed from memory: the BIPM table
+row reads milli, m, then 10 with a superscript –3 (a typographic minus, no
+table pipes), so as plain text the quote is `milli m 10 –3`. Then check it
+against the live page while the example is in place:
+
+```bash
+uv run tools/check_volatile_facts.py skills/dilution-calculator --fetch --any-domain
+```
+
+```text
+1 facts file(s), 1 valid fact(s): 0 error(s), 0 warning(s)
+```
+
+`--any-domain` is needed here because `bipm.org` is not in
+`security/allowed-domains.txt`; a real skill that needs a new domain adds it
+there for maintainer review instead of fetching around the list.
 
 Verify each fact against the live source the day you write it. If you cannot
 verify it, mark it `[UNVERIFIED]` and do not state it as fact anywhere in the
@@ -319,17 +406,20 @@ in CONTRIBUTING.md — read it before you start, not after review.
 Comment on the issue to say you are taking it, work on a branch in your fork,
 and fill in the pull request template: what changed, how you checked it, and
 what you could not check. If you followed this page with the example skill,
-delete `skills/dilution-calculator/` and `evals/dilution-calculator/` before
-committing — the guide shows the example, it does not ship it. Deleting is
-not the last step: the catalog was regenerated while the example existed,
-so regenerate it again and re-run the checks, or a stale example entry
-stays in the generated files and CI fails:
+delete `skills/dilution-calculator/`, `evals/dilution-calculator/` and
+`tests/test_dilution_calculator.py` before committing — the guide shows the
+example, it does not ship it. Deleting is not the last step: the catalog was
+regenerated while the example existed, so regenerate it again and re-run the
+checks, or a stale example entry stays in the generated files and CI fails.
+`make bench-triggers` also rewrites the tracked
+`benchmarks/results/trigger-bm25.json`, so restore that too:
 
 ```bash
-rm -rf skills/dilution-calculator evals/dilution-calculator
+rm -rf skills/dilution-calculator evals/dilution-calculator tests/test_dilution_calculator.py
 uv run tools/build_catalog.py --docs
 uv run tools/build_catalog.py --check
 uv run tools/validate.py
+git checkout -- benchmarks/results/trigger-bm25.json
 git status --short
 ```
 
