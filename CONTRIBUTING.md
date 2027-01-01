@@ -66,6 +66,9 @@ model is fine.
 
 ## Add a new skill
 
+New to this? [Turn your lab's method into a skill](docs/guides/write-a-research-skill.md) walks through
+one small example from scaffold to checks.
+
 1. Check `catalog/skills.json` for overlap. Improving an existing skill beats adding a near-duplicate.
 2. Scaffold (writes spec-compliant frontmatter and an eval stub):
 
