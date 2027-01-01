@@ -4,6 +4,7 @@
   "name": "Research Agent Skills",
   "description": "Open-source library of 250 Agent Skills for academic and scientific research: paper and thesis writing, journal formatting, literature and systematic reviews, citation verification and data analysis in ML, AI, biology, chemistry, medicine and physics.",
   "version": "2.0.0",
+  "identifier": "https://doi.org/10.5281/zenodo.24360499",
   "license": "https://spdx.org/licenses/MIT",
   "codeRepository": "https://github.com/KalarisLabs/research-agent-skills",
   "url": "https://docs.kalarislabs.com/research-agent-skills",
