@@ -43,6 +43,7 @@ published research. None of that has been tested.
 
 [Skill catalog](https://skills.kalarislabs.com) · [Documentation](https://docs.kalarislabs.com/research-agent-skills) ·
 [Release notes](https://github.com/KalarisLabs/research-agent-skills/tree/main/RELEASE_NOTES) ·
+[DOI](https://doi.org/10.5281/zenodo.24360499) ·
 [Questions](https://github.com/KalarisLabs/research-agent-skills/discussions)
 
 Created by Sayan Chowdhury at [Kalaris Labs](https://kalarislabs.com).

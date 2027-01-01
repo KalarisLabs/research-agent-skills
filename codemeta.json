@@ -6,6 +6,7 @@
   "version": "2.0.0",
   "license": "https://spdx.org/licenses/MIT",
   "codeRepository": "https://github.com/KalarisLabs/research-agent-skills",
+  "identifier": "https://doi.org/10.5281/zenodo.24360499",
   "url": "https://docs.kalarislabs.com/research-agent-skills",
   "issueTracker": "https://github.com/KalarisLabs/research-agent-skills/issues",
   "downloadUrl": "https://skills.sh/kalarislabs/research-agent-skills",

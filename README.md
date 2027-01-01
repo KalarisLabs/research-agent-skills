@@ -13,6 +13,7 @@
 
 [![Skills](https://img.shields.io/badge/skills-250-165d74)](#skill-catalog)
 [![License: MIT](https://img.shields.io/badge/license-MIT-165d74)](LICENSE)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24360499.svg)](https://doi.org/10.5281/zenodo.24360499)
 [![Validate](https://github.com/KalarisLabs/research-agent-skills/actions/workflows/validate.yml/badge.svg)](https://github.com/KalarisLabs/research-agent-skills/actions/workflows/validate.yml)
 [![skills.sh installs](https://img.shields.io/endpoint?url=https%3A%2F%2Fskills.sh%2Fapi%2Fbadge%2Fkalarislabs%2Fresearch-agent-skills&label=skills.sh%20installs&color=165d74)](https://skills.sh/kalarislabs/research-agent-skills)
 
@@ -387,6 +388,7 @@ If this saves you time, please star the repository so other researchers can find
   title   = {Research Agent Skills: AI agent skills for academic writing and scientific research},
   year    = {2026},
   version = {2.0.0},
+  doi     = {10.5281/zenodo.24360499},
   url     = {https://github.com/KalarisLabs/research-agent-skills},
   license = {MIT}
 }

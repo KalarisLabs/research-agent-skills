@@ -1,4 +1,4 @@
-cff-version: 2.0.0
+cff-version: 1.2.0
 message: "If you use Research Agent Skills in your research, please cite it as below."
 title: "Research Agent Skills: agent skills for scientific research, paper writing and literature review"
 type: software
@@ -10,6 +10,14 @@ authors:
 repository-code: "https://github.com/KalarisLabs/research-agent-skills"
 url: "https://docs.kalarislabs.com/research-agent-skills"
 license: MIT
+doi: 10.5281/zenodo.24360499
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.24360499
+    description: "Concept DOI for all versions"
+  - type: doi
+    value: 10.5281/zenodo.25618299
+    description: "DOI of version 2.0.0"
 version: 2.0.0
 date-released: "2026-12-25"
 keywords:
