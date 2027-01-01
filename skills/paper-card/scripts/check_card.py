@@ -251,6 +251,8 @@ def main() -> int:
         if not isinstance(card.get("claims"), list) or not card["claims"]:
             raise ValueError("card has no claims")
         ids = [c.get("id", f"claim{i}") for i, c in enumerate(card["claims"], 1)]
+        if not all(isinstance(cid, str) for cid in ids):
+            raise ValueError("claim ids must be strings")
         if len(set(ids)) != len(ids):
             raise ValueError("duplicate claim ids")
         verdicts = json.loads(Path(args.review).read_text(encoding="utf-8")) if args.review else None
