@@ -191,3 +191,13 @@ def test_cli_rejects_duplicate_claim_ids(cc, src, tmp_path, monkeypatch, capsys)
 
     card = write_card(tmp_path, [claim(), claim(id="c2")])
     assert main(cc, monkeypatch, str(card), "--source", str(src)) == 0
+
+
+@pytest.mark.parametrize("bad_id", [1, ["1"], None, True, {"id": "1"}])
+def test_cli_rejects_non_string_claim_ids(cc, src, tmp_path, monkeypatch, capsys, bad_id):
+    # JSON would serialize both 1 and "1" as the same key, hiding the first result.
+    card = write_card(tmp_path, [claim(id=bad_id, evidence=[]), claim(id="1")])
+    report = tmp_path / "report.json"
+    assert main(cc, monkeypatch, str(card), "--source", str(src), "--json", str(report)) == 2
+    assert "claim ids must be strings" in capsys.readouterr().err
+    assert not report.exists()
