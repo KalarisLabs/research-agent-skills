@@ -1,17 +1,17 @@
 {
   "skill_name": "bids",
-  "provenance": "generated (claude-sonnet-5-5), pending review",
+  "provenance": "generated (claude-sonnet-5-5), reviewed by @pawansai2 2026-12-30",
   "evals": [
     {
       "id": 1,
       "prompt": "How do I get all the T1w files for sub-03 out of my BIDS folder in Python?",
-      "expected_output": "Uses PyBIDS BIDSLayout on the dataset root and calls layout.get() with subject='03', suffix='T1w' (and extension/return_type as needed). Shows how to get file paths and mentions that BIDSLayout indexes the dataset.",
+      "expected_output": "Uses PyBIDS: from bids import BIDSLayout; layout = BIDSLayout('<dataset_root>'); then layout.get(subject='03', suffix='T1w', return_type='filename') (sub- is not included in the subject value; add datatype='anat' or extension as needed). Explains that BIDSLayout indexes the dataset.",
       "files": []
     },
     {
       "id": 2,
       "prompt": "I have DICOMs from a Siemens Prisma in sourcedata/dicom/sub-101/ses-1 with a T1 MPRAGE, two resting-state BOLD runs and an AP/PA spin-echo fieldmap pair. I ran dcm2bids_helper and now need a config so the output lands as sub-101_ses-1_task-rest_run-01_bold.nii.gz and so on, with the fieldmaps getting IntendedFor. The conversion keeps failing with 'No matching description' for the fieldmaps. What should I do?",
-      "expected_output": "Explains the dcm2bids workflow: inspect the helper's tmp_dcm2bids/helper JSON sidecars, write config descriptions with datatype/suffix/criteria (SeriesDescription or ProtocolName) that match the fieldmap series, and set entities (dir-AP/PA) and IntendedFor/sidecar_changes. Mentions running dcm2bids with -d -p -s -c, then validating the result with the BIDS validator.",
+      "expected_output": "Explains that 'No matching description' means no config description matched a fieldmap series. Says to inspect the dcm2bids_helper JSON sidecars in tmp_dcm2bids/helper for the exact SeriesDescription or ProtocolName, then write an fmap description with datatype fmap, suffix epi, criteria that match the fieldmap series, entities dir-AP and dir-PA, and sidecar_changes.IntendedFor listing the id values of the two resting-state BOLD descriptions, each of which must set an id field. Mentions running dcm2bids with -d, -p, -s, -c (and -o), then validating the result with the bids-validator.",
       "files": []
     },
     {
@@ -34,6 +34,14 @@
       "expected_output": "Provides nilearn FirstLevelModel code with design matrix and contrast computation, thresholding, and plotting. It does not need BIDS organization or validation tooling.",
       "files": [],
       "should_trigger": false
+    },
+    {
+      "id": 6,
+      "prompt": "I need to query the NCI Imaging Data Commons for lung CT DICOM series with 1 mm slice thickness and download a small training set for a segmentation model.",
+      "expected_output": "Uses the imaging-data-commons skill to search IDC collections and metadata (for example with the idc-index package), filter by modality CT and slice thickness, and download the selected DICOM series. It is a public-cancer-imaging data query, not a BIDS organization task.",
+      "files": [],
+      "should_trigger": false,
+      "better_skill": "imaging-data-commons"
     }
   ]
 }
