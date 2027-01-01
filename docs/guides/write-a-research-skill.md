@@ -31,7 +31,7 @@ Install [uv](https://docs.astral.sh/uv/), fork and clone the repository, then
 run `uv sync` once. Scaffold with the creator script:
 
 ```bash
-python skills/research-skill-creator/scripts/new_skill.py dilution-calculator \
+uv run python skills/research-skill-creator/scripts/new_skill.py dilution-calculator \
   --category lab-automation \
   --description "Calculate stock and diluent volumes for a target concentration with C1V1 = C2V2. Use when a researcher asks how much stock solution to pipette, how to dilute a reagent to a working concentration, or to check a dilution calculation. Not for serial dilutions or cell counting; use a dedicated protocol skill instead." \
   --scripts --references
@@ -160,7 +160,7 @@ if __name__ == "__main__":
 Run it on the case you already know from step 1:
 
 ```bash
-python skills/dilution-calculator/scripts/dilution_calculator.py \
+uv run python skills/dilution-calculator/scripts/dilution_calculator.py \
   --stock 10 --target 0.2 --volume 50
 ```
 
@@ -173,7 +173,7 @@ final: 50
 The same run with `--json`, for an agent or another script to read:
 
 ```bash
-python skills/dilution-calculator/scripts/dilution_calculator.py \
+uv run python skills/dilution-calculator/scripts/dilution_calculator.py \
   --stock 10 --target 0.2 --volume 50 --json
 ```
 
@@ -186,7 +186,7 @@ Concentrations go in the same unit (here mM, after converting 200 µM to
 of returning a plausible wrong number:
 
 ```bash
-python skills/dilution-calculator/scripts/dilution_calculator.py \
+uv run python skills/dilution-calculator/scripts/dilution_calculator.py \
   --stock 1 --target 2 --volume 50
 # error: target must be below stock; dilution cannot raise a concentration
 # (exit code 2)
@@ -196,7 +196,7 @@ Non-finite input is rejected too — `--stock 1e309` parses as infinity
 and would otherwise print a plausible `stock: 0`:
 
 ```bash
-python skills/dilution-calculator/scripts/dilution_calculator.py \
+uv run python skills/dilution-calculator/scripts/dilution_calculator.py \
   --stock 1e309 --target 0.2 --volume 50
 # error: stock, target and volume must be finite numbers
 # (exit code 2)
