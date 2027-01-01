@@ -101,6 +101,7 @@ unit is kept as given. Exit 0 on success, 2 on bad input.
 """
 
 import argparse
+import math
 import sys
 
 
@@ -114,6 +115,11 @@ def main() -> int:
                         help="final volume, e.g. 50 for 50 mL")
     args = parser.parse_args()
 
+    if not all(math.isfinite(v) for v in
+               (args.stock, args.target, args.volume)):
+        print("error: stock, target and volume must be finite numbers",
+              file=sys.stderr)
+        return 2
     if args.stock <= 0 or args.target <= 0 or args.volume <= 0:
         print("error: stock, target and volume must all be positive",
               file=sys.stderr)
@@ -125,6 +131,11 @@ def main() -> int:
 
     stock_volume = args.target * args.volume / args.stock
     diluent_volume = args.volume - stock_volume
+    if not (math.isfinite(stock_volume)
+            and math.isfinite(diluent_volume)):
+        print("error: result is not finite; check the inputs",
+              file=sys.stderr)
+        return 2
     print(f"stock: {stock_volume:g}")
     print(f"diluent: {diluent_volume:g}")
     print(f"final: {args.volume:g}")
@@ -156,6 +167,16 @@ of returning a plausible wrong number:
 python skills/dilution-calculator/scripts/dilution_calculator.py \
   --stock 1 --target 2 --volume 50
 # error: target must be below stock; dilution cannot raise a concentration
+# (exit code 2)
+```
+
+Non-finite input is rejected too — `--stock 1e309` parses as infinity
+and would otherwise print a plausible `stock: 0`:
+
+```bash
+python skills/dilution-calculator/scripts/dilution_calculator.py \
+  --stock 1e309 --target 0.2 --volume 50
+# error: stock, target and volume must be finite numbers
 # (exit code 2)
 ```
 
