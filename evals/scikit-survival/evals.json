@@ -33,6 +33,32 @@
       "expected_output": "Recognizes this is a bulk RNA-seq differential expression task unrelated to survival modelling. It should not use the scikit-survival skill. It should use a DESeq2 or RNA-seq analysis workflow if one is available.",
       "files": [],
       "should_trigger": false
+    },
+    {
+      "id": 6,
+      "prompt": "I'm checking a Kaplan-Meier curve in scikit-survival for seven patients followed from enrollment. Their observed times in months are [2, 3, 4, 5, 6, 8, 10], with corresponding indicators [1, 0, 1, 0, 1, 0, 1] where 1 means death and 0 means right-censored. What is the estimated probability of surviving beyond month 6, including the death at month 6 in the calculation? End with ANSWER: <probability> on its own line, rounded to exactly three decimal places with a leading zero.",
+      "expected_output": "Reports 0.457. The risk sets at months 2, 4 and 6 contain 7, 5 and 3 patients, respectively, with one death at each time.",
+      "files": [],
+      "checks": {
+        "numeric": {
+          "value": 0.457142857,
+          "tol": 0.0005,
+          "pattern": "^ANSWER:[ \\t]*([0-9]+\\.[0-9]{3})\\s*\\Z"
+        }
+      }
+    },
+    {
+      "id": 7,
+      "prompt": "I'm validating a survival model in scikit-survival on six held-out patients A through F. In that order, observed follow-up times in days are [2, 3, 5, 7, 8, 11], event indicators are [1, 0, 1, 1, 0, 1] (1 = death, 0 = right-censored), and predicted risk scores are [0.8, 0.2, 0.9, 0.6, 0.6, 0.7]. Higher scores predict earlier death. What is Harrell's C-index, counting tied risk scores as half credit? End with ANSWER: <index> on its own line, rounded to exactly three decimal places with a leading zero.",
+      "expected_output": "Reports 0.750. Of the 10 comparable pairs, 7 are concordant, 2 are discordant and 1 has tied risk scores.",
+      "files": [],
+      "checks": {
+        "numeric": {
+          "value": 0.75,
+          "tol": 0.0005,
+          "pattern": "^ANSWER:[ \\t]*([0-9]+\\.[0-9]{3})\\s*\\Z"
+        }
+      }
     }
   ]
 }
