@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import sys
-from datetime import UTC, datetime
+from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
 import pytest
@@ -119,3 +119,48 @@ def test_posts_once_and_only_when_asked(capsys):
     assert len(api.posted) == 1
     tc.main(["50", "--post"], quiet := FakeApi(pull(merged_at=None)))
     assert quiet.posted == []
+
+
+class RecentApi(FakeApi):
+    """Also answers the list of closed pull requests; posting on a number in `broken` fails."""
+
+    def __init__(self, pulls, broken=()):
+        super().__init__()
+        self.pulls, self.broken = pulls, broken
+
+    def __call__(self, path, body=None):
+        if "/pulls?" in path:
+            page = int(path.rsplit("=", 1)[1])
+            return self.pulls[(page - 1) * 100:page * 100]
+        if body is not None and any(f"/issues/{n}/" in path for n in self.broken):
+            raise OSError("HTTP Error 502")
+        return super().__call__(path, body)
+
+
+def closed(number, hours_ago, now, merged_too=True, **changes):
+    when = (now - timedelta(hours=hours_ago)).isoformat()
+    return pull(number=number, updated_at=when, merged_at=when if merged_too else None, **changes)
+
+
+def test_recent_finds_only_merges_in_the_window_oldest_first():
+    pulls = [closed(9, 1, NOW), closed(8, 2, NOW, merged_too=False), closed(7, 47, NOW), closed(6, 49, NOW)]
+    pulls.insert(0, closed(5, 90, NOW) | {"updated_at": NOW.isoformat()})  # an old merge with a new comment
+    assert [p["number"] for p in tc.recent(48, RecentApi(pulls), NOW)] == [7, 9]
+    many = [closed(n, 1, NOW) for n in range(1, 151)]
+    assert len(tc.recent(48, RecentApi(many), NOW)) == 150  # on two pages
+
+
+def test_recent_posts_once_each_and_survives_a_failure(capsys):
+    now = datetime.now(UTC)
+    pulls = [closed(9, 1, now), closed(8, 2, now, author_association="MEMBER"), closed(7, 3, now), closed(6, 4, now)]
+    api = RecentApi(pulls, broken=[7])
+    assert tc.main(["--recent", "48"], api) == 0 and api.posted == []
+    assert tc.main(["--recent", "48", "--post"], api) == 1  # the run is red, so a failure is seen
+    assert [path.split("/")[-2] for path, _ in api.posted] == ["6", "9"]
+    assert "#7: failed" in capsys.readouterr().err
+
+
+@pytest.mark.parametrize("argv", [[], ["50", "--recent", "48"]])
+def test_needs_a_number_or_a_window(argv):
+    with pytest.raises(SystemExit):
+        tc.main(argv, FakeApi())
