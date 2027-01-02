@@ -276,7 +276,7 @@
     <node id="skill:bids">
       <data key="n0">skill</data>
       <data key="n1">bids</data>
-      <data key="n2">Organizes, queries, validates, and converts neuroscience and biomedical datasets using the Brain Imaging Data Structure (BIDS) standard, covering MRI, PET, EEG, MEG, iEEG, EMG, NIRS, microscopy, motion capture, and behavioral data. Covers PyBIDS (BIDSLayout), the bids-validator, HeuDiConv, dcm2bids, BIDScoin, JSON sidecars, dataset_description.json, events.tsv, participants.tsv, .bidsignore, and derivatives. Use when arranging raw data into BIDS directories and filenames. Use when converting DICOM scans to BIDS. Use when validating a dataset before OpenNeuro or DANDI submission. Use when querying files or sidecar metadata with PyBIDS. Use when writing BIDS derivatives. For extracellular Neuropixels analysis, use neuropixels-analysis instead.</data>
+      <data key="n2">Organizes, queries, validates, and converts neuroscience and biomedical datasets using the Brain Imaging Data Structure (BIDS) standard, covering MRI, PET, EEG, MEG, iEEG, EMG, NIRS, microscopy, motion capture, and behavioral data. Covers PyBIDS (BIDSLayout), the bids-validator, HeuDiConv, dcm2bids, BIDScoin, JSON sidecars, dataset_description.json, events.tsv, participants.tsv, .bidsignore, and derivatives. Use when arranging raw data into BIDS directories and filenames. Use when converting DICOM scans to BIDS. Use when sharing a study on OpenNeuro or DANDI, including renaming files, adding required metadata and validating before submission. Use when querying files or sidecar metadata with PyBIDS. Use when writing BIDS derivatives. For extracellular Neuropixels analysis, use neuropixels-analysis instead.</data>
       <data key="n3">life-sciences</data>
       <data key="n4">skills/bids</data>
     </node>
@@ -1473,7 +1473,7 @@
     <node id="skill:research-ideation">
       <data key="n0">skill</data>
       <data key="n1">research-ideation</data>
-      <data key="n2">Generate, critique and rank research ideas in structured modes: framework-driven ideation (abstraction ladder, problem reformulation, analogy), evidence-aware facilitated brainstorming with scripted scoring, cognitive-science creativity strategies for CS/AI research, and a multi-perspective council or devil's-advocate critique. Use when exploring a new problem space, pivoting a project, prioritizing candidate directions, or stress-testing an idea. Covers the former brainstorming-research-ideas, scientific-brainstorming, creative-thinking-for-research and consciousness-council skills. Not for forming testable hypotheses with predictions (use hypothesis-generation) or checking novelty against literature (use paper-lookup and literature-review).</data>
+      <data key="n2">Brainstorm and choose research directions when you are stuck, at the beginning of a project, or unsure which question to pursue. Generate fresh ideas and angles, borrow approaches from other fields, question assumptions and trade-offs everyone takes for granted, run a structured brainstorming session with your lab or team, compare and rank candidate projects on how doable and how important they are, and challenge a decision by arguing it from several expert viewpoints with a devil's advocate. Use when exploring a new problem, pivoting after disappointing results, running out of original ideas, preparing a group discussion or retreat, or deciding between competing options. Not for writing specific hypotheses (use hypothesis-generation), checking whether an idea is novel or already published (use novelty-prior-art-check or literature-review), or designing an experiment.</data>
       <data key="n3">ideation-and-design</data>
       <data key="n4">skills/research-ideation</data>
     </node>
@@ -2569,87 +2569,86 @@
     <edge id="e704" source="skill:statistical-power" target="category:ideation-and-design"><data key="e5">in_category</data></edge>
     <edge id="e705" source="skill:statsmodels" target="category:data-science-and-ml"><data key="e5">in_category</data></edge>
     <edge id="e706" source="skill:statsmodels" target="skill:statistical-analysis"><data key="e5">references</data></edge>
-    <edge id="e707" source="skill:statsmodels" target="skill:timesfm-forecasting"><data key="e5">references</data></edge>
-    <edge id="e708" source="skill:structured-llm-output" target="category:llm-applications"><data key="e5">in_category</data></edge>
-    <edge id="e709" source="skill:structured-llm-output" target="skill:document-to-text"><data key="e5">references</data></edge>
-    <edge id="e710" source="skill:structured-llm-output" target="skill:llm-serving"><data key="e5">references</data></edge>
-    <edge id="e711" source="skill:sympy" target="category:data-science-and-ml"><data key="e5">in_category</data></edge>
-    <edge id="e712" source="skill:systematic-review-prisma" target="category:literature-review"><data key="e5">in_category</data></edge>
-    <edge id="e713" source="skill:systematic-review-prisma" target="skill:citation-verification"><data key="e5">references</data></edge>
-    <edge id="e714" source="skill:systematic-review-prisma" target="skill:literature-review"><data key="e5">references</data></edge>
-    <edge id="e715" source="skill:systematic-review-prisma" target="skill:peer-review"><data key="e5">references</data></edge>
-    <edge id="e716" source="skill:systematic-review-prisma" target="skill:scientific-writing"><data key="e5">references</data></edge>
-    <edge id="e717" source="skill:systematic-review-prisma" target="skill:statistical-analysis"><data key="e5">references</data></edge>
-    <edge id="e718" source="skill:systems-paper-writing" target="category:research-writing"><data key="e5">in_category</data></edge>
-    <edge id="e719" source="skill:systems-paper-writing" target="skill:citation-verification"><data key="e5">references</data></edge>
-    <edge id="e720" source="skill:systems-paper-writing" target="skill:hci-paper-writing"><data key="e5">references</data></edge>
-    <edge id="e721" source="skill:systems-paper-writing" target="skill:ml-paper-writing"><data key="e5">references</data></edge>
-    <edge id="e722" source="skill:systems-paper-writing" target="skill:rebuttal-and-response-to-reviewers"><data key="e5">references</data></edge>
-    <edge id="e723" source="skill:systems-paper-writing" target="skill:scientific-writing"><data key="e5">references</data></edge>
-    <edge id="e724" source="skill:systems-paper-writing" target="skill:venue-templates"><data key="e5">references</data></edge>
-    <edge id="e725" source="skill:tamarind" target="category:chemistry-and-drug-discovery"><data key="e5">in_category</data></edge>
-    <edge id="e726" source="skill:thesis-proposal" target="category:research-writing"><data key="e5">in_category</data></edge>
-    <edge id="e727" source="skill:thesis-proposal" target="skill:citation-verification"><data key="e5">references</data></edge>
-    <edge id="e728" source="skill:thesis-proposal" target="skill:fellowship-applications"><data key="e5">references</data></edge>
-    <edge id="e729" source="skill:thesis-proposal" target="skill:literature-review"><data key="e5">references</data></edge>
-    <edge id="e730" source="skill:thesis-proposal" target="skill:research-grants"><data key="e5">references</data></edge>
-    <edge id="e731" source="skill:thesis-proposal" target="skill:scientific-writing"><data key="e5">references</data></edge>
-    <edge id="e732" source="skill:thesis-proposal" target="skill:systematic-review-prisma"><data key="e5">references</data></edge>
-    <edge id="e733" source="skill:tiledbvcf" target="category:life-sciences"><data key="e5">in_category</data></edge>
-    <edge id="e734" source="skill:tiledbvcf" target="skill:polars-bio"><data key="e5">references</data></edge>
-    <edge id="e735" source="skill:timesfm-forecasting" target="category:data-science-and-ml"><data key="e5">in_category</data></edge>
-    <edge id="e736" source="skill:timesfm-forecasting" target="skill:exploratory-data-analysis"><data key="e5">references</data></edge>
-    <edge id="e737" source="skill:timesfm-forecasting" target="skill:scientific-visualization"><data key="e5">references</data></edge>
-    <edge id="e738" source="skill:timesfm-forecasting" target="skill:scikit-learn"><data key="e5">references</data></edge>
-    <edge id="e739" source="skill:timesfm-forecasting" target="skill:segment-anything-model"><data key="e5">references</data></edge>
-    <edge id="e740" source="skill:tokenizers" target="category:ml-training"><data key="e5">in_category</data></edge>
-    <edge id="e741" source="skill:tokenizers" target="skill:fine-tuning-with-trl"><data key="e5">references</data></edge>
-    <edge id="e742" source="skill:tokenizers" target="skill:llm-finetuning-frontends"><data key="e5">references</data></edge>
-    <edge id="e743" source="skill:torch-geometric" target="category:data-science-and-ml"><data key="e5">in_category</data></edge>
-    <edge id="e744" source="skill:torchdrug" target="category:chemistry-and-drug-discovery"><data key="e5">in_category</data></edge>
-    <edge id="e745" source="skill:transformer-lens-interpretability" target="category:ml-evaluation-and-safety"><data key="e5">in_category</data></edge>
-    <edge id="e746" source="skill:transformer-lens-interpretability" target="skill:nnsight-remote-interpretability"><data key="e5">references</data></edge>
-    <edge id="e747" source="skill:transformer-lens-interpretability" target="skill:pyvene-interventions"><data key="e5">references</data></edge>
-    <edge id="e748" source="skill:transformer-lens-interpretability" target="skill:sparse-autoencoder-training"><data key="e5">references</data></edge>
-    <edge id="e749" source="skill:transformers" target="category:data-science-and-ml"><data key="e5">in_category</data></edge>
-    <edge id="e750" source="skill:transformers" target="skill:peft-fine-tuning"><data key="e5">references</data></edge>
-    <edge id="e751" source="skill:transformers" target="skill:sentence-transformers"><data key="e5">references</data></edge>
-    <edge id="e752" source="skill:umap-learn" target="category:data-science-and-ml"><data key="e5">in_category</data></edge>
-    <edge id="e753" source="skill:umap-learn" target="skill:scikit-learn"><data key="e5">references</data></edge>
-    <edge id="e754" source="skill:umap-learn" target="skill:sentence-transformers"><data key="e5">references</data></edge>
-    <edge id="e755" source="skill:uncertainty-and-units" target="category:ideation-and-design"><data key="e5">in_category</data></edge>
-    <edge id="e756" source="skill:uncertainty-and-units" target="skill:experimental-design"><data key="e5">references</data></edge>
-    <edge id="e757" source="skill:uncertainty-and-units" target="skill:statistical-analysis"><data key="e5">references</data></edge>
-    <edge id="e758" source="skill:uncertainty-and-units" target="skill:statistical-power"><data key="e5">references</data></edge>
-    <edge id="e759" source="skill:unslop-academic-writing" target="category:research-writing"><data key="e5">in_category</data></edge>
-    <edge id="e760" source="skill:unslop-academic-writing" target="skill:abstract-and-title"><data key="e5">references</data></edge>
-    <edge id="e761" source="skill:unslop-academic-writing" target="skill:citation-verification"><data key="e5">references</data></edge>
-    <edge id="e762" source="skill:unslop-academic-writing" target="skill:cover-letter-to-editor"><data key="e5">references</data></edge>
-    <edge id="e763" source="skill:unslop-academic-writing" target="skill:ml-paper-writing"><data key="e5">references</data></edge>
-    <edge id="e764" source="skill:unslop-academic-writing" target="skill:peer-review"><data key="e5">references</data></edge>
-    <edge id="e765" source="skill:unslop-academic-writing" target="skill:rebuttal-and-response-to-reviewers"><data key="e5">references</data></edge>
-    <edge id="e766" source="skill:unslop-academic-writing" target="skill:reproducibility-statement"><data key="e5">references</data></edge>
-    <edge id="e767" source="skill:unslop-academic-writing" target="skill:scientific-critical-thinking"><data key="e5">references</data></edge>
-    <edge id="e768" source="skill:unslop-academic-writing" target="skill:scientific-writing"><data key="e5">references</data></edge>
-    <edge id="e769" source="skill:usfiscaldata" target="category:scientific-databases"><data key="e5">in_category</data></edge>
-    <edge id="e770" source="skill:vector-search" target="category:knowledge-and-rag"><data key="e5">in_category</data></edge>
-    <edge id="e771" source="skill:vector-search" target="skill:paper-corpus-rag"><data key="e5">references</data></edge>
-    <edge id="e772" source="skill:vector-search" target="skill:sentence-transformers"><data key="e5">references</data></edge>
-    <edge id="e773" source="skill:venue-templates" target="category:journal-formats"><data key="e5">in_category</data></edge>
-    <edge id="e774" source="skill:venue-templates" target="skill:arxiv-submission"><data key="e5">references</data></edge>
-    <edge id="e775" source="skill:venue-templates" target="skill:ieee-transactions"><data key="e5">references</data></edge>
-    <edge id="e776" source="skill:venue-templates" target="skill:latex-posters"><data key="e5">references</data></edge>
-    <edge id="e777" source="skill:vision-language-models" target="category:multimodal-and-emerging"><data key="e5">in_category</data></edge>
-    <edge id="e778" source="skill:vision-language-models" target="skill:document-to-text"><data key="e5">references</data></edge>
-    <edge id="e779" source="skill:vision-language-models" target="skill:segment-anything-model"><data key="e5">references</data></edge>
-    <edge id="e780" source="skill:waypoint-bio" target="category:life-sciences"><data key="e5">in_category</data></edge>
-    <edge id="e781" source="skill:waypoint-bio" target="skill:scikit-bio"><data key="e5">references</data></edge>
-    <edge id="e782" source="skill:web-research-apis" target="category:literature-review"><data key="e5">in_category</data></edge>
-    <edge id="e783" source="skill:web-research-apis" target="skill:fulltext-acquisition"><data key="e5">references</data></edge>
-    <edge id="e784" source="skill:web-research-apis" target="skill:paper-lookup"><data key="e5">references</data></edge>
-    <edge id="e785" source="skill:whisper" target="category:multimodal-and-emerging"><data key="e5">in_category</data></edge>
-    <edge id="e786" source="skill:whisper" target="skill:interview-transcription-diarization"><data key="e5">references</data></edge>
-    <edge id="e787" source="skill:whisper" target="skill:nemo-curator"><data key="e5">references</data></edge>
-    <edge id="e788" source="skill:zarr-python" target="category:data-science-and-ml"><data key="e5">in_category</data></edge>
+    <edge id="e707" source="skill:structured-llm-output" target="category:llm-applications"><data key="e5">in_category</data></edge>
+    <edge id="e708" source="skill:structured-llm-output" target="skill:document-to-text"><data key="e5">references</data></edge>
+    <edge id="e709" source="skill:structured-llm-output" target="skill:llm-serving"><data key="e5">references</data></edge>
+    <edge id="e710" source="skill:sympy" target="category:data-science-and-ml"><data key="e5">in_category</data></edge>
+    <edge id="e711" source="skill:systematic-review-prisma" target="category:literature-review"><data key="e5">in_category</data></edge>
+    <edge id="e712" source="skill:systematic-review-prisma" target="skill:citation-verification"><data key="e5">references</data></edge>
+    <edge id="e713" source="skill:systematic-review-prisma" target="skill:literature-review"><data key="e5">references</data></edge>
+    <edge id="e714" source="skill:systematic-review-prisma" target="skill:peer-review"><data key="e5">references</data></edge>
+    <edge id="e715" source="skill:systematic-review-prisma" target="skill:scientific-writing"><data key="e5">references</data></edge>
+    <edge id="e716" source="skill:systematic-review-prisma" target="skill:statistical-analysis"><data key="e5">references</data></edge>
+    <edge id="e717" source="skill:systems-paper-writing" target="category:research-writing"><data key="e5">in_category</data></edge>
+    <edge id="e718" source="skill:systems-paper-writing" target="skill:citation-verification"><data key="e5">references</data></edge>
+    <edge id="e719" source="skill:systems-paper-writing" target="skill:hci-paper-writing"><data key="e5">references</data></edge>
+    <edge id="e720" source="skill:systems-paper-writing" target="skill:ml-paper-writing"><data key="e5">references</data></edge>
+    <edge id="e721" source="skill:systems-paper-writing" target="skill:rebuttal-and-response-to-reviewers"><data key="e5">references</data></edge>
+    <edge id="e722" source="skill:systems-paper-writing" target="skill:scientific-writing"><data key="e5">references</data></edge>
+    <edge id="e723" source="skill:systems-paper-writing" target="skill:venue-templates"><data key="e5">references</data></edge>
+    <edge id="e724" source="skill:tamarind" target="category:chemistry-and-drug-discovery"><data key="e5">in_category</data></edge>
+    <edge id="e725" source="skill:thesis-proposal" target="category:research-writing"><data key="e5">in_category</data></edge>
+    <edge id="e726" source="skill:thesis-proposal" target="skill:citation-verification"><data key="e5">references</data></edge>
+    <edge id="e727" source="skill:thesis-proposal" target="skill:fellowship-applications"><data key="e5">references</data></edge>
+    <edge id="e728" source="skill:thesis-proposal" target="skill:literature-review"><data key="e5">references</data></edge>
+    <edge id="e729" source="skill:thesis-proposal" target="skill:research-grants"><data key="e5">references</data></edge>
+    <edge id="e730" source="skill:thesis-proposal" target="skill:scientific-writing"><data key="e5">references</data></edge>
+    <edge id="e731" source="skill:thesis-proposal" target="skill:systematic-review-prisma"><data key="e5">references</data></edge>
+    <edge id="e732" source="skill:tiledbvcf" target="category:life-sciences"><data key="e5">in_category</data></edge>
+    <edge id="e733" source="skill:tiledbvcf" target="skill:polars-bio"><data key="e5">references</data></edge>
+    <edge id="e734" source="skill:timesfm-forecasting" target="category:data-science-and-ml"><data key="e5">in_category</data></edge>
+    <edge id="e735" source="skill:timesfm-forecasting" target="skill:exploratory-data-analysis"><data key="e5">references</data></edge>
+    <edge id="e736" source="skill:timesfm-forecasting" target="skill:scientific-visualization"><data key="e5">references</data></edge>
+    <edge id="e737" source="skill:timesfm-forecasting" target="skill:scikit-learn"><data key="e5">references</data></edge>
+    <edge id="e738" source="skill:timesfm-forecasting" target="skill:segment-anything-model"><data key="e5">references</data></edge>
+    <edge id="e739" source="skill:tokenizers" target="category:ml-training"><data key="e5">in_category</data></edge>
+    <edge id="e740" source="skill:tokenizers" target="skill:fine-tuning-with-trl"><data key="e5">references</data></edge>
+    <edge id="e741" source="skill:tokenizers" target="skill:llm-finetuning-frontends"><data key="e5">references</data></edge>
+    <edge id="e742" source="skill:torch-geometric" target="category:data-science-and-ml"><data key="e5">in_category</data></edge>
+    <edge id="e743" source="skill:torchdrug" target="category:chemistry-and-drug-discovery"><data key="e5">in_category</data></edge>
+    <edge id="e744" source="skill:transformer-lens-interpretability" target="category:ml-evaluation-and-safety"><data key="e5">in_category</data></edge>
+    <edge id="e745" source="skill:transformer-lens-interpretability" target="skill:nnsight-remote-interpretability"><data key="e5">references</data></edge>
+    <edge id="e746" source="skill:transformer-lens-interpretability" target="skill:pyvene-interventions"><data key="e5">references</data></edge>
+    <edge id="e747" source="skill:transformer-lens-interpretability" target="skill:sparse-autoencoder-training"><data key="e5">references</data></edge>
+    <edge id="e748" source="skill:transformers" target="category:data-science-and-ml"><data key="e5">in_category</data></edge>
+    <edge id="e749" source="skill:transformers" target="skill:peft-fine-tuning"><data key="e5">references</data></edge>
+    <edge id="e750" source="skill:transformers" target="skill:sentence-transformers"><data key="e5">references</data></edge>
+    <edge id="e751" source="skill:umap-learn" target="category:data-science-and-ml"><data key="e5">in_category</data></edge>
+    <edge id="e752" source="skill:umap-learn" target="skill:scikit-learn"><data key="e5">references</data></edge>
+    <edge id="e753" source="skill:umap-learn" target="skill:sentence-transformers"><data key="e5">references</data></edge>
+    <edge id="e754" source="skill:uncertainty-and-units" target="category:ideation-and-design"><data key="e5">in_category</data></edge>
+    <edge id="e755" source="skill:uncertainty-and-units" target="skill:experimental-design"><data key="e5">references</data></edge>
+    <edge id="e756" source="skill:uncertainty-and-units" target="skill:statistical-analysis"><data key="e5">references</data></edge>
+    <edge id="e757" source="skill:uncertainty-and-units" target="skill:statistical-power"><data key="e5">references</data></edge>
+    <edge id="e758" source="skill:unslop-academic-writing" target="category:research-writing"><data key="e5">in_category</data></edge>
+    <edge id="e759" source="skill:unslop-academic-writing" target="skill:abstract-and-title"><data key="e5">references</data></edge>
+    <edge id="e760" source="skill:unslop-academic-writing" target="skill:citation-verification"><data key="e5">references</data></edge>
+    <edge id="e761" source="skill:unslop-academic-writing" target="skill:cover-letter-to-editor"><data key="e5">references</data></edge>
+    <edge id="e762" source="skill:unslop-academic-writing" target="skill:ml-paper-writing"><data key="e5">references</data></edge>
+    <edge id="e763" source="skill:unslop-academic-writing" target="skill:peer-review"><data key="e5">references</data></edge>
+    <edge id="e764" source="skill:unslop-academic-writing" target="skill:rebuttal-and-response-to-reviewers"><data key="e5">references</data></edge>
+    <edge id="e765" source="skill:unslop-academic-writing" target="skill:reproducibility-statement"><data key="e5">references</data></edge>
+    <edge id="e766" source="skill:unslop-academic-writing" target="skill:scientific-critical-thinking"><data key="e5">references</data></edge>
+    <edge id="e767" source="skill:unslop-academic-writing" target="skill:scientific-writing"><data key="e5">references</data></edge>
+    <edge id="e768" source="skill:usfiscaldata" target="category:scientific-databases"><data key="e5">in_category</data></edge>
+    <edge id="e769" source="skill:vector-search" target="category:knowledge-and-rag"><data key="e5">in_category</data></edge>
+    <edge id="e770" source="skill:vector-search" target="skill:paper-corpus-rag"><data key="e5">references</data></edge>
+    <edge id="e771" source="skill:vector-search" target="skill:sentence-transformers"><data key="e5">references</data></edge>
+    <edge id="e772" source="skill:venue-templates" target="category:journal-formats"><data key="e5">in_category</data></edge>
+    <edge id="e773" source="skill:venue-templates" target="skill:arxiv-submission"><data key="e5">references</data></edge>
+    <edge id="e774" source="skill:venue-templates" target="skill:ieee-transactions"><data key="e5">references</data></edge>
+    <edge id="e775" source="skill:venue-templates" target="skill:latex-posters"><data key="e5">references</data></edge>
+    <edge id="e776" source="skill:vision-language-models" target="category:multimodal-and-emerging"><data key="e5">in_category</data></edge>
+    <edge id="e777" source="skill:vision-language-models" target="skill:document-to-text"><data key="e5">references</data></edge>
+    <edge id="e778" source="skill:vision-language-models" target="skill:segment-anything-model"><data key="e5">references</data></edge>
+    <edge id="e779" source="skill:waypoint-bio" target="category:life-sciences"><data key="e5">in_category</data></edge>
+    <edge id="e780" source="skill:waypoint-bio" target="skill:scikit-bio"><data key="e5">references</data></edge>
+    <edge id="e781" source="skill:web-research-apis" target="category:literature-review"><data key="e5">in_category</data></edge>
+    <edge id="e782" source="skill:web-research-apis" target="skill:fulltext-acquisition"><data key="e5">references</data></edge>
+    <edge id="e783" source="skill:web-research-apis" target="skill:paper-lookup"><data key="e5">references</data></edge>
+    <edge id="e784" source="skill:whisper" target="category:multimodal-and-emerging"><data key="e5">in_category</data></edge>
+    <edge id="e785" source="skill:whisper" target="skill:interview-transcription-diarization"><data key="e5">references</data></edge>
+    <edge id="e786" source="skill:whisper" target="skill:nemo-curator"><data key="e5">references</data></edge>
+    <edge id="e787" source="skill:zarr-python" target="category:data-science-and-ml"><data key="e5">in_category</data></edge>
   </graph>
 </graphml>

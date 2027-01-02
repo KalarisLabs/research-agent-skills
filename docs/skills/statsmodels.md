@@ -37,7 +37,6 @@ In Claude Code you can also add the marketplace with `/plugin marketplace add Ka
 ## Related
 
 - [`statistical-analysis`](/skills/statistical-analysis)
-- [`timesfm-forecasting`](/skills/timesfm-forecasting)
 - [Skills for machine learning research](/fields/machine-learning)
 
 ## Full playbook
