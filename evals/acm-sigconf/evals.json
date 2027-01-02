@@ -12,7 +12,8 @@
       "prompt": "Format my paper for IEEE Transactions.",
       "expected_output": "Skill not used (ieee-transactions applies)",
       "files": [],
-      "should_trigger": false
+      "should_trigger": false,
+      "better_skill": "ieee-transactions"
     }
   ]
 }
