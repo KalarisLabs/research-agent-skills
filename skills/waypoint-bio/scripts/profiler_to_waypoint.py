@@ -387,6 +387,23 @@ def build_matrix(args: argparse.Namespace, paths: list[Path]) -> pd.DataFrame:
     return pd.concat(frames) if len(frames) > 1 else frames[0]
 
 
+PANDAS_INSTALL_MSG = "pandas is required. Install with: pip install pandas"
+PARQUET_INSTALL_MSG = (
+    "pyarrow (or fastparquet) is required for .parquet files. "
+    "Install with: pip install pyarrow"
+)
+
+
+def _is_missing_parquet_engine(exc: ImportError) -> bool:
+    """Return True when pandas could not import an optional parquet engine."""
+    if isinstance(exc, ModuleNotFoundError):
+        return exc.name in {"pyarrow", "fastparquet"}
+    msg = str(exc)
+    return ("pyarrow" in msg or "fastparquet" in msg) and (
+        "Unable to find a usable engine" in msg or "Missing optional dependency" in msg
+    )
+
+
 def main(argv: list[str] | None = None) -> int:
     """Run the command-line interface."""
     parser = argparse.ArgumentParser(
@@ -464,8 +481,8 @@ def main(argv: list[str] | None = None) -> int:
         matrix = build_matrix(args, paths)
     except ModuleNotFoundError as exc:
         if exc.name == "pandas":
-            parser.error("pandas is required. Install with: pip install pandas")
-        parser.error(f"Missing dependency: {exc.name}")
+            parser.error(PANDAS_INSTALL_MSG)
+        raise
     frame = matrix_to_waypoint(
         matrix,
         normalize=not args.no_normalize,
@@ -474,13 +491,24 @@ def main(argv: list[str] | None = None) -> int:
     )
 
     if args.metadata:
-        frame = attach_metadata(frame, Path(args.metadata))
+        metadata_path = Path(args.metadata)
+        try:
+            frame = attach_metadata(frame, metadata_path)
+        except ImportError as exc:
+            if metadata_path.suffix.lower() == ".parquet" and _is_missing_parquet_engine(exc):
+                parser.error(PARQUET_INSTALL_MSG)
+            raise
 
     out_path = Path(args.output)
     out_path.parent.mkdir(parents=True, exist_ok=True)
     suffix = out_path.suffix.lower()
     if suffix == ".parquet":
-        frame.to_parquet(out_path)
+        try:
+            frame.to_parquet(out_path)
+        except ImportError as exc:
+            if _is_missing_parquet_engine(exc):
+                parser.error(PARQUET_INSTALL_MSG)
+            raise
     elif suffix in {".csv", ".tsv", ".tab"}:
         frame.to_csv(out_path, sep="\t" if suffix in {".tsv", ".tab"} else ",")
     else:

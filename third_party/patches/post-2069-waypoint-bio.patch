@@ -1,5 +1,5 @@
 diff --git a/skills/waypoint-bio/scripts/profiler_to_waypoint.py b/skills/waypoint-bio/scripts/profiler_to_waypoint.py
-index 3e2e331..c3f0cee 100755
+index 3e2e331..87c4d44 100755
 --- a/skills/waypoint-bio/scripts/profiler_to_waypoint.py
 +++ b/skills/waypoint-bio/scripts/profiler_to_waypoint.py
 @@ -29,8 +29,10 @@ import argparse
@@ -77,7 +77,31 @@ index 3e2e331..c3f0cee 100755
      if args.format == "metaphlan":
          frames = [parse_metaphlan(p, args.rank) for p in paths]
          return pd.concat(frames) if len(frames) > 1 else frames[0]
-@@ -444,7 +460,12 @@ def main(argv: list[str] | None = None) -> int:
+@@ -371,6 +387,23 @@ def build_matrix(args: argparse.Namespace, paths: list[Path]) -> pd.DataFrame:
+     return pd.concat(frames) if len(frames) > 1 else frames[0]
+ 
+ 
++PANDAS_INSTALL_MSG = "pandas is required. Install with: pip install pandas"
++PARQUET_INSTALL_MSG = (
++    "pyarrow (or fastparquet) is required for .parquet files. "
++    "Install with: pip install pyarrow"
++)
++
++
++def _is_missing_parquet_engine(exc: ImportError) -> bool:
++    """Return True when pandas could not import an optional parquet engine."""
++    if isinstance(exc, ModuleNotFoundError):
++        return exc.name in {"pyarrow", "fastparquet"}
++    msg = str(exc)
++    return ("pyarrow" in msg or "fastparquet" in msg) and (
++        "Unable to find a usable engine" in msg or "Missing optional dependency" in msg
++    )
++
++
+ def main(argv: list[str] | None = None) -> int:
+     """Run the command-line interface."""
+     parser = argparse.ArgumentParser(
+@@ -444,7 +477,12 @@ def main(argv: list[str] | None = None) -> int:
              file=sys.stderr,
          )
  
@@ -86,13 +110,40 @@ index 3e2e331..c3f0cee 100755
 +        matrix = build_matrix(args, paths)
 +    except ModuleNotFoundError as exc:
 +        if exc.name == "pandas":
-+            parser.error("pandas is required. Install with: pip install pandas")
-+        parser.error(f"Missing dependency: {exc.name}")
++            parser.error(PANDAS_INSTALL_MSG)
++        raise
      frame = matrix_to_waypoint(
          matrix,
          normalize=not args.no_normalize,
+@@ -453,13 +491,24 @@ def main(argv: list[str] | None = None) -> int:
+     )
+ 
+     if args.metadata:
+-        frame = attach_metadata(frame, Path(args.metadata))
++        metadata_path = Path(args.metadata)
++        try:
++            frame = attach_metadata(frame, metadata_path)
++        except ImportError as exc:
++            if metadata_path.suffix.lower() == ".parquet" and _is_missing_parquet_engine(exc):
++                parser.error(PARQUET_INSTALL_MSG)
++            raise
+ 
+     out_path = Path(args.output)
+     out_path.parent.mkdir(parents=True, exist_ok=True)
+     suffix = out_path.suffix.lower()
+     if suffix == ".parquet":
+-        frame.to_parquet(out_path)
++        try:
++            frame.to_parquet(out_path)
++        except ImportError as exc:
++            if _is_missing_parquet_engine(exc):
++                parser.error(PARQUET_INSTALL_MSG)
++            raise
+     elif suffix in {".csv", ".tsv", ".tab"}:
+         frame.to_csv(out_path, sep="\t" if suffix in {".tsv", ".tab"} else ",")
+     else:
 diff --git a/skills/waypoint-bio/scripts/vocab_coverage.py b/skills/waypoint-bio/scripts/vocab_coverage.py
-index b18ceac..8ccfcac 100755
+index b18ceac..f39bc01 100755
 --- a/skills/waypoint-bio/scripts/vocab_coverage.py
 +++ b/skills/waypoint-bio/scripts/vocab_coverage.py
 @@ -29,8 +29,10 @@ import ast
@@ -125,17 +176,43 @@ index b18ceac..8ccfcac 100755
      unk_id = tokenizer.unk_token_id
      missing: Counter[str] = Counter()
      rows = []
-@@ -178,7 +184,12 @@ def main(argv: list[str] | None = None) -> int:
+@@ -143,6 +149,23 @@ def coverage_report(
+     return pd.DataFrame(rows).set_index("sample_id"), missing
+ 
+ 
++PANDAS_INSTALL_MSG = "pandas is required. Install with: pip install pandas"
++PARQUET_INSTALL_MSG = (
++    "pyarrow (or fastparquet) is required for .parquet files. "
++    "Install with: pip install pyarrow"
++)
++
++
++def _is_missing_parquet_engine(exc: ImportError) -> bool:
++    """Return True when pandas could not import an optional parquet engine."""
++    if isinstance(exc, ModuleNotFoundError):
++        return exc.name in {"pyarrow", "fastparquet"}
++    msg = str(exc)
++    return ("pyarrow" in msg or "fastparquet" in msg) and (
++        "Unable to find a usable engine" in msg or "Missing optional dependency" in msg
++    )
++
++
+ def main(argv: list[str] | None = None) -> int:
+     """Run the command-line interface."""
+     parser = argparse.ArgumentParser(
+@@ -178,7 +201,14 @@ def main(argv: list[str] | None = None) -> int:
      if not data_path.exists():
          parser.error(f"data not found: {data_path}")
  
 -    frame = load_dataframe(data_path)
 +    try:
 +        frame = load_dataframe(data_path)
-+    except ModuleNotFoundError as exc:
-+        if exc.name == "pandas":
-+            parser.error("pandas is required. Install with: pip install pandas")
-+        parser.error(f"Missing dependency: {exc.name}")
++    except ImportError as exc:
++        if isinstance(exc, ModuleNotFoundError) and exc.name == "pandas":
++            parser.error(PANDAS_INSTALL_MSG)
++        if data_path.suffix.lower() == ".parquet" and _is_missing_parquet_engine(exc):
++            parser.error(PARQUET_INSTALL_MSG)
++        raise
      tokenizer = load_tokenizer(args.model)
      report, missing = coverage_report(frame, tokenizer)
  

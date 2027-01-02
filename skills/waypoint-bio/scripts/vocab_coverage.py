@@ -149,6 +149,23 @@ def coverage_report(
     return pd.DataFrame(rows).set_index("sample_id"), missing
 
 
+PANDAS_INSTALL_MSG = "pandas is required. Install with: pip install pandas"
+PARQUET_INSTALL_MSG = (
+    "pyarrow (or fastparquet) is required for .parquet files. "
+    "Install with: pip install pyarrow"
+)
+
+
+def _is_missing_parquet_engine(exc: ImportError) -> bool:
+    """Return True when pandas could not import an optional parquet engine."""
+    if isinstance(exc, ModuleNotFoundError):
+        return exc.name in {"pyarrow", "fastparquet"}
+    msg = str(exc)
+    return ("pyarrow" in msg or "fastparquet" in msg) and (
+        "Unable to find a usable engine" in msg or "Missing optional dependency" in msg
+    )
+
+
 def main(argv: list[str] | None = None) -> int:
     """Run the command-line interface."""
     parser = argparse.ArgumentParser(
@@ -186,10 +203,12 @@ def main(argv: list[str] | None = None) -> int:
 
     try:
         frame = load_dataframe(data_path)
-    except ModuleNotFoundError as exc:
-        if exc.name == "pandas":
-            parser.error("pandas is required. Install with: pip install pandas")
-        parser.error(f"Missing dependency: {exc.name}")
+    except ImportError as exc:
+        if isinstance(exc, ModuleNotFoundError) and exc.name == "pandas":
+            parser.error(PANDAS_INSTALL_MSG)
+        if data_path.suffix.lower() == ".parquet" and _is_missing_parquet_engine(exc):
+            parser.error(PARQUET_INSTALL_MSG)
+        raise
     tokenizer = load_tokenizer(args.model)
     report, missing = coverage_report(frame, tokenizer)
 
