@@ -44,6 +44,13 @@ export default function Catalog({ initialData }: { initialData?: CatalogData }) 
     }
   }, [data]);
 
+  // The island hydrates when the browser is idle, so a visitor can type into the server-rendered
+  // search box first. Pick that text up instead of dropping it.
+  useEffect(() => {
+    const typed = search.current?.value;
+    if (typed) setQ(typed);
+  }, []);
+
   // `/` focuses search (no animation: it is used constantly).
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {

@@ -10,7 +10,7 @@ import CopyButton, { CommandLine } from "@/components/CopyButton";
 import GitHubStarButton from "@/components/GitHubStarButton.astro";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
-import { AGENTS, INSTALL, REPO, skillInstall, type Catalog as CatalogData } from "@/lib/site";
+import { AGENTS, INSTALL, REPO, skillInstall } from "@/lib/site";
 import catalog from "../../public/skills.json";
 import evals from "../../public/evals.json";
 import quality from "../../../benchmarks/results/skill-quality.json";
@@ -94,12 +94,25 @@ const ld = {
 
   <!-- Catalog: the reference's framed product panel, live -->
   <section id="catalog" aria-label="Skills catalog" class="mx-auto max-w-[1200px] scroll-mt-20 px-2 sm:px-8">
-    <div class="rounded-[28px] bg-frame p-2 ring-1 ring-border sm:rounded-[36px] sm:p-6">
-      <Catalog client:load initialData={catalog as CatalogData} />
+    <div id="catalog-app" class="rounded-[28px] bg-frame p-2 ring-1 ring-border sm:rounded-[36px] sm:p-6">
+      <!-- No initialData: the catalog fetches /skills.json once instead of the page inlining it
+           as island props (about 345 KB). client:idle keeps /#<skill> deep links and the `/`
+           shortcut working, and moves hydration off the first paint. -->
+      <Catalog client:idle />
     </div>
 
-    <!-- Complete semantic crawl index for search engines & accessibility -->
-    <div class="sr-only">
+    <!-- Complete semantic crawl index for search engines & accessibility. Without JavaScript the
+         catalog app cannot load its data, so the noscript rules show this index instead. -->
+    <noscript>
+      <style is:inline>
+        #catalog-app { display: none; }
+        #catalog-index { position: static; width: auto; height: auto; margin: 0; padding: 1.5rem 1rem 0; overflow: visible; clip: auto; clip-path: none; white-space: normal; }
+        #catalog-index li { margin: 0 0 0.75rem; }
+        #catalog-index a { font-family: var(--font-mono, monospace); text-decoration: underline; }
+        #catalog-index span { display: block; color: var(--muted-foreground); font-size: 0.875rem; }
+      </style>
+    </noscript>
+    <div id="catalog-index" class="sr-only">
       <h2>Complete Index of Scientific Agent Skills</h2>
       <p>All open-source scientific agent skills with descriptions and install commands:</p>
       <ul>
