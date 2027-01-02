@@ -39,6 +39,26 @@ published research. None of that has been tested.
 - [Demo GIF, 1200 x 675](https://raw.githubusercontent.com/KalarisLabs/research-agent-skills/main/PUBLIC/citation-verification-demo.gif): the citation checker finds an invented DOI, a DOI for the wrong paper and a retracted paper. The results come from a real run, with the pacing edited.
 - Wordmark, transparent SVG: [for light backgrounds](https://raw.githubusercontent.com/KalarisLabs/research-agent-skills/main/PUBLIC/research-agent-skills-wordmark-light.svg), [for dark backgrounds](https://raw.githubusercontent.com/KalarisLabs/research-agent-skills/main/PUBLIC/research-agent-skills-wordmark-dark.svg)
 
+## Badge
+
+If a paper, thesis or tool used the skills, you can say so with this badge. It links to the repository.
+
+[![Made with Research Agent Skills](https://raw.githubusercontent.com/KalarisLabs/research-agent-skills/main/PUBLIC/badges/made-with-research-agent-skills.svg)](https://github.com/KalarisLabs/research-agent-skills)
+
+Markdown:
+
+```markdown
+[![Made with Research Agent Skills](https://raw.githubusercontent.com/KalarisLabs/research-agent-skills/main/PUBLIC/badges/made-with-research-agent-skills.svg)](https://github.com/KalarisLabs/research-agent-skills)
+```
+
+HTML:
+
+```html
+<a href="https://github.com/KalarisLabs/research-agent-skills"><img src="https://raw.githubusercontent.com/KalarisLabs/research-agent-skills/main/PUBLIC/badges/made-with-research-agent-skills.svg" alt="Made with Research Agent Skills"></a>
+```
+
+Projects that use the skills are listed on the [showcase](/guides/showcase) page.
+
 ## Links and contact
 
 [Skill catalog](https://skills.kalarislabs.com) · [Documentation](https://docs.kalarislabs.com/research-agent-skills) ·

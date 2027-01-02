@@ -324,7 +324,7 @@ You do not need to be a programmer. Researchers who spot a wrong page limit or a
 | An hour | Take a [good first issue](https://github.com/KalarisLabs/research-agent-skills/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22). Each one names the files, the steps and the check to run |
 | An AI agent or a local model | Let it [take on a small task with you](CONTRIBUTING.md#contribute-with-your-agent), or [test one skill with your model](benchmarks/community/README.md) |
 | Expertise in a field | [Review a skill's test prompts](https://github.com/KalarisLabs/research-agent-skills/issues/2189) ([how evals work](docs/reference/evals.md)), or see [help wanted](https://github.com/KalarisLabs/research-agent-skills/issues?q=is%3Aissue+is%3Aopen+label%3A%22help+wanted%22) |
-| A result to share | Post it in [Show and tell](https://github.com/KalarisLabs/research-agent-skills/discussions/categories/show-and-tell) |
+| A result to share | Post it in [Show and tell](https://github.com/KalarisLabs/research-agent-skills/discussions/categories/show-and-tell), and see the [showcase](https://docs.kalarislabs.com/research-agent-skills/guides/showcase) of projects made with the skills |
 
 [CONTRIBUTING.md](CONTRIBUTING.md) walks you through your first pull request, and [Standards and methods](docs/reference/standards.md)
 shows the rules and checks for each kind of change. AI coding agents should read [AGENTS.md](AGENTS.md) first.
