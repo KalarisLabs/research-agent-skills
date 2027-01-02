@@ -36,6 +36,7 @@ In Claude Code you can also add the marketplace with `/plugin marketplace add Ka
 
 ## Related
 
+- [`apa7`](/skills/apa7)
 - [`autoskill`](/skills/autoskill)
 - [`bibtex-hygiene`](/skills/bibtex-hygiene)
 - [`citation-verification`](/skills/citation-verification)
@@ -43,7 +44,6 @@ In Claude Code you can also add the marketplace with `/plugin marketplace add Ka
 - [`literature-review`](/skills/literature-review)
 - [`pyzotero`](/skills/pyzotero)
 - [`reference-manager-interop`](/skills/reference-manager-interop)
-- [`research-lookup`](/skills/research-lookup)
 - [Write a research paper with AI](/guides/write-a-research-paper)
 
 ## Full playbook

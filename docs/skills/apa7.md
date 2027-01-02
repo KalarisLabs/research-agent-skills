@@ -35,6 +35,7 @@ In Claude Code you can also add the marketplace with `/plugin marketplace add Ka
 ## Related
 
 - [`bibtex-hygiene`](/skills/bibtex-hygiene)
+- [`citation-management`](/skills/citation-management)
 - [`citation-verification`](/skills/citation-verification)
 - [`reference-manager-interop`](/skills/reference-manager-interop)
 - [`scientific-writing`](/skills/scientific-writing)
