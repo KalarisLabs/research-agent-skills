@@ -8,7 +8,11 @@ Everything runs locally. Consent forms must say recordings are processed on the 
 3. For diarization: create a Hugging Face account, open the pyannote community-1 model page and accept its conditions
    (the user must do this while logged in), create a *read* token, and `export HF_TOKEN=...` (PowerShell: `$env:HF_TOKEN="..."`).
    Never write the token into files, commit it, or paste it into chat.
-4. CPU is slow: plan roughly several times the audio duration for large models [UNVERIFIED: measure on your machine with a 5-minute sample]. Use `--device cuda --compute-type float16` with an NVIDIA GPU.
+4. CPU speed, measured 2027-01-02 (whisperx 3.8.6, `--device cpu --compute-type int8`, models already downloaded, 4 vCPU
+   Intel Xeon GitHub runner, 276 s of clear two-voice synthetic speech, ASR without diarization): `small` 62 s (0.22x the
+   audio length), `medium` 115 s (0.42x), `large-v2` 179 s (0.65x), `large-v3` 175 s (0.64x). The first run also downloads
+   the model. Noisy recordings, crosstalk, diarization and slower machines take longer, so time a 5-minute sample of your
+   own audio before planning a batch. Use `--device cuda --compute-type float16` with an NVIDIA GPU.
 5. Alternative without diarization: faster-whisper (MIT) for ASR only, then label speakers by hand.
 
 Choosing the model: larger models are more accurate but slower; for non-English or accented speech test a 5-minute sample and
