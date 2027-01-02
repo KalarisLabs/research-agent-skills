@@ -1,0 +1,1 @@
+{"key": "69a1f9d35de09fbecb54c83eca0c4f895625248d93f24f02dcd394777093be6d", "model": "weak", "backend": "fake", "text": "", "cost": 0.0, "error": true, "error_kind": "quota", "detail": "You've hit your session limit · resets 3:50am (Asia/Kolkata)"}

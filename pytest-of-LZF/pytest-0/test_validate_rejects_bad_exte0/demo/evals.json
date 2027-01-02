@@ -1,0 +1,1 @@
+{"skill_name": "demo", "evals": [{"id": 1, "prompt": "p", "expected_output": "e", "files": ["files/missing.csv", "../../etc"], "checks": {"nope": 1}}, {"id": 1, "prompt": "", "expected_output": "e", "files": [], "trap": "yes", "extra": 1}, {"id": 3, "prompt": "p", "expected_output": "e", "files": [], "trap": true, "should_trigger": false}]}

@@ -1,0 +1,6 @@
+{"skill": "alpha", "id": 2, "prompt": "Compare α\nand β", "expected_output": "", "files": ["files/α.txt", "files/β.txt"], "provenance": "merged from one: PeNdInG ReViEw; two: reviewed", "reviewed": false, "commit": "92e02b8a83888442dfd3690819f326c133e1b2a0"}
+{"skill": "alpha", "id": 10, "prompt": "Near miss", "expected_output": "", "files": [], "provenance": "merged from one: PeNdInG ReViEw; two: reviewed", "reviewed": false, "commit": "92e02b8a83888442dfd3690819f326c133e1b2a0"}
+{"skill": "alpha", "id": "a", "prompt": "Trap", "expected_output": "", "files": [], "provenance": "merged from one: PeNdInG ReViEw; two: reviewed", "reviewed": false, "commit": "92e02b8a83888442dfd3690819f326c133e1b2a0"}
+{"skill": "alpha", "id": "b", "prompt": "Follow up", "expected_output": "", "files": [], "provenance": "merged from one: PeNdInG ReViEw; two: reviewed", "reviewed": false, "commit": "92e02b8a83888442dfd3690819f326c133e1b2a0"}
+{"skill": "beta", "id": 1, "prompt": "No provenance", "expected_output": "", "files": [], "provenance": "", "reviewed": false, "commit": "92e02b8a83888442dfd3690819f326c133e1b2a0"}
+{"skill": "gamma", "id": 1, "prompt": "Blank provenance", "expected_output": "", "files": [], "provenance": "  ", "reviewed": false, "commit": "92e02b8a83888442dfd3690819f326c133e1b2a0"}

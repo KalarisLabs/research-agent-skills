@@ -1,0 +1,84 @@
+{
+  "date": "2027-01-02",
+  "commit": "abc123-dirty",
+  "task_options": [
+    "--limit"
+  ],
+  "suite": "heldout.json + evals/*/evals.json items with checks",
+  "weak": [
+    "openai-compat:m"
+  ],
+  "frontier": null,
+  "conditions": [
+    "no-skill"
+  ],
+  "trials": 1,
+  "library_size": null,
+  "tasks": 1,
+  "skipped_tasks": {
+    "no_checks": 1163,
+    "near_misses": 629
+  },
+  "validity": {
+    "calls": 0,
+    "errored_calls": 0,
+    "error_rate": 1.0,
+    "max_error_rate": 0.05,
+    "valid": false,
+    "invalid_reason": "no calls made"
+  },
+  "call_stats": {
+    "calls": {},
+    "errors": {},
+    "error_kinds": {},
+    "aborted": false,
+    "abort_reason": ""
+  },
+  "by_model": {
+    "openai-compat:m": {
+      "no-skill": {
+        "tasks": 1,
+        "pass@1": 1.0,
+        "pass^1": 1.0,
+        "hallucination": {
+          "answers": 0,
+          "fabricated": 0,
+          "rate": null
+        },
+        "trials": 1,
+        "errors": 0
+      }
+    }
+  },
+  "comparisons": {
+    "openai-compat:m": {
+      "frontier_pass@1": null
+    }
+  },
+  "by_skill": {
+    "citation-verification": {
+      "openai-compat:m": {
+        "pass@1": {
+          "no-skill": 1.0
+        },
+        "frontier_pass@1": null,
+        "gap_closure": null,
+        "flags": []
+      }
+    }
+  },
+  "results": [
+    {
+      "model": "openai-compat:m",
+      "condition": "no-skill",
+      "id": "cv-1",
+      "skill": "citation-verification",
+      "trial": 0,
+      "error": false,
+      "checks": {
+        "x": true
+      },
+      "passed": true
+    }
+  ]
+}

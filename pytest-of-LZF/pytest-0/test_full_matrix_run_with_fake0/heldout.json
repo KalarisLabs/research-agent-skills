@@ -1,0 +1,1 @@
+{"provenance": "test", "tasks": [{"skill": "alpha", "id": "a-1", "prompt": "Say OK", "rubric": "", "checks": {"must_match": ["OK"]}}, {"skill": "alpha", "id": "a-2", "prompt": "no checks", "rubric": ""}, {"skill": "beta", "id": "b-1", "prompt": "Say OK too", "rubric": "", "checks": {"must_match": ["OK"]}}]}
