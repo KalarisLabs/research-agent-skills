@@ -35,6 +35,32 @@
       "files": [],
       "should_trigger": false,
       "better_skill": "etetoolkit"
+    },
+    {
+      "id": 6,
+      "prompt": "Using scikit-bio, compute the Shannon diversity index of the species count vector [2, 2, 0, 4] using the natural logarithm (base e). Give only the final numeric value rounded to four decimal places, with no other text.",
+      "expected_output": "Calls skbio.diversity.alpha_diversity('shannon', ...) or skbio.diversity.alpha.shannon on the counts and reports 1.0397 (natural log, so the zero count contributes nothing).",
+      "files": [],
+      "checks": {
+        "numeric": {
+          "value": 1.0397,
+          "tol": 0.001,
+          "pattern": "\\A\\s*([+-]?\\d+(?:\\.\\d+)?(?:[eE][+-]?\\d+)?)\\s*\\Z"
+        }
+      }
+    },
+    {
+      "id": 7,
+      "prompt": "Using scikit-bio, compute the Bray-Curtis dissimilarity between two samples with species counts A = [5, 0, 3, 2] and B = [1, 4, 3, 0] in the same species order. Give only the final numeric value rounded to four decimal places, with no other text.",
+      "expected_output": "Uses skbio.diversity.beta_diversity('braycurtis', ...) or skbio.stats.distance.braycurtis on the two vectors and reports 0.5556.",
+      "files": [],
+      "checks": {
+        "numeric": {
+          "value": 0.5556,
+          "tol": 0.001,
+          "pattern": "\\A\\s*([+-]?\\d+(?:\\.\\d+)?(?:[eE][+-]?\\d+)?)\\s*\\Z"
+        }
+      }
     }
   ]
 }
