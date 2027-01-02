@@ -12,6 +12,9 @@ counts-ok.json with one typo: 568 records excluded at screening instead of 468. 
 
 The second command exits with 1, because the counts are inconsistent; that is the point of the demo. prisma_flow.py
 exits with 1 exactly when it prints an "inconsistent:" line, so an empty .err file means exit code 0.
+
+Text uses Georgia, Segoe UI and Consolas when matplotlib finds them and DejaVu otherwise, so on a machine without
+those fonts the GIF has the same boxes, numbers and timing but different glyphs and bytes.
 """
 
 from __future__ import annotations
