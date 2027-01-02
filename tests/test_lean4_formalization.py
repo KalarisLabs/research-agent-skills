@@ -92,6 +92,22 @@ def test_parse_build_log(bg):
     assert len(p["sorry_warnings"]) == 1 and len(p["errors"]) == 1
 
 
+def test_parse_build_log_backtick_sorry(bg):
+    # Lean 4.38.0-rc2 / Lake 5.0.0, observed 2027-01-02: the warning quotes sorry with backticks
+    log = ("\u26a0 [18485/18489] Built EvenSum.Statements (2.6s)\n"
+           "warning: EvenSum/Statements.lean:4:8: declaration uses `sorry`\n"
+           "Build completed successfully (18489 jobs).\n")
+    p = bg.parse_build_log(log)
+    assert p["sorry_warnings"] == ["warning: EvenSum/Statements.lean:4:8: declaration uses `sorry`"]
+    assert p["errors"] == []
+
+
+def test_parse_build_log_counts_only_warning_lines(bg):
+    log = ("EvenSum/Statements.lean:4:8: warning: declaration uses 'sorry'\n"
+           "info: EvenSum/Notes.lean:9:0: \"Lean reports: declaration uses `sorry`\"\n")
+    assert bg.parse_build_log(log)["sorry_warnings"] == ["EvenSum/Statements.lean:4:8: warning: declaration uses 'sorry'"]
+
+
 def test_parse_axioms_log(bg):
     log = (
         "'a' depends on axioms: [propext, Classical.choice, Quot.sound]\n"

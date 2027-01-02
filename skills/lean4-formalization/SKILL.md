@@ -65,7 +65,7 @@ makes "proved" mean one thing: the gate script passes and a human can read the s
    already succeed before you change anything; if not, report that and stop. New project: use `mathlib.new_project`, then
    `lake exe cache get`, then `lake build`. Done when `lake build` exits 0.
 3. **State, don't prove.** Read `references/workflow.md` section "Statement first". Put each target in `Statements.lean` as
-   `theorem NAME : STATEMENT := by sorry`. Run `lake build`; the only warnings allowed are `declaration uses 'sorry'`.
+   `theorem NAME : STATEMENT := by sorry`. Run `lake build`; the only warnings allowed are ``declaration uses `sorry` `` (older Lean: `'sorry'`) and style linters.
    Fill the faithfulness checklist. Show the statements to the user. Done when they elaborate and the checklist has no `no`.
    Do not start step 4 until the user confirms, or the user said to proceed without confirmation (record which).
 4. **Prove.** Read `references/workflow.md` section "Finding lemmas". One theorem at a time, rebuild after each change.
@@ -137,6 +137,7 @@ the install command from facts.yaml, the formal statement as untested text marke
 ## Known traps
 
 - `lake build` exits 0 with `declaration uses 'sorry'` (observed 2026-12-22 in the Lean reference). Never use the exit code alone.
+- Lean 4.38 writes the warning as ``declaration uses `sorry` `` (backticks); `build_gate.py` before this fix matched only `'sorry'`, so its build check passed and only the audit and axiom checks failed (observed 2027-01-02, Lean 4.38.0-rc2, Lake 5.0.0).
 - A `sorry` inside a dependency makes `#print axioms` show `sorryAx` even when your file is clean.
 - `Nat` subtraction truncates at 0 and `Real` division by 0 is 0; statements can be true for the wrong reason.
 - Mathlib renames lemmas often; a name that worked in a blog post may not exist in your pinned version (2026-12-22).

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Build gate for a Lean 4 project: a proof only counts when all four checks pass.
 
-1. `lake build` exits 0 and prints no `error:` and no "declaration uses 'sorry'".
+1. `lake build` exits 0 and prints no `error:` and no "declaration uses `sorry`" (or 'sorry').
 2. sorry_audit.py finds no blocking escape hatch in the sources.
 3. `#print axioms` for every theorem lists only the standard axioms (propext, Classical.choice, Quot.sound).
 4. (implicit) Lean and Lake exist; otherwise exit 2 with an install hint.
@@ -26,7 +26,9 @@ STANDARD = {"propext", "Classical.choice", "Quot.sound"}
 INSTALL_HINT = ("Lean 4 toolchain not found. Install elan from https://github.com/leanprover/elan "
                 "(download a release or the installer script, read it, then run it), open a new shell, "
                 "and check `lake --version`.")
-SORRY_WARN = re.compile(r"declaration uses '?sorry'?")
+# Lean 4.38 quotes it with backticks (declaration uses `sorry`); older releases used 'sorry'. Only warning
+# lines count (Lake: "warning: F.lean:4:8: ...", lean: "F.lean:4:8: warning: ..."), not output that quotes it.
+SORRY_WARN = re.compile(r"warning:.*declaration uses [`']?sorry[`']?")
 ERROR_LINE = re.compile(r"(?m)^(?:.*?:\d+:\d+: )?error:|^error: ")
 AXIOMS_LINE = re.compile(r"'([^']+)' depends on axioms:\s*\[([^\]]*)\]", re.S)
 NO_AXIOMS = re.compile(r"'([^']+)' does not depend on any axioms")
