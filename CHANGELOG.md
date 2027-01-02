@@ -23,6 +23,8 @@ https://github.com/KalarisLabs/research-agent-skills/security/advisories.
 - A walkthrough for a first pull request, an issue form for outdated facts, and a contributor section in the README.
 
 ### Changed
+- `interview-transcription-diarization`: `references/setup.md` replaces the unverified "several times the audio
+  duration" CPU estimate with measured times for small, medium, large-v2 and large-v3 (#2121).
 - Marketplace bundles use `./skills` as their source, because Claude Code does not load a bundle that shares its folder
   with a `plugin.json`. Bundle names and skills are the same, and each bundle now carries the license notices.
 
