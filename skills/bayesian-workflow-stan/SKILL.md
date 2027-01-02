@@ -60,12 +60,12 @@ Do not stop until step 7 passes.
 
 1. **Write the model and data.** Stan file plus data dict. Read `references/workflow.md` for the checklist (scaling, non-centred parameterisation for hierarchies).
 2. **Prior predictive check.** Sample from the model with the likelihood switched off (a `prior_only` data flag, or `brms::brm(..., sample_prior = "only")`), then simulate outcomes and compare their range with plausible real values. If the simulated outcomes include impossible values, tighten the priors and repeat. Record the check.
-3. **Fit.** Copy `assets/run_cmdstanpy.py` (CmdStanPy) or follow `references/brms-cmdstanr.md` (R). Use 4 chains, `output_dir="out"`, a fixed `seed`.
-4. **Gate.** `python scripts/diagnostics_gate.py out/*.csv --ignore "^y_rep|^log_lik" --json`. Expect divergences 0, treedepth hits 0, E-BFMI >= 0.3, R-hat <= 1.01, ESS bulk and tail >= 400. Exit 1 lists the failures. Use `--rhat-max 1.1 --ess-min 20` only for a labelled early-workflow run.
+3. **Fit.** With `SKILL_DIR` set to this skill's installed directory, run `python "$SKILL_DIR/assets/run_cmdstanpy.py" model.stan data.json` from the model's folder (CmdStanPy; a copy of the template needs `--gate "$SKILL_DIR/scripts/diagnostics_gate.py"`) or follow `references/brms-cmdstanr.md` (R). Use 4 chains, `output_dir="out"`, a fixed `seed`.
+4. **Gate.** The template runs the gate on this fit's own CSV files. To run it yourself: `python "$SKILL_DIR/scripts/diagnostics_gate.py" <this fit's 4 CSV files> --ignore "^y_rep|^log_lik" --json` (not `out/*.csv`: `out/` also keeps the files of earlier fits, so a clean retry would be judged with the failed run's chains). Expect divergences 0, treedepth hits 0, E-BFMI >= 0.3, R-hat <= 1.01, ESS bulk and tail >= 400. Exit 1 lists the failures. Use `--rhat-max 1.1 --ess-min 20` only for a labelled early-workflow run.
 5. **If the gate fails**, act by failure, one change per refit:
    | Failure | Action |
    |---|---|
-   | divergences | first try `adapt_delta` 0.95 once; then reparameterise (non-centred) or tighten priors |
+   | divergences | first try `adapt_delta` 0.95 once (`python "$SKILL_DIR/assets/run_cmdstanpy.py" model.stan data.json --adapt-delta 0.95`); then reparameterise (non-centred) or tighten priors |
    | treedepth hits | reparameterise or rescale predictors; raise `max_treedepth` only as a last step |
    | E-BFMI low | reparameterise; check heavy-tailed priors |
    | high R-hat or low ESS | longer run only if R-hat is fine; otherwise fix the model; look for multimodality |
@@ -75,7 +75,7 @@ Do not stop until step 7 passes.
 
 ## Verification gate
 
-`python scripts/diagnostics_gate.py out/*.csv --json` exits 0 on the final run, the prior predictive check is recorded, and `uv run python -m pytest -q tests/test_bayesian_workflow_stan.py` passes. Max 2 fix-and-rerun loops, then report what still fails.
+`python "$SKILL_DIR/scripts/diagnostics_gate.py" <final fit's CSV files> --json` exits 0 on the final run, the prior predictive check is recorded, and `uv run python -m pytest -q tests/test_bayesian_workflow_stan.py` passes. Max 2 fix-and-rerun loops, then report what still fails.
 
 ## Output contract
 

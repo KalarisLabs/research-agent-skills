@@ -27,6 +27,8 @@ https://github.com/KalarisLabs/research-agent-skills/security/advisories.
   with a `plugin.json`. Bundle names and skills are the same, and each bundle now carries the license notices.
 
 ### Fixed
+- `bayesian-workflow-stan`: `assets/run_cmdstanpy.py` finds `diagnostics_gate.py` when copied out of the skill (or takes
+  `--gate`), checks this before sampling, and accepts `--adapt-delta` (#2119).
 - The website's `llms.txt` was out of date and linked to 80 skills that no longer exist. It is now generated with the
   other copies.
 - `verify_citations.py` sends the optional `CROSSREF_MAILTO` address to Crossref only. It used to go to every database.
