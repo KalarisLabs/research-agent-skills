@@ -25,15 +25,17 @@ import argparse
 import sys
 from pathlib import Path
 
-import pandas as pd
-
-try:
-    from pydeseq2.dds import DeseqDataSet
-    from pydeseq2.default_inference import DefaultInference
-    from pydeseq2.ds import DeseqStats
-except ImportError:
-    print("Error: pydeseq2 not installed. Install with: uv pip install pydeseq2==0.5.4")
-    sys.exit(1)
+def _load_dependencies() -> None:
+    """Import pandas and pydeseq2. Called after argument parsing so --help works without them."""
+    global pd, DeseqDataSet, DefaultInference, DeseqStats
+    try:
+        import pandas as pd
+        from pydeseq2.dds import DeseqDataSet
+        from pydeseq2.default_inference import DefaultInference
+        from pydeseq2.ds import DeseqStats
+    except ImportError as exc:
+        print(f"pydeseq2 needs pandas and pydeseq2 ({exc}): uv pip install pandas pydeseq2==0.5.4", file=sys.stderr)
+        raise SystemExit(2) from None
 
 LOG_PADJ_COLUMN = "-log10(padj)"
 
@@ -352,6 +354,8 @@ Examples:
     parser.add_argument("--plots", action="store_true", help="Generate volcano and MA plots")
 
     args = parser.parse_args()
+
+    _load_dependencies()
 
     # Load data
     counts_df, metadata = load_and_validate_data(
