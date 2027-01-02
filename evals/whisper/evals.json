@@ -1,6 +1,6 @@
 {
   "skill_name": "whisper",
-  "provenance": "reviewed by @pawansai2 2027-01-01",
+  "provenance": "generated (claude-sonnet-5-5), reviewed by @pawansai2 2027-01-01",
   "evals": [
     {
       "id": 1,
@@ -17,7 +17,7 @@
     {
       "id": 3,
       "prompt": "I recorded about 20 field interviews in Swahili and Tagalog on a noisy phone recorder. I need English text versions I can quote in my paper. What should I do, and what should I watch out for?",
-      "expected_output": "Recommends using Whisper's translate task (--task translate) with a multilingual model, specifying the source language, running a small sample first, warning that quality varies by language and noise and that hallucinations can occur, and advising validation by a native speaker before quoting; also mentions temperature fallback or a larger model for low-resource languages.",
+      "expected_output": "Recommends using Whisper's translate task (--task translate) with the medium or large multilingual model (not turbo, which is not trained to translate), specifying the source language, running a small sample first, warning that quality varies by language and noise and that hallucinations can occur, and advising validation by a native speaker before quoting; also mentions temperature fallback or a larger model for low-resource languages.",
       "files": []
     },
     {
@@ -38,7 +38,7 @@
     },
     {
       "id": 6,
-      "prompt": "I need real-time captions for a live Zoom webinar so deaf attendees can follow along as people speak. What tool should I use?",
+      "prompt": "Can Whisper do real-time captions for a live Zoom webinar so deaf attendees can follow along as people speak? What tool should I use?",
       "expected_output": "Recognizes that Whisper is batch transcription, not live captioning, and recommends a streaming ASR service such as Deepgram or Google Speech-to-Text; Whisper could only be used offline after the event.",
       "files": [],
       "should_trigger": false

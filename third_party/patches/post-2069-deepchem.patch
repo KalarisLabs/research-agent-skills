@@ -1,0 +1,178 @@
+diff --git a/skills/deepchem/scripts/graph_neural_network.py b/skills/deepchem/scripts/graph_neural_network.py
+index e2e5f29..304a276 100644
+--- a/skills/deepchem/scripts/graph_neural_network.py
++++ b/skills/deepchem/scripts/graph_neural_network.py
+@@ -17,7 +17,6 @@ for _ras_stream in (_ras_sys.stdout, _ras_sys.stderr):
+         _ras_stream.reconfigure(encoding="utf-8", errors="replace")
+ 
+ import argparse
+-import deepchem as dc
+ import sys
+ 
+ 
+@@ -49,6 +48,8 @@ MOLNET_LOADERS = {
+ 
+ def molnet_loader(dataset_name):
+     """Return the dc.molnet loader function for a MoleculeNet dataset name."""
++    import deepchem as dc
++
+     return getattr(dc.molnet, MOLNET_LOADERS.get(dataset_name, f'load_{dataset_name}'))
+ 
+ 
+@@ -64,6 +65,8 @@ def create_model(model_type, n_tasks, mode='classification'):
+     Returns:
+         DeepChem model
+     """
++    import deepchem as dc
++
+     if model_type == 'gcn':
+         return dc.models.GCNModel(
+             n_tasks=n_tasks,
+@@ -116,6 +119,8 @@ def train_on_molnet(dataset_name, model_type, n_epochs=50):
+     Returns:
+         Trained model and test scores
+     """
++    import deepchem as dc
++
+     print("=" * 70)
+     print(f"Training {AVAILABLE_MODELS[model_type]} on {dataset_name.upper()}")
+     print("=" * 70)
+@@ -193,6 +198,8 @@ def train_on_custom_data(data_path, model_type, task_type, target_cols, smiles_c
+     Returns:
+         Trained model and test dataset
+     """
++    import deepchem as dc
++
+     print("=" * 70)
+     print(f"Training {AVAILABLE_MODELS[model_type]} on Custom Data")
+     print("=" * 70)
+@@ -345,6 +352,10 @@ def main():
+         print("=" * 70)
+         return 0
+ 
++    except ModuleNotFoundError as exc:
++        if exc.name == "deepchem":
++            parser.error("Install DeepChem with: pip install deepchem")
++        parser.error(f"Missing dependency: {exc.name}")
+     except Exception as e:
+         print(f"\nError: {e}", file=sys.stderr)
+         import traceback
+diff --git a/skills/deepchem/scripts/predict_solubility.py b/skills/deepchem/scripts/predict_solubility.py
+index 8fcd58e..cbb95a0 100644
+--- a/skills/deepchem/scripts/predict_solubility.py
++++ b/skills/deepchem/scripts/predict_solubility.py
+@@ -16,8 +16,6 @@ for _ras_stream in (_ras_sys.stdout, _ras_sys.stderr):
+         _ras_stream.reconfigure(encoding="utf-8", errors="replace")
+ 
+ import argparse
+-import deepchem as dc
+-import numpy as np
+ import sys
+ 
+ 
+@@ -33,6 +31,8 @@ def train_solubility_model(data_path=None, smiles_col='smiles', target_col='meas
+     Returns:
+         Trained model, test dataset, and transformers
+     """
++    import deepchem as dc
++
+     print("=" * 60)
+     print("DeepChem Solubility Prediction")
+     print("=" * 60)
+@@ -133,6 +133,8 @@ def predict_new_molecules(model, smiles_list, transformers=None):
+     Returns:
+         Array of predictions
+     """
++    import deepchem as dc
++
+     print("\n" + "=" * 60)
+     print("Predicting New Molecules")
+     print("=" * 60)
+@@ -198,6 +200,10 @@ def main():
+             smiles_col=args.smiles_col,
+             target_col=args.target_col
+         )
++    except ModuleNotFoundError as exc:
++        if exc.name == "deepchem":
++            parser.error("Install DeepChem with: pip install deepchem")
++        parser.error(f"Missing dependency: {exc.name}")
+     except Exception as e:
+         print(f"\nError during training: {e}", file=sys.stderr)
+         return 1
+diff --git a/skills/deepchem/scripts/transfer_learning.py b/skills/deepchem/scripts/transfer_learning.py
+index 2162558..975282b 100644
+--- a/skills/deepchem/scripts/transfer_learning.py
++++ b/skills/deepchem/scripts/transfer_learning.py
+@@ -16,7 +16,6 @@ for _ras_stream in (_ras_sys.stdout, _ras_sys.stderr):
+         _ras_stream.reconfigure(encoding="utf-8", errors="replace")
+ 
+ import argparse
+-import deepchem as dc
+ import sys
+ 
+ 
+@@ -45,6 +44,8 @@ MODEL_EVALUATION = "Model Evaluation"
+ 
+ def _default_metrics(task_type):
+     """Return the standard classification or regression metrics for evaluation."""
++    import deepchem as dc
++
+     if task_type == 'classification':
+         return [
+             dc.metrics.Metric(dc.metrics.roc_auc_score, name='ROC-AUC'),
+@@ -98,6 +99,8 @@ def train_chemberta(train_dataset, valid_dataset, test_dataset, task_type='class
+     Returns:
+         Trained model and evaluation results
+     """
++    import deepchem as dc
++
+     print("=" * 70)
+     print("Fine-tuning ChemBERTa")
+     print("=" * 70)
+@@ -137,6 +140,8 @@ def train_grover(train_dataset, test_dataset, task_type='classification', n_task
+     Returns:
+         Trained model and evaluation results
+     """
++    import deepchem as dc
++
+     print("=" * 70)
+     print("Fine-tuning GROVER")
+     print("=" * 70)
+@@ -175,6 +180,8 @@ def train_molformer(train_dataset, valid_dataset, test_dataset, task_type='class
+     Returns:
+         Trained model and evaluation results
+     """
++    import deepchem as dc
++
+     print("=" * 70)
+     print("Fine-tuning MolFormer")
+     print("=" * 70)
+@@ -210,6 +217,8 @@ def load_molnet_dataset(dataset_name, model_type):
+     Returns:
+         tasks, train/valid/test datasets, transformers
+     """
++    import deepchem as dc
++
+     # Map of MoleculeNet datasets
+     molnet_datasets = {
+         'tox21': dc.molnet.load_tox21,
+@@ -256,6 +265,8 @@ def load_custom_dataset(data_path, target_cols, smiles_col, model_type):
+     Returns:
+         train, valid, test datasets
+     """
++    import deepchem as dc
++
+     print(f"\nLoading custom data from {data_path}...")
+ 
+     # Choose featurizer based on model
+@@ -415,6 +426,10 @@ def main():
+ 
+         return 0
+ 
++    except ModuleNotFoundError as exc:
++        if exc.name == "deepchem":
++            parser.error("Install DeepChem with: pip install deepchem")
++        parser.error(f"Missing dependency: {exc.name}")
+     except Exception as e:
+         print(f"\nError: {e}", file=sys.stderr)
+         import traceback
