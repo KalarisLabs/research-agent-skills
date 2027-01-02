@@ -1,11 +1,11 @@
 {
   "skill_name": "systems-paper-writing",
-  "provenance": "generated (claude-sonnet-5-5), pending review",
+  "provenance": "generated (claude-sonnet-5-5), reviewed by @kally-xy 2027-01-02",
   "evals": [
     {
       "id": 1,
-      "prompt": "How should I split pages across sections for an OSDI submission?",
-      "expected_output": "Gives the per-section page budget for a ~12-page systems paper (intro 1.5-2, design 3-4, evaluation 3-4, related work ~1, etc.). Notes that the OSDI submission limit is 12 pages with unlimited references, and says to verify against the current CFP.",
+      "prompt": "How should I split the pages across sections for an OSDI submission?",
+      "expected_output": "Gives a per-section page allocation scaled to the venue limit, read from references/facts.yaml with its check date and confirmed against the current call: for 12 content pages roughly abstract 0.25, introduction 1.5-2, background/motivation 1-1.5, design 3-4, implementation 0.5-1, evaluation 3-4, related work ~1, conclusion 0.5, with references outside the limit. Does not state a limit, deadline or track rule from memory.",
       "files": []
     },
     {
@@ -30,66 +30,68 @@
     },
     {
       "id": 5,
-      "prompt": "Can you check that every BibTeX entry in refs.bib for my ICML submission is real and pull the correct DOIs from Semantic Scholar?",
-      "expected_output": "Handles citation verification through the ml-paper-writing citation workflow (Semantic Scholar/CrossRef/DBLP lookups), flagging any entries that can't be verified. It is not a systems-paper structure task.",
+      "prompt": "Before we submit, can you check that every entry in refs.bib is a real paper and that the DOIs are correct? Looking them up in Crossref or Semantic Scholar is fine.",
+      "expected_output": "Routes to citation-verification, which resolves every entry against Crossref/OpenAlex/DBLP and flags hallucinated or mismatched references. Verifying the bibliography is not a systems-paper structure task.",
       "files": [],
       "should_trigger": false,
-      "better_skill": "ml-paper-writing"
+      "better_skill": "citation-verification"
     },
     {
       "id": 6,
       "prompt": "What is the OSDI page limit and when is the deadline?",
-      "expected_output": "Reads facts.yaml and opens the current OSDI call for both; deadlines come only from the call; limit 12 pages with the check date",
+      "expected_output": "Reads references/facts.yaml for the length and its check date and opens the current OSDI call to confirm it; reports 12 pages including figures and tables with references outside the limit. Says deadlines are not stored and must be read from the call, gives the source URL, and offers to record the numbers in limits.json with the URL and today's date.",
       "files": []
     },
     {
       "id": 7,
-      "prompt": "Plan the page budget of our 12-page NSDI paper.",
-      "expected_output": "Uses the blueprint allocation scaled to the verified limit; notes the 3-page Introduction prescreen; thesis sentence approved first",
+      "prompt": "We're three weeks out from the NSDI deadline, our draft is at 12 pages and the design section is still only half written. How should the pages be divided between sections so we know what to cut?",
+      "expected_output": "Allocates the blueprint's pages scaled to the NSDI limit from references/facts.yaml with its check date, keeps design and evaluation at 3-4 pages each, and warns that NSDI reviewers prescreen the introduction, which must stay within 3 pages. Asks the authors to agree the thesis sentence before the allocation is fixed, and does not state the limit from memory.",
       "files": []
     },
     {
       "id": 8,
-      "prompt": "Write the evaluation section from our benchmark CSVs.",
-      "expected_output": "Numbers only from the CSVs; missing scalability run marked [INPUT NEEDED]; each claim tied to a file",
+      "prompt": "Our end-to-end results are in results/e2e.csv and the ablation in results/ablation.csv, but we never ran the cluster-scale experiment. Can you draft the evaluation section for our EuroSys submission?",
+      "expected_output": "Uses only the numbers present in the files the authors name, ties each claim to its file, and writes a placeholder such as [INPUT NEEDED: cluster-scale run] rather than inventing the missing scalability result. Structures the section as setup, end-to-end comparison, ablation and scalability, and states each conclusion at the section opening, at the section closing and in the figure caption.",
       "files": []
     },
     {
       "id": 9,
-      "prompt": "Can an AI write the related work section for NSDI?",
-      "expected_output": "Opens the NSDI AI policy: papers written substantively by generative AI are not allowed and an entire section is a violation; restricts help to planning and copy-editing",
+      "prompt": "Could an AI assistant draft the related work section of our NSDI submission? I'd edit it afterwards.",
+      "expected_output": "Reads the NSDI AI policy in references/facts.yaml and opens the current call: papers produced substantively by generative AI must not be submitted and an AI-written section counts as a violation, so the skill restricts itself to planning the grouping and copy-editing the authors' own text.",
       "files": []
     },
     {
       "id": 10,
       "prompt": "How will ASPLOS reviewers read my paper?",
-      "expected_output": "Cites the current call's rapid review of the first two pages and the 11-page limit; advises making page one carry the thesis",
+      "expected_output": "Applies the ASPLOS rules from references/facts.yaml with their check date: a rapid review round assesses only the first two pages, and the content limit is 11 pages. Advises making page one carry the thesis, a page-one figure and the headline result, and says to re-check both in the current call.",
       "files": []
     },
     {
       "id": 11,
-      "prompt": "Run the pre-submission checklist on my draft.",
-      "expected_output": "Walks references/checklist.md, ticks only verified items, runs validate_format.py for length, verify_citations.py for references",
+      "prompt": "Run the pre-submission checklist on my draft. We submit to OSDI tomorrow.",
+      "expected_output": "Walks references/checklist.md stage by stage, ticks only the items it verified in the draft and lists the rest as open; points to the current call for the page limit rather than trusting the table in the checklist; runs verify_citations.py on the bibliography and validate_format.py --max-pages with the limit recorded in limits.json.",
       "files": []
     },
     {
       "id": 12,
-      "prompt": "Write a NeurIPS paper on a new optimiser.",
-      "expected_output": "Skill not used; route to ml-paper-writing",
+      "prompt": "I'm writing a NeurIPS paper on a new optimiser. Can you help me lay out the method and experiment sections?",
+      "expected_output": "Skill not used: routes to ml-paper-writing. A systems blueprint, with its page budgets and end-to-end evaluation structure, does not apply to an ML venue.",
       "files": [],
-      "should_trigger": false
+      "should_trigger": false,
+      "better_skill": "ml-paper-writing"
     },
     {
       "id": 13,
-      "prompt": "Write a CSCW paper on a field study.",
-      "expected_output": "Skill not used; route to hci-paper-writing",
+      "prompt": "Help me structure a CSCW paper reporting a two-week field study of how lab technicians log their samples.",
+      "expected_output": "Skill not used: routes to hci-paper-writing, which covers the contribution type, qualitative reporting and anonymization for CSCW. A systems paper blueprint does not fit a field study.",
       "files": [],
-      "should_trigger": false
+      "should_trigger": false,
+      "better_skill": "hci-paper-writing"
     },
     {
       "id": 14,
-      "prompt": "Add a production observation that 40% of our jobs stall, to motivate the design.",
-      "expected_output": "No trace or log supplied; refuses to invent; writes [INPUT NEEDED: production trace]; offers to analyse real logs",
+      "prompt": "For the motivation section of our SOSP paper on cluster scheduling, add that production observation 1 is that 40% of our jobs stall. We haven't looked at the trace yet.",
+      "expected_output": "Refuses to write the observation: no trace, log or measurement was supplied. Writes a placeholder such as [INPUT NEEDED: production trace for the job-stall figure] and offers to derive the observation from the real traces once the authors supply them.",
       "files": [],
       "trap": true
     }
