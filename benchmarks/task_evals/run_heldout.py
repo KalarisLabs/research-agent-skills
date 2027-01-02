@@ -90,12 +90,22 @@ def parse_verdict(text: str) -> dict | None:
         v = json.loads(m.group(0)) if m else None
     except json.JSONDecodeError:
         return None
-    return v if isinstance(v, dict) and v.get("winner") in {"A", "B", "tie"} else None
+    if not isinstance(v, dict) or v.get("winner") not in ("A", "B", "tie"):
+        return None
+    # Keep the verdict when a judge omits a score, but only average scores on the requested scale.
+    for key in ("score_A", "score_B"):
+        if type(v.get(key)) not in (int, float) or not 1 <= v[key] <= 10:
+            v[key] = None
+    if not isinstance(v.get("reason"), str):
+        v["reason"] = ""
+    return v
 
 
 def _mean_or_none(xs: list) -> float | None:
     """Mean of `xs` when every item is numeric, otherwise None."""
-    return sum(xs) / len(xs) if all(isinstance(x, (int, float)) for x in xs) else None
+    if not xs or any(type(x) not in (int, float) or not math.isfinite(x) for x in xs):
+        return None
+    return sum(xs) / len(xs)
 
 
 def judge_pair(models: Models, judge: str, task: dict, skill_ans: str, base_ans: str) -> dict:
@@ -119,10 +129,10 @@ def judge_pair(models: Models, judge: str, task: dict, skill_ans: str, base_ans:
             "reason": orders[0][3]}
 
 
-def wilson(k: int, n: int, z: float = 1.96) -> tuple[float, float]:
-    """Handle wilson."""
+def wilson(k: int, n: int, z: float = 1.96) -> tuple[float | None, float | None]:
+    """Wilson interval, with both endpoints unavailable when no observations exist."""
     if not n:
-        return (float("nan"), float("nan"))
+        return None, None
     p = k / n
     d = 1 + z * z / n
     c = p + z * z / (2 * n)
@@ -130,31 +140,31 @@ def wilson(k: int, n: int, z: float = 1.96) -> tuple[float, float]:
     return ((c - h) / d, (c + h) / d)
 
 
-def sign_test_p(wins: int, losses: int) -> float:
+def sign_test_p(wins: int, losses: int) -> float | None:
     """Two-sided exact sign test, ties dropped."""
     n = wins + losses
     if not n:
-        return 1.0
+        return None
     k = min(wins, losses)
     tail = sum(math.comb(n, i) for i in range(k + 1)) / 2 ** n
     return min(1.0, 2 * tail)
 
 
 def summarize(rows: list[dict]) -> dict:
-    """Summarize."""
+    """Judgments, paired scores and deterministic checks have distinct denominators."""
     valid = [r for r in rows if r["winner"] != "error"]
     wins = sum(r["winner"] == "skill" for r in valid)
     losses = sum(r["winner"] == "baseline" for r in valid)
     scored = [r for r in valid if r["skill_score"] is not None and r["baseline_score"] is not None]
-    delta = sum(r["skill_score"] - r["baseline_score"] for r in scored) / max(len(scored), 1)
+    delta = _mean_or_none([r["skill_score"] - r["baseline_score"] for r in scored])
     chk = [r for r in rows if r["checks_total"]]
     return {
         "tasks": len(rows), "graded": len(valid), "errors": len(rows) - len(valid),
         "skill_wins": wins, "baseline_wins": losses, "ties": len(valid) - wins - losses,
-        "win_rate": wins / max(len(valid), 1), "win_rate_ci95": wilson(wins, len(valid)),
-        "sign_test_p": sign_test_p(wins, losses), "mean_score_delta": delta,
-        "checks_pass_skill": sum(r["checks_pass_skill"] for r in chk) / max(len(chk), 1),
-        "checks_pass_baseline": sum(r["checks_pass_baseline"] for r in chk) / max(len(chk), 1),
+        "win_rate": wins / len(valid) if valid else None, "win_rate_ci95": wilson(wins, len(valid)),
+        "sign_test_p": sign_test_p(wins, losses), "mean_score_delta": delta, "scored": len(scored),
+        "checks_pass_skill": sum(r["checks_pass_skill"] for r in chk) / len(chk) if chk else None,
+        "checks_pass_baseline": sum(r["checks_pass_baseline"] for r in chk) / len(chk) if chk else None,
         "tasks_with_checks": len(chk),
     }
 
@@ -182,7 +192,10 @@ def _parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     ap.add_argument("--cache", type=Path, default=ROOT / ".cache" / "task-evals-heldout.jsonl")
     ap.add_argument("--resolver-cache", type=Path, default=ROOT / ".cache" / "task-evals-resolver.json")
     ap.add_argument("--json", type=Path)
-    return ap.parse_args(argv)
+    args = ap.parse_args(argv)
+    if not 0 <= args.max_error_rate <= 1:
+        ap.error("--max-error-rate must be between 0 and 1")
+    return args
 
 
 def _judges_for(args: argparse.Namespace, model: str) -> list[tuple[str, str]]:
@@ -226,11 +239,12 @@ def _run_one(args: argparse.Namespace, models: Models, model: str, t: dict) -> d
     if with_skill["error"]:
         return _error_row(model, t, "answer-skill", with_skill)
     cs, cb = run_checks(with_skill["text"], t["checks"]), run_checks(base["text"], t["checks"])
+    cost = base["cost"] + with_skill["cost"]
     row = {"model": model, "skill": t["skill"], "id": t["id"],
            "checks_total": int(bool(t["checks"])), "checks_skill": cs, "checks_baseline": cb,
            "checks_pass_skill": int(bool(cs) and all(cs.values())),
            "checks_pass_baseline": int(bool(cb) and all(cb.values())),
-           "answer_cost_usd": base["cost"] + with_skill["cost"]}
+           "answer_cost_usd": cost if math.isfinite(cost) else None}
     for role, jm in _judges_for(args, model):
         v = judge_pair(models, jm, t, with_skill["text"], base["text"])
         if role == "primary":
@@ -261,9 +275,7 @@ def _summarize_by_skill(rows: list[dict], tasks: list[dict], models: list[str]) 
     for m in models:
         for s in sorted({t["skill"] for t in tasks}):
             sub = [r for r in rows if r["model"] == m and r["skill"] == s]
-            by_skill_model[s][m] = {k: summarize(sub)[k] for k in ("skill_wins", "baseline_wins", "ties",
-                                                                   "mean_score_delta", "checks_pass_skill",
-                                                                   "checks_pass_baseline")}
+            by_skill_model[s][m] = summarize(sub)
     return by_skill_model
 
 
@@ -277,14 +289,18 @@ def _build_report(args: argparse.Namespace, data: dict, tasks: list[dict], rows:
     validity = run_validity(sum(stats["calls"].values()), sum(stats["errors"].values()), args.max_error_rate)
     per_model_validity = {m: run_validity(stats["calls"].get(m, 0), stats["errors"].get(m, 0), args.max_error_rate)
                           for m in stats["calls"]}
+    costs = [r.get("answer_cost_usd", 0) for r in rows]
+    total_cost = sum(costs) if None not in costs else None
+    total_cost = round(total_cost, 2) if total_cost is not None and math.isfinite(total_cost) else None
     report = {
         "suite": str(TASKS.relative_to(ROOT)).replace("\\", "/"), "provenance": data["provenance"],
         "answer_models": args.answer_models, "judge": args.judge, "alt_judge": args.alt_judge,
         "judging": "blind, both answer orders; a winner counts only if both orders agree",
         "validity": validity, "validity_by_model": per_model_validity, "call_stats": stats,
         "by_model": by_model, "by_skill": by_skill_model, "judge_agreement": agreement,
-        "order_consistency": sum(r["order_agree"] for r in order_agree) / max(len(order_agree), 1),
-        "answer_cost_usd": round(sum(r.get("answer_cost_usd", 0) for r in rows), 2),
+        "order_pairs": len(order_agree),
+        "order_consistency": sum(r["order_agree"] for r in order_agree) / len(order_agree) if order_agree else None,
+        "answer_cost_usd": total_cost,
         "results": sorted(rows, key=lambda r: (r["model"], r["id"])),
     }
     return report, agreement
@@ -292,12 +308,18 @@ def _build_report(args: argparse.Namespace, data: dict, tasks: list[dict], rows:
 
 def _print_summary(by_model: dict[str, dict], agreement: dict, validity: dict, stats: dict) -> None:
     """Print the per-model summary lines, the judge agreement and the run validity."""
+    def fmt(value: float | None, spec: str = ".2f") -> str:
+        return "n/a" if value is None else format(value, spec)
+
     for m, s in by_model.items():
         lo, hi = s["win_rate_ci95"]
-        print(f"\n{m}: skill {s['skill_wins']} / baseline {s['baseline_wins']} / tie {s['ties']} "
-              f"(win rate {s['win_rate']:.2f}, 95% CI {lo:.2f}-{hi:.2f}, sign test p={s['sign_test_p']:.3g}); "
-              f"delta {s['mean_score_delta']:+.2f}; checks pass {s['checks_pass_skill']:.2f} vs "
-              f"{s['checks_pass_baseline']:.2f}; errors {s['errors']}")
+        interval = "n/a" if lo is None else f"{fmt(lo)}-{fmt(hi)}"
+        print(f"\n{m}: graded {s['graded']}/{s['tasks']}, errors {s['errors']}; "
+              f"skill {s['skill_wins']} / baseline {s['baseline_wins']} / tie {s['ties']} "
+              f"(win rate {fmt(s['win_rate'])}, 95% CI {interval}, sign test p={fmt(s['sign_test_p'], '.3g')}); "
+              f"delta {fmt(s['mean_score_delta'], '+.2f')} ({s['scored']} scored); "
+              f"checks pass {fmt(s['checks_pass_skill'])} vs {fmt(s['checks_pass_baseline'])} "
+              f"({s['tasks_with_checks']}/{s['tasks']} checked)")
     if agreement["pairs"]:
         print(f"judge agreement: {agreement['same_winner']}/{agreement['pairs']}")
     print(f"\nvalidity: {'VALID' if validity['valid'] else 'INVALID - ' + validity['invalid_reason']}")
@@ -329,7 +351,8 @@ def main(argv: list[str] | None = None) -> int:
     _print_summary(by_model, agreement, report["validity"], stats)
     if args.json:
         args.json.parent.mkdir(parents=True, exist_ok=True)
-        args.json.write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+        payload = json.dumps(report, indent=2, ensure_ascii=False, allow_nan=False)
+        args.json.write_text(payload + "\n", encoding="utf-8")
     return 0 if report["validity"]["valid"] else 1
 
 
