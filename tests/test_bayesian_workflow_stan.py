@@ -106,3 +106,29 @@ def test_gate_usage_errors(tmp_path):
     f = tmp_path / "x.csv"
     f.write_text("a,b\n1,2\n")
     assert run(f).returncode == 2  # no sampler columns
+
+
+TEMPLATE = SKILLS_DIR / "bayesian-workflow-stan" / "assets" / "run_cmdstanpy.py"
+
+
+def test_template_help_needs_no_cmdstanpy():
+    # cmdstanpy is imported after argument parsing, so --help works where CmdStan is not installed
+    r = subprocess.run([sys.executable, str(TEMPLATE), "--help"], capture_output=True, text=True, timeout=60)
+    assert r.returncode == 0 and "--gate" in r.stdout and "--adapt-delta" in r.stdout
+
+
+def test_copied_template_without_gate_stops_before_sampling(tmp_path):
+    # Copied out of the skill, the template cannot find scripts/diagnostics_gate.py; it must say so before sampling
+    copy = tmp_path / "run_cmdstanpy.py"
+    copy.write_text(TEMPLATE.read_text(encoding="utf-8"), encoding="utf-8")
+    r = subprocess.run([sys.executable, str(copy), "m.stan", "d.json"], capture_output=True, text=True, timeout=60)
+    assert r.returncode == 2 and "--gate" in r.stderr and "cmdstanpy" not in r.stderr.lower()
+
+
+def test_template_finds_gate_in_place_or_next_to_a_copy(tmp_path):
+    spec_t = importlib.util.spec_from_file_location("run_cmdstanpy", TEMPLATE)
+    t = importlib.util.module_from_spec(spec_t)
+    spec_t.loader.exec_module(t)
+    assert t.find_gate(None) == SCRIPT.resolve()
+    assert t.find_gate(str(SCRIPT)) == SCRIPT
+    assert t.find_gate(str(tmp_path / "missing.py")) is None
