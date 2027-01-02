@@ -102,6 +102,12 @@ def test_parse_build_log_backtick_sorry(bg):
     assert p["errors"] == []
 
 
+def test_parse_build_log_counts_only_warning_lines(bg):
+    log = ("EvenSum/Statements.lean:4:8: warning: declaration uses 'sorry'\n"
+           "info: EvenSum/Notes.lean:9:0: \"Lean reports: declaration uses `sorry`\"\n")
+    assert bg.parse_build_log(log)["sorry_warnings"] == ["EvenSum/Statements.lean:4:8: warning: declaration uses 'sorry'"]
+
+
 def test_parse_axioms_log(bg):
     log = (
         "'a' depends on axioms: [propext, Classical.choice, Quot.sound]\n"

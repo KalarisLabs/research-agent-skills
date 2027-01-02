@@ -26,8 +26,9 @@ STANDARD = {"propext", "Classical.choice", "Quot.sound"}
 INSTALL_HINT = ("Lean 4 toolchain not found. Install elan from https://github.com/leanprover/elan "
                 "(download a release or the installer script, read it, then run it), open a new shell, "
                 "and check `lake --version`.")
-# Lean 4.38 quotes it with backticks (declaration uses `sorry`); older releases used 'sorry'.
-SORRY_WARN = re.compile(r"declaration uses [`']?sorry[`']?")
+# Lean 4.38 quotes it with backticks (declaration uses `sorry`); older releases used 'sorry'. Only warning
+# lines count (Lake: "warning: F.lean:4:8: ...", lean: "F.lean:4:8: warning: ..."), not output that quotes it.
+SORRY_WARN = re.compile(r"warning:.*declaration uses [`']?sorry[`']?")
 ERROR_LINE = re.compile(r"(?m)^(?:.*?:\d+:\d+: )?error:|^error: ")
 AXIOMS_LINE = re.compile(r"'([^']+)' depends on axioms:\s*\[([^\]]*)\]", re.S)
 NO_AXIOMS = re.compile(r"'([^']+)' does not depend on any axioms")
