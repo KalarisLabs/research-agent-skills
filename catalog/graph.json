@@ -4537,6 +4537,26 @@
     },
     {
       "source": "skill:plos",
+      "target": "skill:dataset-deposit",
+      "type": "references"
+    },
+    {
+      "source": "skill:plos",
+      "target": "skill:elsevier-cas",
+      "type": "references"
+    },
+    {
+      "source": "skill:plos",
+      "target": "skill:nature-portfolio",
+      "type": "references"
+    },
+    {
+      "source": "skill:plos",
+      "target": "skill:reporting-guidelines-checker",
+      "type": "references"
+    },
+    {
+      "source": "skill:plos",
       "target": "skill:reproducibility-statement",
       "type": "references"
     },

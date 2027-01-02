@@ -41,6 +41,7 @@ In Claude Code you can also add the marketplace with `/plugin marketplace add Ka
 - [`environment-capture`](/skills/environment-capture)
 - [`replication-package`](/skills/replication-package)
 - [`reproducibility-statement`](/skills/reproducibility-statement)
+- [`plos`](/skills/plos)
 - [`protocolsio-integration`](/skills/protocolsio-integration)
 - [`resource-allocation-proposals`](/skills/resource-allocation-proposals)
 
