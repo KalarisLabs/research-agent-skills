@@ -10,7 +10,7 @@ import CopyButton, { CommandLine } from "@/components/CopyButton";
 import GitHubStarButton from "@/components/GitHubStarButton.astro";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
-import { AGENTS, INSTALL, REPO, skillInstall, type Catalog as CatalogData } from "@/lib/site";
+import { AGENTS, INSTALL, REPO, skillInstall } from "@/lib/site";
 import catalog from "../../public/skills.json";
 import evals from "../../public/evals.json";
 import quality from "../../../benchmarks/results/skill-quality.json";
@@ -95,7 +95,10 @@ const ld = {
   <!-- Catalog: the reference's framed product panel, live -->
   <section id="catalog" aria-label="Skills catalog" class="mx-auto max-w-[1200px] scroll-mt-20 px-2 sm:px-8">
     <div class="rounded-[28px] bg-frame p-2 ring-1 ring-border sm:rounded-[36px] sm:p-6">
-      <Catalog client:load initialData={catalog as CatalogData} />
+      <!-- No initialData: the catalog fetches /skills.json once instead of the page inlining it
+           as island props (about 345 KB). client:idle keeps /#<skill> deep links and the `/`
+           shortcut working, and moves hydration off the first paint. -->
+      <Catalog client:idle />
     </div>
 
     <!-- Complete semantic crawl index for search engines & accessibility -->

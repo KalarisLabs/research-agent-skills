@@ -23,6 +23,9 @@ https://github.com/KalarisLabs/research-agent-skills/security/advisories.
 - A walkthrough for a first pull request, an issue form for outdated facts, and a contributor section in the README.
 
 ### Changed
+- Website: the home page no longer inlines the 250-skill catalog as component data (the page drops from 174 KB to 80 KB
+  compressed); the catalog loads `/skills.json` and hydrates when the browser is idle. Lighthouse mobile: LCP 3.06 s to
+  2.04 s, performance 87 to 99 (#2147).
 - Marketplace bundles use `./skills` as their source, because Claude Code does not load a bundle that shares its folder
   with a `plugin.json`. Bundle names and skills are the same, and each bundle now carries the license notices.
 
