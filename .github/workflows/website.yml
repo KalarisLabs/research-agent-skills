@@ -55,8 +55,8 @@ jobs:
         run: npm run deploy -- --dry-run
       # Lighthouse (mobile) on the home page and one skill page, three runs each, median run.
       # Accessibility, best practices and SEO below 90, or any text that fails colour contrast,
-      # fail the job; performance is only
-      # reported, because timings on shared runners are noisy. Settings: web/lighthouserc.json.
+      # fail the job. Performance is only reported, because timings on shared runners are noisy.
+      # Settings: web/lighthouserc.json.
       - name: Lighthouse
         run: npx --yes @lhci/cli@0.18.0 autorun --config=lighthouserc.json
       - name: Lighthouse scores
