@@ -34,10 +34,23 @@ W, H = 1200, 675
 LEFT, RIGHT = 64, W - 64
 BG, INK, MUTED, RULE, BOX = "#1c1c1a", "#f1efe8", "#a5a39b", "#3a3a37", "#262624"
 OK, BAD = "#8fd3a8", "#ff8f7a"
-# Main column (left) and the box beside each step (right), as prisma_flow.py names them in its Mermaid output.
-ROWS = [("A", "B"), ("C", "D"), ("E", "F"), ("G", "H"), ("I", None)]
+# Each row: the database/register step (left), the box beside it (middle), and the step for records found by
+# other methods such as citation searching (right), as prisma_flow.py names them in its Mermaid output. The right
+# column pairs each step with its side box (P with Q, R with S); its reports join the included box (I).
+ROWS = [
+    ("A", "B", "O", None),
+    ("C", "D", None, None),
+    ("E", "F", "P", "Q"),
+    ("G", "H", "R", "S"),
+    ("I", None, None, None),
+]
 ROW_TOP, ROW_H, BOX_H = 150, 70, 52
-MAIN_X, MAIN_W, SIDE_X, SIDE_W = LEFT, 520, LEFT + 600, RIGHT - LEFT - 600
+MAIN_X, MAIN_W = LEFT, 410
+SIDE_X, SIDE_W = MAIN_X + MAIN_W + 28, 300
+OTHER_X = SIDE_X + SIDE_W + 28
+OTHER_W = RIGHT - OTHER_X
+DEMO = "benchmarks/systematic_review/demo"
+SCRIPT = "skills/systematic-review-prisma/scripts/prisma_flow.py"
 RUNS = [("ok", "counts-ok.json"), ("error", "counts-error.json")]
 
 
@@ -52,6 +65,9 @@ LABEL = font(["Segoe UI", "DejaVu Sans"], 19)
 COUNT = font(["Segoe UI", "DejaVu Sans"], 19, "bold")
 STATUS = font(["Segoe UI", "DejaVu Sans"], 22, "bold")
 MONO = font(["Consolas", "DejaVu Sans Mono"], 19)
+SMALL = font(["Segoe UI", "DejaVu Sans"], 16)
+SMALL_COUNT = font(["Segoe UI", "DejaVu Sans"], 16, "bold")
+CMD = font(["Consolas", "DejaVu Sans Mono"], 15)
 
 
 def boxes(mermaid: str) -> dict[str, tuple[str, int]]:
@@ -64,6 +80,9 @@ def boxes(mermaid: str) -> dict[str, tuple[str, int]]:
         items = [int(v) for v in re.findall(r": n = (-?\d+)", label)]
         if node == "A":  # databases and registers each carry a subtotal
             n = sum(totals)
+        elif node == "O":  # records from other methods: name the method, e.g. "Citation searching"
+            method = re.findall(r"([^:>]+): n = ", label)
+            head, n = (method[0].strip().capitalize() if len(method) == 1 else head), sum(items)
         elif node == "I":  # studies and reports; show the reports count, which the check compares
             head, n = "Reports of included studies", totals[-1]
         else:
@@ -79,26 +98,51 @@ def draw_box(d: ImageDraw.ImageDraw, x: int, y: int, w: int, head: str, n: int, 
     d.text((x + w - 16, y + BOX_H // 2), f"n = {n}", font=COUNT, fill=color, anchor="rm")
 
 
+def draw_pair(
+    d: ImageDraw.ImageDraw, x: int, y: int, w: int, main: tuple[str, int], side: tuple[str, int] | None
+) -> None:
+    """Draw a two-line box: the heading, then its count and, if given, the count of the box beside it."""
+    head, n = main
+    d.rounded_rectangle((x, y, x + w, y + BOX_H), radius=8, fill=BOX, outline=BAD if n < 0 else RULE, width=2)
+    d.text((x + 14, y + 16), head, font=SMALL, fill=INK, anchor="lm")
+    d.text((x + 14, y + 37), f"n = {n}", font=SMALL_COUNT, fill=BAD if n < 0 else INK, anchor="lm")
+    if side:
+        words = side[0].split(":")[0].lower().replace("reports ", "")
+        d.text((x + w - 14, y + 37), f"{words}: n = {side[1]}", font=SMALL, fill=MUTED, anchor="rm")
+
+
+def command_for(run: int) -> str:
+    """The command as it runs from the repository root."""
+    return f"uv run {SCRIPT} {DEMO}/{RUNS[run][1]}"
+
+
 def frame(run: int, typed: int, shown: int, end: bool, data: list[tuple[dict, list[str]]]) -> Image.Image:
     """Draw one frame of run `run`: `typed` command characters, `shown` rows of boxes, and the result if `end`."""
     img = Image.new("RGB", (W, H), BG)
     d = ImageDraw.Draw(img)
     d.text((LEFT, 34), "Do your PRISMA counts add up?", font=TITLE, fill=INK)
-    command = f"python prisma_flow.py {RUNS[run][1]}"
+    command = command_for(run)
     cursor = "▌" if typed < len(command) else ""
-    d.text((LEFT, 100), f"$ {command[:typed]}{cursor}", font=MONO, fill=MUTED)
+    d.text((LEFT, 104), f"$ {command[:typed]}{cursor}", font=CMD, fill=MUTED)
     flow, errors = data[run]
-    for i, (main, side) in enumerate(ROWS[:shown]):
+    last_other = None
+    for i, (main, side, other, other_side) in enumerate(ROWS[:shown]):
         y = ROW_TOP + i * ROW_H
-        for node, x, w in ((main, MAIN_X, MAIN_W), (side, SIDE_X, SIDE_W)):
-            if node is None:
-                continue
-            head, n = flow[node]
-            draw_box(d, x, y, w, head, n, BAD if n < 0 else INK)
-        if side:
-            d.line((MAIN_X + MAIN_W, y + BOX_H // 2, SIDE_X, y + BOX_H // 2), fill=RULE, width=2)
+        head, n = flow[main]
+        draw_box(d, MAIN_X, y, MAIN_W, head, n, BAD if n < 0 else INK)
         if i:
             d.line((MAIN_X + 40, y - ROW_H + BOX_H, MAIN_X + 40, y), fill=RULE, width=2)
+        if side:
+            draw_pair(d, SIDE_X, y, SIDE_W, flow[side], None)
+            d.line((MAIN_X + MAIN_W, y + BOX_H // 2, SIDE_X, y + BOX_H // 2), fill=RULE, width=2)
+        if other:
+            draw_pair(d, OTHER_X, y, OTHER_W, flow[other], flow[other_side] if other_side else None)
+            if last_other is not None:
+                d.line((OTHER_X + 40, last_other + BOX_H, OTHER_X + 40, y), fill=RULE, width=2)
+            last_other = y
+        if main == "I" and last_other is not None:  # other-methods reports join the included box
+            d.line((OTHER_X + 40, last_other + BOX_H, OTHER_X + 40, y + BOX_H // 2), fill=RULE, width=2)
+            d.line((OTHER_X + 40, y + BOX_H // 2, MAIN_X + MAIN_W, y + BOX_H // 2), fill=RULE, width=2)
     if end:
         y = ROW_TOP + len(ROWS) * ROW_H + 4
         if errors:
@@ -130,9 +174,9 @@ def main(argv: list[str] | None = None) -> int:
 
     shots = []
     for run in range(len(RUNS)):
-        n = len(f"python prisma_flow.py {RUNS[run][1]}")
+        n = len(command_for(run))
         shots.append((frame(run, 0, 0, False, data), 700 if run else 1000))
-        shots += [(frame(run, min(i, n), 0, False, data), 50) for i in range(3, n + 3, 3)]
+        shots += [(frame(run, min(i, n), 0, False, data), 50) for i in range(8, n + 8, 8)]
         shots += [(frame(run, n, rows, False, data), 380) for rows in range(1, len(ROWS) + 1)]
         shots.append((frame(run, n, len(ROWS), True, data), 2600 if run == 0 else 4500))
 
