@@ -45,18 +45,19 @@
     },
     {
       "id": 7,
-      "prompt": "I want to clean up background noise in my podcast recording before publishing. What tool should I use?",
-      "expected_output": "Recognizes this as audio cleanup, not transcription, and points to an audio enhancement or editing tool rather than Whisper.",
+      "prompt": "I already have typed interview transcripts and want to code them for themes and patterns. What tool should I use?",
+      "expected_output": "Recognizes this is qualitative coding of existing transcripts, not transcription, and points to qualitative-coding rather than Whisper.",
       "files": [],
-      "should_trigger": false
+      "should_trigger": false,
+      "better_skill": "qualitative-coding"
     },
     {
       "id": 8,
-      "prompt": "I need to extract text from a scanned PDF document. What tool should I use?",
-      "expected_output": "Recognizes this as document OCR, not speech transcription, and points to document-to-text rather than Whisper.",
+      "prompt": "I need names and places removed from interview transcripts before sharing them. What tool should I use?",
+      "expected_output": "Recognizes this is de-identification and anonymization of transcripts, not transcription, and points to deidentification-anonymization rather than Whisper.",
       "files": [],
       "should_trigger": false,
-      "better_skill": "document-to-text"
+      "better_skill": "deidentification-anonymization"
     }
   ]
 }
