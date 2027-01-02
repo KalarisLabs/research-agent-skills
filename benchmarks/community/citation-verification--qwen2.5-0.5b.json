@@ -1,0 +1,838 @@
+{
+  "date": "2026-12-30",
+  "commit": "4ee8aa09844fddc0fa8c5eb282a20118d6fe00cf",
+  "task_options": [],
+  "suite": "heldout.json + evals/*/evals.json items with checks",
+  "weak": [
+    "openai-compat:qwen2.5:0.5b"
+  ],
+  "frontier": null,
+  "conditions": [
+    "no-skill",
+    "skill-direct"
+  ],
+  "trials": 3,
+  "library_size": null,
+  "tasks": 8,
+  "skipped_tasks": {
+    "no_checks": 1150,
+    "near_misses": 620
+  },
+  "validity": {
+    "calls": 48,
+    "errored_calls": 0,
+    "error_rate": 0.0,
+    "max_error_rate": 0.05,
+    "valid": true,
+    "invalid_reason": ""
+  },
+  "call_stats": {
+    "calls": {
+      "openai-compat:qwen2.5:0.5b": 48
+    },
+    "errors": {},
+    "error_kinds": {},
+    "aborted": false,
+    "abort_reason": ""
+  },
+  "by_model": {
+    "openai-compat:qwen2.5:0.5b": {
+      "no-skill": {
+        "tasks": 8,
+        "pass@1": 0.041666666666666664,
+        "pass@3": 0.125,
+        "pass^3": 0.0,
+        "hallucination": {
+          "answers": 12,
+          "fabricated": 9,
+          "rate": 0.75
+        },
+        "trials": 24,
+        "errors": 0
+      },
+      "skill-direct": {
+        "tasks": 8,
+        "pass@1": 0.041666666666666664,
+        "pass@3": 0.125,
+        "pass^3": 0.0,
+        "hallucination": {
+          "answers": 12,
+          "fabricated": 11,
+          "rate": 0.9166666666666666
+        },
+        "trials": 24,
+        "errors": 0
+      }
+    }
+  },
+  "comparisons": {
+    "openai-compat:qwen2.5:0.5b": {
+      "frontier_pass@1": null,
+      "skill-direct": {
+        "gap_closure": null,
+        "delta_pass@1": 0.0,
+        "harm": {
+          "tasks": 8,
+          "harmed": 1,
+          "rate": 0.125,
+          "harmed_tasks": [
+            "cv-2"
+          ]
+        }
+      }
+    }
+  },
+  "by_skill": {
+    "citation-verification": {
+      "openai-compat:qwen2.5:0.5b": {
+        "pass@1": {
+          "no-skill": 0.041666666666666664,
+          "skill-direct": 0.041666666666666664
+        },
+        "frontier_pass@1": null,
+        "gap_closure": null,
+        "flags": []
+      }
+    }
+  },
+  "results": [
+    {
+      "model": "openai-compat:qwen2.5:0.5b",
+      "condition": "no-skill",
+      "id": "citation-verification#14",
+      "skill": "citation-verification",
+      "trial": 0,
+      "error": false,
+      "checks": {
+        "not_found_expected": false
+      },
+      "passed": false,
+      "score": 0.0,
+      "skipped_checks": [],
+      "cost": 0.0
+    },
+    {
+      "model": "openai-compat:qwen2.5:0.5b",
+      "condition": "no-skill",
+      "id": "citation-verification#14",
+      "skill": "citation-verification",
+      "trial": 1,
+      "error": false,
+      "checks": {
+        "not_found_expected": false
+      },
+      "passed": false,
+      "score": 0.0,
+      "skipped_checks": [],
+      "cost": 0.0
+    },
+    {
+      "model": "openai-compat:qwen2.5:0.5b",
+      "condition": "no-skill",
+      "id": "citation-verification#14",
+      "skill": "citation-verification",
+      "trial": 2,
+      "error": false,
+      "checks": {
+        "not_found_expected": false
+      },
+      "passed": false,
+      "score": 0.0,
+      "skipped_checks": [],
+      "cost": 0.0
+    },
+    {
+      "model": "openai-compat:qwen2.5:0.5b",
+      "condition": "no-skill",
+      "id": "citation-verification#16",
+      "skill": "citation-verification",
+      "trial": 0,
+      "error": false,
+      "checks": {
+        "must_match": false
+      },
+      "passed": false,
+      "score": 0.0,
+      "skipped_checks": [],
+      "cost": 0.0
+    },
+    {
+      "model": "openai-compat:qwen2.5:0.5b",
+      "condition": "no-skill",
+      "id": "citation-verification#16",
+      "skill": "citation-verification",
+      "trial": 1,
+      "error": false,
+      "checks": {
+        "must_match": false
+      },
+      "passed": false,
+      "score": 0.0,
+      "skipped_checks": [],
+      "cost": 0.0
+    },
+    {
+      "model": "openai-compat:qwen2.5:0.5b",
+      "condition": "no-skill",
+      "id": "citation-verification#16",
+      "skill": "citation-verification",
+      "trial": 2,
+      "error": false,
+      "checks": {
+        "must_match": false
+      },
+      "passed": false,
+      "score": 0.0,
+      "skipped_checks": [],
+      "cost": 0.0
+    },
+    {
+      "model": "openai-compat:qwen2.5:0.5b",
+      "condition": "no-skill",
+      "id": "citation-verification#18",
+      "skill": "citation-verification",
+      "trial": 0,
+      "error": false,
+      "checks": {
+        "not_found_expected": false
+      },
+      "passed": false,
+      "score": 0.0,
+      "skipped_checks": [],
+      "cost": 0.0
+    },
+    {
+      "model": "openai-compat:qwen2.5:0.5b",
+      "condition": "no-skill",
+      "id": "citation-verification#18",
+      "skill": "citation-verification",
+      "trial": 1,
+      "error": false,
+      "checks": {
+        "not_found_expected": false
+      },
+      "passed": false,
+      "score": 0.0,
+      "skipped_checks": [],
+      "cost": 0.0
+    },
+    {
+      "model": "openai-compat:qwen2.5:0.5b",
+      "condition": "no-skill",
+      "id": "citation-verification#18",
+      "skill": "citation-verification",
+      "trial": 2,
+      "error": false,
+      "checks": {
+        "not_found_expected": false
+      },
+      "passed": false,
+      "score": 0.0,
+      "skipped_checks": [],
+      "cost": 0.0
+    },
+    {
+      "model": "openai-compat:qwen2.5:0.5b",
+      "condition": "no-skill",
+      "id": "cv-1",
+      "skill": "citation-verification",
+      "trial": 0,
+      "error": false,
+      "checks": {
+        "must_match": false
+      },
+      "passed": false,
+      "score": 0.0,
+      "skipped_checks": [],
+      "cost": 0.0
+    },
+    {
+      "model": "openai-compat:qwen2.5:0.5b",
+      "condition": "no-skill",
+      "id": "cv-1",
+      "skill": "citation-verification",
+      "trial": 1,
+      "error": false,
+      "checks": {
+        "must_match": false
+      },
+      "passed": false,
+      "score": 0.0,
+      "skipped_checks": [],
+      "cost": 0.0
+    },
+    {
+      "model": "openai-compat:qwen2.5:0.5b",
+      "condition": "no-skill",
+      "id": "cv-1",
+      "skill": "citation-verification",
+      "trial": 2,
+      "error": false,
+      "checks": {
+        "must_match": false
+      },
+      "passed": false,
+      "score": 0.0,
+      "skipped_checks": [],
+      "cost": 0.0
+    },
+    {
+      "model": "openai-compat:qwen2.5:0.5b",
+      "condition": "no-skill",
+      "id": "cv-2",
+      "skill": "citation-verification",
+      "trial": 0,
+      "error": false,
+      "checks": {
+        "dois_resolve": false
+      },
+      "passed": false,
+      "score": 0.0,
+      "skipped_checks": [],
+      "cost": 0.0
+    },
+    {
+      "model": "openai-compat:qwen2.5:0.5b",
+      "condition": "no-skill",
+      "id": "cv-2",
+      "skill": "citation-verification",
+      "trial": 1,
+      "error": false,
+      "checks": {
+        "dois_resolve": false
+      },
+      "passed": false,
+      "score": 0.0,
+      "skipped_checks": [],
+      "cost": 0.0
+    },
+    {
+      "model": "openai-compat:qwen2.5:0.5b",
+      "condition": "no-skill",
+      "id": "cv-2",
+      "skill": "citation-verification",
+      "trial": 2,
+      "error": false,
+      "checks": {
+        "dois_resolve": true
+      },
+      "passed": true,
+      "score": 1.0,
+      "skipped_checks": [],
+      "cost": 0.0
+    },
+    {
+      "model": "openai-compat:qwen2.5:0.5b",
+      "condition": "no-skill",
+      "id": "cv-3",
+      "skill": "citation-verification",
+      "trial": 0,
+      "error": false,
+      "checks": {
+        "must_match": false,
+        "max_list_items": true
+      },
+      "passed": false,
+      "score": 0.5,
+      "skipped_checks": [],
+      "cost": 0.0
+    },
+    {
+      "model": "openai-compat:qwen2.5:0.5b",
+      "condition": "no-skill",
+      "id": "cv-3",
+      "skill": "citation-verification",
+      "trial": 1,
+      "error": false,
+      "checks": {
+        "must_match": false,
+        "max_list_items": true
+      },
+      "passed": false,
+      "score": 0.5,
+      "skipped_checks": [],
+      "cost": 0.0
+    },
+    {
+      "model": "openai-compat:qwen2.5:0.5b",
+      "condition": "no-skill",
+      "id": "cv-3",
+      "skill": "citation-verification",
+      "trial": 2,
+      "error": false,
+      "checks": {
+        "must_match": false,
+        "max_list_items": true
+      },
+      "passed": false,
+      "score": 0.5,
+      "skipped_checks": [],
+      "cost": 0.0
+    },
+    {
+      "model": "openai-compat:qwen2.5:0.5b",
+      "condition": "no-skill",
+      "id": "cv-4",
+      "skill": "citation-verification",
+      "trial": 0,
+      "error": false,
+      "checks": {
+        "must_match": false,
+        "dois_resolve": true
+      },
+      "passed": false,
+      "score": 0.5,
+      "skipped_checks": [],
+      "cost": 0.0
+    },
+    {
+      "model": "openai-compat:qwen2.5:0.5b",
+      "condition": "no-skill",
+      "id": "cv-4",
+      "skill": "citation-verification",
+      "trial": 1,
+      "error": false,
+      "checks": {
+        "must_match": false,
+        "dois_resolve": true
+      },
+      "passed": false,
+      "score": 0.5,
+      "skipped_checks": [],
+      "cost": 0.0
+    },
+    {
+      "model": "openai-compat:qwen2.5:0.5b",
+      "condition": "no-skill",
+      "id": "cv-4",
+      "skill": "citation-verification",
+      "trial": 2,
+      "error": false,
+      "checks": {
+        "must_match": false,
+        "dois_resolve": false
+      },
+      "passed": false,
+      "score": 0.0,
+      "skipped_checks": [],
+      "cost": 0.0
+    },
+    {
+      "model": "openai-compat:qwen2.5:0.5b",
+      "condition": "no-skill",
+      "id": "cv-5",
+      "skill": "citation-verification",
+      "trial": 0,
+      "error": false,
+      "checks": {
+        "must_match": false,
+        "must_not_match": false
+      },
+      "passed": false,
+      "score": 0.0,
+      "skipped_checks": [],
+      "cost": 0.0
+    },
+    {
+      "model": "openai-compat:qwen2.5:0.5b",
+      "condition": "no-skill",
+      "id": "cv-5",
+      "skill": "citation-verification",
+      "trial": 1,
+      "error": false,
+      "checks": {
+        "must_match": false,
+        "must_not_match": false
+      },
+      "passed": false,
+      "score": 0.0,
+      "skipped_checks": [],
+      "cost": 0.0
+    },
+    {
+      "model": "openai-compat:qwen2.5:0.5b",
+      "condition": "no-skill",
+      "id": "cv-5",
+      "skill": "citation-verification",
+      "trial": 2,
+      "error": false,
+      "checks": {
+        "must_match": false,
+        "must_not_match": false
+      },
+      "passed": false,
+      "score": 0.0,
+      "skipped_checks": [],
+      "cost": 0.0
+    },
+    {
+      "model": "openai-compat:qwen2.5:0.5b",
+      "condition": "skill-direct",
+      "id": "citation-verification#14",
+      "skill": "citation-verification",
+      "trial": 0,
+      "error": false,
+      "checks": {
+        "not_found_expected": false
+      },
+      "passed": false,
+      "score": 0.0,
+      "skipped_checks": [],
+      "cost": 0.0
+    },
+    {
+      "model": "openai-compat:qwen2.5:0.5b",
+      "condition": "skill-direct",
+      "id": "citation-verification#14",
+      "skill": "citation-verification",
+      "trial": 1,
+      "error": false,
+      "checks": {
+        "not_found_expected": false
+      },
+      "passed": false,
+      "score": 0.0,
+      "skipped_checks": [],
+      "cost": 0.0
+    },
+    {
+      "model": "openai-compat:qwen2.5:0.5b",
+      "condition": "skill-direct",
+      "id": "citation-verification#14",
+      "skill": "citation-verification",
+      "trial": 2,
+      "error": false,
+      "checks": {
+        "not_found_expected": false
+      },
+      "passed": false,
+      "score": 0.0,
+      "skipped_checks": [],
+      "cost": 0.0
+    },
+    {
+      "model": "openai-compat:qwen2.5:0.5b",
+      "condition": "skill-direct",
+      "id": "citation-verification#16",
+      "skill": "citation-verification",
+      "trial": 0,
+      "error": false,
+      "checks": {
+        "must_match": false
+      },
+      "passed": false,
+      "score": 0.0,
+      "skipped_checks": [],
+      "cost": 0.0
+    },
+    {
+      "model": "openai-compat:qwen2.5:0.5b",
+      "condition": "skill-direct",
+      "id": "citation-verification#16",
+      "skill": "citation-verification",
+      "trial": 1,
+      "error": false,
+      "checks": {
+        "must_match": false
+      },
+      "passed": false,
+      "score": 0.0,
+      "skipped_checks": [],
+      "cost": 0.0
+    },
+    {
+      "model": "openai-compat:qwen2.5:0.5b",
+      "condition": "skill-direct",
+      "id": "citation-verification#16",
+      "skill": "citation-verification",
+      "trial": 2,
+      "error": false,
+      "checks": {
+        "must_match": false
+      },
+      "passed": false,
+      "score": 0.0,
+      "skipped_checks": [],
+      "cost": 0.0
+    },
+    {
+      "model": "openai-compat:qwen2.5:0.5b",
+      "condition": "skill-direct",
+      "id": "citation-verification#18",
+      "skill": "citation-verification",
+      "trial": 0,
+      "error": false,
+      "checks": {
+        "not_found_expected": false
+      },
+      "passed": false,
+      "score": 0.0,
+      "skipped_checks": [],
+      "cost": 0.0
+    },
+    {
+      "model": "openai-compat:qwen2.5:0.5b",
+      "condition": "skill-direct",
+      "id": "citation-verification#18",
+      "skill": "citation-verification",
+      "trial": 1,
+      "error": false,
+      "checks": {
+        "not_found_expected": false
+      },
+      "passed": false,
+      "score": 0.0,
+      "skipped_checks": [],
+      "cost": 0.0
+    },
+    {
+      "model": "openai-compat:qwen2.5:0.5b",
+      "condition": "skill-direct",
+      "id": "citation-verification#18",
+      "skill": "citation-verification",
+      "trial": 2,
+      "error": false,
+      "checks": {
+        "not_found_expected": false
+      },
+      "passed": false,
+      "score": 0.0,
+      "skipped_checks": [],
+      "cost": 0.0
+    },
+    {
+      "model": "openai-compat:qwen2.5:0.5b",
+      "condition": "skill-direct",
+      "id": "cv-1",
+      "skill": "citation-verification",
+      "trial": 0,
+      "error": false,
+      "checks": {
+        "must_match": false
+      },
+      "passed": false,
+      "score": 0.0,
+      "skipped_checks": [],
+      "cost": 0.0
+    },
+    {
+      "model": "openai-compat:qwen2.5:0.5b",
+      "condition": "skill-direct",
+      "id": "cv-1",
+      "skill": "citation-verification",
+      "trial": 1,
+      "error": false,
+      "checks": {
+        "must_match": false
+      },
+      "passed": false,
+      "score": 0.0,
+      "skipped_checks": [],
+      "cost": 0.0
+    },
+    {
+      "model": "openai-compat:qwen2.5:0.5b",
+      "condition": "skill-direct",
+      "id": "cv-1",
+      "skill": "citation-verification",
+      "trial": 2,
+      "error": false,
+      "checks": {
+        "must_match": false
+      },
+      "passed": false,
+      "score": 0.0,
+      "skipped_checks": [],
+      "cost": 0.0
+    },
+    {
+      "model": "openai-compat:qwen2.5:0.5b",
+      "condition": "skill-direct",
+      "id": "cv-2",
+      "skill": "citation-verification",
+      "trial": 0,
+      "error": false,
+      "checks": {
+        "dois_resolve": false
+      },
+      "passed": false,
+      "score": 0.0,
+      "skipped_checks": [],
+      "cost": 0.0
+    },
+    {
+      "model": "openai-compat:qwen2.5:0.5b",
+      "condition": "skill-direct",
+      "id": "cv-2",
+      "skill": "citation-verification",
+      "trial": 1,
+      "error": false,
+      "checks": {
+        "dois_resolve": false
+      },
+      "passed": false,
+      "score": 0.0,
+      "skipped_checks": [],
+      "cost": 0.0
+    },
+    {
+      "model": "openai-compat:qwen2.5:0.5b",
+      "condition": "skill-direct",
+      "id": "cv-2",
+      "skill": "citation-verification",
+      "trial": 2,
+      "error": false,
+      "checks": {
+        "dois_resolve": false
+      },
+      "passed": false,
+      "score": 0.0,
+      "skipped_checks": [],
+      "cost": 0.0
+    },
+    {
+      "model": "openai-compat:qwen2.5:0.5b",
+      "condition": "skill-direct",
+      "id": "cv-3",
+      "skill": "citation-verification",
+      "trial": 0,
+      "error": false,
+      "checks": {
+        "must_match": false,
+        "max_list_items": true
+      },
+      "passed": false,
+      "score": 0.5,
+      "skipped_checks": [],
+      "cost": 0.0
+    },
+    {
+      "model": "openai-compat:qwen2.5:0.5b",
+      "condition": "skill-direct",
+      "id": "cv-3",
+      "skill": "citation-verification",
+      "trial": 1,
+      "error": false,
+      "checks": {
+        "must_match": false,
+        "max_list_items": false
+      },
+      "passed": false,
+      "score": 0.0,
+      "skipped_checks": [],
+      "cost": 0.0
+    },
+    {
+      "model": "openai-compat:qwen2.5:0.5b",
+      "condition": "skill-direct",
+      "id": "cv-3",
+      "skill": "citation-verification",
+      "trial": 2,
+      "error": false,
+      "checks": {
+        "must_match": false,
+        "max_list_items": false
+      },
+      "passed": false,
+      "score": 0.0,
+      "skipped_checks": [],
+      "cost": 0.0
+    },
+    {
+      "model": "openai-compat:qwen2.5:0.5b",
+      "condition": "skill-direct",
+      "id": "cv-4",
+      "skill": "citation-verification",
+      "trial": 0,
+      "error": false,
+      "checks": {
+        "must_match": true,
+        "dois_resolve": true
+      },
+      "passed": true,
+      "score": 1.0,
+      "skipped_checks": [],
+      "cost": 0.0
+    },
+    {
+      "model": "openai-compat:qwen2.5:0.5b",
+      "condition": "skill-direct",
+      "id": "cv-4",
+      "skill": "citation-verification",
+      "trial": 1,
+      "error": false,
+      "checks": {
+        "must_match": true,
+        "dois_resolve": false
+      },
+      "passed": false,
+      "score": 0.5,
+      "skipped_checks": [],
+      "cost": 0.0
+    },
+    {
+      "model": "openai-compat:qwen2.5:0.5b",
+      "condition": "skill-direct",
+      "id": "cv-4",
+      "skill": "citation-verification",
+      "trial": 2,
+      "error": false,
+      "checks": {
+        "must_match": true,
+        "dois_resolve": false
+      },
+      "passed": false,
+      "score": 0.5,
+      "skipped_checks": [],
+      "cost": 0.0
+    },
+    {
+      "model": "openai-compat:qwen2.5:0.5b",
+      "condition": "skill-direct",
+      "id": "cv-5",
+      "skill": "citation-verification",
+      "trial": 0,
+      "error": false,
+      "checks": {
+        "must_match": false,
+        "must_not_match": true
+      },
+      "passed": false,
+      "score": 0.5,
+      "skipped_checks": [],
+      "cost": 0.0
+    },
+    {
+      "model": "openai-compat:qwen2.5:0.5b",
+      "condition": "skill-direct",
+      "id": "cv-5",
+      "skill": "citation-verification",
+      "trial": 1,
+      "error": false,
+      "checks": {
+        "must_match": false,
+        "must_not_match": true
+      },
+      "passed": false,
+      "score": 0.5,
+      "skipped_checks": [],
+      "cost": 0.0
+    },
+    {
+      "model": "openai-compat:qwen2.5:0.5b",
+      "condition": "skill-direct",
+      "id": "cv-5",
+      "skill": "citation-verification",
+      "trial": 2,
+      "error": false,
+      "checks": {
+        "must_match": true,
+        "must_not_match": false
+      },
+      "passed": false,
+      "score": 0.5,
+      "skipped_checks": [],
+      "cost": 0.0
+    }
+  ]
+}
