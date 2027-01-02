@@ -9,7 +9,11 @@ Usage:
 import argparse
 from pathlib import Path
 
-import spikeinterface.full as si
+try:
+    import spikeinterface.full as si
+except ImportError:
+    print("neuropixels-analysis: spikeinterface is not installed. Install with: uv pip install spikeinterface", file=__import__('sys').stderr)
+    raise SystemExit(2)
 
 
 # Default parameters for each sorter

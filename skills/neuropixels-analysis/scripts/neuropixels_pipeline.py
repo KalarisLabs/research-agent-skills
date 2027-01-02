@@ -20,8 +20,16 @@ for _ras_stream in (_ras_sys.stdout, _ras_sys.stderr):
 import argparse
 from pathlib import Path
 import json
-import spikeinterface.full as si
-import numpy as np
+try:
+    import spikeinterface.full as si
+except ImportError:
+    print("neuropixels-analysis: spikeinterface is not installed. Install with: uv pip install spikeinterface", file=__import__('sys').stderr)
+    raise SystemExit(2)
+try:
+    import numpy as np
+except ImportError:
+    print("neuropixels-analysis: numpy is not installed. Install with: uv pip install numpy", file=__import__('sys').stderr)
+    raise SystemExit(2)
 
 DEFAULT_STREAM = 'imec0.ap'
 

@@ -10,8 +10,16 @@ import argparse
 from pathlib import Path
 import json
 
-import pandas as pd
-import spikeinterface.full as si
+try:
+    import pandas as pd
+except ImportError as _e:
+    print("neuropixels-analysis: pandas is not installed. Install with: uv pip install pandas", file=__import__('sys').stderr)
+    raise SystemExit(2)
+try:
+    import spikeinterface.full as si
+except ImportError as _e:
+    print("neuropixels-analysis: spikeinterface is not installed. Install with: uv pip install spikeinterface", file=__import__('sys').stderr)
+    raise SystemExit(2)
 
 
 # Curation criteria presets. snr and presence_ratio are minima, the other two are
