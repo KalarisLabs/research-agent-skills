@@ -34,7 +34,7 @@ jobs:
     name: Build
     if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     permissions:
       contents: read
     defaults:
@@ -53,6 +53,41 @@ jobs:
       - run: npm run build
       - name: Deploy configuration is valid
         run: npm run deploy -- --dry-run
+      # Lighthouse (mobile) on the home page and one skill page, three runs each, median run.
+      # Accessibility, best practices and SEO below 90 fail the job; performance is only
+      # reported, because timings on shared runners are noisy. Settings: web/lighthouserc.json.
+      - name: Lighthouse
+        run: npx --yes @lhci/cli@0.18.0 autorun --config=lighthouserc.json
+      - name: Lighthouse scores
+        if: ${{ !cancelled() }}
+        run: |
+          python3 - <<'PY' >> "$GITHUB_STEP_SUMMARY"
+          import glob, json, statistics
+          from urllib.parse import urlsplit
+          runs = {}
+          for path in glob.glob(".lighthouseci/lhr-*.json"):
+              with open(path, encoding="utf-8") as f:
+                  lhr = json.load(f)
+              page = urlsplit(lhr["requestedUrl"]).path
+              runs.setdefault(page, []).append({k: v["score"] for k, v in lhr["categories"].items()})
+          cats = ["performance", "accessibility", "best-practices", "seo"]
+          print("### Lighthouse (mobile, median of runs)\n")
+          print("| Page | " + " | ".join(cats) + " | Runs |")
+          print("|---|" + "---|" * (len(cats) + 1))
+          for page, rs in sorted(runs.items()):
+              med = [round(100 * statistics.median(r[c] or 0 for r in rs)) for c in cats]
+              print(f"| `{page}` | " + " | ".join(map(str, med)) + f" | {len(rs)} |")
+          PY
+      - name: Upload Lighthouse reports
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: lighthouse-reports
+          path: |
+            web/lighthouse-reports/
+            web/.lighthouseci/
+          retention-days: 14
+          if-no-files-found: ignore
 
   deploy:
     name: Deploy
