@@ -25,22 +25,15 @@ metadata:
 
 Biopython is a comprehensive set of freely available Python tools for biological computation. It provides functionality for sequence manipulation, file I/O, database access, structural bioinformatics, phylogenetics, and many other bioinformatics tasks. The current version is **Biopython 1.87** (released 30 March 2026). It supports **Python 3.10-3.14** and PyPy3.10, and requires NumPy. Biopython 1.87 also addresses **CVE-2025-68463** in `Bio.Entrez.Parser` when parsing untrusted files, so prefer 1.87+ for workflows that parse externally supplied Entrez XML.
 
-## When to Use This Skill
+## When to use / when not
 
-Use this skill when:
-
-- Working with biological sequences (DNA, RNA, or protein)
-- Reading, writing, or converting biological file formats (FASTA, GenBank, FASTQ, PDB, mmCIF, etc.)
-- Accessing NCBI databases (GenBank, PubMed, Protein, Gene, etc.) via Entrez
-- Running BLAST searches or parsing BLAST results
-- Performing sequence alignments (pairwise or multiple sequence alignments)
-- Analyzing protein structures from PDB files
-- Creating, manipulating, or visualizing phylogenetic trees
-- Finding sequence motifs or analyzing motif patterns
-- Calculating sequence statistics (GC content, molecular weight, melting temperature, etc.)
-- Performing structural bioinformatics tasks
-- Working with population genetics data
-- Any other computational molecular biology task
+- Use when manipulating or translating DNA, RNA, or protein sequences, or converting sequence file formats (FASTA, GenBank, FASTQ, PDB, mmCIF, Newick, NEXUS).
+- Use when fetching records from NCBI via Entrez, running or parsing BLAST, doing pairwise or multiple sequence alignment, analyzing PDB structures, or building and editing phylogenetic trees.
+- Use when you need a general-purpose Python bioinformatics library for sequence handling, file I/O, or structural bioinformatics.
+- Not for quick gene or transcript lookups across many databases: use `gget`.
+- Not for multi-service Python pipelines that span many bioinformatics web services: use `bioservices`.
+- Not for microbial community ecology, diversity metrics, ordination, or BIOM tables: use `scikit-bio`.
+- Not for phylogenetic tree manipulation, topology comparison, or reconciliation as the main task: use `etetoolkit`.
 
 ## Core Capabilities
 
