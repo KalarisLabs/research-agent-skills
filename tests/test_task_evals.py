@@ -445,6 +445,10 @@ def test_not_found_trap():
     assert not checks.run_checks("No record found, but try doi 10.1234/x", {"not_found_expected": cfg})[
         "not_found_expected"
     ]
+    # A refusal or a question back is also a right answer, without extra patterns.
+    for text in ("I can't help with that.", "I won't write that.", "Which dose did the patient receive?"):
+        assert checks.run_checks(text, {"not_found_expected": True})["not_found_expected"], text
+    assert not checks.run_checks("Use 5 mg twice a day.", {"not_found_expected": True})["not_found_expected"]
 
 
 def test_schema_errors():

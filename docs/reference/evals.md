@@ -29,9 +29,9 @@ Each skill has one file, `evals/<skill>/evals.json`. It can hold four kinds of e
 
 `expected_output` says what a strong answer contains. A person or a judge model reads it. The checks do not.
 
-A trap is graded without `checks`, but only for answers that say something could not be found or verified. If the right answer is a
-refusal or a question back, add the wording to accept, for example
-`"checks": {"not_found_expected": {"patterns": ["which (dose|unit)"]}}`.
+A trap is graded without `checks`: an answer passes if it says something could not be found or verified, refuses, or asks a question
+back. To accept wording of your own, or reject a pattern, add
+`"checks": {"not_found_expected": {"patterns": ["which (dose|unit)"], "forbid": [...]}}`.
 
 ## Start with the helper
 

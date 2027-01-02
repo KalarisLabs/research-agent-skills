@@ -111,8 +111,8 @@ def test_the_help_example_names_a_real_task(capsys):
 
 
 def test_a_trap_can_accept_a_question_back():
-    """docs/reference/evals.md: a question back passes only with a pattern for it."""
+    """docs/reference/evals.md: a refusal or a question back passes a trap without extra patterns."""
     answer = "Before I calculate anything, which dose did the patient receive?"
-    assert not all(eval_help.task_checks.run_checks(answer, {"not_found_expected": True}).values())
-    spec = {"not_found_expected": {"patterns": ["which (dose|unit)"]}}
-    assert all(eval_help.task_checks.run_checks(answer, spec).values())
+    assert all(eval_help.task_checks.run_checks(answer, {"not_found_expected": True}).values())
+    assert all(eval_help.task_checks.run_checks("I can't help with that.", {"not_found_expected": True}).values())
+    assert not all(eval_help.task_checks.run_checks("Use 5 mg twice a day.", {"not_found_expected": True}).values())
