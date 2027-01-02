@@ -34,6 +34,32 @@
       "files": [],
       "should_trigger": false,
       "better_skill": "scikit-bio"
+    },
+    {
+      "id": 6,
+      "prompt": "Compare these two rooted Newick trees on the same five taxa using ETE 4: tree_a = '(((A,B),C),(D,E));' and tree_b = '((A,B),(C,(D,E)));'. What is the unnormalized rooted Robinson-Foulds distance (number of differing rooted clades) between tree_a and tree_b? End with a line of the form ANSWER: <integer> using digits only for the number.",
+      "expected_output": "Reports 2. The two trees share the same unrooted topology (unrooted RF is 0), but as rooted trees tree_a has clade {A,B,C} while tree_b has clade {C,D,E}, giving a rooted RF distance of 2.",
+      "files": [],
+      "checks": {
+        "numeric": {
+          "value": 2,
+          "tol": 0,
+          "pattern": "^ANSWER:[ \\t]*([0-9]+)\\s*\\Z"
+        }
+      }
+    },
+    {
+      "id": 7,
+      "prompt": "You have the rooted Newick tree '((A:1.2,B:2.4):0.8,(C:2.5,D:1.1):1.3);'. Prune it in ETE 4 to keep only taxa ['A', 'C', 'D'] while preserving pairwise branch-length distances among the retained taxa. What is the patristic (branch-length) distance between A and C in the pruned tree, to 1 decimal? End with a line of the form ANSWER: <number>.",
+      "expected_output": "Reports 5.8 (1.2 + 0.8 + 1.3 + 2.5). Using prune(..., preserve_branch_length=True) transfers the collapsed internal branch of length 0.8 to A, whereas the default preserve_branch_length=False drops it and gives 5.0.",
+      "files": [],
+      "checks": {
+        "numeric": {
+          "value": 5.8,
+          "tol": 0.05,
+          "pattern": "^ANSWER:[ \\t]*([-+]?[0-9]+(?:\\.[0-9]+)?)\\s*\\Z"
+        }
+      }
     }
   ]
 }

@@ -12,7 +12,8 @@
       "prompt": "Format my bibliography in IEEE numbered style.",
       "expected_output": "Skill not used",
       "files": [],
-      "should_trigger": false
+      "should_trigger": false,
+      "better_skill": "ieee-transactions"
     }
   ]
 }
