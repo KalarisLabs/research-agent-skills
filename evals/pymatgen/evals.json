@@ -33,6 +33,34 @@
       "expected_output": "Recognizes this as non-materials cheminformatics, which is out of scope for the pymatgen skill. It suggests RDKit-style fingerprinting and clustering instead.",
       "files": [],
       "should_trigger": false
+    },
+    {
+      "id": 6,
+      "prompt": "Using pymatgen, what is the formula weight of Fe2O3 in g/mol (from the standard atomic weights, no rounding of the inputs)? Give only the final numeric value in standard decimal notation, with no other text.",
+      "expected_output": "Builds Composition('Fe2O3') (or sums 2 x 55.845 + 3 x 15.9994) and reports 159.6882 (159.69 is also acceptable).",
+      "files": [],
+      "checks": {
+        "numeric": {
+          "value": 159.6882,
+          "tol": 0.05,
+          "pattern": "\\A\\s*([+-]?(?:\\d+(?:\\.\\d+)?|\\.\\d+)(?:[eE][+-]?\\d+)?)\\s*\\Z"
+        },
+        "must_not_match": ["g/mol|g mol|amu|Da"]
+      }
+    },
+    {
+      "id": 7,
+      "prompt": "Using pymatgen, build the two-atom cubic CsCl-type cell with lattice parameter a = 4.12 angstrom and Cs at fractional coordinates (0, 0, 0), Cl at (0.5, 0.5, 0.5). What is the density of that cell in g/cm^3, rounded to three decimal places? Give only the final numeric value in standard decimal notation, with no other text.",
+      "expected_output": "Builds a cubic Lattice with a = 4.12 A and a 2-site Structure (Cs, Cl), then divides the cell mass by the cell volume (168.358 amu / 69.935 A^3 x 1.660539 g cm^-3 per amu A^-3) and reports 3.998.",
+      "files": [],
+      "checks": {
+        "numeric": {
+          "value": 3.998,
+          "tol": 0.05,
+          "pattern": "\\A\\s*([+-]?(?:\\d+(?:\\.\\d+)?|\\.\\d+)(?:[eE][+-]?\\d+)?)\\s*\\Z"
+        },
+        "must_not_match": ["g/cm|g cm|amu|angstrom|Å"]
+      }
     }
   ]
 }

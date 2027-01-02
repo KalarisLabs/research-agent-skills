@@ -1,0 +1,137 @@
+{
+  "suite": "benchmarks/task_evals/heldout.json",
+  "provenance": "held-out; written by claude-opus-5-5 on 2026-10-02; pending human review",
+  "answer_models": [
+    "weak"
+  ],
+  "judge": "judge",
+  "alt_judge": null,
+  "judging": "blind, both answer orders; a winner counts only if both orders agree",
+  "validity": {
+    "calls": 8,
+    "errored_calls": 0,
+    "error_rate": 0.0,
+    "max_error_rate": 0.05,
+    "valid": true,
+    "invalid_reason": ""
+  },
+  "validity_by_model": {
+    "weak": {
+      "calls": 4,
+      "errored_calls": 0,
+      "error_rate": 0.0,
+      "max_error_rate": 0.05,
+      "valid": true,
+      "invalid_reason": ""
+    },
+    "judge": {
+      "calls": 4,
+      "errored_calls": 0,
+      "error_rate": 0.0,
+      "max_error_rate": 0.05,
+      "valid": true,
+      "invalid_reason": ""
+    }
+  },
+  "call_stats": {
+    "calls": {
+      "weak": 4,
+      "judge": 4
+    },
+    "errors": {},
+    "error_kinds": {},
+    "error_samples": {},
+    "aborted": false,
+    "abort_reason": ""
+  },
+  "by_model": {
+    "weak": {
+      "tasks": 2,
+      "graded": 2,
+      "errors": 0,
+      "skill_wins": 0,
+      "baseline_wins": 0,
+      "ties": 2,
+      "win_rate": 0.0,
+      "win_rate_ci95": [
+        0.0,
+        0.6576280471103807
+      ],
+      "sign_test_p": 1.0,
+      "mean_score_delta": 0.0,
+      "checks_pass_skill": 0.0,
+      "checks_pass_baseline": 0.0,
+      "tasks_with_checks": 2
+    }
+  },
+  "by_skill": {
+    "abstract-and-title": {
+      "weak": {
+        "skill_wins": 0,
+        "baseline_wins": 0,
+        "ties": 2,
+        "mean_score_delta": 0.0,
+        "checks_pass_skill": 0.0,
+        "checks_pass_baseline": 0.0
+      }
+    }
+  },
+  "judge_agreement": {
+    "pairs": 0,
+    "same_winner": 0
+  },
+  "order_consistency": 0.0,
+  "answer_cost_usd": 0.0,
+  "results": [
+    {
+      "model": "weak",
+      "skill": "abstract-and-title",
+      "id": "at-1",
+      "checks_total": 1,
+      "checks_skill": {
+        "max_words": true,
+        "must_match": false,
+        "must_not_match": true,
+        "max_slop_index": true
+      },
+      "checks_baseline": {
+        "max_words": true,
+        "must_match": false,
+        "must_not_match": true,
+        "max_slop_index": true
+      },
+      "checks_pass_skill": 0,
+      "checks_pass_baseline": 0,
+      "answer_cost_usd": 0.0,
+      "winner": "tie",
+      "skill_score": 6.5,
+      "baseline_score": 6.5,
+      "order_agree": false,
+      "reason": "r",
+      "judge": "judge"
+    },
+    {
+      "model": "weak",
+      "skill": "abstract-and-title",
+      "id": "at-2",
+      "checks_total": 1,
+      "checks_skill": {
+        "must_match": false,
+        "must_not_match": true
+      },
+      "checks_baseline": {
+        "must_match": false,
+        "must_not_match": true
+      },
+      "checks_pass_skill": 0,
+      "checks_pass_baseline": 0,
+      "answer_cost_usd": 0.0,
+      "winner": "tie",
+      "skill_score": 6.5,
+      "baseline_score": 6.5,
+      "order_agree": false,
+      "reason": "r",
+      "judge": "judge"
+    }
+  ]
+}

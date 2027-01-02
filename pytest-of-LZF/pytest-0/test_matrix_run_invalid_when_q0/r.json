@@ -1,0 +1,126 @@
+{
+  "date": "2027-01-02",
+  "commit": null,
+  "task_options": [
+    "--heldout",
+    "--evals-root"
+  ],
+  "suite": "heldout.json + evals/*/evals.json items with checks",
+  "weak": [
+    "weak"
+  ],
+  "frontier": null,
+  "conditions": [
+    "no-skill"
+  ],
+  "trials": 1,
+  "library_size": null,
+  "tasks": 4,
+  "skipped_tasks": {
+    "no_checks": 2,
+    "near_misses": 1
+  },
+  "validity": {
+    "calls": 4,
+    "errored_calls": 4,
+    "error_rate": 1.0,
+    "max_error_rate": 0.05,
+    "valid": false,
+    "invalid_reason": "4/4 calls errored (100.0% > 5% limit)"
+  },
+  "call_stats": {
+    "calls": {
+      "weak": 4
+    },
+    "errors": {
+      "weak": 4
+    },
+    "error_kinds": {
+      "quota": 1,
+      "aborted": 3
+    },
+    "aborted": true,
+    "abort_reason": "quota exhausted on weak"
+  },
+  "by_model": {
+    "weak": {
+      "no-skill": {
+        "tasks": 0,
+        "pass@1": null,
+        "pass^1": null,
+        "hallucination": {
+          "answers": 0,
+          "fabricated": 0,
+          "rate": null
+        },
+        "trials": 4,
+        "errors": 4
+      }
+    }
+  },
+  "comparisons": {
+    "weak": {
+      "frontier_pass@1": null
+    }
+  },
+  "by_skill": {
+    "alpha": {
+      "weak": {
+        "pass@1": {
+          "no-skill": null
+        },
+        "frontier_pass@1": null,
+        "gap_closure": null,
+        "flags": []
+      }
+    },
+    "beta": {
+      "weak": {
+        "pass@1": {
+          "no-skill": null
+        },
+        "frontier_pass@1": null,
+        "gap_closure": null,
+        "flags": []
+      }
+    }
+  },
+  "results": [
+    {
+      "model": "weak",
+      "condition": "no-skill",
+      "id": "a-1",
+      "skill": "alpha",
+      "trial": 0,
+      "error": true,
+      "error_kind": "quota"
+    },
+    {
+      "model": "weak",
+      "condition": "no-skill",
+      "id": "b-1",
+      "skill": "beta",
+      "trial": 0,
+      "error": true,
+      "error_kind": "aborted"
+    },
+    {
+      "model": "weak",
+      "condition": "no-skill",
+      "id": "beta#1",
+      "skill": "beta",
+      "trial": 0,
+      "error": true,
+      "error_kind": "aborted"
+    },
+    {
+      "model": "weak",
+      "condition": "no-skill",
+      "id": "beta#2",
+      "skill": "beta",
+      "trial": 0,
+      "error": true,
+      "error_kind": "aborted"
+    }
+  ]
+}

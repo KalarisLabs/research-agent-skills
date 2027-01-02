@@ -1,0 +1,128 @@
+{
+  "suite": "benchmarks/task_evals/heldout.json",
+  "provenance": "held-out; written by claude-opus-5-5 on 2026-10-02; pending human review",
+  "answer_models": [
+    "weak"
+  ],
+  "judge": "judge",
+  "alt_judge": null,
+  "judging": "blind, both answer orders; a winner counts only if both orders agree",
+  "validity": {
+    "calls": 3,
+    "errored_calls": 3,
+    "error_rate": 1.0,
+    "max_error_rate": 0.05,
+    "valid": false,
+    "invalid_reason": "3/3 calls errored (100.0% > 5% limit)"
+  },
+  "validity_by_model": {
+    "weak": {
+      "calls": 3,
+      "errored_calls": 3,
+      "error_rate": 1.0,
+      "max_error_rate": 0.05,
+      "valid": false,
+      "invalid_reason": "3/3 calls errored (100.0% > 5% limit)"
+    }
+  },
+  "call_stats": {
+    "calls": {
+      "weak": 3
+    },
+    "errors": {
+      "weak": 3
+    },
+    "error_kinds": {
+      "quota": 1,
+      "aborted": 2
+    },
+    "error_samples": {
+      "quota": "You've hit your session limit · resets 3:50am (Asia/Kolkata)",
+      "aborted": "not run: quota exhausted on weak: You've hit your session limit · resets 3:50am (Asia/Kolkata)"
+    },
+    "aborted": true,
+    "abort_reason": "quota exhausted on weak: You've hit your session limit · resets 3:50am (Asia/Kolkata)"
+  },
+  "by_model": {
+    "weak": {
+      "tasks": 3,
+      "graded": 0,
+      "errors": 3,
+      "skill_wins": 0,
+      "baseline_wins": 0,
+      "ties": 0,
+      "win_rate": 0.0,
+      "win_rate_ci95": [
+        NaN,
+        NaN
+      ],
+      "sign_test_p": 1.0,
+      "mean_score_delta": 0.0,
+      "checks_pass_skill": 0.0,
+      "checks_pass_baseline": 0.0,
+      "tasks_with_checks": 0
+    }
+  },
+  "by_skill": {
+    "abstract-and-title": {
+      "weak": {
+        "skill_wins": 0,
+        "baseline_wins": 0,
+        "ties": 0,
+        "mean_score_delta": 0.0,
+        "checks_pass_skill": 0.0,
+        "checks_pass_baseline": 0.0
+      }
+    }
+  },
+  "judge_agreement": {
+    "pairs": 0,
+    "same_winner": 0
+  },
+  "order_consistency": 0.0,
+  "answer_cost_usd": 0,
+  "results": [
+    {
+      "model": "weak",
+      "skill": "abstract-and-title",
+      "id": "at-1",
+      "winner": "error",
+      "skill_score": null,
+      "baseline_score": null,
+      "checks_total": 0,
+      "checks_pass_skill": 0,
+      "checks_pass_baseline": 0,
+      "error_stage": "answer-baseline",
+      "error_kind": "quota",
+      "detail": "You've hit your session limit · resets 3:50am (Asia/Kolkata)"
+    },
+    {
+      "model": "weak",
+      "skill": "abstract-and-title",
+      "id": "at-2",
+      "winner": "error",
+      "skill_score": null,
+      "baseline_score": null,
+      "checks_total": 0,
+      "checks_pass_skill": 0,
+      "checks_pass_baseline": 0,
+      "error_stage": "answer-baseline",
+      "error_kind": "aborted",
+      "detail": "not run: quota exhausted on weak: You've hit your session limit · resets 3:50am (Asia/Kolkata)"
+    },
+    {
+      "model": "weak",
+      "skill": "abstract-and-title",
+      "id": "at-3",
+      "winner": "error",
+      "skill_score": null,
+      "baseline_score": null,
+      "checks_total": 0,
+      "checks_pass_skill": 0,
+      "checks_pass_baseline": 0,
+      "error_stage": "answer-baseline",
+      "error_kind": "aborted",
+      "detail": "not run: quota exhausted on weak: You've hit your session limit · resets 3:50am (Asia/Kolkata)"
+    }
+  ]
+}
