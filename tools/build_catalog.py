@@ -96,6 +96,12 @@ CURATED_BUNDLES = {
         "scientific-visualization", "statistical-analysis", "reproducibility-statement",
         "citation-verification", "scientific-writing",
     ]),
+    "social-science-research": ("Psychology, sociology, economics, education and political science research.", [
+        "qualitative-coding", "interview-transcription-diarization", "preregistration-osf",
+        "registered-reports", "mixed-effects-models", "causal-inference-panel",
+        "statistical-power", "meta-analysis", "r-tidyverse-analysis", "irb-ethics-application",
+        "apa7", "replication-package",
+    ]),
 }
 
 DIRECTORY_GROUPS = [
@@ -614,6 +620,7 @@ FIELD_PAGES = {
     "Chemistry": ("Skills for chemistry and drug discovery", "/fields/chemistry"),
     "Medicine": ("Skills for medicine and clinical research", "/fields/medicine"),
     "Physics": ("Skills for physics and astronomy", "/fields/physics"),
+    "Social sciences": ("Skills for psychology, sociology, economics and education", "/fields/social-sciences"),
 }
 
 
