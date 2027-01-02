@@ -67,52 +67,8 @@
         "language": "fil",
         "groups": [
           {
-            "group": "Get started",
-            "pages": ["index", "fil/getting-started/quickstart", "getting-started/installation"]
-          },
-          {
-            "group": "Research workflows",
-            "pages": [
-              "guides/write-a-research-paper",
-              "guides/thesis-and-dissertation",
-              "guides/no-slop-academic-writing",
-              "guides/systematic-review",
-              "guides/meta-analysis-worked-example",
-              "guides/check-if-a-doi-is-real",
-              "guides/claude-skills-for-literature-review",
-              "guides/case-study-fly-brain"
-            ]
-          },
-          {
-            "group": "Skills by discipline",
-            "pages": [
-              "guides/by-field",
-              "fields/machine-learning",
-              "fields/artificial-intelligence",
-              "fields/biology",
-              "fields/chemistry",
-              "fields/medicine",
-              "fields/physics"
-            ]
-          },
-          {
-            "group": "All skills",
-            "pages": ["skills/index"]
-          },
-          {
-            "group": "Reference",
-            "pages": [
-              "reference/cli",
-              "reference/architecture",
-              "reference/benchmarks",
-              "reference/evals",
-              "reference/security",
-              "reference/assurance-case",
-              "reference/contributing",
-              "reference/standards",
-              "faq",
-              "press"
-            ]
+            "group": "Magsimula",
+            "pages": ["fil/getting-started/quickstart"]
           }
         ]
       }
