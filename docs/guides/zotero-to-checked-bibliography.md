@@ -50,8 +50,9 @@ library_id, library_type = sys.argv[1], sys.argv[2]
 collection = sys.argv[3] if len(sys.argv) > 3 else None
 
 zot = zotero.Zotero(library_id, library_type, os.environ.get("ZOTERO_API_KEY"))
-zot.add_parameters(format="bibtex", limit=10)
-db = zot.collection_items_top(collection) if collection else zot.top()
+zot.add_parameters(format="bibtex", limit=100)  # the API sends at most 100 items per request
+first_page = zot.collection_items_top(collection) if collection else zot.top()
+db = zot.everything(first_page)  # follows the next-page links until every item is fetched
 
 with open("refs.bib", "w", encoding="utf-8") as f:
     f.write(db.text)
@@ -59,13 +60,14 @@ print(f"wrote {len(db.entries)} entries to refs.bib")
 ```
 
 A collection key is the 8-character code at the end of the collection's URL on zotero.org, or from
-`zot.collections()`. Raise `limit` for a larger collection (the API returns at most 100 items per request). The example
-group has no collections, so this exports its first 10 top-level items. With a collection key, for example
-`python export_zotero.py 700 group WDFGC956` on another public group, it exports only that collection (6 items there):
+`zot.collections()`. The Zotero API sends at most 100 items per request, so the script asks for pages of 100 and
+`zot.everything()` follows them until the whole library or collection is in `refs.bib`. The example group has no
+collections, so this exports all 24 of its top-level items. With a collection key, for example
+`python export_zotero.py 700 group WDFGC956` on another public group, it exports only that collection (6 items there).
 
 ```text
 $ python export_zotero.py 100 group
-wrote 10 entries to refs.bib
+wrote 24 entries to refs.bib
 ```
 
 ## 2. Clean the BibTeX file
@@ -75,19 +77,20 @@ python skills/bibtex-hygiene/scripts/bib_lint.py refs.bib
 ```
 
 ```text
-warning rogers_youve_2008 (line 95) [doi-url] store the bare DOI '10.1080/10304310802311618', not a URL/prefix
+warning rogers_youve_2008 (line 94) [doi-url] store the bare DOI '10.1080/10304310802311618', not a URL/prefix
+warning connell_vicarious_2003 (line 232) [doi-url] store the bare DOI '10.1080/14616680320001722319', not a URL/prefix
 
-10 entries: 0 errors, 1 warnings, 0 info
+24 entries: 0 errors, 2 warnings, 0 info
 ```
 
-The DOI field says `doi:10.1080/...` instead of the bare DOI. `--fix` writes a cleaned copy and leaves `refs.bib` as it
+Two DOI fields carry a prefix (`doi:10.1080/...`) instead of the bare DOI. `--fix` writes a cleaned copy and leaves `refs.bib` as it
 was:
 
 ```bash
 python skills/bibtex-hygiene/scripts/bib_lint.py refs.bib --fix clean.bib
 ```
 
-In `clean.bib` the field now reads `doi = {10.1080/10304310802311618}`. The linter still prints the findings for the
+In `clean.bib` they now read `doi = {10.1080/10304310802311618}` and `doi = {10.1080/14616680320001722319}`. The linter still prints the findings for the
 original file, and it exits with 1 while any finding is left, so a script can stop on it.
 
 ## 3. Check every reference
@@ -111,9 +114,30 @@ FAIL revill_cultural_2004: mismatch
        - DOI points to a different work: 'cultural geographies in practice' (similarity 0.45)
 DOI+ permezel_negotiating_2007: found-add-doi
        + add doi = {10.1111/j.1745-5871.2007.00475.x}
-annotated clean.bib
+FAIL mansvelt_geographies_2009: not-found
+       - no matching record in Crossref, OpenAlex or arXiv (possible fabricated or grey-literature reference)
+DOI+ kubacki_jazz_2008: found-add-doi
+       + add doi = {10.1108/09596110810873516}
+DOI+ kong_popular_1995: found-add-doi
+       + add doi = {10.1177/030913259501900202}
+OK   ingham_hearing_1999: verified
+DOI+ gibson_place_2009: found-add-doi
+       + add doi = {10.5130/tfc.v4i1.1060}
+OK   frith_music_2002: verified
+OK   cresswell_you_2006: verified
+DOI+ cottrell_music_2002: found-add-doi
+       + add doi = {10.1080/09681220208567339}
+OK   connell_vicarious_2003: verified
+DOI+ cohen_sounding_1995: found-add-doi
+       + add doi = {10.2307/622974}
+??   carroll_j._you_2000: uncertain
+       - title matches but first author 'j' vs record 'carroll'
+DOI+ bennett_going_1997: found-add-doi
+       + add doi = {10.1017/s0261143000000714}
+OK   anderson_practices_2005: verified
+OK   anderson_recorded_2004: verified
 
-10 checked: 7 verified, 3 need attention
+24 checked: 19 verified, 5 need attention
 ```
 
 `report.json` holds the same results for scripts. `--annotate` puts a comment above each entry that needs attention in
@@ -135,6 +159,7 @@ Fix problems in Zotero, not only in the `.bib` file, or the next export brings t
 | `uncertain` | Something matches and something does not, or no record was found | Look at the named field. In the example, Zotero holds "Valentine G." in the last-name box with an empty first name, so BibTeX reads the surname as "G". Split it into last name "Valentine" and first name "G." |
 | `mismatch` | The DOI belongs to a record with a different title, author or year | Open `https://doi.org/` plus the DOI and compare. In the example the author and journal match, and the Crossref record's title is only the journal section name, "cultural geographies in practice". The DOI is probably right; the record is incomplete. An invented reference that borrows another paper's DOI looks the same, so always check by hand |
 | `doi-not-found` | No registry knows the DOI | Look for a typo first. If the paper exists, find its DOI on the publisher's page; if you cannot find the paper at all, remove it |
+| `not-found` | No DOI in your entry, and no search result matches | Search for the title yourself before you drop it. In the example, `mansvelt_geographies_2009` is a real paper (DOI `10.1177/0309132508094080`) that the title search did not return; books, chapters and theses without a DOI also land here |
 | `retracted` | The paper carries a retraction notice | Do not cite it as support. If you discuss it, say that it was retracted |
 
 The [DOI guide](/guides/check-if-a-doi-is-real) shows the same checks on four deliberately bad references, including an
