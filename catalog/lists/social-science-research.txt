@@ -1,0 +1,12 @@
+apa7
+causal-inference-panel
+interview-transcription-diarization
+irb-ethics-application
+meta-analysis
+mixed-effects-models
+preregistration-osf
+qualitative-coding
+r-tidyverse-analysis
+registered-reports
+replication-package
+statistical-power

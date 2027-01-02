@@ -336,6 +336,45 @@
       ]
     },
     {
+      "name": "social-science-research",
+      "description": "Psychology, sociology, economics, education and political science research.",
+      "version": "2.0.0",
+      "author": {
+        "name": "Kalaris Labs",
+        "url": "https://github.com/KalarisLabs/research-agent-skills"
+      },
+      "homepage": "https://docs.kalarislabs.com/research-agent-skills",
+      "repository": "https://github.com/KalarisLabs/research-agent-skills",
+      "license": "MIT",
+      "category": "research",
+      "keywords": [
+        "power analysis",
+        "preregistration",
+        "qualitative",
+        "random effects",
+        "registered report",
+        "reproducibility",
+        "45 CFR 46",
+        "AEA"
+      ],
+      "source": "./skills",
+      "strict": false,
+      "skills": [
+        "./apa7",
+        "./causal-inference-panel",
+        "./interview-transcription-diarization",
+        "./irb-ethics-application",
+        "./meta-analysis",
+        "./mixed-effects-models",
+        "./preregistration-osf",
+        "./qualitative-coding",
+        "./r-tidyverse-analysis",
+        "./registered-reports",
+        "./replication-package",
+        "./statistical-power"
+      ]
+    },
+    {
       "name": "research-writing",
       "description": "Scientific and research paper writing, grants, peer review, critical appraisal.",
       "version": "2.0.0",

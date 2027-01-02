@@ -223,6 +223,24 @@
         "citation-verification",
         "scientific-writing"
       ]
+    },
+    "social-science-research": {
+      "description": "Psychology, sociology, economics, education and political science research.",
+      "categories": [],
+      "skills": [
+        "qualitative-coding",
+        "interview-transcription-diarization",
+        "preregistration-osf",
+        "registered-reports",
+        "mixed-effects-models",
+        "causal-inference-panel",
+        "statistical-power",
+        "meta-analysis",
+        "r-tidyverse-analysis",
+        "irb-ethics-application",
+        "apa7",
+        "replication-package"
+      ]
     }
   },
   "aliases": {

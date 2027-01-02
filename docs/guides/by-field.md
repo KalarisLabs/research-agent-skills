@@ -26,6 +26,9 @@ Start with the methods and data in your project. Each field guide pairs specific
   <Card title="Physics" icon="atom" href="/fields/physics">
     Astronomy, quantum computing, materials and spatial data.
   </Card>
+  <Card title="Social sciences" icon="users" href="/fields/social-sciences">
+    Qualitative coding, interviews, preregistration, mixed-effects models and APA 7.
+  </Card>
 </Columns>
 
 ## Start with a specific skill
