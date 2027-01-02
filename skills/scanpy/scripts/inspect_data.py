@@ -14,7 +14,12 @@ Examples:
 
 import argparse
 
-import numpy as np
+try:
+    import numpy as np
+except ImportError:
+    import sys as _sys
+    print("scanpy: numpy is not installed. Install with: uv pip install numpy", file=_sys.stderr)
+    raise SystemExit(2)
 
 from _common import configure_scanpy, info, load_anndata
 
