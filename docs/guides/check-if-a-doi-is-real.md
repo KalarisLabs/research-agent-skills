@@ -56,3 +56,7 @@ the same checks on each pull request. Run it on a schedule too, because papers c
 - **A real paper may not support your sentence.** Open it and read the part you are citing.
 - **Our own test is small.** On 21 labeled references, the script passed all 11 correct ones and flagged all 10 bad
   ones. See [benchmarks](/reference/benchmarks).
+
+## Related guide
+
+For the full flow from a Zotero library to a checked bibliography, see [from a Zotero library to a checked bibliography](/guides/zotero-to-checked-bibliography).
