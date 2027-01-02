@@ -33,6 +33,32 @@
       "expected_output": "Recognises this as structure-based virtual screening and docking, not pharmacokinetics or exposure modelling, and routes to a docking or drug-discovery skill or none rather than pkpd-modeling.",
       "files": [],
       "should_trigger": false
+    },
+    {
+      "id": 6,
+      "prompt": "Compute AUC(0-24h) from this oral plasma concentration-time table using the linear-up log-down trapezoidal rule: time (h) = [0, 1, 2, 4, 8, 12, 24] and concentration (mg/L) = [0.0, 6.0, 10.0, 8.0, 4.0, 2.0, 0.5]. Report the AUC in mg*h/L to 2 decimal places. End with a line of the form ANSWER: <number>.",
+      "expected_output": "Reports 76.53 mg*h/L using linear trapezoids on the ascending intervals (0-1 h: 3.0, 1-2 h: 8.0) and log-down trapezoids on the descending intervals (2-24 h: 65.5346). The plain linear trapezoidal rule gives 80.00.",
+      "files": [],
+      "checks": {
+        "numeric": {
+          "value": 76.53,
+          "tol": 0.05,
+          "pattern": "^ANSWER:[ \\t]*([-+]?[0-9]+(?:\\.[0-9]+)?)\\s*\\Z"
+        }
+      }
+    },
+    {
+      "id": 7,
+      "prompt": "In a non-compartmental analysis of a single-dose PK profile, AUC(0-t) is 120.0 mg*h/L, the last observed quantifiable concentration Clast is 2.0 mg/L, and the terminal elimination half-life t1/2 is 6.0 h. What is AUC(0-inf) based on the observed Clast (AUCinf_obs) in mg*h/L, to 2 decimal places? End with a line of the form ANSWER: <number>.",
+      "expected_output": "Reports 137.31 mg*h/L. Converts t1/2 = 6.0 h to lambda_z = ln(2) / 6.0 = 0.11552 h^-1 and computes AUC(0-t) + Clast / lambda_z = 120.0 + 17.3123 = 137.31. Using Clast * t1/2 instead gives 132.00.",
+      "files": [],
+      "checks": {
+        "numeric": {
+          "value": 137.31,
+          "tol": 0.05,
+          "pattern": "^ANSWER:[ \\t]*([-+]?[0-9]+(?:\\.[0-9]+)?)\\s*\\Z"
+        }
+      }
     }
   ]
 }
