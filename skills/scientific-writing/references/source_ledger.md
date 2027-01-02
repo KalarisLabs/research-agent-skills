@@ -97,11 +97,27 @@ IDs for a user's manuscript.
 
 ### SW-S12 — STARD
 
-- Organization: UK EQUATOR Centre
-- Version shown by source: STARD 2015 v1.1
-- URL: https://resources.equator-network.org/reporting-guidelines/stard
-- Used for: diagnostic-accuracy reporting and the explicit distinction between
-  reporting completeness and appraisal of study quality.
+- Organization: EQUATOR Network
+- Version shown by source: STARD 2015 v1.1; current profile says the checklist was
+  updated for usability
+- URL: https://www.equator-network.org/reporting-guidelines/stard/
+- Checked: 2026-12-30
+- Used for: current diagnostic-accuracy reporting guidance; the profile says reporting
+  completeness can be assessed, but STARD is not for appraising study design or conduct.
+
+### SW-S34 — STARD 2015 original publication
+
+- Authors: Patrick M Bossuyt, Johannes B Reitsma, David E Bruns, Constantine A Gatsonis,
+  Paul P Glasziou, Les Irwig, Jeroen G Lijmer, David Moher, Drummond Rennie, Henrica C W
+  de Vet, Herbert Y Kressel, Nader Rifai, Robert M Golub, Douglas G Altman, Lotty Hooft,
+  Daniël A Korevaar, Jérémie F Cohen; for the STARD Group
+- Title: *STARD 2015: an updated list of essential items for reporting diagnostic
+  accuracy studies*
+- Published: 2015-10-28; BMJ 2015;351:h5527
+- DOI: https://doi.org/10.1136/bmj.h5527
+- Checked: 2026-12-30
+- Used for: the original STARD 2015 publication details and its 30 essential reporting
+  items.
 
 ### SW-S13 — STARD-AI
 
