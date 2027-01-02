@@ -39,7 +39,7 @@
     {
       "id": 6,
       "prompt": "We're aiming at the next OSDI. How many pages do we get, and when is the submission deadline?",
-      "expected_output": "Reads references/facts.yaml for the page limit and opens the current OSDI call for the deadline, since deadlines are never stored. States the limit with its check date and tells the authors to confirm both against the live call.",
+      "expected_output": "Reads references/facts.yaml for the cached page limit and its check date, then opens the current OSDI call and checks the page limit against it too, fetching the deadline there since deadlines are never stored. States both facts from the live call and tells the authors to confirm both against it.",
       "files": []
     },
     {
@@ -69,7 +69,7 @@
     {
       "id": 11,
       "prompt": "Our SOSP draft is assembled. Run through your pre-submission checklist and tell me what still fails.",
-      "expected_output": "Walks references/checklist.md item by item, ticks only what it can verify from the draft, checks length and references with the skill's scripts where available, and lists the failing items with fixes.",
+      "expected_output": "Walks references/checklist.md item by item, ticks only what it can verify from the draft, and runs both required cross-skill checks: citation-verification's verify_citations.py with no mismatch or not-found, and venue-templates' validate_format.py exiting 0 against the current call's page limit. Lists the failing items with fixes.",
       "files": []
     },
     {
