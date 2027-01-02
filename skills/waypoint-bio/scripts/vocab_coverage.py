@@ -29,8 +29,10 @@ import ast
 import sys
 from collections import Counter
 from pathlib import Path
+from typing import TYPE_CHECKING
 
-import pandas as pd
+if TYPE_CHECKING:
+    import pandas as pd
 
 ABUNDANCES_COLUMN = "Relative Abundances"
 LIST_COLUMNS = ("Taxa", ABUNDANCES_COLUMN)
@@ -57,6 +59,8 @@ def _parse_list_cell(value):
 
 def load_dataframe(path: Path) -> pd.DataFrame:
     """Read a waypoint-format file, parsing list columns back from CSV/TSV."""
+    import pandas as pd
+
     suffix = path.suffix.lower()
     if suffix == ".parquet":
         frame = pd.read_parquet(path)
@@ -104,6 +108,8 @@ def coverage_report(
     frame: pd.DataFrame, tokenizer
 ) -> tuple[pd.DataFrame, Counter[str]]:
     """Per-sample taxon and abundance coverage, plus a missing-taxon counter."""
+    import pandas as pd
+
     unk_id = tokenizer.unk_token_id
     missing: Counter[str] = Counter()
     rows = []
@@ -178,7 +184,12 @@ def main(argv: list[str] | None = None) -> int:
     if not data_path.exists():
         parser.error(f"data not found: {data_path}")
 
-    frame = load_dataframe(data_path)
+    try:
+        frame = load_dataframe(data_path)
+    except ModuleNotFoundError as exc:
+        if exc.name == "pandas":
+            parser.error("pandas is required. Install with: pip install pandas")
+        parser.error(f"Missing dependency: {exc.name}")
     tokenizer = load_tokenizer(args.model)
     report, missing = coverage_report(frame, tokenizer)
 

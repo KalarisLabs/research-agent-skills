@@ -1,0 +1,141 @@
+diff --git a/skills/waypoint-bio/scripts/profiler_to_waypoint.py b/skills/waypoint-bio/scripts/profiler_to_waypoint.py
+index 3e2e331..c3f0cee 100755
+--- a/skills/waypoint-bio/scripts/profiler_to_waypoint.py
++++ b/skills/waypoint-bio/scripts/profiler_to_waypoint.py
+@@ -29,8 +29,10 @@ import argparse
+ import re
+ import sys
+ from pathlib import Path
++from typing import TYPE_CHECKING
+ 
+-import pandas as pd
++if TYPE_CHECKING:
++    import pandas as pd
+ 
+ # Ranks the Waypoint tokenizer understands, most specific first.
+ RANK_PREFIXES: dict[str, str] = {
+@@ -120,6 +122,8 @@ def deepest_rank(lineage: str) -> str | None:
+ 
+ def parse_metaphlan(path: Path, rank: str) -> pd.DataFrame:
+     """Parse a merged MetaPhlAn table into a samples x lineage matrix."""
++    import pandas as pd
++
+     header: list[str] | None = None
+     rows: list[list[str]] = []
+     with open(path, encoding="utf-8") as handle:
+@@ -163,6 +167,8 @@ def parse_metaphlan(path: Path, rank: str) -> pd.DataFrame:
+ 
+ def parse_kraken_report(path: Path, rank: str) -> pd.Series:
+     """Parse one Kraken2 report into a lineage -> clade-read-count Series."""
++    import pandas as pd
++
+     prefix = RANK_PREFIXES[rank]
+     stack: list[tuple[int, str]] = []  # (indent depth, prefixed name)
+     counts: dict[str, float] = {}
+@@ -216,6 +222,8 @@ def parse_kraken_report(path: Path, rank: str) -> pd.Series:
+ 
+ def parse_kraken(paths: list[Path], rank: str) -> pd.DataFrame:
+     """Parse many Kraken2 reports into a samples x lineage matrix."""
++    import pandas as pd
++
+     per_sample = {}
+     for path in paths:
+         series = parse_kraken_report(path, rank)
+@@ -234,6 +242,8 @@ def parse_table(
+     orientation: str,
+ ) -> pd.DataFrame:
+     """Parse a QIIME 2 / biom / generic delimited table into samples x lineage."""
++    import pandas as pd
++
+     sep = "," if path.suffix.lower() == ".csv" else "\t"
+     with open(path, encoding="utf-8") as handle:
+         first = handle.readline()
+@@ -290,6 +300,8 @@ def matrix_to_waypoint(
+     Duplicate lineage columns are summed first: MetaPhlAn and Kraken can both
+     produce the same normalised lineage from different rows.
+     """
++    import pandas as pd
++
+     if matrix.empty:
+         raise ValueError("abundance matrix is empty")
+ 
+@@ -327,6 +339,8 @@ def matrix_to_waypoint(
+ 
+ def attach_metadata(frame: pd.DataFrame, metadata_path: Path) -> pd.DataFrame:
+     """Join per-sample metadata, indexed by sample ID, onto a waypoint frame."""
++    import pandas as pd
++
+     suffix = metadata_path.suffix.lower()
+     if suffix == ".parquet":
+         meta = pd.read_parquet(metadata_path)
+@@ -354,6 +368,8 @@ def attach_metadata(frame: pd.DataFrame, metadata_path: Path) -> pd.DataFrame:
+ 
+ def build_matrix(args: argparse.Namespace, paths: list[Path]) -> pd.DataFrame:
+     """Build matrix."""
++    import pandas as pd
++
+     if args.format == "metaphlan":
+         frames = [parse_metaphlan(p, args.rank) for p in paths]
+         return pd.concat(frames) if len(frames) > 1 else frames[0]
+@@ -444,7 +460,12 @@ def main(argv: list[str] | None = None) -> int:
+             file=sys.stderr,
+         )
+ 
+-    matrix = build_matrix(args, paths)
++    try:
++        matrix = build_matrix(args, paths)
++    except ModuleNotFoundError as exc:
++        if exc.name == "pandas":
++            parser.error("pandas is required. Install with: pip install pandas")
++        parser.error(f"Missing dependency: {exc.name}")
+     frame = matrix_to_waypoint(
+         matrix,
+         normalize=not args.no_normalize,
+diff --git a/skills/waypoint-bio/scripts/vocab_coverage.py b/skills/waypoint-bio/scripts/vocab_coverage.py
+index b18ceac..8ccfcac 100755
+--- a/skills/waypoint-bio/scripts/vocab_coverage.py
++++ b/skills/waypoint-bio/scripts/vocab_coverage.py
+@@ -29,8 +29,10 @@ import ast
+ import sys
+ from collections import Counter
+ from pathlib import Path
++from typing import TYPE_CHECKING
+ 
+-import pandas as pd
++if TYPE_CHECKING:
++    import pandas as pd
+ 
+ ABUNDANCES_COLUMN = "Relative Abundances"
+ LIST_COLUMNS = ("Taxa", ABUNDANCES_COLUMN)
+@@ -57,6 +59,8 @@ def _parse_list_cell(value):
+ 
+ def load_dataframe(path: Path) -> pd.DataFrame:
+     """Read a waypoint-format file, parsing list columns back from CSV/TSV."""
++    import pandas as pd
++
+     suffix = path.suffix.lower()
+     if suffix == ".parquet":
+         frame = pd.read_parquet(path)
+@@ -104,6 +108,8 @@ def coverage_report(
+     frame: pd.DataFrame, tokenizer
+ ) -> tuple[pd.DataFrame, Counter[str]]:
+     """Per-sample taxon and abundance coverage, plus a missing-taxon counter."""
++    import pandas as pd
++
+     unk_id = tokenizer.unk_token_id
+     missing: Counter[str] = Counter()
+     rows = []
+@@ -178,7 +184,12 @@ def main(argv: list[str] | None = None) -> int:
+     if not data_path.exists():
+         parser.error(f"data not found: {data_path}")
+ 
+-    frame = load_dataframe(data_path)
++    try:
++        frame = load_dataframe(data_path)
++    except ModuleNotFoundError as exc:
++        if exc.name == "pandas":
++            parser.error("pandas is required. Install with: pip install pandas")
++        parser.error(f"Missing dependency: {exc.name}")
+     tokenizer = load_tokenizer(args.model)
+     report, missing = coverage_report(frame, tokenizer)
+ 
