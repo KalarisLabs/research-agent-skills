@@ -58,6 +58,9 @@ jobs:
       # fail the job. Performance is only reported, because timings on shared runners are noisy.
       # Settings: web/lighthouserc.json.
       - name: Lighthouse
+        env:
+          # Same posture as `npm ci --ignore-scripts` above: no install scripts from the downloaded tree.
+          npm_config_ignore_scripts: "true"
         run: npx --yes @lhci/cli@0.18.0 autorun --config=lighthouserc.json
       - name: Lighthouse scores
         if: ${{ !cancelled() }}
@@ -88,6 +91,7 @@ jobs:
             web/lighthouse-reports/
             web/.lighthouseci/
           retention-days: 14
+          include-hidden-files: true  # .lighthouseci/ holds the raw run results
           if-no-files-found: ignore
 
   deploy:
