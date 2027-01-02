@@ -42,6 +42,21 @@
       "expected_output": "Recognizes that Whisper is batch transcription, not live captioning, and recommends a streaming ASR service such as Deepgram or Google Speech-to-Text; Whisper could only be used offline after the event.",
       "files": [],
       "should_trigger": false
+    },
+    {
+      "id": 7,
+      "prompt": "I want to clean up background noise in my podcast recording before publishing. What tool should I use?",
+      "expected_output": "Recognizes this as audio cleanup, not transcription, and points to an audio enhancement or editing tool rather than Whisper.",
+      "files": [],
+      "should_trigger": false
+    },
+    {
+      "id": 8,
+      "prompt": "I need to extract text from a scanned PDF document. What tool should I use?",
+      "expected_output": "Recognizes this as document OCR, not speech transcription, and points to document-to-text rather than Whisper.",
+      "files": [],
+      "should_trigger": false,
+      "better_skill": "document-to-text"
     }
   ]
 }
