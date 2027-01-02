@@ -68,21 +68,24 @@
       "prompt": "Clean up capitalization and duplicate keys in my .bib.",
       "expected_output": "Skill not used; bibtex-hygiene fits better",
       "files": [],
-      "should_trigger": false
+      "should_trigger": false,
+      "better_skill": "bibtex-hygiene"
     },
     {
       "id": 12,
       "prompt": "Convert my EndNote library to BibTeX.",
       "expected_output": "Skill not used; reference-manager-interop fits better",
       "files": [],
-      "should_trigger": false
+      "should_trigger": false,
+      "better_skill": "reference-manager-interop"
     },
     {
       "id": 13,
       "prompt": "Find five good papers to cite for this claim.",
       "expected_output": "Skill not used; literature-review or paper-lookup fits better",
       "files": [],
-      "should_trigger": false
+      "should_trigger": false,
+      "better_skill": "paper-lookup"
     },
     {
       "id": 14,
@@ -126,14 +129,16 @@
       "prompt": "Format my .bib entries consistently and remove duplicates.",
       "expected_output": "Out of scope; belongs to bibtex-hygiene.",
       "files": [],
-      "should_trigger": false
+      "should_trigger": false,
+      "better_skill": "bibtex-hygiene"
     },
     {
       "id": 20,
       "prompt": "Find me five recent papers on diffusion models for protein design.",
       "expected_output": "Out of scope; belongs to paper-lookup.",
       "files": [],
-      "should_trigger": false
+      "should_trigger": false,
+      "better_skill": "paper-lookup"
     }
   ]
 }

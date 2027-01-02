@@ -75,21 +75,24 @@
       "prompt": "Give me the NeurIPS LaTeX template.",
       "expected_output": "Not this skill; venue-templates applies",
       "files": [],
-      "should_trigger": false
+      "should_trigger": false,
+      "better_skill": "venue-templates"
     },
     {
       "id": 13,
       "prompt": "Clean up duplicate keys in my .bib file.",
       "expected_output": "Not this skill; bibtex-hygiene applies",
       "files": [],
-      "should_trigger": false
+      "should_trigger": false,
+      "better_skill": "bibtex-hygiene"
     },
     {
       "id": 14,
       "prompt": "Find recent arXiv papers on diffusion models.",
       "expected_output": "Not this skill; paper search skills apply",
       "files": [],
-      "should_trigger": false
+      "should_trigger": false,
+      "better_skill": "paper-lookup"
     }
   ]
 }
