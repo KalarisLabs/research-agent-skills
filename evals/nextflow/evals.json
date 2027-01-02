@@ -17,7 +17,7 @@
     {
       "id": 3,
       "prompt": "I have paired tumor/normal exome FASTQs for a cohort and a GRCh38 reference. I want one reproducible workflow I can test on a single pair on my laptop and then scale to a cluster or the cloud without changing the code, with each tool in its own container. How would you set that up?",
-      "expected_output": "Recommends a workflow-manager approach even though Nextflow is not named: Nextflow DSL2, possibly an nf-core pipeline such as sarek for tumor/normal exome data, with per-process containers. Suggests proving the setup with the pipeline's test profile on tiny data first, pinning the pipeline revision and container versions, keeping inputs in a samplesheet and parameters in a params file, and switching executor/container profiles (for example local execution locally and AWS Batch in the cloud) instead of changing code.",
+      "expected_output": "Recommends a workflow-manager approach even though Nextflow is not named: Nextflow DSL2, possibly an nf-core pipeline such as sarek for tumor/normal exome data, with per-process containers. Suggests proving the setup with the pipeline's test profile on tiny data first, then running one tumor/normal pair from the user's own samplesheet before the full cohort, pinning the pipeline revision and container versions, keeping inputs in a samplesheet and parameters in a params file, and switching executor/container profiles (for example local execution locally and AWS Batch in the cloud) instead of changing code.",
       "files": []
     },
     {
