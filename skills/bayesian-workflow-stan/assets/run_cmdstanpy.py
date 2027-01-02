@@ -22,6 +22,14 @@ def find_gate(explicit: str | None) -> Path | None:
     return next((p for p in candidates if p.is_file()), None)
 
 
+def fit_csv_files(fit) -> list[str]:
+    """The CSV files of this fit: CmdStanMCMC.csv_files (CmdStanPy 2.x), or fit.runset.csv_files (1.x)."""
+    files = getattr(fit, "csv_files", None)
+    if files is None:
+        files = fit.runset.csv_files
+    return [str(f) for f in files]
+
+
 def main() -> int:
     """Sample with 4 chains and a fixed seed into out/, then return the gate's exit code."""
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -41,7 +49,7 @@ def main() -> int:
     options = {} if args.adapt_delta is None else {"adapt_delta": args.adapt_delta}
     fit = model.sample(data=args.data, chains=4, seed=1, output_dir="out", **options)
     print(fit.diagnose())
-    csvs = sorted(str(p) for p in Path("out").glob("*.csv"))
+    csvs = fit_csv_files(fit)  # only this fit's chains: out/ keeps the CSVs of earlier runs (e.g. before a retry)
     return subprocess.run([sys.executable, str(gate), *csvs, "--ignore", "^y_rep|^log_lik"]).returncode
 
 

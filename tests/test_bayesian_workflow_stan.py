@@ -132,3 +132,22 @@ def test_template_finds_gate_in_place_or_next_to_a_copy(tmp_path):
     assert t.find_gate(None) == SCRIPT.resolve()
     assert t.find_gate(str(SCRIPT)) == SCRIPT
     assert t.find_gate(str(tmp_path / "missing.py")) is None
+
+
+def test_template_gates_only_this_fits_csv_files():
+    # out/ keeps earlier fits' CSVs; the gate must see only the current fit's files (CmdStanPy 2.x and 1.x)
+    spec_t = importlib.util.spec_from_file_location("run_cmdstanpy", TEMPLATE)
+    t = importlib.util.module_from_spec(spec_t)
+    spec_t.loader.exec_module(t)
+
+    class Fit2:
+        csv_files = ["out/m-20270102_1.csv", "out/m-20270102_2.csv"]
+
+    class RunSet:
+        csv_files = [Path("out/m-20270101_1.csv")]
+
+    class Fit1:
+        runset = RunSet()
+
+    assert t.fit_csv_files(Fit2()) == ["out/m-20270102_1.csv", "out/m-20270102_2.csv"]
+    assert t.fit_csv_files(Fit1()) == [str(Path("out/m-20270101_1.csv"))]
