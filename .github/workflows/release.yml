@@ -1,7 +1,7 @@
 name: Release
 
 # Tag vX.Y.Z (matching VERSION and cli/package.json) to publish:
-#   * research-agent-skills-X.Y.Z.tar.gz + SHA256SUMS (installers verify these)
+#   * research-agent-skills-X.Y.Z.tar.gz, individual skill ZIPs and SHA256SUMS
 #   * GitHub build-provenance attestation (SLSA) for the tarball, also attached
 #     as <name>.intoto.jsonl so verifiers (and OpenSSF Scorecard) can find it
 #   * Sigstore keyless signature bundle for SHA256SUMS
@@ -92,14 +92,18 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - name: Build tarball and checksums
+      - name: Build tarball, skill ZIPs and checksums
         env:
           TAG: ${{ github.ref_name }}
         run: |
           v="${TAG#v}"
           mkdir -p dist
           git archive --format=tar.gz --prefix="research-agent-skills-$v/" -o "dist/research-agent-skills-$v.tar.gz" "$TAG" -- . ':(exclude).github' ':(exclude)tests' ':(exclude)docs' ':(exclude)cli' ':(exclude)evals'
-          (cd dist && sha256sum "research-agent-skills-$v.tar.gz" > SHA256SUMS && cat SHA256SUMS)
+          python3 tools/build_skill_zips.py
+          # Release assets are downloaded by basename, without the skills/ prefix.
+          export LC_ALL=C
+          (cd dist && sha256sum "research-agent-skills-$v.tar.gz" > SHA256SUMS)
+          (cd dist/skills && sha256sum -- *.zip >> ../SHA256SUMS)
       - id: attest
         uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
         with:
@@ -120,15 +124,16 @@ jobs:
           # A maintainer may have prepared a draft release with hand-written notes. If so, attach the
           # assets and publish that draft; otherwise create the release from RELEASE_NOTES/<tag>.md
           # when it exists, or from generated notes.
+          assets=(dist/*.tar.gz dist/*.intoto.jsonl dist/SHA256SUMS dist/SHA256SUMS.sigstore.json dist/skills/*.zip)
           draft_id=$(gh api "repos/$GITHUB_REPOSITORY/releases" --paginate \
             --jq "map(select(.draft and .tag_name == \"$TAG\")) | .[0].id // empty")
           if [ -n "$draft_id" ]; then
-            gh release upload "$TAG" dist/* --repo "$GITHUB_REPOSITORY" --clobber
+            gh release upload "$TAG" "${assets[@]}" --repo "$GITHUB_REPOSITORY" --clobber
             gh release edit "$TAG" --repo "$GITHUB_REPOSITORY" --draft=false
           elif [ -f "RELEASE_NOTES/$TAG.md" ]; then
-            gh release create "$TAG" dist/* --repo "$GITHUB_REPOSITORY" --title "Research Agent Skills $TAG" --notes-file "RELEASE_NOTES/$TAG.md" --verify-tag
+            gh release create "$TAG" "${assets[@]}" --repo "$GITHUB_REPOSITORY" --title "Research Agent Skills $TAG" --notes-file "RELEASE_NOTES/$TAG.md" --verify-tag
           else
-            gh release create "$TAG" dist/* --repo "$GITHUB_REPOSITORY" --title "Research Agent Skills $TAG" --generate-notes --verify-tag
+            gh release create "$TAG" "${assets[@]}" --repo "$GITHUB_REPOSITORY" --title "Research Agent Skills $TAG" --generate-notes --verify-tag
           fi
 
   npm:
