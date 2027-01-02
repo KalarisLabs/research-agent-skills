@@ -1,6 +1,6 @@
 {
   "skill_name": "whisper",
-  "provenance": "generated (claude-sonnet-5-5), pending review",
+  "provenance": "generated (claude-sonnet-5-5), reviewed by @pawansai2 2027-01-01",
   "evals": [
     {
       "id": 1,
@@ -17,15 +17,16 @@
     {
       "id": 3,
       "prompt": "I recorded about 20 field interviews in Swahili and Tagalog on a noisy phone recorder. I need English text versions I can quote in my paper. What should I do, and what should I watch out for?",
-      "expected_output": "Recommends using Whisper's translate task (--task translate) with a multilingual model, specifying the source language, running a small sample first, warning that quality varies by language and noise and that hallucinations can occur, and advising validation by a native speaker before quoting; also mentions temperature fallback or a larger model for low-resource languages.",
+      "expected_output": "Recommends using Whisper's translate task (--task translate) with the medium or large multilingual model (not turbo, which is not trained to translate), specifying the source language, running a small sample first, warning that quality varies by language and noise and that hallucinations can occur, and advising validation by a native speaker before quoting; also mentions temperature fallback or a larger model for low-resource languages.",
       "files": []
     },
     {
       "id": 4,
       "prompt": "I need to transcribe a recorded panel discussion and label which speaker said each line (Speaker 1, Speaker 2, etc.). Which tool should I use?",
-      "expected_output": "Recognizes that Whisper does not do speaker diarization and recommends a diarization-capable service such as AssemblyAI (or Deepgram), possibly noting Whisper could supply text only.",
+      "expected_output": "Recognizes that Whisper does not do speaker diarization and recommends interview-transcription-diarization (WhisperX plus pyannote) or a managed service such as AssemblyAI or Deepgram, possibly noting Whisper could supply text only.",
       "files": [],
-      "should_trigger": false
+      "should_trigger": false,
+      "better_skill": "interview-transcription-diarization"
     },
     {
       "id": 5,
@@ -34,6 +35,29 @@
       "files": [],
       "should_trigger": false,
       "better_skill": "transformers"
+    },
+    {
+      "id": 6,
+      "prompt": "Can Whisper do real-time captions for a live Zoom webinar so deaf attendees can follow along as people speak? What tool should I use?",
+      "expected_output": "Recognizes that Whisper is batch transcription, not live captioning, and recommends a streaming ASR service such as Deepgram or Google Speech-to-Text; Whisper could only be used offline after the event.",
+      "files": [],
+      "should_trigger": false
+    },
+    {
+      "id": 7,
+      "prompt": "I already have typed interview transcripts and want to code them for themes and patterns. What tool should I use?",
+      "expected_output": "Recognizes this is qualitative coding of existing transcripts, not transcription, and points to qualitative-coding rather than Whisper.",
+      "files": [],
+      "should_trigger": false,
+      "better_skill": "qualitative-coding"
+    },
+    {
+      "id": 8,
+      "prompt": "I need names and places removed from interview transcripts before sharing them. What tool should I use?",
+      "expected_output": "Recognizes this is de-identification and anonymization of transcripts, not transcription, and points to deidentification-anonymization rather than Whisper.",
+      "files": [],
+      "should_trigger": false,
+      "better_skill": "deidentification-anonymization"
     }
   ]
 }

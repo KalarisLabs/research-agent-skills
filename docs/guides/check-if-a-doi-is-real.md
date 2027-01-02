@@ -44,6 +44,9 @@ This is what it reports for a list of four references, one of them correct
 | A real DOI that belongs to a different paper | `mismatch` |
 | A retracted paper | `retracted` |
 
+If your references live in Zotero, [From a Zotero library to a checked bibliography](/guides/zotero-to-checked-bibliography)
+shows the whole path: export, clean, check, and what to fix in Zotero for each result.
+
 ## Check on every change
 
 If your paper is in a GitHub repository, the

@@ -67,21 +67,24 @@
       "prompt": "Do a systematic review and meta-analysis of SGLT2 inhibitors with a PROSPERO protocol.",
       "expected_output": "Skill not used; route to systematic-review-prisma",
       "files": [],
-      "should_trigger": false
+      "should_trigger": false,
+      "better_skill": "systematic-review-prisma"
     },
     {
       "id": 12,
       "prompt": "Get the abstract and open-access PDF for DOI 10.1038/s41586-021-03819-2.",
       "expected_output": "Skill not used; route to paper-lookup",
       "files": [],
-      "should_trigger": false
+      "should_trigger": false,
+      "better_skill": "paper-lookup"
     },
     {
       "id": 13,
       "prompt": "Fix duplicate keys and capitalisation in my .bib file.",
       "expected_output": "Skill not used; route to bibtex-hygiene",
       "files": [],
-      "should_trigger": false
+      "should_trigger": false,
+      "better_skill": "bibtex-hygiene"
     },
     {
       "id": 14,
