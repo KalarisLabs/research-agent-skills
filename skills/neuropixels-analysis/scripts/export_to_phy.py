@@ -9,8 +9,12 @@ Usage:
 import argparse
 from pathlib import Path
 
-import spikeinterface.full as si
-from spikeinterface.exporters import export_to_phy
+try:
+    import spikeinterface.full as si
+    from spikeinterface.exporters import export_to_phy
+except ImportError:
+    print("neuropixels-analysis: spikeinterface is not installed. Install with: uv pip install spikeinterface", file=__import__('sys').stderr)
+    raise SystemExit(2)
 
 
 def export_phy(

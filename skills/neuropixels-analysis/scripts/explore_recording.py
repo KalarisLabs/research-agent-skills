@@ -7,9 +7,21 @@ Usage:
 """
 
 import argparse
-import spikeinterface.full as si
-import matplotlib.pyplot as plt
-import numpy as np
+try:
+    import spikeinterface.full as si
+except ImportError:
+    print("neuropixels-analysis: spikeinterface is not installed. Install with: uv pip install spikeinterface", file=__import__('sys').stderr)
+    raise SystemExit(2)
+try:
+    import matplotlib.pyplot as plt
+except ImportError:
+    print("neuropixels-analysis: matplotlib is not installed. Install with: uv pip install matplotlib", file=__import__('sys').stderr)
+    raise SystemExit(2)
+try:
+    import numpy as np
+except ImportError:
+    print("neuropixels-analysis: numpy is not installed. Install with: uv pip install numpy", file=__import__('sys').stderr)
+    raise SystemExit(2)
 
 
 def explore_recording(data_path: str, stream_name: str = 'imec0.ap'):
