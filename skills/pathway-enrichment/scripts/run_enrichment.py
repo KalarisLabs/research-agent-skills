@@ -32,8 +32,13 @@ import argparse
 import sys
 from pathlib import Path
 
-import numpy as np
-import pandas as pd
+try:
+    import numpy as np
+    import pandas as pd
+except ImportError:
+    import sys as _sys
+    print("pathway-enrichment: numpy and pandas are not installed. Install with: uv pip install numpy pandas", file=_sys.stderr)
+    raise SystemExit(2)
 
 ADJUSTED_P_COLUMN = "Adjusted P-value"  # Enrichr result column
 FDR_Q_COLUMN = "FDR q-val"  # GSEA prerank result column
