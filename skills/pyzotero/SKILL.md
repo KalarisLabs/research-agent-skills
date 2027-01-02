@@ -122,10 +122,12 @@ zot.create_items([template])
 
 ### Export as BibTeX
 ```python
-zot.add_parameters(format='bibtex')
-bibtex = zot.top(limit=50)
-# bibtex is a bibtexparser BibDatabase object
-print(bibtex.entries)
+# Put limit in add_parameters: a keyword on top()/items() replaces the parameters set before it
+zot.add_parameters(format='bibtex', limit=50)
+bibtex = zot.top()
+print(len(bibtex.entries))
+with open('library.bib', 'w', encoding='utf-8') as f:
+    f.write(bibtex.text)  # pyzotero 1.18+; older versions return a BibDatabase (see references/exports.md)
 ```
 
 ### Local mode (read-only, no API key needed)
