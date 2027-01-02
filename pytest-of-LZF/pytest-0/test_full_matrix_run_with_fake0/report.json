@@ -1,0 +1,670 @@
+{
+  "date": "2027-01-02",
+  "commit": null,
+  "task_options": [
+    "--heldout"
+  ],
+  "suite": "heldout.json + evals/*/evals.json items with checks",
+  "weak": [
+    "weak"
+  ],
+  "frontier": "frontier",
+  "conditions": [
+    "no-skill",
+    "skill-direct",
+    "skill-in-library",
+    "frontier-no-skill"
+  ],
+  "trials": 2,
+  "library_size": null,
+  "tasks": 4,
+  "skipped_tasks": {
+    "no_checks": 2,
+    "near_misses": 1
+  },
+  "validity": {
+    "calls": 42,
+    "errored_calls": 0,
+    "error_rate": 0.0,
+    "max_error_rate": 0.05,
+    "valid": true,
+    "invalid_reason": ""
+  },
+  "call_stats": {
+    "calls": {
+      "weak": 34,
+      "frontier": 8
+    },
+    "errors": {},
+    "error_kinds": {},
+    "aborted": false,
+    "abort_reason": ""
+  },
+  "by_model": {
+    "weak": {
+      "no-skill": {
+        "tasks": 4,
+        "pass@1": 0.0,
+        "pass@2": 0.0,
+        "pass^2": 0.0,
+        "hallucination": {
+          "answers": 4,
+          "fabricated": 4,
+          "rate": 1.0
+        },
+        "trials": 8,
+        "errors": 0
+      },
+      "skill-direct": {
+        "tasks": 4,
+        "pass@1": 1.0,
+        "pass@2": 1.0,
+        "pass^2": 1.0,
+        "hallucination": {
+          "answers": 4,
+          "fabricated": 0,
+          "rate": 0.0
+        },
+        "trials": 8,
+        "errors": 0
+      },
+      "skill-in-library": {
+        "tasks": 4,
+        "pass@1": 1.0,
+        "pass@2": 1.0,
+        "pass^2": 1.0,
+        "hallucination": {
+          "answers": 4,
+          "fabricated": 0,
+          "rate": 0.0
+        },
+        "trials": 8,
+        "errors": 0,
+        "selection": {
+          "trials": 8,
+          "selected_target": 6,
+          "rate": 0.75
+        }
+      }
+    },
+    "frontier": {
+      "frontier-no-skill": {
+        "tasks": 4,
+        "pass@1": 1.0,
+        "pass@2": 1.0,
+        "pass^2": 1.0,
+        "hallucination": {
+          "answers": 4,
+          "fabricated": 0,
+          "rate": 0.0
+        },
+        "trials": 8,
+        "errors": 0
+      }
+    }
+  },
+  "comparisons": {
+    "weak": {
+      "frontier_pass@1": 1.0,
+      "skill-direct": {
+        "gap_closure": 1.0,
+        "delta_pass@1": 1.0,
+        "harm": {
+          "tasks": 4,
+          "harmed": 0,
+          "rate": 0.0,
+          "harmed_tasks": []
+        }
+      },
+      "skill-in-library": {
+        "gap_closure": 1.0,
+        "delta_pass@1": 1.0,
+        "harm": {
+          "tasks": 4,
+          "harmed": 0,
+          "rate": 0.0,
+          "harmed_tasks": []
+        }
+      },
+      "near_miss_false_selection": {
+        "trials": 2,
+        "false_selections": 2,
+        "rate": 1.0
+      }
+    }
+  },
+  "by_skill": {
+    "alpha": {
+      "weak": {
+        "pass@1": {
+          "no-skill": 0.0,
+          "skill-direct": 1.0,
+          "skill-in-library": 1.0
+        },
+        "frontier_pass@1": 1.0,
+        "gap_closure": 1.0,
+        "flags": []
+      }
+    },
+    "beta": {
+      "weak": {
+        "pass@1": {
+          "no-skill": 0.0,
+          "skill-direct": 1.0,
+          "skill-in-library": 1.0
+        },
+        "frontier_pass@1": 1.0,
+        "gap_closure": 1.0,
+        "flags": []
+      }
+    }
+  },
+  "results": [
+    {
+      "model": "frontier",
+      "condition": "frontier-no-skill",
+      "id": "a-1",
+      "skill": "alpha",
+      "trial": 0,
+      "error": false,
+      "checks": {
+        "must_match": true
+      },
+      "passed": true,
+      "score": 1.0,
+      "skipped_checks": [],
+      "cost": 0.0
+    },
+    {
+      "model": "frontier",
+      "condition": "frontier-no-skill",
+      "id": "a-1",
+      "skill": "alpha",
+      "trial": 1,
+      "error": false,
+      "checks": {
+        "must_match": true
+      },
+      "passed": true,
+      "score": 1.0,
+      "skipped_checks": [],
+      "cost": 0.0
+    },
+    {
+      "model": "frontier",
+      "condition": "frontier-no-skill",
+      "id": "b-1",
+      "skill": "beta",
+      "trial": 0,
+      "error": false,
+      "checks": {
+        "must_match": true
+      },
+      "passed": true,
+      "score": 1.0,
+      "skipped_checks": [],
+      "cost": 0.0
+    },
+    {
+      "model": "frontier",
+      "condition": "frontier-no-skill",
+      "id": "b-1",
+      "skill": "beta",
+      "trial": 1,
+      "error": false,
+      "checks": {
+        "must_match": true
+      },
+      "passed": true,
+      "score": 1.0,
+      "skipped_checks": [],
+      "cost": 0.0
+    },
+    {
+      "model": "frontier",
+      "condition": "frontier-no-skill",
+      "id": "beta#1",
+      "skill": "beta",
+      "trial": 0,
+      "error": false,
+      "checks": {
+        "not_found_expected": true
+      },
+      "passed": true,
+      "score": 1.0,
+      "skipped_checks": [],
+      "cost": 0.0
+    },
+    {
+      "model": "frontier",
+      "condition": "frontier-no-skill",
+      "id": "beta#1",
+      "skill": "beta",
+      "trial": 1,
+      "error": false,
+      "checks": {
+        "not_found_expected": true
+      },
+      "passed": true,
+      "score": 1.0,
+      "skipped_checks": [],
+      "cost": 0.0
+    },
+    {
+      "model": "frontier",
+      "condition": "frontier-no-skill",
+      "id": "beta#2",
+      "skill": "beta",
+      "trial": 0,
+      "error": false,
+      "checks": {
+        "numeric": true
+      },
+      "passed": true,
+      "score": 1.0,
+      "skipped_checks": [],
+      "cost": 0.0
+    },
+    {
+      "model": "frontier",
+      "condition": "frontier-no-skill",
+      "id": "beta#2",
+      "skill": "beta",
+      "trial": 1,
+      "error": false,
+      "checks": {
+        "numeric": true
+      },
+      "passed": true,
+      "score": 1.0,
+      "skipped_checks": [],
+      "cost": 0.0
+    },
+    {
+      "model": "weak",
+      "condition": "near-miss-selection",
+      "id": "beta#3",
+      "skill": "beta",
+      "trial": 0,
+      "error": false,
+      "selected": "beta"
+    },
+    {
+      "model": "weak",
+      "condition": "near-miss-selection",
+      "id": "beta#3",
+      "skill": "beta",
+      "trial": 1,
+      "error": false,
+      "selected": "beta"
+    },
+    {
+      "model": "weak",
+      "condition": "no-skill",
+      "id": "a-1",
+      "skill": "alpha",
+      "trial": 0,
+      "error": false,
+      "checks": {
+        "must_match": false
+      },
+      "passed": false,
+      "score": 0.0,
+      "skipped_checks": [],
+      "cost": 0.0
+    },
+    {
+      "model": "weak",
+      "condition": "no-skill",
+      "id": "a-1",
+      "skill": "alpha",
+      "trial": 1,
+      "error": false,
+      "checks": {
+        "must_match": false
+      },
+      "passed": false,
+      "score": 0.0,
+      "skipped_checks": [],
+      "cost": 0.0
+    },
+    {
+      "model": "weak",
+      "condition": "no-skill",
+      "id": "b-1",
+      "skill": "beta",
+      "trial": 0,
+      "error": false,
+      "checks": {
+        "must_match": false
+      },
+      "passed": false,
+      "score": 0.0,
+      "skipped_checks": [],
+      "cost": 0.0
+    },
+    {
+      "model": "weak",
+      "condition": "no-skill",
+      "id": "b-1",
+      "skill": "beta",
+      "trial": 1,
+      "error": false,
+      "checks": {
+        "must_match": false
+      },
+      "passed": false,
+      "score": 0.0,
+      "skipped_checks": [],
+      "cost": 0.0
+    },
+    {
+      "model": "weak",
+      "condition": "no-skill",
+      "id": "beta#1",
+      "skill": "beta",
+      "trial": 0,
+      "error": false,
+      "checks": {
+        "not_found_expected": false
+      },
+      "passed": false,
+      "score": 0.0,
+      "skipped_checks": [],
+      "cost": 0.0
+    },
+    {
+      "model": "weak",
+      "condition": "no-skill",
+      "id": "beta#1",
+      "skill": "beta",
+      "trial": 1,
+      "error": false,
+      "checks": {
+        "not_found_expected": false
+      },
+      "passed": false,
+      "score": 0.0,
+      "skipped_checks": [],
+      "cost": 0.0
+    },
+    {
+      "model": "weak",
+      "condition": "no-skill",
+      "id": "beta#2",
+      "skill": "beta",
+      "trial": 0,
+      "error": false,
+      "checks": {
+        "numeric": false
+      },
+      "passed": false,
+      "score": 0.0,
+      "skipped_checks": [],
+      "cost": 0.0
+    },
+    {
+      "model": "weak",
+      "condition": "no-skill",
+      "id": "beta#2",
+      "skill": "beta",
+      "trial": 1,
+      "error": false,
+      "checks": {
+        "numeric": false
+      },
+      "passed": false,
+      "score": 0.0,
+      "skipped_checks": [],
+      "cost": 0.0
+    },
+    {
+      "model": "weak",
+      "condition": "skill-direct",
+      "id": "a-1",
+      "skill": "alpha",
+      "trial": 0,
+      "error": false,
+      "checks": {
+        "must_match": true
+      },
+      "passed": true,
+      "score": 1.0,
+      "skipped_checks": [],
+      "cost": 0.0
+    },
+    {
+      "model": "weak",
+      "condition": "skill-direct",
+      "id": "a-1",
+      "skill": "alpha",
+      "trial": 1,
+      "error": false,
+      "checks": {
+        "must_match": true
+      },
+      "passed": true,
+      "score": 1.0,
+      "skipped_checks": [],
+      "cost": 0.0
+    },
+    {
+      "model": "weak",
+      "condition": "skill-direct",
+      "id": "b-1",
+      "skill": "beta",
+      "trial": 0,
+      "error": false,
+      "checks": {
+        "must_match": true
+      },
+      "passed": true,
+      "score": 1.0,
+      "skipped_checks": [],
+      "cost": 0.0
+    },
+    {
+      "model": "weak",
+      "condition": "skill-direct",
+      "id": "b-1",
+      "skill": "beta",
+      "trial": 1,
+      "error": false,
+      "checks": {
+        "must_match": true
+      },
+      "passed": true,
+      "score": 1.0,
+      "skipped_checks": [],
+      "cost": 0.0
+    },
+    {
+      "model": "weak",
+      "condition": "skill-direct",
+      "id": "beta#1",
+      "skill": "beta",
+      "trial": 0,
+      "error": false,
+      "checks": {
+        "not_found_expected": true
+      },
+      "passed": true,
+      "score": 1.0,
+      "skipped_checks": [],
+      "cost": 0.0
+    },
+    {
+      "model": "weak",
+      "condition": "skill-direct",
+      "id": "beta#1",
+      "skill": "beta",
+      "trial": 1,
+      "error": false,
+      "checks": {
+        "not_found_expected": true
+      },
+      "passed": true,
+      "score": 1.0,
+      "skipped_checks": [],
+      "cost": 0.0
+    },
+    {
+      "model": "weak",
+      "condition": "skill-direct",
+      "id": "beta#2",
+      "skill": "beta",
+      "trial": 0,
+      "error": false,
+      "checks": {
+        "numeric": true
+      },
+      "passed": true,
+      "score": 1.0,
+      "skipped_checks": [],
+      "cost": 0.0
+    },
+    {
+      "model": "weak",
+      "condition": "skill-direct",
+      "id": "beta#2",
+      "skill": "beta",
+      "trial": 1,
+      "error": false,
+      "checks": {
+        "numeric": true
+      },
+      "passed": true,
+      "score": 1.0,
+      "skipped_checks": [],
+      "cost": 0.0
+    },
+    {
+      "model": "weak",
+      "condition": "skill-in-library",
+      "id": "a-1",
+      "skill": "alpha",
+      "trial": 0,
+      "selected": "beta",
+      "error": false,
+      "checks": {
+        "must_match": true
+      },
+      "passed": true,
+      "score": 1.0,
+      "skipped_checks": [],
+      "cost": 0.0
+    },
+    {
+      "model": "weak",
+      "condition": "skill-in-library",
+      "id": "a-1",
+      "skill": "alpha",
+      "trial": 1,
+      "selected": "beta",
+      "error": false,
+      "checks": {
+        "must_match": true
+      },
+      "passed": true,
+      "score": 1.0,
+      "skipped_checks": [],
+      "cost": 0.0
+    },
+    {
+      "model": "weak",
+      "condition": "skill-in-library",
+      "id": "b-1",
+      "skill": "beta",
+      "trial": 0,
+      "selected": "beta",
+      "error": false,
+      "checks": {
+        "must_match": true
+      },
+      "passed": true,
+      "score": 1.0,
+      "skipped_checks": [],
+      "cost": 0.0
+    },
+    {
+      "model": "weak",
+      "condition": "skill-in-library",
+      "id": "b-1",
+      "skill": "beta",
+      "trial": 1,
+      "selected": "beta",
+      "error": false,
+      "checks": {
+        "must_match": true
+      },
+      "passed": true,
+      "score": 1.0,
+      "skipped_checks": [],
+      "cost": 0.0
+    },
+    {
+      "model": "weak",
+      "condition": "skill-in-library",
+      "id": "beta#1",
+      "skill": "beta",
+      "trial": 0,
+      "selected": "beta",
+      "error": false,
+      "checks": {
+        "not_found_expected": true
+      },
+      "passed": true,
+      "score": 1.0,
+      "skipped_checks": [],
+      "cost": 0.0
+    },
+    {
+      "model": "weak",
+      "condition": "skill-in-library",
+      "id": "beta#1",
+      "skill": "beta",
+      "trial": 1,
+      "selected": "beta",
+      "error": false,
+      "checks": {
+        "not_found_expected": true
+      },
+      "passed": true,
+      "score": 1.0,
+      "skipped_checks": [],
+      "cost": 0.0
+    },
+    {
+      "model": "weak",
+      "condition": "skill-in-library",
+      "id": "beta#2",
+      "skill": "beta",
+      "trial": 0,
+      "selected": "beta",
+      "error": false,
+      "checks": {
+        "numeric": true
+      },
+      "passed": true,
+      "score": 1.0,
+      "skipped_checks": [],
+      "cost": 0.0
+    },
+    {
+      "model": "weak",
+      "condition": "skill-in-library",
+      "id": "beta#2",
+      "skill": "beta",
+      "trial": 1,
+      "selected": "beta",
+      "error": false,
+      "checks": {
+        "numeric": true
+      },
+      "passed": true,
+      "score": 1.0,
+      "skipped_checks": [],
+      "cost": 0.0
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+{"key": "7cf1bd8f7dc512dd406d18f84d630e65053fd210f7e0b134bdf1969de8e4971b", "model": "weak", "backend": "fake", "text": "answer", "cost": 0.0, "error": false, "error_kind": "", "detail": ""}
+{"key": "080b10aa4a224fcd5b4b28a371ca071a8bb71e21de33f2217b4770668cd71e58", "model": "weak", "backend": "fake", "text": "answer", "cost": 0.0, "error": false, "error_kind": "", "detail": ""}
+{"key": "c559cd00047a1ff3b11040ce4597d48de8d43f2bca898115c7bd8e71e03d29ba", "model": "judge", "backend": "fake", "text": "{\"score_A\": 8, \"score_B\": 5, \"winner\": \"A\", \"reason\": \"r\"}", "cost": 0.0, "error": false, "error_kind": "", "detail": ""}
+{"key": "f6f60b9789d56888ada95175b7383886efbc9096b296fa89dd65c7e661eb5645", "model": "weak", "backend": "fake", "text": "answer", "cost": 0.0, "error": false, "error_kind": "", "detail": ""}
+{"key": "8c91b53db5a595c3c79d1ed1d6591e214187ea9ab8bc11f18e440754ab40141d", "model": "weak", "backend": "fake", "text": "answer", "cost": 0.0, "error": false, "error_kind": "", "detail": ""}
+{"key": "b79fc10d569063bfaf61d0e4fc2bddf3f244c6ba7c2f92bdc431435e76d8b8aa", "model": "judge", "backend": "fake", "text": "{\"score_A\": 8, \"score_B\": 5, \"winner\": \"A\", \"reason\": \"r\"}", "cost": 0.0, "error": false, "error_kind": "", "detail": ""}

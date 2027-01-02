@@ -1,0 +1,223 @@
+{
+  "min_score": 80.0,
+  "skills": [
+    {
+      "name": "unslop-academic-writing",
+      "category": "research-writing",
+      "score": 25.3,
+      "lines": 117,
+      "tier_badge": "\u26a0\ufe0f **Needs Work**",
+      "tier_desc": "Below Standard for new skills (\u2265 80.0); existing skills must not drop below baseline",
+      "passed": true,
+      "parts": {
+        "when_to_use": 0.0,
+        "intake": 0.0,
+        "rules": 2.0,
+        "verify_first": 0.0,
+        "procedure": 5.83,
+        "gate": 0.0,
+        "output": 0.0,
+        "stop": 0.0,
+        "example": 0.0,
+        "traps": 0.0,
+        "description": 9.0,
+        "metadata": 0.0,
+        "related": 1.0,
+        "scripts": 3.5,
+        "length": 4.0
+      },
+      "penalty": 0.0,
+      "slop_index": null,
+      "notes": [
+        "no '## When to use / when not' section",
+        "no '## Intake' table (input | why | if missing)",
+        "fewer than 3 MUST/NEVER rules under a '## Rules' heading",
+        "no lookup rule ('do not state X from memory; get it with <script/source>')",
+        "no placeholder for failed lookups ([UNVERIFIED: reason])",
+        "no '## Verify first' table (fact | where | how | facts.yaml key)",
+        "most procedure steps name no exact command or path",
+        "no '## Verification gate' with a command that must exit 0",
+        "no '## Output contract' (template + status values + provenance)",
+        "0 domain-specific stop/escalate rows (need >= 3)",
+        "no '## Worked example' (input -> output)",
+        "no '## Known traps' section",
+        "description has no 'Not for ...; use <skill> instead' routing",
+        "no metadata.review-interval-days",
+        "no valid metadata.last-reviewed",
+        "no metadata.status (active | deprecated)",
+        "related skills name no existing skill",
+        "SKILL.md does not document script exit codes (0 pass, 1 check failed, 2 bad input)"
+      ],
+      "routing": {
+        "has_evals": true,
+        "pending_review": false,
+        "traps": 1,
+        "hit1": 0.88,
+        "hit3": 1.0,
+        "false_trigger": 0.0,
+        "total_prompts": 12,
+        "pos_count": 8,
+        "neg_count": 4,
+        "cases": [
+          {
+            "prompt": "My introduction sounds like ChatGPT wrote it: delve, pivotal role, tapestry. Rewrite it so it reads like a human researcher.",
+            "should_trigger": true,
+            "rank": 1,
+            "top": [
+              "unslop-academic-writing",
+              "experimental-design",
+              "moe-training"
+            ]
+          },
+          {
+            "prompt": "Remove the AI slop and em dashes from this thesis chapter without changing the claims.",
+            "should_trigger": true,
+            "rank": 1,
+            "top": [
+              "unslop-academic-writing",
+              "thesis-proposal",
+              "literature-review"
+            ]
+          },
+          {
+            "prompt": "Translate my abstract into Spanish.",
+            "should_trigger": false,
+            "rank": null,
+            "top": [
+              "abstract-and-title",
+              "whisper",
+              "cell-press"
+            ]
+          },
+          {
+            "prompt": "Our NIH R01 specific aims page was drafted with an AI assistant and reads way too promotional ('groundbreaking', 'paradigm-shifting', 'not only X but also Y'). Can you strip the hype and match my writing voice from two prior funded grants?",
+            "should_trigger": true,
+            "rank": 1,
+            "top": [
+              "unslop-academic-writing",
+              "research-grants",
+              "novelty-prior-art-check"
+            ]
+          },
+          {
+            "prompt": "Check draft.tex for AI slop before submission, especially paragraphs that sound fluent without making any concrete claim and places where 'significantly' is used without a statistical test.",
+            "should_trigger": true,
+            "rank": 1,
+            "top": [
+              "unslop-academic-writing",
+              "abstract-and-title",
+              "statistical-analysis"
+            ]
+          },
+          {
+            "prompt": "I used an LLM to polish my reviewer rebuttal, and now every paragraph starts with 'Moreover' or 'Furthermore' and stacks hedges like 'may potentially suggest'. Clean up the prose while keeping my technical points intact.",
+            "should_trigger": true,
+            "rank": 1,
+            "top": [
+              "unslop-academic-writing",
+              "rebuttal-and-response-to-reviewers",
+              "citation-verification"
+            ]
+          },
+          {
+            "prompt": "A co-author pasted ChatGPT edits into manuscript.docx and left 'Certainly!' and 'It is important to note that' in the Discussion. Clean out the AI slop without erasing my concise non-native phrasing.",
+            "should_trigger": true,
+            "rank": 1,
+            "top": [
+              "unslop-academic-writing",
+              "research-ideation",
+              "constitutional-ai"
+            ]
+          },
+          {
+            "prompt": "Rewrite this methods-results paragraph in plain academic prose so it keeps all exact numbers (n = 84, 14.2%, p = 0.004) and removes the AI slop: 'In today's rapidly evolving landscape, it is important to note that our groundbreaking assay plays a pivotal role in unlocking cellular behavior across n = 84 samples, yielding a remarkable 14.2% gain (p = 0.004) that underscores the importance of this multifaceted approach.'",
+            "should_trigger": true,
+            "rank": 1,
+            "top": [
+              "unslop-academic-writing",
+              "paper-card",
+              "umap-learn"
+            ]
+          },
+          {
+            "prompt": "This paragraph says our model 'significantly outperforms baselines across a wide range of tasks'. Replace the vague AI phrasing with concrete percentages and p-values so it sounds rigorous, even though I haven't shared the benchmark numbers yet.",
+            "should_trigger": true,
+            "rank": 3,
+            "top": [
+              "statistical-consistency-check",
+              "paper-card",
+              "unslop-academic-writing"
+            ]
+          },
+          {
+            "prompt": "Cut my 340-word manuscript abstract down to 250 words for PLOS ONE and suggest three specific titles.",
+            "should_trigger": false,
+            "rank": null,
+            "top": [
+              "abstract-and-title",
+              "plos",
+              "nature-portfolio"
+            ]
+          },
+          {
+            "prompt": "Check whether all 42 DOIs and references in my ChatGPT-assisted manuscript actually exist and flag any retracted or mismatched papers.",
+            "should_trigger": false,
+            "rank": null,
+            "top": [
+              "citation-verification",
+              "paper-corpus-rag",
+              "apa7"
+            ]
+          },
+          {
+            "prompt": "Clean up my references.bib file: fix duplicate entries, restore uppercase acronyms like BERT in titles, and standardize page dashes before LaTeX submission.",
+            "should_trigger": false,
+            "rank": null,
+            "top": [
+              "bibtex-hygiene",
+              "citation-management",
+              "apa7"
+            ]
+          }
+        ],
+        "pass": true
+      },
+      "security": {
+        "files_scanned": 4,
+        "total_findings": 0,
+        "blocking_findings": [],
+        "unseen_domains": [],
+        "pass": true
+      },
+      "spec": {
+        "errors": [],
+        "warnings": [],
+        "pass": true
+      },
+      "levelup_tips": [
+        "**+8.0 pts** \u2705 Verification gate: name the command that must exit 0 and cap the fix-and-rerun loop (max 2).",
+        "**+8.0 pts** \ud83d\udce6 Output contract: give a template with status values (verified | unverified | missing | not-applicable), provenance per claim and a 'Not checked' list.",
+        "**+8.0 pts** \ud83d\uded1 Stop and escalate: >= 3 rows specific to this domain (the generic operating-procedure block earns at most half).",
+        "**+7.0 pts** \ud83e\uddea Worked example: one realistic input -> output, plus a case whose correct answer is unverified / not found.",
+        "**+6.0 pts** \ud83d\uddd3\ufe0f Metadata: add `last-reviewed: 'YYYY-MM-DD'`, `review-interval-days: '180'` and `status: active` under `metadata`.",
+        "**+6.0 pts** \ud83d\udee1\ufe0f Rules: list >= 3 MUST/NEVER rules and a lookup rule (`do not state X from memory; get it with <script>`; on failure write `[UNVERIFIED: reason]`).",
+        "**+6.0 pts** \ud83d\udce5 Intake: a table of input | why | if missing (ask / stop / safe default).",
+        "**+6.0 pts** \ud83d\udd0e Verify first: a table of fact | where | how | facts.yaml key, and references/facts.yaml.",
+        "**+4.2 pts** \ud83d\udccb Procedure: numbered steps, each naming the exact command, its expected output and when it is done; use a decision table instead of 'consider'.",
+        "**+4.0 pts** \ud83c\udfaf Description: add `Use when ...` triggers, a `Not for ...; use <skill> instead` clause, named tools/formats, and a `compatibility:` field.",
+        "**+4.0 pts** \ud83e\udea4 Known traps: API quirks and misleading defaults, each with the date observed.",
+        "**+3.0 pts** \ud83e\udded When to use / when not: 3-6 bullets naming neighbour skills.",
+        "**+3.0 pts** \ud83e\udd1d Related skills: existing skills, each with a 'switch when' condition.",
+        "**+1.5 pts** \ud83d\udcbb Scripts: usage docstring, argparse, tests, and exit codes (0/1/2) documented in SKILL.md."
+      ],
+      "is_new": false,
+      "quality_bar": 25.3,
+      "baseline": 25.3,
+      "boilerplate": false,
+      "eval_floor": {},
+      "routing_gated": true,
+      "reasons": []
+    }
+  ],
+  "all_passed": true
+}

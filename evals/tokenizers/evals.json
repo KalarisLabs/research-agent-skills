@@ -1,83 +1,124 @@
 {
   "skill_name": "tokenizers",
-  "provenance": "merged in wave-0 consolidation from huggingface-tokenizers: generated (claude-sonnet-5-5), pending review; sentencepiece: generated (claude-sonnet-5-5), pending review",
+  "provenance": "generated (claude-sonnet-5-5), reviewed by @Abhinay2004-debug 2027-01-02",
   "evals": [
     {
       "id": 1,
-      "prompt": "How do I train a BPE tokenizer on my own text files?",
-      "expected_output": "Shows training a BPE tokenizer with the tokenizers library: create Tokenizer(BPE(unk_token=...)), set a pre-tokenizer, build a BpeTrainer with vocab_size and special_tokens, call train(files) and save to JSON. Mentions checking the vocabulary on a small sample before a full run.",
-      "files": [],
-      "origin_skill": "huggingface-tokenizers"
+      "prompt": "I've collected about 800 MB of Dutch forum posts in forum_nl.txt and want a 30k byte-level BPE vocabulary trained on them with the HuggingFace tokenizers library. How do I wire up the trainer, and how do I check the result afterwards?",
+      "expected_output": "Builds a Tokenizer with the BPE model and a byte-level pre-tokenizer, creates a BpeTrainer with vocab_size=30000 and an explicit special_tokens list, calls train() on the corpus, and saves the result to JSON. Reloads the saved file, prints vocabulary size and special tokens, and checks the encode/decode round-trip plus the <unk> rate on a held-out sample before calling it done. Notes that training on a small subset first is a cheap smoke test and asks about the licence for the scraped text.",
+      "files": []
     },
     {
       "id": 2,
       "prompt": "I'm fine-tuning a token classification model for biomedical NER on ~/data/pubmed_abstracts.jsonl (about 4 GB). My labels are character spans, and after tokenizing with a custom tokenizer I can't line them up with the tokens. How do I get each token's start/end character positions and assign labels, including handling truncation at 512 tokens with overflowing sequences?",
-      "expected_output": "Explains using encoding.offsets (and word_ids/overflowing encodings) from the fast tokenizer to map character-level span labels onto tokens, with truncation configured (enable_truncation max_length=512, stride) and padding. Notes special tokens have (0,0) offsets and should be masked, and recommends encode_batch for speed on the large file.",
-      "files": [],
-      "origin_skill": "huggingface-tokenizers"
+      "expected_output": "Explains using encoding.offsets (and word_ids) from the fast tokenizer to map character-level span labels onto tokens, with truncation configured (enable_truncation max_length=512, stride) and padding. Notes that special tokens have (0,0) offsets and should be masked out, that overflowing chunks need their labels sliced per chunk, and recommends encode_batch over looping for a 4 GB file.",
+      "files": []
     },
     {
       "id": 3,
       "prompt": "I have a corpus of Python source code and legal contracts, and I need a vocabulary of about 32k subword units tailored to it, then I want to plug it into a Hugging Face model using the standard from_pretrained workflow and Trainer. What's the best way to build that?",
-      "expected_output": "Recommends training a custom subword tokenizer (e.g. BPE or Unigram) with the tokenizers library using a trainer iterator over the corpus, with appropriate normalizer/pre-tokenizer and special tokens, then wrapping it in PreTrainedTokenizerFast (specifying unk/pad/bos/eos tokens) and saving with save_pretrained so AutoTokenizer.from_pretrained and Trainer work. Mentions verifying round-trip encode/decode.",
-      "files": [],
-      "origin_skill": "huggingface-tokenizers"
+      "expected_output": "Recommends training a custom subword tokenizer (BPE or Unigram) with the tokenizers library over the corpus, with an appropriate normalizer/pre-tokenizer and a fixed special-token set, then wrapping it in PreTrainedTokenizerFast (specifying unk/pad/bos/eos) and saving with save_pretrained so AutoTokenizer.from_pretrained and Trainer work. Mentions verifying the encode/decode round-trip and the unk rate on held-out text.",
+      "files": []
     },
     {
       "id": 4,
       "prompt": "I want to train a SentencePiece unigram model with a 16k vocab on my Japanese raw text corpus, using spm_train and the resulting .model file for a T5-style model. What flags should I use for character coverage?",
-      "expected_output": "(Handled inside the merged skill via its references.) Should use the sentencepiece skill: explain spm_train / SentencePieceTrainer with model_type=unigram, vocab_size=16000, and character_coverage around 0.9995 for Japanese, then load the .model file. Should not walk through the HF tokenizers library.",
-      "files": [],
-      "should_trigger": true,
-      "better_skill": "sentencepiece",
-      "origin_skill": "huggingface-tokenizers"
+      "expected_output": "Explains spm_train / SentencePieceTrainer with model_type=unigram, vocab_size=16000, and character_coverage around 0.9995 for Japanese (near 1.0 to keep <unk> low), plus input/model_prefix and the special-token ids. Mentions that raw text needs no pre-tokenization, to check the installed sentencepiece version's option names instead of trusting memory, and to report the <unk> rate on held-out lines.",
+      "files": []
     },
     {
       "id": 5,
-      "prompt": "Load bert-base-uncased and run a sentiment-analysis pipeline on a list of 500 movie reviews on my GPU, then fine-tune it with Trainer on my labeled CSV.",
-      "expected_output": "Should use the transformers skill: use AutoTokenizer/AutoModelForSequenceClassification or pipeline for inference and Trainer with TrainingArguments for fine-tuning. Only loading a pretrained tokenizer is needed, so the tokenizers library skill is not required.",
-      "files": [],
-      "should_trigger": false,
-      "better_skill": "transformers",
-      "origin_skill": "huggingface-tokenizers"
+      "prompt": "We already have a SentencePiece .model file trained on our internal corpus years ago. Do I need to retrain it to use it inside a T5 model in transformers, or can I load the existing file directly?",
+      "expected_output": "Says retraining is unnecessary: load the existing .model with T5Tokenizer(vocab_file=...) or wrap it in PreTrainedTokenizerFast / convert_slow_tokenizer, save_pretrained into a folder, and confirm AutoTokenizer.from_pretrained loads it. Checks that the vocab size and the special tokens (unk/pad/eos) match the model config and that encode/decode round-trips on a few lines from the original corpus.",
+      "files": []
     },
     {
       "id": 6,
       "prompt": "How do I train a 32k Unigram SentencePiece model on my raw text file?",
-      "expected_output": "Shows training with sentencepiece SentencePieceTrainer.train (input file, model_prefix, vocab_size=32000, model_type=unigram), then loading the .model with SentencePieceProcessor and encoding/decoding. Notes that no pre-tokenization is needed and suggests confirming the installed version's options.",
-      "files": [],
-      "origin_skill": "sentencepiece"
+      "expected_output": "Shows training with SentencePieceTrainer.train (input file, model_prefix, vocab_size=32000, model_type=unigram), then loading the .model with SentencePieceProcessor and encoding/decoding. Notes that no pre-tokenization is needed, says to confirm the option names against the installed version, and reports the resulting vocab size and unk rate on held-out lines.",
+      "files": []
     },
     {
       "id": 7,
-      "prompt": "I'm building a Japanese-Chinese-Korean translation model from corpus_cjk.txt (about 2GB, no word segmentation). I need a subword vocab of ~64k, and I want the same vocab every time I rerun the pipeline. Tokenization currently chokes on missing characters and I see lots of <unk>. What should I do?",
-      "expected_output": "Recommends SentencePiece with character_coverage=1.0 (or near it) for CJK to reduce <unk>, an explicit vocab_size, a chosen model_type (BPE or Unigram), and a fixed seed/config for reproducibility. Suggests a small-subset smoke run first, an estimate of training time/memory, and checking the <unk> rate on held-out text.",
-      "files": [],
-      "origin_skill": "sentencepiece"
+      "prompt": "I'm building a Japanese-Chinese-Korean translation model from corpus_cjk.txt (about 2 GB, no word segmentation). I need a subword vocab of ~64k, and I want the same vocab every time I rerun the pipeline. Tokenization currently chokes on missing characters and I see lots of <unk>. What should I do?",
+      "expected_output": "Recommends SentencePiece with character_coverage close to 1.0 for CJK to push <unk> down, an explicit vocab_size, a chosen model_type (BPE or Unigram), and a fixed config/seed so reruns give the same vocabulary. Suggests a small-subset smoke run first, then checking the <unk> rate on held-out text; mentions byte fallback or a larger vocabulary if the rate stays high, and to report the numbers rather than claiming success.",
+      "files": []
     },
     {
       "id": 8,
-      "prompt": "I want to fine-tune a T5-style model on multilingual text, and I need to build a tokenizer from scratch that uses the same approach T5 uses, without any language-specific preprocessing. How should I set that up?",
-      "expected_output": "Identifies that T5 uses a SentencePiece Unigram tokenizer, and gives a training setup on raw text with a ~32k vocab and the whitespace-marker (▁) behavior explained. Shows how to wrap or load it for transformers (e.g. T5Tokenizer) and verifies encode/decode round-trips.",
-      "files": [],
-      "origin_skill": "sentencepiece"
+      "prompt": "We want a BERT-style WordPiece vocabulary for our in-house clinical notes. How do I train it with the tokenizers library so it behaves like bert-base-uncased (lowercase, accent stripping) and can be loaded from a folder afterwards?",
+      "expected_output": "Builds a Tokenizer(WordPiece(...)) with BertNormalizer(lowercase=True, strip_accents=True) and BertPreTokenizer, trains with WordpieceTrainer and the BERT special-token set, saves to JSON, then wraps it in PreTrainedTokenizerFast and save_pretrained so AutoTokenizer can reload it. Notes that the notes are sensitive clinical text, that training data needs permission, and that the round-trip and unk rate should be checked on held-out lines.",
+      "files": []
     },
     {
       "id": 9,
-      "prompt": "I need to train a WordPiece tokenizer with a BertNormalizer and BertPreTokenizer using the HuggingFace tokenizers library, then enable padding and truncation and get offset alignment for NER labels.",
-      "expected_output": "(Handled inside the merged skill via its references.) Should use the huggingface-tokenizers skill, which covers the normalizer/pre-tokenizer pipeline, WordPiece training, padding/truncation and alignment tracking. SentencePiece is not the right tool here.",
-      "files": [],
-      "should_trigger": true,
-      "better_skill": "huggingface-tokenizers",
-      "origin_skill": "sentencepiece"
+      "prompt": "I want to see exactly how a pretrained tokenizer splits a tricky string like 'antidisestablishmentarianism' and what its special tokens and vocabulary size are. What's a quick way to inspect that?",
+      "expected_output": "Loads the tokenizer (Tokenizer.from_pretrained or AutoTokenizer.from_pretrained), prints vocab size and all special tokens, and shows the pieces with tokenize() and the ids from encode(); mentions offsets/word_ids when alignment matters. Notes that inspecting the tokenizer says nothing about downstream model quality, and that a tokenizer trained elsewhere cannot be assumed to match another model's vocabulary.",
+      "files": []
     },
     {
       "id": 10,
-      "prompt": "How many tokens will this prompt use with GPT-4? I want to estimate API cost for 10,000 abstracts.",
-      "expected_output": "Should use tiktoken (OpenAI's tokenizer) with the cl100k_base or model-specific encoding to count tokens and estimate cost. No listed skill covers this, and SentencePiece is not used by GPT-4.",
+      "prompt": "Load bert-base-uncased and run a sentiment-analysis pipeline on a list of 500 movie reviews on my GPU, then fine-tune it with Trainer on my labeled CSV.",
+      "expected_output": "Should be handled by the transformers skill: AutoTokenizer/AutoModelForSequenceClassification or pipeline for inference and Trainer with TrainingArguments for fine-tuning. Only loading a pretrained tokenizer is needed, so training or inspecting a vocabulary is not part of the request.",
       "files": [],
       "should_trigger": false,
-      "origin_skill": "sentencepiece"
+      "better_skill": "transformers"
+    },
+    {
+      "id": 11,
+      "prompt": "I have 12k chosen/rejected pairs and want to run DPO on a Llama-3 8B instruct model with TRL's DPOTrainer. How should the dataset columns be named, and what beta and max_length should I start with?",
+      "expected_output": "Should be handled by the fine-tuning-with-trl skill: DPOTrainer dataset formatting, beta, and max_length/max_prompt_length are preference-training settings, not vocabulary design. No tokenizer needs to be trained; loading the model's existing tokenizer is enough.",
+      "files": [],
+      "should_trigger": false,
+      "better_skill": "fine-tuning-with-trl"
+    },
+    {
+      "id": 12,
+      "prompt": "I want to attach LoRA adapters to a 13B model for a small instruction set and later merge them into the base weights. Which rank and target modules do you recommend, and how do I merge and save the result?",
+      "expected_output": "Should be handled by the peft-fine-tuning skill: LoraConfig rank/target_modules, training the adapter, and merge_and_unload to produce merged weights. The tokenizer stays the model's own, so nothing here trains a vocabulary.",
+      "files": [],
+      "should_trigger": false,
+      "better_skill": "peft-fine-tuning"
+    },
+    {
+      "id": 13,
+      "prompt": "I want to score our fine-tuned 7B model on MMLU and WinoGrande with lm-evaluation-harness on a single A100. What command do I run, and how do I add a custom task?",
+      "expected_output": "Should be handled by the evaluating-llms-harness skill: the lm_eval CLI flags for hf models, batch size and device placement, plus the YAML task format for a custom benchmark. It is an evaluation request, not a tokenizer-training one.",
+      "files": [],
+      "should_trigger": false,
+      "better_skill": "evaluating-llms-harness"
+    },
+    {
+      "id": 14,
+      "prompt": "We have 2 million abstracts and want a bi-encoder index so we can search them semantically. Which sentence-transformers model and training setup should we use, and how do we build the FAISS index afterwards?",
+      "expected_output": "Should be handled by the sentence-transformers skill (vector-search for the retrieval part): pick a pretrained bi-encoder, fine-tune with the right loss on pairs, embed the corpus in batches, then build the FAISS index. Word-piece vocabulary design is not involved.",
+      "files": [],
+      "should_trigger": false,
+      "better_skill": "sentence-transformers"
+    },
+    {
+      "id": 15,
+      "prompt": "Write me an Axolotl YAML config for QLoRA instruction tuning of a 13B model on two A100s with flash attention enabled.",
+      "expected_output": "Should be handled by the llm-finetuning-frontends skill, which covers config-driven fine-tuning such as Axolotl YAML files, QLoRA settings, and multi-GPU flash-attention options. It is training the model, not building a vocabulary.",
+      "files": [],
+      "should_trigger": false,
+      "better_skill": "llm-finetuning-frontends"
+    },
+    {
+      "id": 16,
+      "prompt": "Our chat model keeps repeating the same sentence in its answers. Which generation settings in Transformers should I change, and how do I set them for a batch of prompts?",
+      "expected_output": "Should be handled by the transformers skill: generation config (temperature, top_p, repetition_penalty, max_new_tokens) passed to generate() for a batch, and padding to the longest input. Adjusting decoding settings has nothing to do with tokenizer training.",
+      "files": [],
+      "should_trigger": false,
+      "better_skill": "transformers"
+    },
+    {
+      "id": 17,
+      "prompt": "How many tokens will this prompt use with GPT-4? I want to estimate API cost for 10,000 abstracts.",
+      "expected_output": "This is a cost-estimation question: count tokens with OpenAI's tiktoken for the cl100k_base/o200k_base encoding and multiply by the model's per-token price. Tokenizer training is not involved, and the tokenizers skill explicitly excludes API billing; the answer should point to tiktoken and flag that pricing must be looked up, not quoted from memory.",
+      "files": [],
+      "should_trigger": false,
+      "better_skill": "none"
     }
   ]
 }
