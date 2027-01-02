@@ -1,29 +1,29 @@
 {
   "skill_name": "nextflow",
-  "provenance": "generated (claude-sonnet-5-5), pending review",
+  "provenance": "generated (claude-sonnet-5-5), reviewed by @BhushanMalviya02 2027-01-02",
   "evals": [
     {
       "id": 1,
       "prompt": "how do I resume a nextflow run that crashed halfway?",
-      "expected_output": "Explains rerunning the exact same command with -resume (single dash), notes caching depends on unchanged inputs, script and container, and that the work/ directory must be intact. Mentions checking with nextflow log and cache-debugging if tasks re-run unexpectedly.",
+      "expected_output": "Says to fix the cause and rerun the same command with -resume (single dash), or -resume <session-id> taken from nextflow log, and explains that a task is only reused when its inputs, script and container are unchanged and work/ is still on disk (so cleaning work/ or switching -r version re-runs everything). Points at nextflow log, and at -dump-hashes / cache hash comparison when tasks re-run for no obvious reason.",
       "files": []
     },
     {
       "id": 2,
       "prompt": "I'm running nf-core/rnaseq 3.14.0 on our SLURM cluster with Singularity for 24 human paired-end samples. My samplesheet.csv has columns sample,fastq_1,fastq_2,strandedness. The job dies with 'Process NFCORE_RNASEQ:RNASEQ:STAR_ALIGN terminated with an error exit status (137)'. How do I fix it and keep the finished steps?",
-      "expected_output": "Identifies exit 137 as out-of-memory kill and recommends a custom config (-c) raising memory for the STAR_ALIGN process via withName, with retry/task.attempt scaling, ensuring the SLURM executor and singularity profile are set. Advises rerunning with -resume and the same pinned -r version, and confirms the samplesheet format.",
+      "expected_output": "Reads exit 137 as a SIGKILL, most often the SLURM memory limit hit inside STAR_ALIGN (suggests confirming with sacct/seff MaxRSS and also ruling out the walltime limit). Fixes it with a custom config passed via -c that raises resources for that process, e.g. process { withName: '.*:STAR_ALIGN' { memory = '64 GB' } }, plus a retry that scales on task.attempt, while keeping the slurm executor and the singularity profile. Reruns the same pinned version (-r 3.14.0 with -resume) so the finished steps are reused, and confirms the samplesheet columns sample,fastq_1,fastq_2,strandedness are what 3.14.0 expects.",
       "files": []
     },
     {
       "id": 3,
       "prompt": "I have a pile of tumor/normal exome FASTQs and a reference genome. I want a reproducible, portable analysis setup that can run on my laptop for testing and then scale out to AWS without changing the code, with each tool in its own container. Where do I start?",
-      "expected_output": "Recommends a workflow-manager approach (Nextflow DSL2, possibly an nf-core pipeline such as sarek) with per-process containers and profiles to switch between local and AWS Batch. Suggests smoke-testing with the test profile, pinning versions, and using a samplesheet and params file.",
+      "expected_output": "Steers to Nextflow DSL2, reusing an nf-core pipeline such as sarek for tumor/normal exomes where it fits, with each tool in its own container. Explains that portability comes from profiles in nextflow.config: docker/singularity locally (-profile test,docker for a smoke test) versus an aws-batch profile that sets process.executor = 'awsbatch' and a queue, with the pipeline code unchanged. Recommends a samplesheet CSV plus a params file, and pinning the pipeline revision (-r) and container image tags.",
       "files": []
     },
     {
       "id": 4,
-      "prompt": "I already have BAMs from PacBio HiFi tumor-normal pairs and want to validate inputs and generate a pacsomatic samplesheet, then submit to LSF.",
-      "expected_output": "Should defer to the specialized pacsomatic skill for validating inputs, building pacsomatic-compliant samplesheets and scheduler submission, rather than the general nextflow skill.",
+      "prompt": "I already have BAMs from PacBio HiFi tumor-normal pairs. I want to validate the inputs, build the samplesheet the pipeline expects, and submit the run to our LSF cluster.",
+      "expected_output": "Should hand off to the pacsomatic skill, which owns BAM input validation, the pacsomatic samplesheet, and LSF submission, rather than the general nextflow skill.",
       "files": [],
       "should_trigger": false,
       "better_skill": "pacsomatic"
@@ -35,6 +35,14 @@
       "files": [],
       "should_trigger": false,
       "better_skill": "bulk-rnaseq"
+    },
+    {
+      "id": 6,
+      "prompt": "Our SLURM cluster rejects my sbatch submissions with a QOSMaxJobsPerUser error. How do I set the account, partition and QoS fields in my submission script?",
+      "expected_output": "Should use the hpc-slurm skill: this is plain SLURM job submission (sbatch --account/--partition/--qos, sinfo/sacct checks), not building or debugging a Nextflow pipeline or nextflow.config.",
+      "files": [],
+      "should_trigger": false,
+      "better_skill": "hpc-slurm"
     }
   ]
 }
