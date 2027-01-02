@@ -36,7 +36,6 @@ In Claude Code you can also add the marketplace with `/plugin marketplace add Ka
 
 ## Related
 
-- [`plos`](/skills/plos)
 - [Skills for medicine and clinical research](/fields/medicine)
 
 ## Full playbook

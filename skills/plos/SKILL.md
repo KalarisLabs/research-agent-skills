@@ -18,8 +18,6 @@ metadata:
 - Use when the target is a PLOS journal (PLOS ONE, PLOS Biology, PLOS Medicine and the others), or when checking a manuscript against PLOS policies.
 - Not for Nature or Nature Portfolio journals: use `nature-portfolio`. Not for Elsevier journals: use `elsevier-cas`.
 - Not for only fetching a LaTeX scaffold or comparing templates across venues: use `venue-templates`.
-- Not for filling a CONSORT, PRISMA, STROBE or other reporting checklist item by item: use `reporting-guidelines-checker`.
-- Not for depositing the data behind the Data Availability Statement: use `dataset-deposit`.
 - Not for writing the cover letter: use `cover-letter-to-editor`.
 
 ## Workflow
