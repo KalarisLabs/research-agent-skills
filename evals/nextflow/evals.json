@@ -1,6 +1,6 @@
 {
   "skill_name": "nextflow",
-  "provenance": "generated (claude-sonnet-5-5), pending review",
+  "provenance": "generated (claude-sonnet-5-5), reviewed by @pawansai2 2027-01-01",
   "evals": [
     {
       "id": 1,
@@ -35,6 +35,14 @@
       "files": [],
       "should_trigger": false,
       "better_skill": "bulk-rnaseq"
+    },
+    {
+      "id": 6,
+      "prompt": "I need to write a SLURM sbatch script to run my Python training job on the cluster, with GPU allocation and a 48-hour time limit.",
+      "expected_output": "Should use the hpc-slurm skill for writing and tuning the sbatch script, resource requests and scheduler submission, rather than a Nextflow workflow-engine skill.",
+      "files": [],
+      "should_trigger": false,
+      "better_skill": "hpc-slurm"
     }
   ]
 }
