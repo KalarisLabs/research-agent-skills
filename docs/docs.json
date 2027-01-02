@@ -12,7 +12,11 @@
     "groups": [
       {
         "group": "Get started",
-        "pages": ["index", "getting-started/quickstart", "getting-started/installation"]
+        "pages": [
+          "index",
+          "getting-started/quickstart",
+          "getting-started/installation"
+        ]
       },
       {
         "group": "Research workflows",
@@ -24,7 +28,8 @@
           "guides/meta-analysis-worked-example",
           "guides/check-if-a-doi-is-real",
           "guides/claude-skills-for-literature-review",
-          "guides/case-study-fly-brain"
+          "guides/case-study-fly-brain",
+          "guides/write-a-research-skill"
         ]
       },
       {
@@ -41,7 +46,9 @@
       },
       {
         "group": "All skills",
-        "pages": ["skills/index"]
+        "pages": [
+          "skills/index"
+        ]
       },
       {
         "group": "Reference",
@@ -90,17 +97,35 @@
       {
         "header": "Find us on",
         "items": [
-          { "label": "GitHub", "href": "https://github.com/KalarisLabs/research-agent-skills" },
-          { "label": "skills.sh", "href": "https://skills.sh/kalarislabs/research-agent-skills" },
-          { "label": "Skills Directory", "href": "https://www.skillsdirectory.com/authors/kalarislabs" }
+          {
+            "label": "GitHub",
+            "href": "https://github.com/KalarisLabs/research-agent-skills"
+          },
+          {
+            "label": "skills.sh",
+            "href": "https://skills.sh/kalarislabs/research-agent-skills"
+          },
+          {
+            "label": "Skills Directory",
+            "href": "https://www.skillsdirectory.com/authors/kalarislabs"
+          }
         ]
       },
       {
         "header": "For agents",
         "items": [
-          { "label": "llms.txt", "href": "https://raw.githubusercontent.com/KalarisLabs/research-agent-skills/main/llms.txt" },
-          { "label": "llms-full.txt", "href": "https://raw.githubusercontent.com/KalarisLabs/research-agent-skills/main/llms-full.txt" },
-          { "label": "Skill catalog (JSON)", "href": "https://raw.githubusercontent.com/KalarisLabs/research-agent-skills/main/catalog/skills.json" }
+          {
+            "label": "llms.txt",
+            "href": "https://raw.githubusercontent.com/KalarisLabs/research-agent-skills/main/llms.txt"
+          },
+          {
+            "label": "llms-full.txt",
+            "href": "https://raw.githubusercontent.com/KalarisLabs/research-agent-skills/main/llms-full.txt"
+          },
+          {
+            "label": "Skill catalog (JSON)",
+            "href": "https://raw.githubusercontent.com/KalarisLabs/research-agent-skills/main/catalog/skills.json"
+          }
         ]
       }
     ]
