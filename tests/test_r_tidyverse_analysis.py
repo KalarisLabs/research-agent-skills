@@ -72,6 +72,18 @@ def test_run_r_error_lines_include_package_build_errors_from_stdout(tmp_path: Pa
                                                 "ERROR: configuration failed for package 'fs'"]
 
 
+def test_run_r_stdout_error_lines_only_when_failed_and_never_crowded_out(tmp_path: Path):
+    ok = fake_r(tmp_path, "print('ERROR: this is just text the script printed')\n")
+    r = run(RUN_R, str(ok), "--rscript", sys.executable)
+    assert r.returncode == 0 and json.loads(r.stdout)["r_errors"] == []
+    noisy = fake_r(tmp_path, "import sys\n"
+                             "print(\"ERROR: configuration failed for package 'fs'\")\n"
+                             "sys.stderr.write('Error: step\\n' * 30)\n"
+                             "sys.exit(1)\n")
+    errs = json.loads(run(RUN_R, str(noisy), "--rscript", sys.executable).stdout)["r_errors"]
+    assert len(errs) == 21 and errs[-1] == "ERROR: configuration failed for package 'fs'"
+
+
 def test_run_r_timeout_kills(tmp_path: Path):
     script = fake_r(tmp_path, "import time\ntime.sleep(30)\n")
     r = run(RUN_R, str(script), "--rscript", sys.executable, "--timeout", "1")

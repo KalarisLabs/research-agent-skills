@@ -45,7 +45,7 @@ python run_r.py SCRIPT.R [--project DIR] [--out-dir DIR] [--log-dir DIR] [--time
 | `exit_code` | int or null | Rscript return code |
 | `timed_out`, `duration_s`, `started_utc` | bool, float, ISO 8601 UTC | |
 | `stdout_file`, `stderr_file` | path | full logs; `stdout_tail`/`stderr_tail` hold the last 40 lines |
-| `r_errors` | list | stderr lines starting with `Error` or `Execution halted` (max 20) |
+| `r_errors` | list | stderr lines starting with `Error` or `Execution halted` (max 20), then, only when R exited non-zero, stdout lines starting with `ERROR:` (package build failures, max 5) |
 | `renv` | object | `lockfile`, `activate_script`, `vanilla_skips_renv` |
 | `outputs` | list | `{path, bytes, sha256}` for files created or modified under `--out-dir`, relative paths |
 

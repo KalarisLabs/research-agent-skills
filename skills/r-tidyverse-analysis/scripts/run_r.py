@@ -175,9 +175,10 @@ def run(args: argparse.Namespace) -> tuple[int, dict]:
     result.update(exit_code=proc.returncode, stdout_file=str(out_f), stderr_file=str(err_f),
                   stdout_tail=_tail(out_s), stderr_tail=_tail(err_s),
                   # R errors go to stderr; a package build that fails inside install.packages()/renv::install()
-                  # prints "ERROR: ..." (e.g. "ERROR: configuration failed for package 'fs'") to stdout.
-                  r_errors=([ln for ln in err_s.splitlines() if ln.startswith(("Error", "Execution halted"))]
-                            + [ln for ln in out_s.splitlines() if ln.startswith("ERROR:")])[:20])
+                  # prints "ERROR: ..." (e.g. "ERROR: configuration failed for package 'fs'") to stdout. Those
+                  # count only when the run failed, and have their own 5 slots so many stderr lines cannot hide them.
+                  r_errors=[ln for ln in err_s.splitlines() if ln.startswith(("Error", "Execution halted"))][:20]
+                  + ([ln for ln in out_s.splitlines() if ln.startswith("ERROR:")][:5] if proc.returncode not in (0, None) else []))
 
     after = _snapshot(out_dir)
     logs = {str(out_f), str(err_f)}
