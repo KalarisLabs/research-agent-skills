@@ -184,7 +184,7 @@ invented paper and a retracted one. You can repeat steps 2 and 3 on that file,
 
 ## 5. Let your agent do it
 
-Install the three skills:
+Save `export_zotero.py` from step 1 in your working folder, then install the three skills:
 
 ```bash
 npx skills add KalarisLabs/research-agent-skills --skill pyzotero bibtex-hygiene citation-verification
@@ -193,7 +193,8 @@ npx skills add KalarisLabs/research-agent-skills --skill pyzotero bibtex-hygiene
 Then ask:
 
 ```text
-Export my Zotero collection <collection key> from library <library ID> (user library) to refs.bib with pyzotero.
+Export my Zotero collection <collection key> from library <library ID> (user library) to refs.bib by running
+export_zotero.py (saved from step 1 of this guide). Use that script, not the pyzotero skill's BibTeX example: the script follows every page and writes the BibTeX text as Zotero sent it.
 The API key is in the ZOTERO_API_KEY environment variable; do not print it. Lint the file with bibtex-hygiene and
 write the fixed copy to clean.bib. Then check every entry in clean.bib with citation-verification, and give me a
 table of the entries that are not verified, with what I should change in Zotero for each.
