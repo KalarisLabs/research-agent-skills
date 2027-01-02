@@ -9,6 +9,14 @@ repos <- c(CRAN = Sys.getenv("RUN_R_CRAN", "https://cloud.r-project.org"))
 options(repos = repos)
 
 if (!requireNamespace("renv", quietly = TRUE)) {
+  # Rscript cannot answer install.packages()'s "use a personal library?" question, so when no library
+  # on the path is writable (for example R from apt, whose site library belongs to root), create the
+  # user library R already knows about (R_LIBS_USER) and install renv there.
+  if (!any(file.access(.libPaths(), 2) == 0)) {
+    user_lib <- Sys.getenv("R_LIBS_USER")
+    dir.create(user_lib, recursive = TRUE, showWarnings = FALSE)
+    .libPaths(c(user_lib, .libPaths()))
+  }
   install.packages("renv")
 }
 

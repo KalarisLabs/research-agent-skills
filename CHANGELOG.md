@@ -27,6 +27,9 @@ https://github.com/KalarisLabs/research-agent-skills/security/advisories.
   with a `plugin.json`. Bundle names and skills are the same, and each bundle now carries the license notices.
 
 ### Fixed
+- `r-tidyverse-analysis`: `bootstrap_renv.R` creates the user library when no library is writable (R from apt),
+  instead of failing to install renv, and `run_r.py` lists package build errors (`ERROR: ...` on stdout) in
+  `r_errors` (#2122).
 - The website's `llms.txt` was out of date and linked to 80 skills that no longer exist. It is now generated with the
   other copies.
 - `verify_citations.py` sends the optional `CROSSREF_MAILTO` address to Crossref only. It used to go to every database.

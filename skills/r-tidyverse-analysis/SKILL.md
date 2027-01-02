@@ -146,6 +146,8 @@ Status of every requested number: `missing`.
 - On Windows, killing `Rscript.exe` alone can leave the child `Rterm`/`R` process running; `run_r.py` kills the whole tree with `taskkill /T` (observed 2026-12-18).
 - `print(ggplot)` in Rscript writes `Rplots.pdf` to the working directory; use `ggsave()` (observed 2026-12-18).
 - renv records the R version but does not install it; a lockfile from R 4.6 restored on 4.4 may fail to build (`renv.does_not_pin_r_version`, verified 2026-12-18).
+- R from a Linux package manager (e.g. `apt install r-base`) has a site library only root can write, and Rscript cannot answer `install.packages()`'s "use a personal library?" question, so installing renv failed; `assets/bootstrap_renv.R` now creates `R_LIBS_USER` in that case (observed 2027-01-02, Ubuntu, R 4.5.2).
+- On Linux, `gt` needs `fs`, which builds against libuv: without its headers (`libuv1-dev` on Debian/Ubuntu) the bootstrap stops with `ERROR: configuration failed for package 'fs'` (`uv.h: No such file or directory`) (observed 2027-01-02).
 
 ## Related skills
 

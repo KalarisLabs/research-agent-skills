@@ -174,7 +174,10 @@ def run(args: argparse.Namespace) -> tuple[int, dict]:
     err_f.write_text(err_s, encoding="utf-8")
     result.update(exit_code=proc.returncode, stdout_file=str(out_f), stderr_file=str(err_f),
                   stdout_tail=_tail(out_s), stderr_tail=_tail(err_s),
-                  r_errors=[ln for ln in err_s.splitlines() if ln.startswith(("Error", "Execution halted"))][:20])
+                  # R errors go to stderr; a package build that fails inside install.packages()/renv::install()
+                  # prints "ERROR: ..." (e.g. "ERROR: configuration failed for package 'fs'") to stdout.
+                  r_errors=([ln for ln in err_s.splitlines() if ln.startswith(("Error", "Execution halted"))]
+                            + [ln for ln in out_s.splitlines() if ln.startswith("ERROR:")])[:20])
 
     after = _snapshot(out_dir)
     logs = {str(out_f), str(err_f)}

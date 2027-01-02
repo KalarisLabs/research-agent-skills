@@ -59,6 +59,19 @@ def test_run_r_error_exit_1_and_error_lines(tmp_path: Path):
     assert res["r_errors"] == ["Error in f(): boom", "Execution halted"]
 
 
+def test_run_r_error_lines_include_package_build_errors_from_stdout(tmp_path: Path):
+    # R CMD INSTALL, run by install.packages()/renv::install(), reports a failed build on stdout
+    script = fake_r(tmp_path, "import sys\n"
+                              "print('fatal error: uv.h: No such file or directory')\n"
+                              "print(\"ERROR: configuration failed for package 'fs'\")\n"
+                              "sys.stderr.write('Error in renv::install(missing) : package installation failed\\n')\n"
+                              "sys.exit(1)\n")
+    r = run(RUN_R, str(script), "--rscript", sys.executable)
+    assert r.returncode == 1
+    assert json.loads(r.stdout)["r_errors"] == ["Error in renv::install(missing) : package installation failed",
+                                                "ERROR: configuration failed for package 'fs'"]
+
+
 def test_run_r_timeout_kills(tmp_path: Path):
     script = fake_r(tmp_path, "import time\ntime.sleep(30)\n")
     r = run(RUN_R, str(script), "--rscript", sys.executable, "--timeout", "1")
