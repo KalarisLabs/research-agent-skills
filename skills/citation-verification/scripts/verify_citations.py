@@ -150,9 +150,13 @@ def crossref_record(doi: str) -> dict | None:
 
 
 def crossref_search(title: str, author: str) -> list[dict]:
-    """Handle crossref search."""
-    q = urllib.parse.urlencode({"query.bibliographic": f"{title} {author}".strip(), "rows": 3,
-                                "select": "DOI,title,author,issued,container-title,type"})
+    """Search Crossref by title, with the first author's surname in its own field when known."""
+    # Mixing the surname into query.bibliographic can push the right work out of the top rows
+    # (a book with the same main title ranks first); query.author scores the surname separately.
+    params = {"query.bibliographic": title, "rows": 3, "select": "DOI,title,author,issued,container-title,type"}
+    if author:
+        params["query.author"] = author
+    q = urllib.parse.urlencode(params)
     data = http_json(f"https://api.crossref.org/works?{q}")
     return (data or {}).get("message", {}).get("items", [])
 

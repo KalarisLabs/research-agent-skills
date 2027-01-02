@@ -116,6 +116,22 @@ BIB = """@article{good, title={Good}, year={2020}}
 """
 
 
+def test_crossref_search_sends_author_in_its_own_field(vc, monkeypatch):
+    # A surname appended to query.bibliographic can push the right article below same-titled books (#2347).
+    import urllib.parse
+
+    urls = []
+    monkeypatch.setattr(vc, "http_json", lambda url, *a, **k: urls.append(url) or {"message": {"items": []}})
+    vc.crossref_search("Geographies of consumption: the unmanageable consumer?", "mansvelt")
+    vc.crossref_search("Attention is all you need", "")
+    with_author = urllib.parse.parse_qs(urllib.parse.urlsplit(urls[0]).query)
+    without_author = urllib.parse.parse_qs(urllib.parse.urlsplit(urls[1]).query)
+    assert with_author["query.bibliographic"] == ["Geographies of consumption: the unmanageable consumer?"]
+    assert with_author["query.author"] == ["mansvelt"]
+    assert without_author["query.bibliographic"] == ["Attention is all you need"]
+    assert "query.author" not in without_author
+
+
 def test_annotate_adds_marker_only_above_bad_entries_and_keeps_bodies(vc):
     report = [{"key": "good", "status": "verified", "problems": []},
               {"key": "bad", "status": "retracted", "problems": ["RETRACTED: notice"]}]

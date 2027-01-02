@@ -27,6 +27,8 @@ https://github.com/KalarisLabs/research-agent-skills/security/advisories.
   with a `plugin.json`. Bundle names and skills are the same, and each bundle now carries the license notices.
 
 ### Fixed
+- `citation-verification`: the Crossref title search sends the first author in `query.author` instead of appending it to
+  the title, so a real DOI-less article is no longer reported as `not-found` when same-titled books rank first (#2347).
 - The website's `llms.txt` was out of date and linked to 80 skills that no longer exist. It is now generated with the
   other copies.
 - `verify_citations.py` sends the optional `CROSSREF_MAILTO` address to Crossref only. It used to go to every database.
