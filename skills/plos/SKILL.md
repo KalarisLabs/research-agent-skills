@@ -13,6 +13,15 @@ metadata:
 
 # PLOS Journals
 
+## When to use / when not
+
+- Use when preparing or checking a manuscript for any PLOS journal (PLOS ONE, PLOS Biology, PLOS Computational Biology, PLOS Genetics, PLOS Medicine, PLOS Pathogens, PLOS Neglected Tropical Diseases, PLOS Global Public Health).
+- Use when a PLOS-specific requirement is in play: the mandatory Data Availability Statement, ethics and financial disclosure, reporting guidelines (CONSORT, STROBE, PRISMA, ARRIVE), or PLOS ONE's soundness-over-impact publication criteria.
+- Use when formatting references in Vancouver style for a PLOS submission, or using the PLOS LaTeX template and PACE figure tool.
+- Not for a Nature Portfolio journal (Nature, Nature Communications, Scientific Reports): use `nature-portfolio`.
+- Not for choosing or adapting a generic journal template or checking page limits across venues: use `venue-templates`.
+- Not for the data availability statement itself as a standalone task: use `reproducibility-statement`.
+
 ## Workflow
 
 1. Identify the exact journal and article type, open its current author guidelines, and fill in the limits table below. Never rely on remembered limits.

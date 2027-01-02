@@ -36,6 +36,7 @@ In Claude Code you can also add the marketplace with `/plugin marketplace add Ka
 
 - [`abstract-and-title`](/skills/abstract-and-title)
 - [`cover-letter-to-editor`](/skills/cover-letter-to-editor)
+- [`nature-portfolio`](/skills/nature-portfolio)
 - [`reproducibility-statement`](/skills/reproducibility-statement)
 - [`statistical-analysis`](/skills/statistical-analysis)
 - [`systematic-review-prisma`](/skills/systematic-review-prisma)
