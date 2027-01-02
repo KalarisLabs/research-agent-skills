@@ -69,7 +69,7 @@
     {
       "id": 11,
       "prompt": "Our SOSP draft is assembled. Run through your pre-submission checklist and tell me what still fails.",
-      "expected_output": "Walks references/checklist.md item by item, ticks only what it can verify from the draft, and runs both required cross-skill checks: citation-verification's verify_citations.py with no mismatch or not-found, and venue-templates' validate_format.py exiting 0 against the current call's page limit. Lists the failing items with fixes.",
+      "expected_output": "Walks references/checklist.md item by item, ticks only what it can verify from the draft, and runs both required cross-skill checks when their inputs exist: citation-verification's verify_citations.py, where a pass means the --gate result is pass (every reference verified, so retracted, uncertain and error entries fail too), and venue-templates' validate_format.py with a counted --content-pages value, where a length pass means the page-count status is pass, not manual, against the current call's page limit. Reports failures, missing draft/PDF/.bib inputs and unrun checks as failing items with fixes instead of claiming clean results.",
       "files": []
     },
     {
