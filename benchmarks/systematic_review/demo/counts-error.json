@@ -1,0 +1,58 @@
+{
+  "identification": {
+    "databases": {
+      "PubMed": 412,
+      "Embase": 389
+    },
+    "registers": {
+      "ClinicalTrials.gov": 27
+    },
+    "other_sources": {
+      "citation searching": 9
+    }
+  },
+  "removed_before_screening": {
+    "duplicates": 301,
+    "automation_ineligible": 0,
+    "other": 0
+  },
+  "records_excluded_screening": 568,
+  "reports_not_retrieved": 4,
+  "reports_excluded": {
+    "wrong population": 21,
+    "wrong outcome": 13,
+    "wrong study design": 8
+  },
+  "other_sources_not_retrieved": 1,
+  "other_sources_excluded": {
+    "wrong outcome": 3
+  },
+  "studies_included": 15,
+  "reports_included": 18,
+  "search_log": [
+    {
+      "source": "PubMed",
+      "platform": "NLM",
+      "query": "(\"sleep hygiene\"[tiab] OR \"sleep education\"[tiab]) AND (adolescen*[tiab] OR teen*[tiab]) AND randomi*[tiab]",
+      "date_run": "2026-11-03",
+      "hits": 412,
+      "limits": "2000-2026"
+    },
+    {
+      "source": "Embase",
+      "platform": "Ovid",
+      "query": "('sleep hygiene' OR 'sleep education'):ti,ab AND (adolescen* OR teen*):ti,ab AND random*:ti,ab",
+      "date_run": "2026-11-03",
+      "hits": 389,
+      "limits": "2000-2026"
+    },
+    {
+      "source": "ClinicalTrials.gov",
+      "platform": "ClinicalTrials.gov",
+      "query": "sleep hygiene | adolescent",
+      "date_run": "2026-11-04",
+      "hits": 27,
+      "limits": ""
+    }
+  ]
+}

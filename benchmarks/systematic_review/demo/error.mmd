@@ -1,0 +1,30 @@
+flowchart TD
+  classDef box fill:#fff,stroke:#333,stroke-width:1px,color:#000;
+  A["Records identified from:<br/>Databases (n = 801)<br/>PubMed: n = 412<br/>Embase: n = 389<br/>Registers (n = 27)<br/>ClinicalTrials.gov: n = 27"]
+  B["Records removed before screening:<br/>duplicates: n = 301"]
+  C["Records screened<br/>(n = 527)"]
+  D["Records excluded<br/>(n = 568)"]
+  E["Reports sought for retrieval<br/>(n = -41)"]
+  F["Reports not retrieved<br/>(n = 4)"]
+  G["Reports assessed for eligibility<br/>(n = -45)"]
+  H["Reports excluded:<br/>wrong population: n = 21<br/>wrong outcome: n = 13<br/>wrong study design: n = 8"]
+  I["Studies included in review<br/>(n = 15)<br/>Reports of included studies<br/>(n = 18)"]
+  A --> B
+  A --> C
+  C --> D
+  C --> E
+  E --> F
+  E --> G
+  G --> H
+  G --> I
+  O["Records identified from:<br/>citation searching: n = 9"]
+  P["Reports sought for retrieval<br/>(n = 9)"]
+  Q["Reports not retrieved<br/>(n = 1)"]
+  R["Reports assessed for eligibility<br/>(n = 8)"]
+  S["Reports excluded:<br/>wrong outcome: n = 3"]
+  O --> P
+  P --> Q
+  P --> R
+  R --> S
+  R --> I
+  class A,B,C,D,E,F,G,H,I,O,P,Q,R,S box;
