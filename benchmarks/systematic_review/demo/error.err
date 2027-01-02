@@ -1,0 +1,3 @@
+inconsistent: negative count for 'sought' (-41): exclusions exceed records
+inconsistent: negative count for 'assessed' (-45): exclusions exceed records
+inconsistent: reports_included=18 but the flow implies -82

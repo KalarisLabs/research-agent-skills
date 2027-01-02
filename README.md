@@ -71,6 +71,10 @@ It is maintained by [Kalaris Labs](https://github.com/KalarisLabs) under the MIT
 
 <img src="PUBLIC/research-agent-skills.gif" width="100%" alt="Research Agent Skills launch demo" />
 
+**PRISMA flow diagram that refuses counts that do not add up.** [`systematic-review-prisma`](skills/systematic-review-prisma/SKILL.md) draws the PRISMA 2020 diagram from your screening counts and checks the arithmetic. Here one count has a typo: 568 records excluded at screening instead of 468. ([Input files and saved outputs](benchmarks/systematic_review/demo/))
+
+<img src="PUBLIC/prisma-flow-demo.gif" width="100%" alt="Animated terminal demo. prisma_flow.py on counts-ok.json draws a flow from 828 records identified to 18 reports of included studies and exits 0. On counts-error.json, where 568 records are excluded at screening instead of 468, the boxes for reports sought and assessed show -41 and -45, and the script refuses with exit 1 and three inconsistent-count messages." />
+
 <br />
 
 ## Measured results
