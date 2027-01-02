@@ -73,6 +73,12 @@ It is maintained by [Kalaris Labs](https://github.com/KalarisLabs) under the MIT
 
 <br />
 
+<img src="PUBLIC/prisma-flow-demo.gif" width="100%" alt="PRISMA 2020 flow diagram: the script draws the diagram and refuses counts that do not add up (negative screened count)." />
+
+Input files: [`counts_ok.json`](benchmarks/systematic_review/demo/counts_ok.json), [`counts_bad.json`](benchmarks/systematic_review/demo/counts_bad.json). Regenerate with `uv run benchmarks/systematic_review/demo/render_gif.py`.
+
+<br />
+
 ## Measured results
 
 | What was measured | Result | Limits |

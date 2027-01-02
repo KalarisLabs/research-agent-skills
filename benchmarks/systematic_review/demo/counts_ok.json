@@ -1,0 +1,15 @@
+{
+  "identification": {
+    "databases": {"PubMed": 100, "Embase": 50},
+    "registers": {},
+    "other_sources": {}
+  },
+  "removed_before_screening": {"duplicates": 30, "automation_ineligible": 0, "other": 0},
+  "records_excluded_screening": 20,
+  "reports_not_retrieved": 5,
+  "reports_excluded": {"wrong population": 10, "wrong outcome": 0, "wrong study design": 0},
+  "other_sources_not_retrieved": 0,
+  "other_sources_excluded": {},
+  "studies_included": 85,
+  "reports_included": 85
+}
