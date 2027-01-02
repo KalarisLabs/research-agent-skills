@@ -27,6 +27,8 @@ https://github.com/KalarisLabs/research-agent-skills/security/advisories.
   with a `plugin.json`. Bundle names and skills are the same, and each bundle now carries the license notices.
 
 ### Fixed
+- `lean4-formalization`: `build_gate.py` recognises Lean 4.38's ``declaration uses `sorry` `` warning (backticks), so its
+  build check fails on `sorry` again instead of passing (#2120).
 - The website's `llms.txt` was out of date and linked to 80 skills that no longer exist. It is now generated with the
   other copies.
 - `verify_citations.py` sends the optional `CROSSREF_MAILTO` address to Crossref only. It used to go to every database.
