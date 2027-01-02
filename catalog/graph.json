@@ -2322,6 +2322,11 @@
     },
     {
       "source": "skill:apa7",
+      "target": "skill:ieee-transactions",
+      "type": "references"
+    },
+    {
+      "source": "skill:apa7",
       "target": "skill:reference-manager-interop",
       "type": "references"
     },
