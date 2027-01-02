@@ -13,6 +13,16 @@ metadata:
 
 # APA Style, 7th Edition
 
+## When to use / when not
+
+- Use when a paper, thesis or report must follow APA 7th edition (student or professional paper, title page, headings, in-text citations, reference list, tables, figures, bias-free language).
+- Use when converting a reference list or in-text citations into APA 7 style (author-date, up to 20 authors, DOI as URL).
+- Use when setting up APA formatting in LaTeX (apa7 class + biblatex-apa), Word or Pandoc/CSL.
+- Not for converting or moving a reference library between managers or formats (Zotero, Mendeley, RIS, CSL-JSON): use `reference-manager-interop`.
+- Not for cleaning, deduplicating or validating a `.bib` file (duplicate keys, missing fields, acronym capitalization): use `bibtex-hygiene`.
+- Not for searching databases or retrieving references (OpenAlex, PubMed, DOI to BibTeX): use `citation-management`.
+- Not for checking that citations exist and match real records: use `citation-verification`.
+
 ## Workflow
 
 1. Confirm which APA variant applies: the 7th-edition manual, a journal's house rules, or a university thesis guide. Local rules win.

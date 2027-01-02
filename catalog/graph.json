@@ -2317,6 +2317,11 @@
     },
     {
       "source": "skill:apa7",
+      "target": "skill:citation-management",
+      "type": "references"
+    },
+    {
+      "source": "skill:apa7",
       "target": "skill:citation-verification",
       "type": "references"
     },
