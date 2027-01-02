@@ -39,13 +39,18 @@ from typing import Any
 
 from _onekgpd_common import _emit, _fail, _split_csv
 
-from dnaerys import (
-    AnnotationFilter,
-    DnaerysError,
-    DnaerysIncompleteResultWarning,
-    DnaerysClient,
-    Region,
-)
+try:
+    from dnaerys import (
+        AnnotationFilter,
+        DnaerysError,
+        DnaerysIncompleteResultWarning,
+        DnaerysClient,
+        Region,
+    )
+except ImportError:
+    import sys as _sys
+    print("onekgpd: dnaerys is not installed. Install with: uv pip install dnaerys", file=_sys.stderr)
+    raise SystemExit(2)
 
 # ---------------------------------------------------------------------------
 # Constants
