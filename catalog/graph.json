@@ -4537,6 +4537,11 @@
     },
     {
       "source": "skill:plos",
+      "target": "skill:nature-portfolio",
+      "type": "references"
+    },
+    {
+      "source": "skill:plos",
       "target": "skill:reproducibility-statement",
       "type": "references"
     },
