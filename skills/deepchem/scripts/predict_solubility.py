@@ -16,8 +16,13 @@ for _ras_stream in (_ras_sys.stdout, _ras_sys.stderr):
         _ras_stream.reconfigure(encoding="utf-8", errors="replace")
 
 import argparse
-import deepchem as dc
-import numpy as np
+try:
+    import deepchem as dc
+    import numpy as np
+except ImportError:
+    import sys as _sys
+    print("deepchem: deepchem and numpy are not installed. Install with: uv pip install deepchem numpy", file=_sys.stderr)
+    raise SystemExit(2)
 import sys
 
 
