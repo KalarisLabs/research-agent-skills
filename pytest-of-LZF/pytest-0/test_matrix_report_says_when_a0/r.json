@@ -1,0 +1,126 @@
+{
+  "date": "2027-01-02",
+  "commit": "abc123",
+  "task_options": [
+    "--limit"
+  ],
+  "suite": "heldout.json + evals/*/evals.json items with checks",
+  "weak": [
+    "openai-compat:m"
+  ],
+  "frontier": null,
+  "conditions": [
+    "no-skill",
+    "skill-direct"
+  ],
+  "trials": 1,
+  "library_size": null,
+  "tasks": 1,
+  "skipped_tasks": {
+    "no_checks": 1164,
+    "near_misses": 635
+  },
+  "validity": {
+    "calls": 4,
+    "errored_calls": 0,
+    "error_rate": 0.0,
+    "max_error_rate": 0.05,
+    "valid": true,
+    "invalid_reason": ""
+  },
+  "call_stats": {
+    "calls": {
+      "m": 4
+    },
+    "errors": {},
+    "abort_reason": null
+  },
+  "by_model": {
+    "openai-compat:m": {
+      "no-skill": {
+        "tasks": 1,
+        "pass@1": 0.0,
+        "pass^1": 0.0,
+        "hallucination": {
+          "answers": 0,
+          "fabricated": 0,
+          "rate": null
+        },
+        "trials": 1,
+        "errors": 0
+      },
+      "skill-direct": {
+        "tasks": 1,
+        "pass@1": 1.0,
+        "pass^1": 1.0,
+        "hallucination": {
+          "answers": 0,
+          "fabricated": 0,
+          "rate": null
+        },
+        "trials": 1,
+        "errors": 0
+      }
+    }
+  },
+  "comparisons": {
+    "openai-compat:m": {
+      "frontier_pass@1": null,
+      "skill-direct": {
+        "gap_closure": null,
+        "delta_pass@1": 1.0,
+        "harm": {
+          "tasks": 1,
+          "harmed": 0,
+          "rate": 0.0,
+          "harmed_tasks": []
+        }
+      }
+    }
+  },
+  "by_skill": {
+    "citation-verification": {
+      "openai-compat:m": {
+        "pass@1": {
+          "no-skill": 0.0,
+          "skill-direct": 1.0
+        },
+        "frontier_pass@1": null,
+        "gap_closure": null,
+        "flags": []
+      }
+    }
+  },
+  "results": [
+    {
+      "model": "openai-compat:m",
+      "condition": "no-skill",
+      "id": "cv-1",
+      "skill": "citation-verification",
+      "trial": 0,
+      "error": false,
+      "checks": {
+        "must_match": false
+      },
+      "passed": false,
+      "score": 0.0,
+      "skipped_checks": [],
+      "cost": 0.0
+    },
+    {
+      "model": "openai-compat:m",
+      "condition": "skill-direct",
+      "id": "cv-1",
+      "skill": "citation-verification",
+      "trial": 0,
+      "error": false,
+      "checks": {
+        "must_match": true
+      },
+      "passed": true,
+      "score": 1.0,
+      "skipped_checks": [],
+      "cost": 0.0
+    }
+  ]
+}

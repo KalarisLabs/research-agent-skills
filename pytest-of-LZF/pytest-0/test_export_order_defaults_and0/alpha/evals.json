@@ -1,0 +1,1 @@
+{"skill_name": "alpha", "provenance": "merged from one: PeNdInG ReViEw; two: reviewed", "evals": [{"id": "b", "prompt": "Follow up", "follow_up": true}, {"id": 10, "prompt": "Near miss", "should_trigger": false}, {"id": "a", "prompt": "Trap", "trap": true}, {"id": 2, "prompt": "Compare \u03b1\nand \u03b2", "files": ["files/\u03b1.txt", "files/\u03b2.txt"]}]}
