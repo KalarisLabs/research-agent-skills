@@ -112,6 +112,38 @@ letters"), so its residual false triggers are an upper bound. The Claude router 
 Generated evals marked `pending review` are excluded from the PR gate. Run
 `uv run tools/trigger_bench.py --include-pending` to inspect them before review.
 
+#### Compare two routing runs
+
+Save a report before and after a change, using the same evals and sampling flags.
+The comparison runs offline and makes no model calls.
+
+```bash
+uv run tools/trigger_bench.py --json .cache/before.json
+# Apply the change under test, then repeat the same benchmark.
+uv run tools/trigger_bench.py --json .cache/after.json
+uv run tools/compare_routing.py .cache/before.json .cache/after.json --json .cache/changes.json
+```
+
+Cases match by exact skill name and prompt, independent of order. Duplicate keys,
+changed labels, unmatched cases and inconsistent rankings or totals stop the comparison.
+For router experiments, add `--same-catalog` to require identical fingerprints of
+the ordered skill names and descriptions. Leave it off when testing description edits.
+Older reports have unknown catalog identity. Record the revision, flags and model
+separately since a fingerprint only checks catalog inputs.
+
+Each metric shows counts, the percentage-point change and separate wins and losses.
+A near-miss win means the excluded skill stopped ranking first. This says nothing
+about which alternative was correct. One prompt can affect both hit rates.
+The console shows up to ten scored changes, losses first. Adjust this with `--limit`.
+The version 1 JSON includes counts by skill and every changed rank or top-three
+list, including changes that left scores alone. A null rank means the target was
+absent from the returned list. The output path must be new.
+
+Use `--fail-on-regression` to exit 1 for any individual metric loss, even if another
+case offsets it. Otherwise a valid comparison exits 0. Invalid inputs and file errors
+exit 2. Keep the original reports for review. Routing scores measure skill selection
+and cannot establish whether the agent completed the task.
+
 ### 3. Task outcomes (with vs without skill, blind judge)
 
 <!-- task-evals:start -->

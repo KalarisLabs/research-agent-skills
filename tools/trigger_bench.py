@@ -25,6 +25,7 @@ Usage:
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import math
 import random
@@ -160,8 +161,12 @@ def main(argv: list[str] | None = None) -> int:
     print(f"\nrouter={args.router} prompts={len(rows)}  hit@1={hit1:.2f}  hit@3={hit3:.2f}  "
           f"false-trigger={false:.2f} ({len(neg_rows)} near-miss prompts)")
     if args.json:
+        # Include order because it breaks ties in BM25.
+        entries = [(n, str(s.meta.get("description", ""))) for n, s in skills.items()]
+        digest = hashlib.sha256(json.dumps(entries, separators=(",", ":")).encode()).hexdigest()
         args.json.parent.mkdir(parents=True, exist_ok=True)
-        args.json.write_text(json.dumps({"router": args.router, "hit@1": hit1, "hit@3": hit3,
+        args.json.write_text(json.dumps({"router": args.router, "catalog_sha256": digest,
+                                         "hit@1": hit1, "hit@3": hit3,
                                          "false_trigger": false, "cases": rows}, indent=2) + "\n", encoding="utf-8")
     fail = ((args.min_hit3 is not None and hit3 < args.min_hit3)
             or (args.max_false is not None and false > args.max_false))
