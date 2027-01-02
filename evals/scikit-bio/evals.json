@@ -35,6 +35,32 @@
       "files": [],
       "should_trigger": false,
       "better_skill": "etetoolkit"
+    },
+    {
+      "id": 6,
+      "prompt": "Using scikit-bio, compute the Shannon diversity of one sample with species counts [10, 5, 3, 2], using log base 2. Give only the final numeric value, rounded to 4 decimal places, with no other text.",
+      "expected_output": "Uses skbio.diversity.alpha_diversity('shannon', [[10, 5, 3, 2]], base=2) and reports 1.7427.",
+      "files": [],
+      "checks": {
+        "numeric": {
+          "value": 1.7427,
+          "tol": 0.0005,
+          "pattern": "\\A\\s*([+-]?(?:\\d+(?:\\.\\d+)?|\\.\\d+))\\s*\\Z"
+        }
+      }
+    },
+    {
+      "id": 7,
+      "prompt": "Using scikit-bio, compute the Bray-Curtis dissimilarity between sample A with counts [6, 0, 4, 10] and sample B with counts [2, 3, 4, 1] (the same four species in the same order). Give only the final numeric value, rounded to 4 decimal places, with no other text.",
+      "expected_output": "Uses skbio.diversity.beta_diversity('braycurtis', [A, B]) and reports 0.5333 (sum of |A-B| = 16 over sum of A+B = 30).",
+      "files": [],
+      "checks": {
+        "numeric": {
+          "value": 0.5333,
+          "tol": 0.0005,
+          "pattern": "\\A\\s*([+-]?(?:\\d+(?:\\.\\d+)?|\\.\\d+))\\s*\\Z"
+        }
+      }
     }
   ]
 }
