@@ -74,3 +74,30 @@ def test_flowio_help_runs_without_optional_dependencies():
     assert run_result.returncode == 2
     assert "Install FlowIO" in run_result.stderr
     assert "Traceback" not in run_result.stdout + run_result.stderr
+
+
+@pytest.mark.parametrize(("script", "args", "option"), [
+    ("graph_neural_network.py", ["--dataset", "tox21"], "--epochs"),
+    ("predict_solubility.py", [], "--smiles-col"),
+    ("transfer_learning.py", ["--model", "grover", "--dataset", "bbbp"], "--model"),
+])
+def test_deepchem_cli_without_optional_dependencies(script, args, option):
+    path = SKILLS / "deepchem" / "scripts" / script
+    isolated_env = {key: value for key, value in ENV.items() if key != "PYTHONPATH"}
+
+    def run(*arguments):
+        return subprocess.run(
+            [sys.executable, "-S", str(path), *arguments],
+            capture_output=True, text=True, encoding="utf-8", errors="replace",
+            timeout=60, cwd=path.parent, env=isolated_env,
+        )
+
+    help_result = run("--help")
+    assert help_result.returncode == 0, help_result.stdout + help_result.stderr
+    assert option in help_result.stdout
+    assert path in HELP
+
+    result = run(*args)
+    assert result.returncode == 2
+    assert "pip install deepchem" in result.stderr
+    assert "Traceback" not in result.stderr

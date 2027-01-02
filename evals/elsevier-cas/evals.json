@@ -12,7 +12,8 @@
       "prompt": "Submit to PLOS ONE.",
       "expected_output": "Skill not used (plos applies)",
       "files": [],
-      "should_trigger": false
+      "should_trigger": false,
+      "better_skill": "plos"
     }
   ]
 }
