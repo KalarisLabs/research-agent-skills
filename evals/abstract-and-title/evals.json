@@ -69,28 +69,32 @@
       "prompt": "Write the methods section describing our ELISA protocol.",
       "expected_output": "Skill not used (scientific-writing applies)",
       "files": [],
-      "should_trigger": false
+      "should_trigger": false,
+      "better_skill": "scientific-writing"
     },
     {
       "id": 12,
       "prompt": "Write a cover letter to the editor of Nature for our submission.",
       "expected_output": "Skill not used (cover-letter-to-editor applies)",
       "files": [],
-      "should_trigger": false
+      "should_trigger": false,
+      "better_skill": "cover-letter-to-editor"
     },
     {
       "id": 13,
       "prompt": "Make a 10-minute slide deck from my paper for lab meeting.",
       "expected_output": "Skill not used (scientific-slides applies)",
       "files": [],
-      "should_trigger": false
+      "should_trigger": false,
+      "better_skill": "scientific-slides"
     },
     {
       "id": 14,
       "prompt": "Rewrite my discussion so it doesn't read like ChatGPT wrote it.",
       "expected_output": "Skill not used (unslop-academic-writing applies)",
       "files": [],
-      "should_trigger": false
+      "should_trigger": false,
+      "better_skill": "unslop-academic-writing"
     }
   ]
 }

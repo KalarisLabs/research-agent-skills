@@ -12,7 +12,8 @@
       "prompt": "Write an APA-style literature review.",
       "expected_output": "Skill not used",
       "files": [],
-      "should_trigger": false
+      "should_trigger": false,
+      "better_skill": "literature-review"
     }
   ]
 }

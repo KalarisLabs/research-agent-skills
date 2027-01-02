@@ -12,7 +12,8 @@
       "prompt": "Format for Nature Communications.",
       "expected_output": "Skill not used (nature-portfolio applies)",
       "files": [],
-      "should_trigger": false
+      "should_trigger": false,
+      "better_skill": "nature-portfolio"
     }
   ]
 }
