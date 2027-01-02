@@ -32,7 +32,12 @@ import sys
 from dataclasses import dataclass
 from typing import Sequence
 
-import numpy as np
+try:
+    import numpy as np
+except ImportError:
+    import sys as _sys
+    print("pkpd-modeling: numpy is not installed. Install with: uv pip install numpy", file=_sys.stderr)
+    raise SystemExit(2)
 
 from _common import (
     EXIT_INPUT,
