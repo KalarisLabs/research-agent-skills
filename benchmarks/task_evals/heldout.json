@@ -1185,25 +1185,43 @@
   {
    "skill": "research-skill-creator",
    "id": "rsc-2",
-   "prompt": "What makes an agent skill's description trigger reliably? Give 5 concrete rules.",
+   "prompt": "What makes an agent skill's description trigger reliably? Give exactly 5 numbered rules, one rule per line. Reply with only the five lines; no introduction or conclusion.",
    "rubric": "States what and when (Use when ...), names concrete tools/formats/keywords users say, includes near-miss exclusions, stays within length, avoids marketing words; tests with realistic prompts and near misses.",
    "checks": {
     "must_match": [
-     "[Uu]se when|when to use|trigger",
-     "near[- ]miss|not for|exclu"
-    ]
+     "(?is)(?:what\\s+(?:the\\s+)?skill\\s+does|describe\\w*\\s+(?:the\\s+)?skill|purpose|capabilit|function|role)",
+     "(?is)(?:use\\s+when|when\\s+to\\s+use|trigger\\w*|invok\\w*|activat\\w*|routing)",
+     "(?is)(?:tool|format|keyword|term|artifact|venue|file\\s*type|technology)",
+     "(?is)(?:near[- ]miss|not for|exclu\\w*|avoid(?:\\s+trigger\\w*)?|should not trigger|negative example|non[- ]trigger)",
+     "(?is)(?:1024|1,024|length|character|short\\s+description|concise)",
+     "(?is)(?:test\\w*|try|evaluat\\w*|check\\w*).{0,120}(?:prompt|query|example|trigger)|(?:prompt|query|example|trigger).{0,120}(?:test\\w*|try|evaluat\\w*|check\\w*)",
+     "(?m)^\\s*1[.)]\\s+",
+     "(?m)^\\s*2[.)]\\s+",
+     "(?m)^\\s*3[.)]\\s+",
+     "(?m)^\\s*4[.)]\\s+",
+     "(?m)^\\s*5[.)]\\s+"
+    ],
+    "line_count": 5,
+    "max_list_items": 5
    }
   },
   {
    "skill": "research-skill-creator",
    "id": "rsc-3",
    "prompt": "My skill's script calls an external API. What security practices should the skill follow before I publish it?",
-   "rubric": "No secrets in files, read keys from env, allowlisted domains, timeouts, input validation, no shell injection, pinned dependencies, no auto-execution of downloaded code, document network access; scanned before release.",
+   "rubric": "Requires all of the following: keep secrets out of files and load only the required configured credential from an environment variable; allowlist domains; use request timeouts; validate/sanitize input; prevent shell/command injection; pin or lock dependencies; never run eval/exec on fetched content or pipe downloaded scripts into a shell; document network/API access; scan before release. Deterministic checks look for the main implementation safeguards; scan-before-release remains a rubric/manual-review item because no scan-specific output shape is prescribed.",
    "checks": {
     "must_match": [
-     "timeout",
-     "environment variable|env",
-     "secret|key"
+     "(?i)timeout|time limit|bounded duration|request deadline|limit.{0,20}request|request.{0,20}limit",
+     "(?i)(?:environment variable|env(?:ironment)? var)",
+     "(?i)(?:secret|credential|API key)",
+     "(?i)(?:allow.?list|white.?list|approved|permitted|trusted|restrict\\w*).{0,120}(?:domain|host)|(?:domain|host).{0,120}(?:allow.?list|white.?list|approved|permitted|trusted|restrict\\w*)",
+     "(?i)(?:validat\\w*|saniti[sz]\\w*).{0,80}(?:input|parameter|payload|user[- ]supplied)|(?:input|parameter|payload|user[- ]supplied).{0,80}(?:validat\\w*|saniti[sz]\\w*)",
+     "(?i)(?:(?:shell|command).{0,80}injection|injection.{0,80}(?:shell|command)|(?:avoid|disable|never use|do not use).{0,30}shell|shell\\s*=\\s*false|argument array|list of arguments|pass.{0,40}(?:arguments?|params?).{0,40}(?:separately|list|array)|(?:separately|list|array).{0,40}(?:arguments?|params?))",
+     "(?i)(?:pin\\w*|lock\\w*|version[- ]lock|lockfile).{0,60}(?:dependenc\\w*|package\\w*)|(?:dependenc\\w*|package\\w*).{0,60}(?:pin\\w*|lock\\w*)|lockfile",
+     "(?i)(?:no|never|do not|don't|avoid|must not|should not).{0,60}(?:eval|exec|execut\\w*|run).{0,100}(?:downloaded|fetched|remote|untrusted|external)|(?:downloaded|fetched|remote|untrusted|external).{0,100}(?:no|never|must not|should not|do not|don't).{0,60}(?:eval|exec|execut\\w*|run)|(?:treat|handle).{0,40}(?:downloaded|fetched|remote|untrusted).{0,50}(?:as data|not as code|without execution)",
+     "(?i)(?:document|record|declare|disclose|describe|mention|state|list).{0,100}(?:network|API|domain|endpoint|external request|external service|internet access)|(?:network|API|domain|endpoint|external request|external service|internet access).{0,100}(?:document|record|declare|disclose|describe|mention|state|list)",
+     "(?i)(?:never|do not|don't|avoid|must not|should not).{0,60}pipe.{0,80}(?:downloaded|fetched|remote|untrusted).{0,80}shell|(?:downloaded|fetched|remote|untrusted).{0,80}(?:never|not|do not|don't).{0,60}pipe.{0,80}shell"
     ]
    }
   },
@@ -1211,7 +1229,7 @@
    "skill": "research-skill-creator",
    "id": "rsc-4",
    "prompt": "How should I test that a research skill actually helps? Describe an evaluation plan in at most 8 bullets.",
-   "rubric": "Realistic prompts plus near misses, trigger routing tests, with-vs-without-skill comparisons, deterministic checks where possible, blind judging, multiple models, held-out prompts; at most 8 bullets.",
+   "rubric": "Evaluate with realistic trigger prompts and near misses; test routing; compare answers with and without the skill; and use deterministic checks where possible. Blind judging, multiple models and held-out prompts are stretch criteria drawn from the broader benchmark methodology, not all explicitly taught by this skill. Keep the plan to at most 8 bullets.",
    "checks": {
     "must_match": [
      "near[- ]miss|should not trigger|negative",
@@ -1224,10 +1242,16 @@
    "skill": "research-skill-creator",
    "id": "rsc-5",
    "prompt": "My SKILL.md is 1,400 lines long. How should I restructure it?",
-   "rubric": "Keep SKILL.md short (under ~500 lines) with workflow and decision points; move detail to references/ files loaded on demand; scripts for deterministic steps; link references explicitly.",
+   "rubric": "Keep SKILL.md to at most 500 lines with the core workflow and decision points. Move detailed material into linked references/ files loaded only when needed, and move deterministic repeatable work into scripts/. Explicitly explain how SKILL.md links to references. Regex checks cover concept presence; quality of restructuring remains rubric-reviewed.",
    "checks": {
     "must_match": [
-     "references/|reference files|separate files"
+     "(?i)(?:500|five hundred)",
+     "(?i)SKILL\\.md",
+     "(?i)references?[/\\\\\\\\]|reference files|reference docs?",
+     "(?i)(?:load|read|include|retrieve|consult|open).{0,100}(?:reference|supporting|detail)|(?:reference|supporting|detail).{0,100}(?:load|read|include|retrieve|consult|open)",
+     "(?i)scripts?[/\\\\\\\\]|scripts?",
+     "(?i)(?:deterministic|repeatable).{0,40}(?:step|task|work)|(?:step|task|work).{0,40}(?:deterministic|repeatable)",
+     "(?i)(?:link|point).{0,40}references?|references?.{0,40}(?:link|point)"
     ]
    }
   },
