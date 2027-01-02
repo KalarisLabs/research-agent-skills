@@ -12,7 +12,8 @@ interface Props {
 }
 const { title, description, path = "", noindex = false } = Astro.props;
 const url = new URL(path, "https://skills.kalarislabs.com/").href;
-const image = "https://raw.githubusercontent.com/KalarisLabs/research-agent-skills/main/docs/assets/banner.webp";
+const image = "https://skills.kalarislabs.com/og-image.png";
+const imageAlt = "Research Agent Skills wordmark in black on a white background";
 ---
 <!doctype html>
 <html lang="en">
@@ -32,6 +33,9 @@ const image = "https://raw.githubusercontent.com/KalarisLabs/research-agent-skil
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:image" content={image} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={imageAlt} />
     <meta property="og:site_name" content="Research Agent Skills by Kalaris Labs" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:site" content="@sayan_ai" />
@@ -39,6 +43,7 @@ const image = "https://raw.githubusercontent.com/KalarisLabs/research-agent-skil
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={image} />
+    <meta name="twitter:image:alt" content={imageAlt} />
     <link rel="icon" href="/favicon.ico" sizes="48x48" />
     <link rel="icon" type="image/png" href="/favicon-32.png" sizes="32x32" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
