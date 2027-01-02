@@ -20,7 +20,7 @@ Ask your agent in plain language, for example:
 
 - *"how do I resume a nextflow run that crashed halfway?"*
 - *"I'm running nf-core/rnaseq 3.14.0 on our SLURM cluster with Singularity for 24 human paired-end samples. My samplesheet.csv has columns sample,fastq_1,fastq_2,strandedness. The job dies with 'Process NFCORE_RNASEQ:RNASEQ:STAR_ALIGN terminated with an error exit status (137)'. How do I fix it and keep the finished steps?"*
-- *"I have a pile of tumor/normal exome FASTQs and a reference genome. I want a reproducible, portable analysis setup that can run on my laptop for testing and then scale out to AWS without changing the code, with each tool in its own container. Where do I start?"*
+- *"I have paired tumor/normal exome FASTQs for a cohort and a GRCh38 reference. I want one reproducible workflow I can test on a single pair on my laptop and then scale to a cluster or the cloud without changing the code, with each tool in its own container. How would you set that up?"*
 
 ## Install
 
