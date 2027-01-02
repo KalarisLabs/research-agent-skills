@@ -35,6 +35,32 @@
       "files": [],
       "should_trigger": false,
       "better_skill": "gget"
+    },
+    {
+      "id": 6,
+      "prompt": "In an RNA-seq experiment, 200 expressed genes form the custom background universe (do not use a 20,000-gene whole-genome background). Out of those 200 tested genes, 20 are differentially expressed. A Reactome pathway has 25 genes present in the 200-gene background, and 6 of those 25 genes appear in the 20-gene differentially expressed list. Using a one-sided hypergeometric (Fisher's exact) test for over-representation P(X >= 6), what is the raw p-value to 4 decimal places? End with a line of the form ANSWER: <number>.",
+      "expected_output": "Reports 0.0239 (hypergeometric survival function P(X >= 6) with N=200, M=25, n=20). Counting strictly more than 6 (P(X > 6)) gives 0.0053, and using a 20,000-gene genome background gives ~7.64e-14.",
+      "files": [],
+      "checks": {
+        "numeric": {
+          "value": 0.0239,
+          "tol": 0.0005,
+          "pattern": "^ANSWER:[ \\t]*([-+]?[0-9]+(?:\\.[0-9]+)?)\\s*\\Z"
+        }
+      }
+    },
+    {
+      "id": 7,
+      "prompt": "An over-representation analysis tests 5 pathways and produces raw p-values [0.004, 0.018, 0.025, 0.090, 0.400]. Using Benjamini-Hochberg (FDR) multiple-testing correction, what is the adjusted p-value for the pathway with raw p-value 0.018, to 4 decimal places? End with a line of the form ANSWER: <number>.",
+      "expected_output": "Reports 0.0417. Although p * m / rank for rank 2 is 0.018 * 5 / 2 = 0.0450, Benjamini-Hochberg enforces step-up monotonicity with rank 3 (0.025 * 5 / 3 = 0.0417), so rank 2 is clamped to 0.0417. Bonferroni gives 0.0900.",
+      "files": [],
+      "checks": {
+        "numeric": {
+          "value": 0.0417,
+          "tol": 0.0005,
+          "pattern": "^ANSWER:[ \\t]*([-+]?[0-9]+(?:\\.[0-9]+)?)\\s*\\Z"
+        }
+      }
     }
   ]
 }
