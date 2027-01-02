@@ -16,6 +16,20 @@ The outputs on this page are copied from real runs on 2 January 2027, with pyzot
 library is the public Zotero group [Geography and Music](https://www.zotero.org/groups/100) (group 100), so you can
 repeat every step without an account.
 
+## Before you start
+
+The lint and verification scripts live in this repository, so run every command from a copy of it. You need
+Python 3.11 or newer (pyzotero 1.18 does not install on older versions), and `-U` upgrades an older pyzotero, whose
+BibTeX export works differently:
+
+```bash
+git clone https://github.com/KalarisLabs/research-agent-skills.git
+cd research-agent-skills
+pip install -U "pyzotero>=1.18"
+```
+
+Save the export script below in the same folder.
+
 ## 1. Export a collection from Zotero
 
 You need your library ID and, for a private library, an API key:
@@ -27,7 +41,6 @@ You need your library ID and, for a private library, an API key:
   an environment variable and let the script read it from there.
 
 ```bash
-pip install pyzotero
 export ZOTERO_API_KEY=...        # PowerShell: $env:ZOTERO_API_KEY = "..."
 ```
 
@@ -140,6 +153,9 @@ OK   anderson_recorded_2004: verified
 24 checked: 19 verified, 5 need attention
 ```
 
+The summary counts `found-add-doi` as passing, because the paper was found: 12 `verified` plus 7 `found-add-doi` make
+the 19. The 5 that need attention are the 3 `uncertain`, the `mismatch` and the `not-found`.
+
 `report.json` holds the same results for scripts. `--annotate` puts a comment above each entry that needs attention in
 `clean.bib`, for example:
 
@@ -155,7 +171,7 @@ Fix problems in Zotero, not only in the `.bib` file, or the next export brings t
 | Status | Meaning | What to do |
 |---|---|---|
 | `verified` | The DOI exists and its record matches the title, first author and year | Nothing |
-| `found-add-doi` | No DOI in your entry, but one record matches | Check that it is the same paper, then paste the DOI into Zotero's DOI field |
+| `found-add-doi` | No DOI in your entry, but one record matches | Check that it is the same paper, then paste the DOI into Zotero's DOI field. If the line also says `retraction check skipped (lookup failed)`, run the check again before you rely on it |
 | `uncertain` | Something matches and something does not, or no record was found | Look at the named field. In the example, Zotero holds "Valentine G." in the last-name box with an empty first name, so BibTeX reads the surname as "G". Split it into last name "Valentine" and first name "G." |
 | `mismatch` | The DOI belongs to a record with a different title, author or year | Open `https://doi.org/` plus the DOI and compare. In the example the author and journal match, and the Crossref record's title is only the journal section name, "cultural geographies in practice". The DOI is probably right; the record is incomplete. An invented reference that borrows another paper's DOI looks the same, so always check by hand |
 | `doi-not-found` | No registry knows the DOI | Look for a typo first. If the paper exists, find its DOI on the publisher's page; if you cannot find the paper at all, remove it |
